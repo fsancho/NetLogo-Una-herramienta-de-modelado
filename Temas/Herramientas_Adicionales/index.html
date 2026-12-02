@@ -1,0 +1,415 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Herramientas adicionales: Applets, BehaviorSpace y HubNet
+
+Además de las funcionalidades que hemos visto a lo largo de los
+capítulos anteriores, NetLogo proporciona algunas herramientas
+adicionales de carácter muy específico para un uso general, pero
+tremendamente útiles en determinados contextos.
+
+Por ejemplo, una que permite generar experimentos (simulaciones) de
+forma masiva para comprobar el comportamiento del modelo bajo un
+rango amplio de valores de sus parámetros; otra que permite
+interacción multiusuario de agentes individuales por medio de
+conexión en red; una que permite publicar los modelos en la web y
+que se ejecuten en el navegador (con algunas limitaciones impuestas
+por los navegadores y las medidas de seguridad necesarias); y otra
+que permite definir modelos de una forma ligeramente distinta, por
+medio de sistemas dinámicos en un sentido más clásico.
+
+En este capítulo vamos a hacer un recorrido por ellas con cierta
+profundidad, con el fin de que, una vez que hemos aprendido a
+programar nuestros propios modelos para comprender y  simular
+fenómenos interesantes, podamos extraer el máximo rendimiento de
+ellos.
+
+## Applets
+
+Para añadir un applet a un fichero HTML
+propio, lo único que se necesita es incluir el siguiente bloque con
+la información relativa al fichero del modelo:
+
+~~~~ html
+<applet code="org.nlogo.lite.Applet"
+    archive="NetLogoLite.jar"  width=xxx height=yyy>
+  <param name="DefaultModel" value="modelo.nlogo">
+</applet>
+~~~~
+
+Puedes especificar el fichero NetLogo que contiene el modelo y las
+dimensiones que tendrá el applet que lo contenga. Es necesario que
+los ficheros `NetLogoLite.jar` y
+`NetLogoLite.jar.pack.gz` se encuentren en el mismo
+directorio del modelo. Observa que no necesitas hacer nada especial
+con el modelo: la ejecución de este se consigue por medio del motor
+implementado en NetLogoLite (figura [[##fig-applet]]).
+
+Haciendo uso de la opción **Save as applet...** del menú de
+Fichero, NetLogo genera un fichero HTML con la etiqueta
+`applet` configurada para la ejecución web del modelo.
+Incluye el propio código del modelo y la información que se haya
+incluido en la pestaña de Info. Si no se quiere usar el fichero tal
+y como lo prepara NetLogo, podemos quedarnos con la información
+contenida en el applet e incluirla en nuestros propios ficheros
+HTML, como mostraba el cuadro anterior.
+
+![Figura [fig-applet]: Applet asociado a un modelo.](img/image03.jpg width=188px)
+
+Los applets pueden leer ficheros del servidor, siempre y cuando se
+encuentren también en el mismo directorio que el modelo. Recuerda
+que por motivos de seguridad los applets no pueden leer ni grabar
+información del ordenador cliente, y que todos los ficheros a los
+que acceda en su directorio del servidor deben tener permisos de
+lectura ^[Los modelos hechos con NetLogo 3D no pueden ser ejecutados en un applet por motivos técnicos, ya que requieren un motor de representación 3D que no funciona en el navegador.].
+
+Si tu modelo emplea alguna extensión de NetLogo (no todas funcionan,
+en particular pueden presentar problemas aquellas que hacen uso de
+librerías nativas) debes colocarla en un subdirectorio con el nombre
+de la extensión dentro del directorio donde se encuentra el modelo.
+
+## BehaviorSpace
+
+En muchos de los casos que hemos visto aquí, el comportamiento del
+modelo depende de una variedad de parámetros: número de individuos,
+proporciones, etc. Formalmente es lo que se conoce como el
+*espacio de parámetros del
+modelo*. El tamaño de este espacio se puede medir y una de sus
+medidas es el número de dimensiones que tiene, es decir, el número
+de parámetros que intervienen. También es importante el tamaño y
+características del conjunto de valores que pueden tomar esos
+parámetros, ya que cada posible combinación de valores puede tener
+un comportamiento completamente distinto. Puede haber parámetros que
+tomen solo unos pocos valores distintos, mientras que otros pueden
+tomar infinitos valores ^[Con frecuencia será necesario seguir un procedimiento de discretización, es decir, tomar dentro del posible rango de valores un conjunto finito de representantes que nos permitan tener una idea del comportamiento global.].
+
+Un ejemplo de lo anterior: supongamos que tenemos un modelo que
+depende de dos parámetros:
+
+- **Tipo de individuo**: que puede tomar 3 valores (0, 1 y 2).
+- **Edad del individuo**: de la que sabemos que, simplemente,
+  es un valor positivo. Aunque podemos extraer algunas restricciones
+  como, por ejemplo, una edad máxima de 100, hay infinitos valores
+  entre 0 y 100, así que tomamos la decisión de discretizar la edad y
+  considerar que solo pueden ser valores enteros.
+
+Tras haber discretizado drásticamente el rango de valores para el
+segundo parámetro, el número de posibles combinaciones es `3
+x 100 = 300`. A medida que incluimos más parámetros en el
+modelo ^[O realizamos una aproximación más fina de los parámetros que pueden tomar rangos continuos de valores.], nos
+acercamos a miles y cientos de miles de posibles combinaciones, que
+hacen impracticable una exploración manual para intentar encontrar
+comportamientos o fenómenos interesantes.
+
+La funcionalidad que ofrece
+**BehaviorSpace** es la de ejecutar muchas
+veces el modelo, modificando para cada ejecución sus parámetros y
+grabando los resultados que el usuario decida. Proporciona una forma
+de explorar secciones del espacio de posibles comportamientos y
+determinar, por ejemplo, qué combinaciones de configuraciones
+definen comportamientos interesantes o compararlas entre sí para ver
+la influencia de los parámetros en la dinámica ^[Si el ordenador tiene varios núcleos, es capaz de ejecutar en paralelo un experimento en cada núcleo.].
+
+BehaviorSpace ofrece así una forma ordenada y metódica de realizar
+la exploración del espacio de parámetros. Una exploración que,
+aunque la mayoría de las veces no podrá ser exhaustiva, si se diseña
+adecuadamente permitirá una aproximación más eficiente a la
+comprensión del modelo, por ejemplo, mediante la ejecución sucesiva
+de experimentos con distintas ventanas: en una primera aproximación
+recorremos el espacio de parámetros globalmente, pero sin mucho
+detalle; una vez analizados los resultados iniciales, nos centramos
+en las zonas en las que el primer experimento haya mostrado algunas
+particularidades especiales y generamos exploraciones parciales  con
+más nivel de detalle; y así sucesivamente hasta que tengamos una
+comprensión global del comportamiento del modelo. Además, los datos
+almacenados en cada experimento se graban en formatos que permiten
+ser analizados posteriormente con herramientas específicas de
+análisis de datos.
+
+### Diseño de experimentos
+
+Para crear un nuevo experimento, abrimos la herramienta desde el
+menú Tools y seleccionamos **New** del diálogo emergente
+(figura [[##fig-BS1]]).
+
+![Figura [fig-BS1]: Ventana de Diálogo de BehaviorSpace.](img/image00.png width=188px)
+
+Este mini gestor de experimentos nos mostrará los experimentos
+diseñados para el modelo actual ^[Los parámetros de los experimentos se almacenan en el mismo fichero del modelo.],
+ofreciéndonos la posibilidad de editarlos, duplicarlos (por si
+queremos crear variantes de experimentos existentes), eliminarlos o
+ejecutarlos.
+
+Los datos que podemos incluir en el experimento son los siguientes
+(figura [[##fig-BS2]]):
+
+![Figura [fig-BS2]: Ventana de definición de experimentos.](img/image02.png width=188px)
+
+- **Nombre del experimento**: que después servirá para reconocerlo
+  entre la lista de experimentos, y también se incluirá en los
+  resultados que se vayan almacenando durante su ejecución.
+- **Variación de variables**: en esta zona indicaremos los parámetros
+  que vamos a modificar a lo largo de los experimentos y los diversos
+  valores que tomarán. La forma de expresar esta variación debe seguir
+  alguno de los formatos siguientes:
+
+  ~~~~ netlogo
+           ["variable" [inicio incremento fin]]
+           ["variable" valor1 valor2 ... valorn]
+  ~~~~
+
+  Por ejemplo: `["density" 10 25 57 89]` hará moverse el
+  parámetro `density` por los valores 10, 25, 57 y 89 (en ese
+  orden), mientras que `["density" [10 20 50]]` los hará
+  moverse desde 10 a 50 de 20 en 20 (es decir, 10, 30 y 50).
+
+  Las variables que se pueden cambiar son: todas las variables
+  globales que hayamos definido (incluidas aquellas que están
+  asociadas a controles del interfaz) y otras como `max-pxcor`,
+  `max-pycor`, `min-pxcor`, `min-pycor`,
+  `world-width`, `world-height` y
+  `random-seed` ^[Se pueden poner todas las variables que se quiera, y las variables que no aparezcan mantendrán el valor que tenían en el momento de ejecutar el experimento.].
+
+  Es importante entender cómo funciona el espacio de parámetros: los
+  experimentos se ejecutarán con cada una de las posibles
+  combinaciones entre los valores de los parámetros tal y como se
+  indica a continuación. Si se pone:
+
+  ~~~~ netlogo
+     ["x" 1 2]
+     ["y" [10 1 12]]
+  ~~~~
+
+  el espacio será
+
+  `(x,y)=(1,10),(1,11),(1,12),(2,10),(2,11),(2,12)`
+
+  en este orden.
+- **Repetitions**: Indica el número de repeticiones que se hará para
+  cada punto del espacio de parámetros. Esta repetición puede ser
+  importante si la evolución del modelo varía incluso para los mismos
+  valores de los parámetros ^[Por ejemplo, si depende de números aleatorios.].
+- **Measure runs**: Indica qué valores mediremos en cada ejecución.
+  Aquí se puede escribir cualquier reporte, por ejemplo: `count
+  turtles`, y se pueden poner tantas medidas como se desee, una en
+  cada línea ^[Si no se pone ningún reporte el experimento se ejecutará, pero no devolverá ningún indicador de sus ejecuciones, lo que puede ser interesante si se quiere que el propio modelo se encargue de ir grabando los valores según el código, haciendo uso de las primitivas de entrada/salida que vimos.].
+- **Measure runs at every step**: Indica si las grabaciones de datos
+  deben hacerse en cada paso del modelo o no ^[Por ejemplo, si solo se quiere el resultado final, pero no toda la evolución.].
+- **Setup commands**: Son los comandos que se usarán para iniciar el
+  modelo en cada ejecución.
+- **Go commands**: Los comandos que se usarán para ejecutar cada paso
+  del modelo.
+- **Stop condition**: Permite introducir alguna condición de parada
+  para cada ejecución ^[Por ejemplo, cada ejecución del modelo podría parar si no quedan tortugas rojas: `not any? turtles with [color = red]`.]. También puede controlarse por medio de los
+  procedimientos usados en **Go commands**. Se debe tener en
+  cuenta que las medidas del ciclo en el que se produce la parada no
+  se graban, por lo que si se usa el control de parada en los
+  procedimientos `Go`, es conveniente hacer la comprobación al
+  principio del ciclo, no al final.
+- **Final commands**: Son comandos adicionales que deben ejecutarse cuando
+  cada ciclo de ejecución haya parado, por ejemplo para hacer algunos
+  cálculos que también sea necesario almacenar cuando el modelo se
+  haya detenido.
+- **Time limit**: Permite fijar un número máximo de pasos en cada
+  ejecución. Si se desea que no haya máximo ^[Recuerda en este caso controlarlo por alguna condición de parada en alguno de los procedimientos de **Go Commands**.] basta poner el límite a
+  `0`.
+
+NetLogo proporciona un reporte que permite reconocer cómo van las
+ejecuciones de los experimentos desde el código, devolviendo qué
+ejecución del experimento es la actual:
+
+**`behaviorspace-run-number`**
+
+### Ejecución de experimentos
+
+Para ejecutar un experimento basta seleccionarlo en el gestor de
+experimentos y pulsar sobre **Run**.
+
+La ventana de diálogo que aparece (figura [[##fig-BS3]]) nos permite
+seleccionar el formato en el que se almacenarán los datos. En
+general, se graba siempre el estado inicial del modelo tras ejecutar
+los comandos de setup, después se grabará en cada paso o al final de
+cada ejecución dependiendo de la opción **Measure runs at
+every step** seleccionada en el experimento.
+
+![Figura [fig-BS3]: Ventana de diálogo de ejecución de experimentos.](img/image01.png width=188px)
+
+El formato *Tabla* genera una tabla en la que se
+escribe cada bloque en una fila y cada medida en una columna. Los
+datos se van grabando cuando se acaba cada ciclo de ejecución. Es un
+formato adecuado para importarlo en una base de datos o para
+manipularlo posteriormente con un paquete estadístico.
+
+El formato de *hoja de cálculo*
+(*Spreadsheet*)
+calcula el mínimo, máximo, media y valores finales de cada métrica,
+y después los almacena con cada bloque en una fila y cada medida en
+una columna. Este formato es apropiado para importarlo directamente
+en software de hojas de cálculo ^[Por ejemplo, Excel.]; se
+almacena en memoria y solo se graba al final, por lo que puede
+consumir una cantidad excesiva de memoria. En consecuencia, es
+aconsejable usar el formato de Tabla.
+
+Además, este diálogo nos permite seleccionar el número de
+experimentos en paralelo que se harán ^[Por defecto mostrará el número de núcleos que tenga el ordenador donde se esté ejecutando.]. Se debe tener en cuenta lo siguiente:
+
+1. Aunque haya más de un experimento corriendo, solo uno de ellos se
+   mostrará en pantalla. El resto se ejecutará en segundo plano.
+2. El punto 1 implica que solo el experimento visible podrá ejecutar
+   primitivas que hagan uso del interfaz gráfico (por ejemplo, grabar
+   una película).
+3. Como las ejecuciones paralelas no tienen por qué tardar lo mismo,
+   el formato de tabla puede aparecer desordenado.
+4. Si se usan todos los núcleos del ordenador, podría notarse una
+   bajada de rendimiento en otras tareas del ordenador mientras se
+   ejecuta el experimento.
+5. Cada experimento en paralelo consume la misma memoria ^[Por lo que la necesidad de memoria se incrementa proporcionalmente al número de procesadores involucrados.].
+
+Tras seleccionar el formato de salida, la herramienta pedirá un
+fichero donde almacenarlo (que por defecto tendrá extensión
+CSV).
+
+Mientras se ejecuta un experimento, aparece una ventana de título
+**Running Experiment** que ofrece información acerca de cómo
+está evolucionando el experimento. Si la opción **Measure runs
+at every step** fue seleccionada, se mostrará un gráfico con las
+medidas escritas durante la ejecución ^[La ejecución en marcha también se puede ver en la ventana de interfaz habitual, lo que consume tiempo de ejecución, por lo que si quieres que sea más rápido puedes deshabilitar la opción de **updating** en la ventana de **Running Experiment**.]. Si es necesario parar el
+experimento mientras está en ejecución, es mejor pulsar el botón
+**Abort**, porque de esta forma se grabarán todos los
+resultados generados.
+
+!!!actividad:#
+    Abre algunos de los modelos que conozcas bien (por ejemplo,
+    alguno de los que ya hemos creado en el libro) y diseña experimentos
+    que puedan arrojar luz acerca de alguna característica de su
+    comportamiento.
+
+## Ejecución no gráfica
+
+Es posible ejecutar la herramienta
+**BehaviorSpace** desde la línea de
+comandos, sin interfaz gráfico, lo que puede ser útil para
+automatizar ejecuciones en una máquina o en un cluster. No requiere
+saber nada de Java y solo afecta a la ejecución de los experimentos,
+por lo que se pueden diseñar usando el interfaz que hemos visto y
+ejecutarlos por la línea de comandos ^[También admite crear o editar los experimentos usando XML. Puedes encontrar más información acerca de usos avanzados de **BehaviorSpace** en la documentación oficial de NetLogo.].
+
+## HubNet
+
+HubNet es una tecnología que permite usar NetLogo para ejecutar
+simulaciones participativas en la clase ^[En una simulación participativa, la clase entera toma parte en las acciones que controlan el comportamiento de un sistema ya que cada alumno controla una parte del sistema usando un dispositivo individual.].
+Su orientación es, esencialmente, educativa.
+
+El director de la actividad usa NetLogo para ejecutarla,
+convirtiéndose en un **servidor
+HubNet**, mientras que los
+participantes usan una aplicación cliente para conectarse al
+servidor e interactuar con él ^[Este tipo de simulaciones están basadas en una **arquitectura de cliente/servidor**.].
+
+Hay dos tipos de actividades HubNets: las basadas en ordenadores y
+las basadas en calculadoras. En las primeras se usa un ordenador
+normal que ejecuta un **cliente HubNet**
+en el navegador, mientras que en el segundo se hacen uso de las
+calculadoras de TI como clientes vía el **TI-Navigator
+system** ^[Se espera que en breve haya soporte para otros tipos de clientes, como serían las tabletas y teléfonos smartphones.].
+
+Los modelos que quieran hacer uso de esta herramienta deben haber
+sido diseñados expresamente (o adaptados) para ello. NetLogo trae
+varias actividades para **HubNet** en la carpeta
+correspondiente de su biblioteca de modelos. Por ejemplo, en la
+simulación de **Gridlock**, cada estudiante controla un
+semáforo en una ciudad simulada. El objetivo es que la clase
+completa consiga hacer el flujo de tráfico más eficiente; y a medida
+que la simulación corre, se va almacenando toda la información del
+funcionamiento para poder ser analizada posteriormente.
+
+Aunque no vamos a entrar en detalles acerca de cómo funciona
+**HubNet**, sí diremos que, junto con los procesos habituales
+en los modelos de NetLogo, se necesitan algunos comandos para
+establecer la comunicación entre el servidor y los clientes. Además,
+se proporciona una herramienta adicional para la elaboración del
+interfaz que usarán los clientes.
+
+!!!actividad:#
+    Puedes encontrar varias actividades preparadas para
+    **HubNet** en la carpeta de modelos correspondiente. Si tienes
+    opción de ejecutarlas en una red de ordenadores, comprueba su
+    funcionamiento y observa el uso de primitivas específicas para
+    manejar la comunicación entre servidor y clientes.
+
+## Otras herramientas
+
+Junto a las herramientas que hemos presentado con cierto detalle,
+existen otras de carácter específico que pueden ser útiles en
+determinados casos:
+
+- **System Dynamics**: La dinámica de sistemas es un tipo de modelado
+  en el que se intenta comprender cómo las cosas se relacionan entre
+  sí. Es una aproximación ligeramente distinta de la basada en agentes
+  que hemos visto aquí. La diferencia principal es que en un sistema
+  de agentes se modela el comportamiento de los agentes individuales y
+  se espera algún comportamiento global emergente, mientras que en un
+  modelador de dinámica de sistemas se modela el comportamiento global
+  de la población como un todo ^[El modelador de dinámica de sistemas incluido en NetLogo permite dibujar el diagrama que define las poblaciones a la vez que la relación existente entre ellas. Automáticamente genera código de NetLogo que funciona de forma equivalente.]. A pesar de ser una herramienta muy interesante
+  y que muestra la flexibilidad de NetLogo, sigue una filosofía
+  completamente distinta que nos aleja del objetivo principal que
+  perseguimos aquí.
+- **Logging**: Es una funcionalidad para mantener
+  control de las interacciones de los usuarios de manera invisible, de
+  forma que se puede seguir el trabajo de un grupo de estudiantes o
+  usuarios de un modelo.
+- **Mathematica Link**: Proporciona una
+  conexión en tiempo de ejecución entre NetLogo y *Mathematica*
+  (de *Wolfram Research*), por lo que las funcionalidades de
+  una se complementan adecuadamente con las de la otra ^[Con esta herramienta puedes enviar información y valores a *Mathematica*, ejecutar instrucciones propias en esta otra herramienta y devolver información a NetLogo.].
+
+!!!actividad:#
+    Abre los ejemplos que vienen preparados para **Systems
+    Dynamics** (**Exponential Growth** y **Logistic Growth**) y
+    fíjate en la diferente aproximación que proponen en el modelado. A
+    continuación abre las dos versiones del modelo de presa-depredador
+    (**Wolf Sheep Predation**) para poder compararlas (una que
+    hace uso de agentes y otra de **System Dynamics**).
+
+## Ejercicios
+
+1. Análisis del **modelo de propagación del fuego**:
+
+   1. Abre el modelo **Fire** de la Biblioteca de modelos y genera un
+      experimento que modifique automáticamente los valores de densidad de
+      vegetación desde 1 hasta 100 con un incremento de 1, y con 5
+      repeticiones. Haz que los valores se vayan almacenando en un fichero
+      en formato de tabla.
+   2. Tras analizar los resultados del experimento anterior,
+      concéntrate en una ventana de menor amplitud localizada alrededor de
+      la zona en la que se produce la transición de fase y repite el
+      experimento para esa región con una resolución mayor, volviendo a
+      hacer el mismo número de experimentos.
+   3. ¿Cuál es el rango de valores en el que podrías fijar, tras los
+      experimentos anteriores, la zona de transición de fase?
+2. Análisis del **modelo de supervivencia**:
+
+   1. Crea un experimento en **Behavior Space** llamado
+      `supervivencia` que te permita ejecutar el modelo para
+      diferentes valores de $p$ y $q$, empezando en $0$ hasta $1$, con
+      incrementos de $0.01$. Repite cada experimento diez veces.  El
+      tiempo límite serán 1000 pasos y la información relevante para
+      considerar  es la población existente en ese momento.
+   2. Utiliza algún programa de representación de datos para obtener
+      la gráfica de la población en función de los parámetros $p$ y
+      $q$ ^[También puedes usar el modelo que hicimos para representar gráficas de valores leídos de un fichero.].
+3. Análisis del **modelo de hormigas**:
+
+   1. Abre el modelo **Ants** de la Biblioteca de modelos y genera un
+      experimento que modifique automáticamente los valores de los
+      parámetros `diffusion-rate` y `evaporation-rate` para
+      intentar establecer el rango de valores válidos para la
+      colonia ^[Es decir, aquellos para los que la colonia consigue alguna mejora respecto del caso en que las hormigas no usan feromona.].
+   2. Para alguno de los valores en los que sea eficiente, haz un
+      experimento modificando ahora el tamaño de la población de la
+      colonia e intenta establecer también un rango de tamaño válido.
+4. Análisis del **modelo de Segregación**:
+
+   1. Abre el modelo **Segregation** de la Biblioteca de modelos y genera
+      algún experimento que te permita reconocer si hay una transición de
+      fase dependiente del parámetro `%-similar-wanted`.
+   2. ¿Cómo depende el comportamiento
+      de la densidad de población total?

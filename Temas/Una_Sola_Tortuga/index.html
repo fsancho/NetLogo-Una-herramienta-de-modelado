@@ -1,0 +1,917 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Usando NetLogo como un Logo clásico. El caso de una sola tortuga
+
+!!!note: Modelo del capítulo
+    [Descarga el modelo](modelos/Una_Sola_Tortuga.nlogo) con los procedimientos de dibujo de este capítulo (polígonos, arcos, espirales…). Está hecho con NetLogo 5.0; las versiones actuales lo convierten al abrirlo (*File → Open*).
+
+En este capítulo vamos a centrarnos en el uso de una sola tortuga, incluso sin considerar los patches, de forma similar a como se hace en los Logos clásicos. Así, nos introduciremos en la programación de pequeños procedimientos desde la pestaña de código a la vez que practicamos algunas estructuras de programación y nos familiarizamos con la forma de trabajar con estos agentes móviles, que serán la base de la mayoría de los modelos que diseñemos.
+
+## La pestaña de código
+
+Hasta ahora hemos visto parcialmente la pestaña de interfaz, que nos proporciona una representación visual del mundo y una consola interactiva para relacionarnos con los elementos que lo integran ^[En un capítulo posterior aprenderemos a sacar todo el jugo posible a la interfaz añadiendo controles con los que podrá interactuar el usuario.].
+
+Sin embargo, la interacción que permite el Centro de Comandos es limitada. Su principal limitación radica en la imposibilidad de definir nuevas instrucciones que puedan ser usada más adelante como se hace con las instrucciones primitivas que vienen definidas en el lenguaje. Para ello hemos de hacer uso de la **pestaña de código**, que es la zona preparada para definir nuevas instrucciones por medio de
+procedimientos ^[Piensa en un procedimiento como en una ampliación hecha por ti del lenguaje de NetLogo.]. Es realmente
+en ella donde podremos extraer la máxima potencia a la plataforma,
+que después habrá de ser complementada con la creación de una
+interfaz cómoda para el usuario y con la información necesaria para
+que nuestro modelo constituya una unidad completa y útil para otros.
+
+Cuando pulsamos sobre la **pestaña de
+código** (**Code**) lo que encontramos es un *papel* en
+blanco donde definir los procedimientos que
+queremos añadir para nuestro mundo. En esencia es un editor de texto simple que tiene ciertas peculiaridades que
+facilitan la tarea de programar en
+NetLogo ^[Algunas de estas acciones se pueden conseguir por medio del menú **Edit**, otras son automáticas, y otras se puede acceder por medio de un conjunto de teclas de acción asociadas.]:
+
+- Permite las acciones habituales de *cortar*/*copiar*/*pegar*.
+- Tiene un pequeño buscador, que será muy útil cuando la cantidad de procedimientos definidos crezca.
+- Tiene resaltado de texto por medio del coloreado selectivo de las instrucciones, constantes y palabras clave del lenguaje, lo que facilita la tarea de leer código y reduce el número de errores de escritura.
+- Tiene indentación automática del código para resaltar los bloques internos.
+- Facilita la tarea de comentar y descomentar bloques de código.
+- Incluye un comprobador de sintaxis para evitar errores posteriores en tiempo de ejecución.
+- Dispone de un menú desplegable que permite acceder por orden alfabético a los procedimientos definidos en el código.
+
+![](img/image04.png width=378px)
+
+La imagen anterior muestra el trozo relevante del editor en el que
+hemos definido un procedimiento, `iniciar-mundo`, que limpia
+el mundo ^[Es decir, elimina todos los agentes anteriores que hubiera, sitúa los patches en sus condiciones iniciales y borra la capa de dibujo.] y crea una tortuga en él (ambas instrucciones las
+conocíamos del capítulo anterior).
+
+## Ampliando el lenguaje. Definición de procedimientos
+
+En NetLogo existen dos métodos de comunicación con los agentes: los
+**comandos** y los
+**reportes**. Un **comando** es una acción
+que el agente debe llevar a cabo; un **reporte** permite
+calcular un valor y devolverlo, y no necesariamente tiene que ser
+ejecutado por un agente.
+
+Los programadores de NetLogo suelen diferenciar ambos métodos
+empleando distintos tipos de palabras: habitualmente los comandos,
+como accciones que son, se enuncian con verbos
+(`**create**`, `**die**`,
+`**jump**`, `**inspect**`,
+`**clear**`, etc.); mientras que los reportes se ordenan
+mediante nombres o frases que informan acerca del valor que se desea
+obtener (`**distance**`, `**sum**`,
+`**max**`, etc.) ^[Todos los ejemplos citados son instrucciones que existen en NetLogo, algunas de las cuales ya han sido usadas en el capítulo anterior.].
+
+Los comandos y reportes de que dispone NetLogo se llaman
+**primitivas**; los que crea el usuario para
+un modelo concreto se suelen denominar con el término genérico de
+ **procedimientos**. Cada
+procedimiento se define por un nombre precedido de la palabra clave
+`**to**` y acaba con la palabra clave
+`**end**` ^[Cuando en un lenguaje de programación decimos que una palabra es una **palabra clave** estamos indicando que está reservada por el lenguaje (es decir, no podemos reutilizarla para nuestros fines) como complemento o palabra auxiliar, pero sin una acción o reporte asociados.].
+
+Tanto los comandos como los reportes pueden recibir datos de entrada
+que usan para llevar a cabo su objetivo.
+
+Al igual que ocurría con los contextos del Centro de Comandos, en
+NetLogo es importante saber qué tipo de agentes puede ejecutar cada
+comando. Como vimos, hay comandos (como `ca` y
+`crt`) que sólo pueden ser
+ejecutados por el observador, otros (como `fd`)
+sólo por las tortugas, y otros (como `set`, que lo
+veremos más adelante formalmente, aunque ya ha aparecido antes) que
+pueden se ejecutados por todos los tipos de agentes (incluyendo el
+observador, que podemos considerar como un agente
+especial).
+
+Pero volvamos al procedimiento `iniciar-mundo` que acabamos
+de definir. Si tras haberlo escrito queremos saber si hemos cometido
+algún error sintáctico en su definición, basta pulsar en el botón
+**Check** de la barra de herramientas de
+esta pestaña. Si la sintaxis es correcta, no habrá ningún mensaje
+por parte del sistema y el botón cambia a deshabilitado (se pone de
+una tonalidad grisácea); en caso contrario, el sistema salta a la
+línea en la que encuentra el error y destaca lo que no entiende con
+un mensaje (en inglés) explicando el problema. Si hay algún error,
+el sistema no podrá interpretar ni ejecutar los nuevos
+procedimientos definidos, pero tendrá conocimiento de cómo estaban
+las definiciones hasta la última vez que se hizo una evaluación
+correcta. En cuanto hagamos alguna modificación en el código, el
+botón **Check** volverá a habilitarse, indicando que ha habido
+cambios que no han sido comprobados ^[Pero no te preocupes, si te olvidas de pulsar el botón **Check** e intentas ir directamente a la pestaña de interfaz para ejecutar los procedimientos definidos, será NetLogo quien haga la comprobación por ti de forma automática y te indique el error, si lo hubiera. Por ello, si el código es especialmente largo, podremos notar una cierta latencia entre la pulsación sobre la pestaña de interfaz y el paso efectivo a ella).].
+
+![](img/image05.png width=38px) ![](img/image10.png width=38px)
+
+Una vez comprobado el código, ya podemos ejecutar el procedimiento
+desde la consola interactiva como si se tratase de una instrucción
+más incluida en NetLogo.
+
+Recordemos que, por defecto, cuando se crea una tortuga nueva, ésta
+se sitúa en el origen de coordenadas del mundo, pero con una
+orientación y color aleatorios.
+
+![Figura [fig-cuadrado]: Procedimiento `cuadrado` definido en la pestaña de
+código.](img/image00.png width=113px)
+
+Vamos a comenzar definiendo un sencillo procedimiento que realice un
+cuadrado de lado 4 (figura [[##fig-cuadrado]]). Para poder ejecutar
+el procedimiento tenemos que cambiar el contexto del Centro de Comandos
+a `turtles>`, ya que las instrucciones que en él se ejecutan
+sólo pueden ser llevadas a cabo por las tortugas. Observemos,
+además, que la geometría que utiliza la tortuga es su geometría
+intrínseca, lo que quiere decir que la figura resultante dependerá
+de la posición que ocupa la tortuga en el momento de ejecutar el
+procedimiento, pero siempre será un cuadrado.
+
+Evidentemente, y ajustando de forma adecuada los ángulos, podemos
+hacer que la tortuga dibuje cualquier polígono de manera similar.
+Aunque sería muy tedioso, si queremos realizar un polígono de 50
+lados, repetir 50 veces el par de instrucciones `avanza +
+gira`. Para poder repetir un bloque de acciones un número
+determinado de veces, NetLogo incluye la instrucción
+**`repeat`**, que tiene la estructura:
+
+`repeat n [ acciones ]`
+
+y que realiza esa repetición por nosotros.
+
+Apliquémosla para redefinir el procedimiento anterior de una forma
+más sencilla:
+
+~~~~ netlogo
+to cuadrado
+  pd
+  repeat 4 [
+    fd 4
+    rt 90 ]
+  pu
+end
+~~~~
+
+El comportamiento de ambas versiones es el mismo; señalemos las diferencias formales:
+
+- En la nueva versión hacemos un giro `rt 90` adicional que antes no hacíamos y que no es estrictamente necesario para obtener el cuadrado.
+- Hemos añadido un comando `pu` (`pen-up`) al final del procedimiento (y fuera de la acción de `repeat`). Si al principio la tortuga tenía el lápiz levantado y lo bajamos para dibujar el cuadrado, al acabar lo volvemos a subir para que el estado de la tortuga sea exactamente el mismo. De esta forma, podremos seguir moviendo la tortuga sin miedo a que dibuje zonas no deseadas ^[Tomemos como norma general que, al diseñar una acción para un agente, el estado final del agente tras realizar la acción ha de ser, en la medida de lo posible, el mismo que tenía antes de realizar dicha acción. Como toda norma, veremos que a veces, intencionadamente, no la cumplimos.].
+
+Es importante hacer notar una característica que se repetirá a lo
+largo de todo el trabajo con NetLogo: siempre que consideremos un
+bloque de instrucciones bajo la acción de una estructura superior,
+éstas irán entre corchetes ^[La única excepción a esta regla la proporcionan las definiciones de nuevos procedimientos por medio de `to...end`.].
+
+Para que la tortuga dibuje un triángulo equilátero de lado 4, el procedimiento en versión abreviada será:
+
+~~~~ netlogo
+to triangulo
+  pd
+  repeat 3 [
+    fd 4
+    rt 120 ]
+  pu
+end
+~~~~
+
+!!!actividad:#
+    Si a partir de estos dos nuevos procedimientos queremos dibujar
+    una casa, podemos crear un tercer procedimiento que haga uso de los
+    dos anteriores. ¿Sería el procedimiento que sigue el que estamos
+    buscando? Si no lo es, introduce los cambios necesarios para
+    obtener el resultado deseado.
+
+~~~~ netlogo
+to casa
+  cuadrado
+  triangulo
+end
+~~~~
+
+!!!actividad:#
+    ¿Cuál sería el procedimiento para que la tortuga
+    dibuje un pentágono?, ¿y un hexágono? ¿Podemos sacar
+    una regla general para dibujar un polígono de `n` lados?
+
+Además de los cambios en el cálculo del ángulo de giro, necesario
+para que el resultado sea el que buscamos, es conveniente tener
+alguna forma de crear procedimientos más generales que puedan
+depender de parámetros para comportarse de formas distintas. Así,
+podríamos definir un procedimiento, llamado
+`poligono`, que fuese capaz de generar un
+polígono regular a partir del número de lados que debe tener.
+
+Para crear un procedimiento en NetLogo que acepte datos de
+entrada basta incluir una lista con los nombres de los datos que se
+usarán tras el nombre del procedimiento. Por
+ejemplo:
+
+~~~~ netlogo
+to poligono [num-lados longitud]
+  pd
+  repeat num-lados [
+    fd longitud
+    rt (360 / num-lados) ]
+  pu
+end
+~~~~
+
+Hemos aprovechado para añadir no únicamente el número de lados como
+dato de entrada, sino también la longitud del lado, de forma que
+tengamos un procedimiento lo más general
+posible ^[Observa que los datos de entrada se expresan en la definición del procedimiento como una lista de NetLogo.]. Una vez definido en el código, podremos utilizarlo como
+el resto de primitivas, pero con la precaución de proporcionarle
+estos datos necesarios para su ejecución cada vez que la
+usemos ^[Es importante tener en cuenta que el orden de los datos de entrada es fijo: una vez definido el procedimiento siempre han de proporcionarse en el orden en que se han puesto en su definición.].
+
+En la figura [[##fig-poligono]] se muestra cómo se ha usado en el
+Centro de Comandos (en el contexto `tortuga`, por supuesto). Aunque la
+definición del procedimiento necesita los corchetes para
+explicitarle a NetLogo cuáles son los parámetros de entrada y cuál
+es el bloque de instrucciones que conforman su cuerpo, en el momento
+de ejecutarlo no se hace uso de los corchetes, sino que los
+parámetros de entrada se escriben directamente a continuación del
+nombre del procedimiento ^[En esta ejecución: `num-lados=7`, `longitud=4`.]:
+
+`turtles> poligono 7 4`
+
+Pero sigamos haciendo avanzar a la tortuga. Una de sus limitaciones
+es que no puede realizar curvas, sino sólo moverse en línea recta y
+girar una vez parada. ¿Cómo podremos entonces dibujar
+circunferencias y arcos de circunferencia? La idea nos la da la
+figura siguiente: ¿qué ocurriría si en la secuencia anterior vamos
+incrementando el número de lados?
+
+![Figura [fig-poligono]: Uso de `poligono` desde el Centro de Comandos.](img/image02.png width=378px)
+
+Vista globalmente, la figura obtenida se parecería cada vez más a
+una circunferencia, aunque demasiado grande para sernos útil. Si a
+la vez que vamos aumentando el número de lados, disminuimos el
+tamaño de éste, lo que obtenemos es una buena aproximación de la
+circunferencia ^[Aprovechando que de todas formas las pantallas de ordenador tienen una precisión limitada que viene dada por los pixels, podemos estar seguros de que no habría diferencia apreciable entre una circunferencia dibujada sobre los pixels y un polígono de suficientes lados y de tamaño de lado suficientemente pequeño.].
+
+Pero lo normal es dibujar una circunferencia conociendo su radio, y
+no decidiendo el número y tamaño de los lados de un polígono que la
+aproxime. Si fijamos el número de lados, por ejemplo en 360 (igual
+que el número de grados que tiene una circunferencia) podemos
+fácilmente crear un procedimiento que, recibiendo el radio de la
+circunferencia, haga que la tortuga la dibuje (figura
+[[##fig-proccirc]]) ^[Puedes obtener una valiosa información sabiendo que la longitud de la circunferencia de radio $r$ es: $L = 2\pi r$.].
+
+~~~~ netlogo
+to circunferencia [Radio]
+  poligono 360 (2 * pi * Radio / 360)
+end
+~~~~
+
+![Figura [fig-proccirc]: Ejemplo de uso del procedimiento circunferencia.](img/image09.png width=151px)
+
+Partiendo de la idea del polígono y de su uso en la circunferencia,
+podemos construir dos procedimientos para dibujar arcos a partir del
+radio y del número de grados que debe cubrir:
+
+~~~~ netlogo
+to arco-i [Radio Grados]
+  pd
+  repeat Grados [
+    fd (2 * pi * Radio / 360)
+    lt 1 ]
+  pu
+end
+
+to arco-d [Radio Grados]
+  pd
+  repeat Grados [
+    fd (2 * pi * Radio / 360)
+    rt 1 ]
+  pu
+end
+~~~~
+
+Una demostración de lo que se puede conseguir ya con los
+procedimientos que hemos creado hasta el momento y un poco de
+imaginación podría ser (figura [[##fig-procarco]]):
+
+~~~~ netlogo
+to Rayo [Radio]
+  repeat 2 [
+    arco-i Radio 90
+    arco-d Radio 90 ]
+end
+
+to sol [Tam]
+  repeat 9 [
+    Rayo Tam
+    rt 160 ]
+end
+~~~~
+
+![Figura [fig-procarco]: Ejemplos de uso de los procedimientos `arco-i` y
+`arco-d`.](img/image16.png width=188px)
+
+## La geometría de la tortuga frente a la geometría de coordenadas
+
+ ^[Esta sección, y algunos de los ejemplos que veremos a lo largo de este capítulo, se basan, fundamentalmente, en el magnífico libro de **H. Abelson** y **A. diSessa**: *Geometría de la Tortuga. El Ordenador como medio de exploración de las Matemáticas*.] La forma de trabajar con las
+tortugas que hemos visto hasta ahora nos proporciona una herramienta
+para describir figuras, no sólo para dibujarlas, que podríamos
+denominar **geometría de la
+tortuga**.
+
+Si la comparamos con la forma en que se podrían definir dichas
+figuras haciendo uso de la
+**geometría cartesiana** (por medio
+de las coordenadas de sus puntos) observamos que, a pesar de obtener
+las mismas figuras, los métodos de descripción son radicalmente
+distintos. Veremos que por medio de la tortuga podremos razonar con
+la geometría de forma alternativa, primando las ideas y las
+relaciones internas de las figuras, y no su disposición concreta en
+el espacio.
+
+Una primera diferencia entre la geometría de la tortuga y la
+geometría cartesiana se encuentra en la noción de las propiedades
+intrínsecas de las figuras geométricas, es decir, las que no
+dependen de su relación con un sistema de referencia, sino
+únicamente de la figura en cuestión. Por ejemplo, un polígono que se
+obtiene ejecutando el procedimiento que hemos definido anteriormente
+tiene unas características esenciales que le hacen llamarse
+*polígono* independientemente de dónde esté situado, de su
+tamaño o de su orientación. Sin embargo, poder decir que el polígono
+representado tiene un lado horizontal depende de un sistema de
+referencia exterior a la figura y, por tanto, ajeno a ella. Las
+primeras son propiedades intrínsecas mientras que las segundas son
+propiedades extrínsecas.
+
+![Cuadrados realizados por la misma tortuga.](img/image13.png width=265px)
+
+Una segunda diferencia se basa en la descripción que se
+obtiene de la figura. Por ejemplo, la descripción de una
+circunferencia por medio de su ecuación algebraica depende
+ del sistema de referencia, y de hecho, no es un problema
+trivial el reconocer una circunferencia situada en el plano por
+medio de la ecuación implícita que la define. Sin embargo, la
+descripción teórica de la misma circunferencia desde el
+punto de vista de la tortuga es mucho más simple, y si sabemos que
+estamos repitiendo de forma continua el mismo par de instrucciones
+*avanza y gira*, sabemos que lo que obtenemos es una
+circunferencia.
+
+De esta forma, conceptos de difícil definición en la geometría
+cartesiana se convierten en conceptos naturales en la geometría de
+la tortuga; por ejemplo, la **curvatura** de
+la curva que dibuja una tortuga es la relación que existe entre el
+ángulo girado y la distancia recorrida; a mayor ángulo girado por
+unidad de distancia recorrida, mayor es la curvatura.
+
+Incluso podríamos hablar de la complejidad descriptiva de las figuras: a mayor
+complejidad del procedimiento que dirige la tortuga para dibujarla,
+mayor complejidad de la figura. Por ejemplo, a pesar de que las
+ecuaciones de una elipse y una circunferencia son muy parecidas, y
+por tanto su complejidad descriptiva usando el álgebra es semejante,
+el número de instrucciones que han de darse a las tortugas es mayor
+para generar elipses que para generar circunferencias, con lo que la
+complejidad descriptiva de ambas figuras es diferente. Otro ejemplo
+de divergencia: mientras que la ecuación algebraica de una
+circunferencia centrada en el origen es más sencilla que la de una
+circunferencia centrada en otro punto del plano, los procedimientos
+seguidos para generarlas por medio de la geometría de la tortuga son
+casi idénticos (bastaría desplazar a la tortuga con el lápiz
+levantado antes de dibujar la circunferencia), por lo que su
+complejidad descriptiva es equivalente.
+
+Fijándonos de nuevo en el caso de la circunferencia descubrimos una
+diferencia más entre ambas geometrías: la descripción de la tortuga
+es **local**, en el sentido de que está relacionada con la
+geometría de un trozo pequeño del espacio, aquel en el que está la
+tortuga en el momento de ejecutar las instrucciones, y puede ignorar
+cómo debe comportarse en otros lugares del espacio ^[Esta característica nos permitirá, cuando analicemos NetLogo 3D en uno de los últimos capítulos del libro, reutilizar los mismos procedimientos que tenemos aquí definidos para trabajar con figuras sobre superficies curvas en el espacio 3D.]; sin embargo, la
+ecuación algebraica de la circunferencia establece una relación
+**global** entre puntos distantes del plano.
+
+## Algunas estructuras básicas de programación
+
+Vamos a continuar trabajando con figuras dibujadas por las tortugas
+a partir de modificaciones del procedimiento `poligono` que
+vimos anteriormente.
+
+~~~~ netlogo
+to poligono [num-lados longitud]
+  pd
+  repeat num-lados [
+    fd longitud
+    rt (360 / num-lados) ]
+  pu
+end
+~~~~
+
+Al analizar cómo funciona, nos damos cuenta de que, gracias a que
+sabemos el número de veces que queremos repetir la acción de
+`avanza + gira`, podemos usar una estructura `repeat`
+para conseguir la figura deseada. Vamos a verlo al revés: ¿qué
+ocurriría si supiéramos los grados que queremos que gire la tortuga
+en cada repetición?, ¿cuántas veces tendríamos que repetir la acción
+para obtener una figura?
+
+En un procedimiento como el que sigue, si no sabemos cuántas
+repeticiones son necesarias, podemos usar un dato de entrada más
+para poder hacer experimentos iniciales:
+
+~~~~ netlogo
+to poli-con-rep [longitud angulo repeticiones]
+  pd
+  repeat repeticiones [
+    fd longitud
+    rt angulo ]
+  pu
+end
+~~~~
+
+!!!actividad:#
+    ¿En qué casos el
+    procedimiento anterior genera figuras cerradas? Experimenta con
+    algunos ejemplos.
+
+Observemos que, dando valores adecuados a `angulo` y
+repeticiones, podemos conseguir los mismos resultados que con la
+función `poligono`, pero ésta es más versátil y podemos
+producir muchas más figuras (figuras [[##fig-policonrep1]],
+[[##fig-policonrep2]] y [[##fig-policonrep3]]).
+
+![Figura [fig-policonrep1]: `poli-con-rep 10 144 10`](img/image01.png width=113px)
+
+![Figura [fig-policonrep2]: `poli-con-rep 10 150 10`](img/image15.png width=113px)
+
+![Figura [fig-policonrep3]: `poli-con-rep 6 72 10`](img/image11.png width=113px)
+
+A continuación mostramos cómo conseguir variantes geométricas realizando una pequeña modificación al procedimiento anterior (figura [[##fig-poli2conrep]]):
+
+~~~~ netlogo
+to poli2-con-rep [longitud angulo repeticiones]
+  pd
+    repeat repeticiones [
+      fd longitud
+      rt angulo
+      fd longitud
+      rt 2 * angulo   ]
+    pu
+end
+~~~~
+
+![Figura [fig-poli2conrep]: `poli2-con-rep 10 144 10`](img/image19.png width=113px)
+
+!!!actividad:#
+    Se pueden plantear variantes muy interesantes si se combinan los procedimientos anteriores con formas más elaboradas para reemplazar las llamadas a `fd` y `rt`. Por ejemplo, ¿qué ocurriría si, cada vez que en el procedimiento anterior aparece `fd`, lo sustituimos por algún otro procedimiento que, además de desplazar la tortuga, realice alguna otra figura en su recorrido?
+
+Vamos a enriquecer la capacidad creativa de nuestros procedimientos
+introduciendo nuevas estructuras de repetición que añadan nuevas
+opciones a la que ya tenemos con
+`repeat` ^[En general, las estructuras de repetición se denominan en la mayoría de los lenguajes de programación **bucles**.]. Pero antes de usarlas
+es aconsejable conocer las *estructuras condicionales*, que permitirá al
+procedimiento tomar decisiones mientras se ejecuta para poder
+controlar las repeticiones.
+
+### Estructuras condicionales
+
+NetLogo dispone de varias versiones de **estructuras
+condicionales**, pequeñas modificaciones unas de otras que
+responden todas a la siguiente estructura general:
+
+~~~~ netlogo
+              ifelse condicion
+                 [ acciones-SI ]
+                 [ acciones-NO ]
+~~~~
+
+Lo que hace NetLogo al encontrar la estructura anterior es evaluar la
+`condición`: si el resultado es afirmativo, ejecuta el bloque
+`acciones-SI`; en caso contrario, ejecuta el bloque
+`acciones-NO`.
+
+Veamos un ejemplo de uso haciendo una pequeña modificación sobre uno
+de los procedimientos vistos:
+
+~~~~ netlogo
+to poli-con-decision [longitud angulo repeticiones]
+    pd
+    repeat repeticiones [
+      fd longitud
+      ifelse (random 2 = 0) [pd] [pu]
+      rt angulo ]
+    pu
+end
+~~~~
+
+!!!actividad:#
+    ¿Qué diferencia produce la
+    introducción del condicional en este procedimiento? Intenta
+    responder a la pregunta antes de probarlo con NetLogo. ¿Cómo de
+    frecuente es este cambio?, ¿se te ocurre alguna forma de hacer que
+    sea más, o menos, frecuente?
+
+En caso de que solo queramos realizar acciones cuando la condición
+se verifica y continuar con el resto del procedimiento en caso
+contrario, podemos usar una expresión más simple:
+
+`if condicion  [ acciones caso afirmativo ]`
+
+### Repeticiones sin parada
+
+La segunda estructura de repetición que veremos es una simple,
+aunque no inocente, extensión de `repeat` que
+introduce la novedad de ejecutarse indefinidamente. Su forma general
+es:
+
+`loop [ acciones ]`
+
+Usando esta estructura, podríamos reescribir los procedimientos
+anteriores de la siguiente forma:
+
+~~~~ netlogo
+to poli-sin-fin [ longitud angulo ]
+  pd
+  loop [
+    fd longitud
+    rt angulo ]
+  pu
+end
+~~~~
+
+Al usar esta estructura se debe tener una precaución: solo se puede
+parar por medio de programación haciendo uso de la instrucción
+`**stop**`, normalmente combinada con un
+condicional. Esta instrucción (`stop`) se puede usar con
+cualquier bloque de instrucciones, y su ejecución detiene la
+ejecución de dicho bloque, continuando con la ejecución del
+procedimiento que lo llamó, o al bloque superior en el que está
+inmerso ^[Alternativamente, si queremos detener todos los procedimientos que haya en ejecución, podemos hacer uso de la opción **Halt** que encontraremos bajo la categoría **Tools** del menú principal de NetLogo.].
+
+~~~~ netlogo
+to poli-sin-fin-controlado [ longitud angulo ]
+  pd
+  loop [
+    fd longitud
+    rt angulo
+    if (angulo > 180 ) [stop] ]
+  pu
+end
+~~~~
+
+La estructura `loop` tiene un uso muy limitado
+debido a que habitualmente sólo se obtiene una utilidad real de ella
+si se proporciona un procedimiento para controlar su ejecución;
+veremos otras estructuras y opciones de NetLogo que ofrecen la misma
+funcionalidad pero proporcionan mayor control sobre el proceso.
+
+### Llamadas recursivas
+
+Aprovechando que los procedimientos pueden provocar la ejecución de
+otros procedimientos, conseguimos un tipo de estructuras
+especialmente interesantes haciendo uso de una idea muy sencilla:
+¿qué ocurriría si un procedimiento se llamase a sí
+mismo? ^[Para este tipo de estructuras no hay que introducir ninguna instrucción nueva en NetLogo.]. A los procedimientos que
+hacen uso de esta reflexión se les llama **recursivos** y al
+método abstracto de generarlos, **recursión**.
+Un ejemplo de recursión, aplicado a las ideas geométricas que
+venimos desarrollando, podría ser:
+
+~~~~ netlogo
+to poli-recursivo [longitud angulo]
+  pd
+  fd longitud
+  rt angulo
+  poli-recursivo longitud angulo
+  pu
+end
+~~~~
+
+Así definido, no presenta diferencias apreciables en su comportamiento
+respecto al procedimiento `poli-sin-fin` definido anteriormente
+(salvo que en cada iteración se baja y se sube el lápiz), pero ¿qué
+pasaría si en las llamadas a la propia función fuésemos modificando
+ligeramente los valores de `longitud` o `angulo`
+usados?
+
+~~~~ netlogo
+to poli-recursivo-controlado [longitud angulo]
+  if (longitud > 3) [stop]
+  pd
+  fd longitud
+  rt angulo
+  poli-recursivo-controlado (longitud + 0.1) angulo
+  pu
+end
+~~~~
+
+Es importante destacar que hemos introducido un control condicional
+que permite parar el procedimiento y que éste debe situarse antes
+que la llamada a la propia función porque, si no, el procedimiento
+nunca pararía. También se puede evitar dicho problema especificando
+cuándo se desea hacer la llamada recursiva, como muestra la
+siguiente variante:
+
+~~~~ netlogo
+to poli-rc [longitud angulo]
+  pd
+  fd longitud
+  rt angulo
+  if longitud < 3 [poli-rc (longitud + 0.1) angulo]
+  pu
+end
+~~~~
+
+!!!actividad:#
+    ¿Qué figura geométrica hace genera
+    procedimiento? Pruébalo con distintas entradas y haz
+    variantes de forma que la llamada produzca distintas formas, pero
+    ten cuidado de controlar que el procedimiento se detenga en algún
+    momento o tendrás que hacer uso de **Halt** tal y como se
+    indica en el texto.
+
+A continuación mostramos dos procedimientos que generalizan
+los procedimientos anteriores, pero en un caso modificamos la longitud de
+avance y en otro el ángulo de giro ^[En ambos casos hemos introducido un parámetro más para que el usuario controle las llamadas recursivas.]:
+
+~~~~ netlogo
+to poliespi [longitud limite angulo inc]
+  pd
+  fd longitud
+  rt angulo
+  if (longitud < limite)
+  [poliespi (longitud + inc) limite angulo inc]
+  pu
+end
+
+to espiint [longitud angulo limite inc]
+  pd
+  fd longitud
+  rt angulo
+  if (angulo < limite)
+   [espiint longitud (angulo + inc) limite inc]
+  pu
+end
+~~~~
+
+### Repeticiones condicionales
+
+Una estructura mucho más manejable y concisa para ejecutar
+repeticiones de forma controlada es el bucle
+**`while`**. Su significado es sencillo:
+realizar un bloque de acciones mientras se verifique una condición,
+que habitualmente podrá verificarse o no en función de las acciones
+ejecutadas dentro del bucle. De esta forma, conseguimos
+un sistema para repetir acciones de una forma
+controlada ^[Pero no tan rígida como la que ofrece `repeat`, que exige saber a priori cuántas repeticiones se deben hacer.]. Su estructura general es:
+
+`while [ condicion ] [ acciones ]`
+
+Esencialmente, un bucle `while` nos va a permitir hacer de una forma
+más elegante lo que ya sabíamos hacer por medio de un `loop +
+condicional` ^[Y es aconsejable acostumbrarse a usar esta opción y reducir el uso de los bucles loop.]:
+
+~~~~ netlogo
+to poli-sin-fin-con-while [ longitud angulo ]
+  pd
+  while [angulo < 180 ]
+  [ fd longitud
+    rt angulo  ]
+  pu
+end
+~~~~
+
+### Uso de variables para mantener información dentro de los procedimientos
+
+A veces, durante la ejecución de un procedimiento es necesario
+realizar algún cálculo intermedio que conviene almacenar
+temporalmente. Para poder trabajar con esta información temporal
+existe lo que se llaman las *variables
+locales*.
+
+En general, una **variable** es un espacio de
+memoria al que se le asigna un nombre para poder referirse a ella  y
+que permite almacenar un dato, que podrá ser leído y modificado en
+cualquier momento. El apelativo **local** se debe a que la
+variable sólo existirá mientras se está ejecutando el procedimiento
+al que pertenece y se borra si dicho procedimiento ha terminado
+ ^[Realmente, ya nos hemos encontrado con variables locales: cuando hemos definido los datos de entrada de los procedimientos lo que realmente hacíamos era definir variables locales para poder almacenar los datos de entrada y usarlos en la ejecución del procedimiento.].
+
+Las variables locales son muy recomendables por varias causas:
+
+- Permiten ahorrar memoria porque, una vez ejecutado un procedimiento, toda la memoria usada por él es liberada automáticamente (de esta limpieza se encarga NetLogo, claro).
+- Al existir únicamente en el interior del bloque en el que se declaran, no hay posible confusión entre variables con el mismo nombre en distintos bloques ^[Tal y como lo demuestra el hecho de que muchos de los procedimientos que hemos visto hasta ahora usaban los mismos nombres de variables para manipular los datos de entrada.].
+
+En NetLogo, si un procedimiento quiere hacer uso de una variable
+local que no se vaya a utilizar para almacenar un dato de entrada
+tiene que declararla la primera vez que la use por medio de la
+instrucción **`let`**, y además es
+obligatorio asignarle un valor inicial (una variable no puede estar
+*vacía*). La forma de hacerlo sería:
+
+`let nombre-variable valor`
+
+Respecto a las restricciones que se aplican a los nombres de las variables hay que señalar que se puede usar cualquier palabra que:
+
+- No sea el nombre de una primitiva o procedimiento definido en NetLogo ^[Por ejemplo, no podemos definir `crt` como variable local, puesto que existe una instrucción llamada así.].
+- No contenga espacios ^[Es decir, debe ser una sola palabra; si se quieren usar varias palabras (por ejemplo `mi variable`) hay varios trucos posibles: separarlas por un guion bajo (`mi_variable`), usar mayúsculas en cada palabra (`MiVariable`), usar puntos (`mi.variable`), u otros similares.].
+- No empiece por un número, aunque sí puede contener números dentro ^[Por ejemplo, `cont12` es válida, pero `12cont` no.].
+- No empiece por `¿ ^[Porque, como veremos, es un símbolo reservado para ciertas variables especiales. De hecho, ya vimos que para el caso de `n-values` se usaba `¿ como valor que recorría los valores de `0` a `n`.].
+
+En general, es una norma de buen uso dar a la variable un nombre que
+identifique su funcionalidad dentro del procedimiento, de esa forma
+el código será mucho más comprensible.
+
+`Let` solo sirve para declarar la variable la primera vez,
+pero si más adelante queremos modificar su valor, hemos de hacer uso
+de la instrucción **`set`**:
+
+`set nombre-variable nuevo-valor`
+
+Para recuperar el valor de la variable basta con usarla por medio de
+su nombre. Por ejemplo:
+
+~~~~ netlogo
+let a 1
+let b 2
+set b (a + 10)
+~~~~
+
+Define dos variables locales, $a$ y $b$, de valores 1
+y 2 respectivamente, y después copia en $b$ el valor de
+$a+10$, por lo que valdrán $a=1$ y $b=11$. Observa
+que en la última instrucción el valor de $a$ se recupera directamente.
+
+Veamos un ejemplo de cómo usar variables locales para definir un
+procedimiento que dibuja estructuras más complejas (llamada
+*espirolaterales simples*) a partir de las espirales
+anteriores (figura [[##fig-espiro]]):
+
+![Figura [fig-espiro]: `espiro 1 144 8 6`](img/image06.png width=151px)
+
+~~~~ netlogo
+to espiro [longitud angulo maxx repeticiones]
+  pd
+  repeat repeticiones  [
+    subespiro longitud angulo maxx]
+  pu
+end
+
+to subespiro [longitud angulo maxx]
+  let cont 1
+  repeat maxx [
+    fd longitud * cont
+    rt angulo
+    set cont cont + 1 ]
+end
+~~~~
+
+!!!actividad:#
+    ¿Cuál es la labor de la variable `cont` en el
+    procedimiento `subespiro`?
+
+Otro ejemplo (figura [[##fig-poliarc]]):
+
+![Figura [fig-poliarc]: `poliarc 1 0 30 10`](img/image20.png width=113px)
+
+~~~~ netlogo
+to poliarc [longitud inferior superior repeticiones]
+  pd
+  repeat repeticiones [
+    esp longitud inferior superior 1
+    esp longitud superior inferior -1 ]
+  pu
+end
+
+to esp [longitud contador final inc]
+  while [ contador != final] [
+    fd longitud
+    lt contador
+    set contador contador + inc ]
+end
+~~~~
+
+## Ejercicios
+
+1. Haz un procedimiento que reciba como entrada un
+   ángulo y devuelva su valor en radianes así como sus razones
+   trigonometricas ^[Recuerda que para mostrar información por la consola tenemos la instrucción `show`). Te recomendamos que hagas uso de la instrucción `word` para que la salida sea más fácil de leer.] y dibuje dos segmentos concurrentes que formen el
+   ángulo indicado.
+2. Usando el procedimiento `circunferencia` introducido
+   en este capítulo, haz un procedimiento que dibuje una versión de los
+   aros olímpicos.
+
+   ![](img/aros.svg width=189px)
+3. Haz un procedimiento que dibuje el símbolo del *Yin
+   y Yang*  (figura [[##fig-ying]]).
+
+   ![Figura [fig-ying]: Simbolo del Yin y Yang.](img/image21.png width=113px)
+4. Escribe un procedimiento, llamado `rosquilla`,  que
+   dependa de dos parámetros $R$ (radio)  y $G$ (ángulo de giro) y
+   dibuje círculos consecutivos  obteniendo la figura
+   [[##fig-rosquilla]]. Utiliza para ello el procedimiento
+   `circunferencia`   en  un bloque de la forma
+   `repeat 360/G [...]`,  que genera $360/G$
+   circunferencias, que pasan todas ellas  por el origen y que están
+   giradas cada una respecto de la siguiente en un ángulo de $G$
+   grados. Haz lo mismo pero con otras figuras distintas.
+
+   ![Figura [fig-rosquilla]: Ejemplo de una rosquilla.](img/image08.png width=188px)
+5. Haz un procedimiento que dependa de tres parámetros:
+   `r` (radio menor), `R` (radio mayor) y `N`
+   (número de circunferencias),  que dibuje una colección de `N`
+   circunferencias concéntricas de centro el origen, uniformemente
+   distribuidas, comenzando por una de radio `r` y terminando
+   por una de radio `R`. Haz lo mismo con polígonos en vez de
+   con circunferencias.
+6. Halla un procedimiento que dependa de tres parámetros
+   `longinc` (longitud inicial), `inc` (incremento) y
+   `N` (número de lados)  que dibuje una espiral cuadrada
+   (figura [[##fig-espcuad]]).
+
+   ![Figura [fig-espcuad]: Ejemplo de una espiral cuadrada.](img/image22.png width=113px)
+7. Haz un procedimiento que dibuje un polígono regular de
+   `N` lados  inscrito en una circunferencia de radio
+   `R`.
+8. Vamos a analizar un procedimiento recursivo que genera
+   **la curva de Koch**:
+
+   ![](img/image17.png width=208px) ![](img/image14.png width=208px)
+
+   1. Analiza el siguiente procedimiento de tortugas que
+      depende de dos parámetros:
+
+      ~~~~ netlogo
+      to koch [a d]
+        pd
+        ifelse (d = 1)
+        [fd a
+         lt 60
+         fd a
+         rt 120
+         fd a
+         lt 60
+         fd a]
+        [koch (a / 3) (d - 1)
+         lt 60
+         koch (a / 3) (d - 1)
+         rt 120
+         koch (a / 3) (d - 1)
+         lt 60
+         koch (a / 3) (d - 1)]
+      end
+      ~~~~
+   2. ¿Cuál es el papel de los parámetros $a$ y $d$?
+   3. Crea una tortuga y ejecuta el procedimiento con diferentes
+      valores de $a$ y $d$.
+   4. Si $C_d$ es la curva dibujada por el procedimiento
+      `koch a d`, la curva de Koch es el límite de las curvas
+      cuando $d$ tiende a infinito. ¿Puedes calcular la longitud de la
+      curva límite? (es el límite de las longitudes de las curvas $C_d$).
+   5. Usa el procedimiento `koch` para crear polígonos cuyos
+      lados sean curvas de Koch (es lo que se conocen como **copos
+      de nieve**).
+9. Utiliza el *teorema del coseno* ^[El teorema del coseno dice que si un triángulo tiene por lados $a$, $b$ y $c$, y por ángulos opuestos a cada lado $\alpha$, $\beta$ y $\gamma$, entonces: $a^2=b^2+c^2-2bc\cos(\alpha),\ b^2=a^2+c^2-2ac \cos(\beta),\ c^2=a^2+b^2-2ab\cos(\gamma)$.] para hacer un
+   procedimiento que dibuje un triángulo conocidas las longitudes $a,b$
+   y $c$ de los tres lados.
+
+   ![](img/triangulo_coseno.svg width=113px)
+10. Vamos a analizar un procedimiento para dibujar la figura
+    [[##fig-estrella]]:
+
+    ![Figura [fig-estrella]: Ejecución del procedimiento `aspa`.](img/image12.png width=188px)
+
+    1. Elige el valor de los parámetros para los que el siguiente
+       procedimiento genera la figura [[##fig-estrella]]:
+
+       ~~~~ netlogo
+       to aspa [l d n]
+         pd
+         ifelse (d = 1)
+           [raya l n]
+           [repeat n [
+             fd l aspa (l / 3) (d - 1) n
+             bk l
+             rt (360 / n)]]
+       end
+
+       to raya [l n]
+         repeat n [
+           fd l
+           bk l
+           rt (360 / n)]
+       end
+       ~~~~
+    2. Introduce un nuevo parámetro que controle la proporción
+       en la que disminuye el lado a cada paso.
+    3. Sustituye los segmentos por otros objetos.
+11. Haz un procedimiento que genere la figura [[##fig-circulos]].
+
+    ![Figura [fig-circulos]: Patrón de círculos.](img/image03.jpg width=227px)
+12. Escribe un procedimiento que devuelva el término
+    $n$-ésimo de la sucesión de
+    Fibonacci ^[Esta sucesión fue descrita por Leonardo de Pisa, matemático italiano del siglo XIII también conocido como Fibonacci. Tiene numerosas aplicaciones en ciencias de la computación, matemáticas y teoría de juegos, y también aparece en configuraciones biológicas, como por ejemplo en las ramas de los árboles, en la disposición de las hojas en el tallo, la distribución de pétalos de algunas flores (como la alcachofa), distribución de los compartimentos de las semilla de las piñas, etc.]:
+
+    $$ fib(0)=fib(1)=1 $$
+
+    $$ fib(n+2)=fib(n)+fib(n+1) $$
+13. Árboles fractales:
+
+    1. Haz  un procedimiento que replique el árbol fractal de la
+       figura [[##fig-arboles]], donde el ángulo entre dos ramas del mismo
+       nivel es  60 grados y la longitud $l$ es un parámetro del
+       procedimiento.
+
+       ![Figura [fig-arboles]: Un árbol fractal.](img/image23.png width=188px)
+    2. Determina el valor de $l$ máximo para el cual no se cortan las
+       ramas.
+    3. Haz un procedimiento más general con un parámetro para el
+       ángulo entre las ramas y otro para el número de ramas.

@@ -1,0 +1,1928 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...
+
+!!!side:
+    En la actualidad, además de este procedimiento de ampliación del lenguaje por medio de extensiones, está en desarrollo una API de manera que se puedan crear **plugins** para el entorno de programación (o incluso adaptar de otros proyectos similares). Un ejemplo podría ser la herramienta BehaviorSpace que vimos en el capítulo anterior.
+
+Una de las características más interesantes de NetLogo es su
+capacidad de hacer crecer el lenguaje por medio de extensiones, de
+forma que el núcleo del lenguaje queda de tamaño asequible y
+eficiente, y solo por medio de estas extensiones se accede a nuevas
+capacidades expresivas que pueden presentar utilidad a un grupo de
+usuarios específico. Para ello, NetLogo ofrece una API
+con la que, desde cualquier lenguaje de
+programación ^[Aunque la mayoría de las extensiones están programadas en Java o Scala, los lenguajes en que está programada la plataforma.], se puede extender la funcionalidad
+deseada.
+
+Los propios desarrolladores de NetLogo han creado algunas
+extensiones que se distribuyen y preinstalan con la aplicación (y
+algunas más que están en desarrollo). Además, desde la aparición de
+la última versión mayor (en la que NetLogo pasó a ser de software
+abierto), han aparecido muchas extensiones desarrolladas por
+terceros que conectan NetLogo con otras librerías y paquetes de
+software libre.
+
+Comenzaremos repasando las extensiones realizadas dentro del grupo
+de desarrollo de NetLogo para, posteriormente, mostrar algunas de
+las extensiones más interesantes proporcionadas por desarrolladores
+independientes al proyecto.
+
+En general, para cargar en un modelo una extensión se usa el comando
+**`extensions`** al principio del
+código del modelo (podemos cargar varias extensiones
+simultáneamente):
+
+`extensions [ extension1... extensionN ]`
+
+NetLogo buscará las extensiones que se intentan cargar en las
+siguientes localizaciones y en este orden:
+
+1. En la carpeta del modelo que hace uso de ella.
+2. En la carpeta **extensions** que hay dentro de la distribución
+   de NetLogo.
+
+Cada extensión consta de una carpeta con el mismo nombre de la
+extensión (el nombre de la carpeta y de la extensión debe ir en
+minúsculas) que contiene un fichero `JAR` con el
+nombre de la extensión y, si la extensión hace uso de ficheros
+adicionales, el resto de ficheros necesarios para su ejecución.
+
+Instalar una nueva extensión para poder usarla es tan sencillo como
+copiar la carpeta asociada a la extensión a una de las dos
+localizaciones anteriores.
+
+## Algunas extensiones desarrolladas por el equipo de NetLogo
+
+### Profiler
+
+Es una extensión (preinstalada) de carácter muy técnico pero que
+puede ser de tremenda utilidad si queremos optimizar la ejecución
+del modelo, ya que no añade capacidad expresiva para definir nuestro
+modelo, sino para controlar de qué modo se ejecutan los
+procedimientos que lo forman. Incluye primitivas que miden el número
+de veces que se ejecuta cada procedimiento, y cuánto tarda en
+ejecutarse, de manera que podemos centrarnos en la optimización de
+las partes que suponen una mayor carga.
+
+Para usarla basta añadir
+
+`extensions [profiler]`
+
+en la cabecera del modelo (debe ser la primera línea). Sus
+tres funciones básicas son:
+
+- **`profiler:start`**: Comienza el proceso de toma de
+  medidas durante la ejecución. Se suele poner antes de ejecutar los
+  procedimientos que hacen evolucionar tu modelo.
+- **`profiler:stop`**: Detiene el proceso de toma
+  de datos.
+- `**profiler:report**`: Devuelve una cadena
+  que contiene un informe de todos los procedimientos definidos por el
+  usuario que han sido ejecutados, de manera que pueda ser mostrado en
+  pantalla o grabado a un fichero de forma sencilla. La información
+  que muestra para cada uno de los procedimientos es:
+
+  - Columna `Calls`: número de veces que ha sido ejecutado el
+    proceso.
+  - Columna `Incl T(ms)`: tiempo total, en milisegundos, que
+    ha llevado completar los procesos, incluido el tiempo empleado en la
+    llamada a otros procedimientos desde él.
+  - Columna `Excl T(ms)`: tiempo total, en milisegundos, que ha
+    llevado completar los procesos, sin contar las llamadas a otros
+    procedimientos desde él.
+  - Columna `Excl/calls`: tiempo medio estimado en cada
+    llamada.
+
+Además, proporciona reportes para extraer, para cada procedimiento
+definido, los valores de cada una de las columnas anteriores (por
+ejemplo: **`profiler:calls procedure-name`**) o para
+borrar toda la información que se ha recopilado
+(**`profiler:reset`**).
+
+Sobre el ejemplo de propagación de fuego que vimos en uno de los
+primeros capítulos hemos hecho el siguiente procedimiento:
+
+~~~~ netlogo
+to test-profiler
+  profiler:start
+  setup
+  encuentra-grupos
+  profiler:stop
+  print profiler:report
+  profiler:reset
+end
+~~~~
+
+Y el resultado que nos ha devuelto profiler es ^[Como se puede observar, devuelve los resultados ordenados por cada una de las tres columnas que calcula.]:
+
+~~~~ none
+BEGIN PROFILING DUMP
+Sorted by Exclusive Time
+Name                Calls Incl T(ms) Excl T(ms) Excl/calls
+SETUP                   1     31,599     31,599     31,599
+EXTIENDE-GRUPO        567      7,871      7,871      0,014
+ENCUENTRA-GRUPOS        1     11,230      2,319      2,319
+MUESTRA-GRUPOS          1      1,040      1,040      1,040
+
+Sorted by Inclusive Time
+SETUP                   1     31,599     31,599     31,599
+ENCUENTRA-GRUPOS        1     11,230      2,319      2,319
+EXTIENDE-GRUPO        567      7,871      7,871      0,014
+MUESTRA-GRUPOS          1      1,040      1,040      1,040
+
+Sorted by Number of Calls
+EXTIENDE-GRUPO        567      7,871      7,871      0,014
+SETUP                   1     31,599     31,599     31,599
+ENCUENTRA-GRUPOS        1     11,230      2,319      2,319
+MUESTRA-GRUPOS          1      1,040      1,040      1,040
+END PROFILING DUMP
+~~~~
+
+### Arrays, tablas y matrices
+
+Estas extensiones preinstaladas permiten añadir estructuras de datos
+habituales en otros lenguajes de programación, junto con un conjunto
+de procedimientos que permiten manipularlas: *arrays* (o
+*vectores*), *tablas*
+(*tablas hash*, o *diccionarios de
+clave-valor*) y *matrices numéricas bidimensionales*.
+
+Normalmente, todo lo que se puede hacer con estas nuevas estructuras
+se puede hacer con listas pero, a veces, por motivos de comodidad o
+por motivos de velocidad, resulta aconsejable utilizarlas:
+
+- Los **arrays** son interesantes cuando se necesita manipular
+  una colección unidimensional de valores que tiene un tamaño
+  prefijado, y permite acceder de forma rápida a cada valor por medio
+  de un índice de forma similar a como permite acceder el comando
+  `item` en listas, y de hecho su eficiencia es equivalente
+  (figura [[##fig-array]]).
+
+  ![Figura [fig-array]: Representación de un array.](img/image01.png width=188px)
+- Las **tablas** son útiles cuando se necesita asociar unos
+  valores con otros. La idea es pensar en una estructura de tipo
+  diccionario, donde hay valores *clave* (las
+  palabras) y valores asociados a ellos (las definiciones). Esta
+  estructura es muy rápida para almacenar y recuperar valores por su
+  clave, pero no para hacer la búsqueda inversa (tal y como sucede en
+  un diccionario) (figura [[##fig-tabla]]).
+
+  ![Figura [fig-tabla]: Representación de una tabla.](img/tabla_clave_valor.svg width=188px)
+- Las **matrices**, que podrían considerarse como
+  *arrays de arrays*, tienen la limitación de almacenar
+  únicamente números, pero a cambio permiten realizar las operaciones
+  matemáticas habituales de álgebra lineal. Debe tenerse en cuenta que
+  esta extensión es, en realidad, una implementación de la librería
+  Jama de Java para poder ser usada en NetLogo. Una matriz de $m$
+  filas y $n$ columnas es una tabla de números $a_{ij}$:
+
+  $$ A = \begin{pmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{m1} & \cdots & a_{mn} \end{pmatrix} $$
+
+Una diferencia sustancial entre las listas y las estructuras
+anteriores es que éstas son mutables, es decir, se pueden modificar
+directamente, mientras que las operaciones sobre listas implicaban
+una copia del original con las transformaciones. Esta
+características las hace muy rápidas para algunas operaciones, pero
+también muy peligrosas porque su manipulación en un procedimiento
+puede conllevar la destrucción de información necesaria para otros
+procedimientos que también las usan.
+
+Arrays
+
+La mejor forma de ver cómo funcionan es por medio de un ejemplo que
+muestre los comandos y reportes que proporcionan:
+
+~~~~ netlogo
+let a array:from-list n-values 5 [0]
+a                                => {{array: 0 0 0 0 0}}
+array:length a                   => 5
+foreach n-values 5 [?] [ array:set a ? ? * ? ]
+a                                => {{array: 0 1 4 9 16}}
+array:item a 0                   => 0
+array:item a 3                   => 9
+array:set a 3 50
+a                                => {{array: 0 1 4 50 16}}
+array:to-list a                  => [0 1 4 50 16]
+~~~~
+
+Como podemos observar de los ejemplos anteriores, la única forma de
+construir **arrays** nuevos es por medio de transformación de
+listas ^[Por lo que la combinación de **`array:from-list`** con `n-values` se hace especialmente adecuada.]. Las funciones para recuperar/cambiar una
+posición concreta del array son, respectivamente,
+**`array:item`** y **`array:set`**.
+
+Tablas
+
+Como ilustración de la forma de trabajar con `tablas`
+observemos el siguiente bloque de instrucciones y los efectos que
+producen:
+
+~~~~ netlogo
+let dicc table:make
+table:put dicc "Tortuga" "Agente"
+table:put dicc "Link" "Enlace"
+dicc
+   => {{table: "Tortuga" -> "Agente", "Link" -> "Enlace"}}
+print table:length dicc              => 2
+table:get dicc "Tortuga"             => "Agente"
+table:get dicc "Patch"               => (error)
+table:keys dicc                      => ["Tortuga" "Link"]
+~~~~
+
+La tabla debe crearse con el comando `**table:make**`.
+Una vez creada, podemos introducir datos haciendo uso de
+`**table:put**`, y recuperarlos por medio de
+`**table:get**`. Comandos como
+`**table:keys**` nos permiten conocer todas las claves
+de nuestra tabla.
+
+La extensión proporciona comandos y reportes adicionales para
+limpiar una tabla (**`table:clear`**), convertirla a una
+lista formada por listas de pares `[clave valor]`
+(`**table:to-list**`), eliminar un par `[clave
+valor]` (`**table:remove**`) y saber si una clave está
+siendo usada en la tabla (`**table:has-key?**`). Con todos estos
+procedimientos la manipulación de las tablas es cómoda y eficiente.
+
+Ejemplo
+
+Como demostración del uso de tablas, presentamos un pequeño modelo
+que permite a las tortugas almacenar la historia de cuándo se
+encontraron con otra tortuga en un patch. Para ello, añadimos una
+propiedad `historia` a cada tortuga que contendrá una tabla
+con pares de la forma `[tiempo w]`, de manera que si se
+encuentra con otra tortuga, de índice `w`, almacenará en su
+`historia` en qué momento se ha producido el encuentro.
+
+Observa que las tortugas se mueven aleatoriamente por el mundo, así
+como el uso de `myself` para referenciar el índice de la
+tortuga.
+
+!!!side:
+    Hay que inicializar la `historia` de la tortuga con una tabla vacía.
+
+~~~~ netlogo
+extensions[table]
+
+turtles-own[historia]
+
+to setup
+  ca
+  crt 3 [
+    setxy random-xcor random-ycor
+    set historia table:make]
+  reset-ticks
+end
+
+to go
+  ask turtles [
+    rt random 10 - 5
+    fd 1]
+  ask turtles [
+    ask other turtles-here [
+      table:put historia ticks ([who] of myself)]]
+  tick
+end
+~~~~
+
+Matrices
+
+Las instrucciones básicas para trabajar con **matrices** son ^[Puedes encontrar una referencia completa de esta extensión en el manual de NetLogo.]:
+
+~~~~ netlogo
+let m matrix:from-row-list [[1 2 3] [4 5 6]]
+m                        => {{matrix: [[1 2 3][4 5 6]]}}
+matrix:pretty-print-text m =>
+                               [[ 1  2  3 ]
+                                [ 4  5  6 ]]
+matrix:dimensions m     => [2 3]
+matrix:get m 1 2        => 6
+matrix:set m 1 2 10     => {{matrix: [[1 2 3 ][4 5 10 ]]}}
+let m2 matrix:make-identity 3
+m2                 => {{matrix:  [[1 0 0][0 1 0][0 0 1]]}}
+matrix:times m m2  => {{matrix: [[1 2 3][4 5 10]]}}
+let m3 (matrix:set-and-report m2 1 1 -1)
+m3                => {{matrix:  [[1 0 0][0 -1 0][0 0 1]]}}
+matrix:times m m3       => {{matrix: [[1 -2 3][4 -5 10]]}}
+matrix:to-row-list (matrix:plus m2 m3)
+                        => [[2 0 0][0 0 0][0 0 2]]
+~~~~
+
+Podemos realizar conversiones entre matrices y listas de listas de
+valores numéricos por medio de
+`**matrix:from-row-list**` (para crear una matriz dando
+las filas), `**matrix:from-column-list**` (para crear
+una matriz dando las columnas como listas),
+`**matrix:to-row-list**` (para obtener la lista de filas
+de la matriz) y `**matrix:to-column-list**` (para
+obtener la lista de columnas de la matriz). También tenemos dos
+reportes que generan matrices:
+`**matrix:make-constant**` (para crear matrices
+constantes) y `**matrix:make-identity**` (para crear
+matrices identidad cuadradas, es decir, aquellas que tienen todos
+sus valores nulos, salvo la diagonal principal, que contiene 1).
+
+Para manipular los elementos de una matriz (recuerda que son objetos
+mutables y que los índices comienzan en 0) tenemos:
+`**matrix:get**` / **`matrix:set`**
+(lee/cambia un elemento concreto por sus coordenadas),
+`**matrix:get-row**` / `**matrix:set-row**`
+(lee/cambia una fila completa como una lista),
+`**matrix:get-column**` /
+`**matrix:set-column**` (lee/cambia una columna completa
+como una lista), `**matrix:dimensions**` (devuelve una
+lista de dos elementos indicando el tamaño de la matriz
+`[num-filas num-col]`).
+
+Además, incluye los procedimientos habituales para realizar
+operaciones matemáticas habituales con matrices: producto por un
+escalar (`**matrix:times-scalar**`), producto de dos
+matrices (`**matrix:times**`), suma de matrices
+(`**matrix:plus**`), matriz inversa
+(`**matrix:inverse**`), matriz traspuesta
+(`**matrix:transpose**`), etc. Y algunas funciones
+avanzadas como, por ejemplo, una para resolver sistemas de
+ecuaciones lineales (`**matrix:solve**`).
+
+Ejemplo
+
+Para mostrar su uso vamos a repetir, empleando funciones de
+matrices, un ejemplo similar al de cálculo de cortes entre segmentos
+visto con anterioridad: el usuario selecciona cuántas rectas quiere
+en el mundo, y el sistema calcula los cortes entre todas ellas
+(representando aquellos cortes que estén dentro del mundo) mientras
+las rectas giran aleatoriamente (figura [[##fig-cortesmatrices]]).
+
+![Figura [fig-cortesmatrices]: Interfaz del ejemplo de Matrices.](img/image05.png width=188px)
+
+Para la solución, además de cargar la extensión matrix, se han
+creado dos razas de tortugas: `rectas` y `sols` (que
+mantendrán los puntos de corte que se encuentren). Las rectas serán
+tortugas con forma lineal suficientemente grande como para que
+ocupen toda la parte visible del mundo. Por tanto, a partir de la
+posición de la tortuga `recta` y de su orientación, podemos
+reconstruir la ecuación de la recta que
+representa ^[Recuerda que (`**dx**`,`**dy**`) son primitivas de NetLogo que nos proporcionan el vector unitario según la orientación de la tortuga.] por la ecuación:
+
+$$ \frac{\texttt{dy}}{\texttt{dx}}=\frac{X - \texttt{xcor}}{Y - \texttt{ycor}} $$
+
+En cada ciclo de la ejecución (cada ejecución de `go`), las
+soluciones son eliminadas, se giran las rectas alrededor del punto
+en el que está situada la tortuga que la representa y se calculan de
+nuevo todas las soluciones, que se van acumulando en una lista y
+después se representan creando `sols` para cada una de ellas
+que está en el mundo:
+
+!!!side:
+    Realizamos la carga de la extension `matrix`.
+
+!!!side:
+    Comparamos ordenadamente las rectas entre sí, para no duplicar los cálculos de manera innecesaria.
+
+~~~~ netlogo
+extensions[matrix]
+breed [rectas recta]
+breed [sols sol]
+
+to setup
+  ca
+  create-rectas num-rectas [
+    setxy random-xcor random-ycor
+    set shape "line"
+    rt random-float 1
+    set size 3 * world-width ]
+  reset-ticks
+end
+to go
+  ask sols [die]
+  ask rectas [ rt random 10 ]
+  let lsol []
+  ask rectas [
+    ask other rectas with [self > myself] [
+      set lsol lput (corte self myself) lsol ]]
+  foreach lsol [
+    let x (matrix:get ? 0 0)
+    let y (matrix:get ? 1 0)
+    if en-mundo? x y [
+      create-sols 1 [
+        set shape "circle"
+        set color white
+        set size .5
+        setxy x y ]]]
+  tick
+end
+
+to-report ecuacion
+  report (list dy (-1 * dx) (dy * xcor - dx * ycor))
+end
+
+to-report corte [r1 r2]
+  let ec1 [ecuacion] of r1
+  let ec2 [ecuacion] of r2
+  let coef matrix:from-row-list (list (bl ec1) (bl ec2))
+  let ind matrix:from-row-list (list (list (last ec1))
+                                     (list (last ec2)))
+  report matrix:solve coef ind
+end
+
+to-report en-mundo? [x y]
+  report (x <= max-pxcor and x >= min-pxcor and
+          y <= max-pycor and y >= min-pycor)
+end
+~~~~
+
+ ^[El procedimiento de tortuga `ecuacion` devuelve los coeficientes `[a b c]` de la ecuación de la recta asociada a la tortuga.]  ^[El punto de corte se calcula haciendo uso del reporte `matrix:solve` construyendo el sistema de ecuaciones lineales a partir de las dos rectas.]
+ ^[El procedimiento `en-mundo?` decide si un punto está dentro del mundo visible o no.]
+
+!!!actividad:#
+    Teniendo en cuenta la relación que hay entre matrices y transformaciones lineales en el plano,
+    escribe procedimientos que permitan realizar transformaciones del mundo de las tortugas cambiando sus posiciones. Por ejemplo,
+    giros de todo el mundo respecto del origen, homotecias, traslaciones, etc.
+
+### Sound
+
+Esta extensión (preinstalada) permite a los modelos de NetLogo
+ejecutar dos tipos de sonidos: **MIDI** y ficheros
+de sonido pregrabados ^[Usa las APIs de Java javax.sound.midi y java.applet.AudioClip.].
+
+Respecto al MIDI, la extensión simula un teclado electrónico de 128
+teclas, con 47 instrumentos de percusión y 128 instrumentos
+melódicos ^[Siguiendo la especificación general MIDI de Nivel 1, con 15 canales instrumentales politónicos y un canal simple de percusión. Para obtener las listas de instrumentos de percusión y melódicos, podemos usar, respectivamente, `**sound:drums**` y `**sound:instruments**`.].
+
+El tono de un instrumento melódico se identifica por un número clave
+entre 0 y 127. El do central es el 60. El volumen de un instrumento
+se especifica por la fuerza con la que la tecla es presionada, y que
+puede variar entre 0 y 127, donde 64 es el volumen estándar; valores
+más altos corresponden a sonidos con más volumen.
+
+Las instrucciones para tocar un instrumento son distintas
+dependiendo de si es un instrumento de percusión o melódico:
+
+- Para los de percusión:
+  **`sound:play-drum inst-percusion volumen`**, por
+  ejemplo: `sound:play-drum “ACOUSTIC SNARE” 64`.
+- Para los melódicos tenemos varias opciones. La esencial
+  es:
+
+  **`sound:play-note instrumento nota volumen duracion`**
+
+Existen variantes que permiten tocar notas con una duración
+indefinida (`**sound:start-note**`) hasta que se pare
+(con `**sound:stop-note**`)
+`**sound:stop-instrument**`,
+`**sound:stop-music**`) u otras variantes como
+**`sound:play-note-later`**.
+
+Para hacer sonar ficheros de sonido pregrabados hemos de usar el
+comando `**sound:play-sound fichero**`, o variantes en
+las que podemos controlar si la ejecución del siguiente comando se
+realiza inmediatamente o se espera a que el fichero se haya
+reproducido por completo.
+
+Ejemplo
+
+Vamos a dar un ejemplo en que se haga uso de los patches para
+almacenar notas y de una tortuga que se desplace por el mundo y las
+vaya tocando (figura [[##fig-sonido]]), de forma que lo que podamos
+oír sea algo parecido al *sonido del paisaje* que representan
+los patches.
+
+![Figura [fig-sonido]: Interfaz del ejemplo de sonido.](img/image06.png width=151px)
+
+ ^[La variable de patch `duracion` almacenará la longitud de la nota tocada.]  ^[El color de los patches se convierte en la nota que ha de tocarse. Para que los cambios no sean muy bruscos, difuminamos el color entre los patches vecinos.]
+
+~~~~ netlogo
+extensions [ sound ]
+
+patches-own [duracion]
+
+globals [reloj]
+
+to setup
+  ca
+  crt 1 [
+    set color red
+    set shape "circle" ]
+  ask patches
+  [ set pcolor random 200
+    set duracion (50 + random 200) / 1000]
+  repeat 15 [diffuse pcolor .5]
+end
+
+to go
+  ask turtle 0 [
+    rt random 30 - 15
+    fd 1
+    toca-nota
+    wait duracion]
+end
+
+to toca-nota
+  set reloj 0
+  sound:play-note-later reloj
+           (item instrumento sound:instruments)
+           pcolor 64 duracion
+  set reloj reloj + duracion
+end
+~~~~
+
+!!!side:
+    El procedimiento `toca-nota` es el encargado de tocar la nota leída en el patch y realizar la espera necesaria antes de tocar la siguiente.
+
+!!!actividad:#
+    Realmente, las posibilidades de ampliación del ejemplo anterior
+    son infinitas. Para seguir experimentando, introduce una segunda
+    tortuga que toque otro instrumento, y para que no sea muy disonante
+    respecto a la primera, haz que siga el mismo camino pero un poco
+    retrasada, o enriquece la información de los patches para que no
+    solo tengan la nota y su duración, sino también información acerca
+    del instrumento que debe tocarla.
+
+### Bitmap
+
+Esta extensión (preinstalada) permite manipular ficheros gráficos e importarlos sobre la capa gráfica y
+patches de una forma más completa que las primitivas que trae el
+lenguaje, con opciones de escalado, manipulación de los canales por
+separado, reportes de tamaño, etc.
+
+Como la extensión está basada en la librería `imageio` de
+Java, los formatos que admite son los mismos:
+`PNG`, `JPG`,
+`GIF`, y `BMP` ^[Se aconseja el uso de `PNG` siempre que sea posible.]. Si el
+formato admite canal alpha (de transparencia), se importará también.
+
+Para poder manipular imágenes, el primer paso es importar el fichero
+en un formato aceptado por la librería, lo que se consigue con la
+instrucción:
+
+**`bitmap:import fichero`**
+
+que devuelve un objeto de tipo `LogoBitmap`
+(`imagen`) apto para ser utilizado por el resto
+de instrucciones.
+
+Con `**bitmap:export imagen fichero**` se consigue
+exportar la imagen en un fichero. Una imagen de la vista actual del
+mundo se consigue por medio de **`bitmap:from-view`**.
+Los reportes `**bitmap:width**` y
+**`bitmap:height`** devuelven, respectivamente, la
+anchura y altura en pixels de la imagen que se les pasa como
+entrada. Para escalar una imagen a unas dimensiones específicas,
+usaremos `**bitmap:scaled imagen w h**`.
+
+Para volcar una imagen en la capa de dibujo de forma más controlada
+que con la primitiva habitual, podemos hacer uso de:
+
+`**bitmap:copy-to-drawing imagen x y**`
+
+que permite cargar la imagen pero sobre las coordenadas
+`(x,y)` ^[No se modifican sus dimensiones, será necesario que la escales previamente si quieres modificar su aspecto. Se debe tener la precaución de que las coordenadas `(x,y)` están dadas en pixels, no en patches.].
+
+Si lo que deseas es volcarla en los patches, haz uso de
+
+`**bitmap:copy-to-pcolors imagen booleano**`
+
+que escala la imagen para cubrir todos los
+patches ^[El booleano que recibe indica si debe tratar los colores como RGB o convertirlos al formato interno de NetLogo.].
+
+Además, proporciona algunos comandos más para manipular y recibir
+información de las imágenes, como son:
+`**bitmap:average-color**` (para obtener la media RGB de
+la imagen), `**bitmap:channel**` (para obtener un único
+canal de la imagen, alpha=0, rojo=1, verde=2, azul=3),
+`**bitmap:difference-rgb**` (para calcular la diferencia
+RGB de dos imágenes punto a punto) y
+`**bitmap:to-grayscale**` (para transformar una imagen a
+escala de grises).
+
+Ejemplo
+
+Vamos a mostrar un ejemplo muy simple que haga uso de la extensión
+bitmap para sustituir la forma de las tortugas por una imagen de
+mayor calidad (figura [[##fig-bitmap]]):
+
+![Figura [fig-bitmap]: Ejemplo de uso de la extensión bitmap.](img/image07.png width=151px)
+
+~~~~ netlogo
+extensions[bitmap]
+
+globals [imagen]
+
+to setup
+  ca
+  ask patches [set pcolor white]
+  set imagen bitmap:import "turtle.png"
+  set imagen bitmap:scaled imagen patch-size patch-size
+  crt 10 [ ht ]
+  go
+end
+
+to go
+  cd
+  let p patch-size
+  ask turtles [
+    rt random 20 - 10
+    fd .1 ]
+  foreach sort turtles [
+    let x [xcor] of ?
+    let y [ycor] of ?
+    bitmap:copy-to-drawing imagen
+                     ((x - min-pxcor + .5) * p) - (p / 2)
+                     ((max-pycor - y + .5) * p) - (p / 2)]
+  wait .1
+end
+~~~~
+
+!!!side:
+    Cargamos en `imagen` el fichero gráfico que vamos a utilizar como forma, y le cambiamos la escala para que ocupe el tamaño de un patch (**`patch-size`** devuelve el número de píxeles del patch).
+
+!!!side:
+    Ponemos en la posición de las tortugas (que se ocultan al nacer) el bitmap que hemos precargado. Observa la transformación que es necesario hacer para convertir las coordenadas de la tortuga en el mundo en píxeles, así como el uso de `foreach` en vez de `ask`, porque las instrucciones de bitmap solo las puede ejecutar el observador.
+
+### GIS
+
+Esta extensión (preinstalada) añade soporte
+**SIG** (*Sistemas de Información
+Geográfica*, o por sus siglas en inglés **GIS**) a NetLogo,
+proporcionando la capacidad de cargar
+**datos vectoriales**
+(puntos, líneas y polígonos) y **datos raster** (una malla, similar a la de los patches, con
+información relativa a las cuadrículas que la forman) que sigan
+ciertos estándares en el modelo, para después manipularlos. Es de
+carácter muy específico y para usarla de manera adecuada se requiere
+de algunos conocimientos GIS que no son el objetivo de este libro,
+por lo que daremos una visión muy superficial de su funcionamiento y
+capacidades ^[En el manual de referencia de NetLogo puedes encontrar, bajo la sección de extensiones, un pequeño manual de uso de sus instrucciones.].
+
+Soporta el formato *shape
+ESRI* ^[http://www.esri.com/] (de
+extensión SHP) para la manipulación de
+datos vectoriales, que es muy común para el almacenamiento e
+intercambio de información vectorial GIS, y el formato *ESRI
+ASCII* para la manipulación de rasters
+(ASC o GRD),
+que aunque no es tan común como la anterior, sí se puede encontrar
+en muchas plataformas como posible formato de intercambio.
+
+Los pasos fundamentales para poder manipular información GIS en tu
+modelo son los siguientes:
+
+1. Definición del **sistema de coordenadas**: antes de la carga
+   de los datos por medio de la función
+   **`gis:load-coordinate-system`**, se establece un
+   sistema de coordenadas que se usará para la interpretación de todos
+   los datos GIS. Suele ser común que los ficheros de datos que se
+   cargan tengan asociado un fichero con el mismo nombre y extensión
+   PRJ que indica la proyección con que fueron guardados; de esa forma
+   se pueden proyectar correctamente los datos de cada fichero usando
+   la proyección general que se establece por medio de la función
+   anterior  ^[Si es así, no es necesario hacer una carga global, sino que se leerá automáticamente esta información de cada fichero de datos al cargarlo. Si no es así, se supone que los datos cargados hacen uso de la proyección general que se haya establecido.].
+
+   ![](img/proyecciones_cartograficas.svg width=340px)
+2. Una vez definido el sistema de coordenadas ^[Algo que, como hemos visto, no es necesario si cada fichero incluye su propio sistema de proyección.] se procede a la **carga de datos**
+   haciendo uso de `**gis:load-dataset**`. Esta función es
+   un report que devuelve un objeto con la información geográfica de
+   los datos, que puede ser un **VectorDataset** (si el fichero
+   contiene datos vectoriales) o un **RasterDataset** (si el
+   fichero contiene datos raster).
+3. Tras cargar los datos se deben hacer las transformaciones necesarias para indicar
+   cómo será la representación en el mundo 2D de NetLogo. Para ello,
+   esencialmente se considera una transformación afín entre ambas
+   representaciones, para lo que se obtiene una envolvente rectangular
+   del mundo GIS (es decir, un rectángulo que contenga todos los datos
+   que se hayan cargado) y se proyecta sobre un rectángulo (indicado
+   por sus dos extremos diagonales) en el mundo NetLogo. La función
+   básica para obtener la envolvente rectangular en el mundo GIS es
+   `**gis:envelope-of**` (que recibe como entrada el objeto
+   resultante de la carga), y la función para indicar qué rectángulo
+   del mundo NetLogo representará esta envolvente se hace por medio de
+   `**gis:set-transformation**` ^[Existen variantes de estas funciones que permiten, por ejemplo, calcular la envolvente común de varios datos cargados, trabajar con envolventes distintas para cada conjunto de datos cargado, o para aplicar transformaciones con escalas.].
+
+   ![](img/image02.png width=416px)
+4. **Operar** con los conjuntos de datos cargados, bien sea para
+   leer la información de sus distintos elementos o bien para
+   **representarlos** en la capa de dibujo de NetLogo ^[El tratamiento de los datos dependerá de si son de tipo vectorial o de tipo raster.].
+5. En el caso particular que nos ocupa, que es el uso de GIS en el
+   modelado con agentes, habitualmente se realiza una operación más que
+   consiste en **asociar agentes** de NetLogo **a los
+   diversos elementos** para aprovechar la información geográfica
+   subyacente.
+
+Vamos a explicar brevemente las operaciones principales que se
+pueden realizar con cada uno de los tipos de objetos de un conjunto
+de datos GIS:
+
+- Un **VectorDataset** está formado por una
+  colección de elementos (**VectorFeatures**) que pueden ser un
+  punto, una línea o un polígono, junto con un conjunto de propiedades
+  adicionales para cada uno ^[Un VectorDataset simple solo puede contener uno de estos tres tipos de elementos.]. La extensión
+  proporciona varias utilidades que permiten trabajar con ellos:
+  `**gis:shape-type-of**` (para saber de qué tipo son:
+  `POINT`, `LINE`, `POLYGON`),
+  `**gis:feature-list-of**` (devuelve una lista con todos
+  los elementos que hay en el VectorDataset),
+  `**gis:property-names**` (devuelve una lista de cadenas
+  de texto con los nombres de las propiedades que tienen sus
+  elementos), `**gis:property-value**` (dado uno de sus
+  elementos y una propiedad, devuelve el valor de esa propiedad en el
+  elemento), `**gis:vertex-lists-of**` (devuelve la lista
+  de vértices usados por sus elementos ^[Formada por un vértice para los puntos, y con más de un vértice para líneas y polígonos.]),
+  `**gis:centroid-of**` (devuelve el centro geométrico de
+  cada uno de los elementos), `**gis:location-of**`
+  (devuelve las coordenadas en NetLogo del vértice GIS que recibe).
+  Además, la extensión proporciona funciones avanzadas para manipular
+  este tipo de datos de una forma más completa, por ejemplo, tiene un
+  lenguaje de consulta para navegar por las propiedades de sus
+  elementos y realizar búsquedas directas, o para realizar cálculos
+  para extraer relaciones entre ellos (posibles intersecciones,
+  contenciones, etc.) ^[Consulta el manual de la extensión si estás interesado en este tipo de funcionalidades avanzadas.].
+- Respecto a los **RasterDatasets** la mayoría de las
+  operaciones que se incluyen están orientadas a trabajar con el
+  conjunto completo de datos ^[Y por su similitud con los patches, manipularlos sobre este tipo de agentes.]: número de filas
+  y de columnas del raster (`**gis:width-of**`,
+  `**gis:height-of**`), recuperar o poner el valor de uno
+  de los raster (`**gis:raster-value**`,
+  `**gis:set-raster-value**`), etc.
+
+Por supuesto, la extensión trae algunas funciones para operar sobre
+la capa de dibujo de NetLogo y poder así representar de una forma
+más visual algunos de los datos GIS que manipula, por ejemplo:
+`**gis:draw**` (dibuja datos vectoriales en NetLogo),
+`**gis:fill**` (rellena áreas vectoriales),
+`**gis:paint**` (representa el raster) y
+`**gis:drawing-color**` y
+`**gis:set-drawing-color**` (recupera o establece el
+color que se usará).
+
+Por último, permite importar una imagen directamente de la web a la
+capa de dibujo, siempre y cuando siga el protocolo WMS (*Web
+Mapping Service*) establecido en el *Open Geospatial
+Consortium*, por medio de la instrucción
+**`gis:import-wms-drawing`**.
+
+Ejemplo
+
+Vamos a presentar un ejemplo simple que emplea algunos de los datos
+GIS que vienen en la carpeta de ejemplos de NetLogo ^[Los ficheros que usaremos los puedes encontrar en la carpeta `/models/Code Examples/GIS/data`, dentro de tu instalación de NetLogo. Copia la carpeta `data` a la carpeta en la que se encuentre este ejemplo.]. Haremos uso, en concreto, de la
+información que hay en el dataset countries (información geográfica
+relativa a los países del mundo) para elaborar un pequeño navegador
+que manipule los datos:
+
+![](img/image08.png width=491px)
+
+El código del modelo, comentado al margen, es el siguiente:
+ ^[La variable `paises` contendrá el objeto **vectorDataSet** que se lee desde el fichero, cuyos elementos serán los diversos países. La variable `ventana` establece las coordenadas del mundo NetLogo que contendrán la proyección de los datos GIS.]
+
+~~~~ netlogo
+extensions [gis]
+
+globals [paises ventana]
+
+turtles-own [pais]
+~~~~
+
+ ^[Como `countries.shp` contiene datos acerca de su proyección, no es necesario establecer una proyección global.]
+
+!!!side:
+    Al principio, `ventana` cubre todo el tamaño del mundo NetLogo.
+
+!!!side:
+    Tras dibujar los países, recorremos la lista de elementos del vectorDataSet para asignar una tortuga a cada país, que se situará en su **centroide** y tendrá como etiqueta la información de la propiedad `CNTRY_NAME` del país que le corresponde.
+
+!!!side:
+    El procedimiento `dibuja-paises` recorre todos los elementos de `paises` y dibuja cada uno de ellos, usando negro para su frontera y el color que viene en sus propiedades para el relleno.
+
+!!!side:
+    El procedimiento `zoom` cambia las dimensiones de la ventana de representación para permitir hacer zoom sobre los datos.
+
+!!!side:
+    El procedimiento `hor` desplaza horizontalmente la ventana de representación.
+
+!!!side:
+    El procedimiento `ver` desplaza verticalmente la ventana de representación.
+
+~~~~ netlogo
+to setup
+  clear-all
+  ask patches [set pcolor blue - 3]
+  set paises gis:load-dataset "data/countries.shp"
+  gis:set-world-envelope gis:envelope-of paises
+  set ventana (list min-pxcor max-pxcor
+                    min-pycor max-pycor)
+  gis:set-transformation-ds gis:envelope-of paises ventana
+  dibuja-paises
+  foreach gis:feature-list-of paises [
+    let p gis:location-of gis:centroid-of ?
+    crt 1 [
+      setxy first p last p
+      set size 0
+      set label gis:property-value ? "CNTRY_NAME"
+      set pais ? ]]
+end
+
+to dibuja-paises
+  foreach gis:feature-list-of paises [
+    let c read-from-string gis:property-value ? "COLOR_MAP"
+    gis:set-drawing-color black
+    gis:draw ? 1
+    gis:set-drawing-color item c base-colors
+    gis:fill ? 1 ]
+end
+
+to zoom [z]
+  cd
+  set ventana map [? / z] ventana
+  refresca
+end
+
+to hor [z]
+  cd
+  let x1 item 0 ventana
+  let x2 item 1 ventana
+  set x1 x1 - z * (x2 - x1) / 40
+  set x2 x2 - z * (x2 - x1) / 40
+  set ventana (list x1 x2 (item 2 ventana)
+                          (item 3 ventana))
+  refresca
+end
+
+to ver [z]
+  cd
+  let y1 item 2 ventana
+  let y2 item 3 ventana
+  set y1 y1 - z * (y2 - y1) / 20
+  set y2 y2 - z * (y2 - y1) / 20
+  set ventana (list (item 0 ventana) (item 1 ventana)
+                    y1 y2)
+  refresca
+end
+
+to refresca
+  ask turtles [ht]
+  gis:set-transformation-ds gis:envelope-of paises ventana
+  dibuja-paises
+  ask turtles [
+    let p gis:location-of gis:centroid-of pais
+    let px first p
+    let py last p
+    if (en-mundo? px py) [st setxy px py]]
+end
+
+to-report en-mundo? [x y]
+  report (x <= max-pxcor and x >= min-pxcor and
+          y <= max-pycor and y >= min-pycor)
+end
+~~~~
+
+!!!side:
+    El procedimiento `refresca` redibuja los países en el mundo y sitúa las tortugas en el lugar correcto tras el redibujado. Hace uso de `en-mundo?` para no ocultar las tortugas que caen fuera de la representación actual (no las elimina).
+
+!!!actividad:#
+    A partir de los procedimientos definidos en el modelo, intenta
+    reconstruir el comando que ejecuta cada uno de los botones que se
+    muestran en su interfaz.
+
+### The New Netlogo Network Extension (NW)
+
+Además de las primitivas que NetLogo proporciona para manipular
+grafos, actualmente se está desarrollando una extensión (que ya
+puede ser descargada y utilizada) que amplía considerablemente las
+posibilidades de trabajar con grafos desde NetLogo.
+
+Esta extensión **no viene preinstalada** en NetLogo ^[Al menos, en la versión con la que se ha escrito este libro, 5.0.3.] y,
+a pesar de ser todavía experimental, es bastante estable y muy
+recomendable si se van a manipular grafos. Hace uso de dos librerías
+muy robustas y ampliamente probadas de Java para trabajar con
+grafos: `Jung` y `JGraphT`, lo que asegura su buen
+funcionamiento.
+
+**Generadores**
+
+La extensión trae algunos comandos para generar redes con ciertas
+características de forma automática:
+
+- **Malla 2D**. Genera una malla 2D del tamaño indicado:
+
+  ~~~~ netlogo
+  nw:generate-lattice-2d raza-tortugas raza-enlaces
+        num-filas num-columnas toroidal? [acciones]
+  ~~~~
+
+  La figura [[##fig-malla]] muestra el resultado de:
+
+  `nw:generate-lattice-2d turtles links 10 10
+  false`
+
+  ![Figura [fig-malla]: Ejemplo del generador de mallas.](img/image12.png width=151px)
+- **Redes de Mundo Pequeño**. Genera una red de mundo pequeño
+  siguiendo el *modelo de Kleinberg*:
+
+  ~~~~ netlogo
+  nw:generate-small-world raza-tortugas raza-enlaces
+         num-filas num-columnas exponente-clustering
+         toroidal? [acciones]
+  ~~~~
+
+  Se genera una malla de tamaño `num-filas x num-columnas` (si
+  se decide que sea toroidal, se crean las identificaciones en los
+  límites). El efecto de mundo pequeño se consigue añadiendo links
+  adicionales a la malla; si el `exponente-clustering` es
+  mayor, se favorece más la generación de enlaces entre nodos ya
+  cercanos. Un valor habitual suele ser 2.0.
+
+  La figura [[##fig-mp]] muestra el resultado de:
+
+  `nw:generate-small-world turtles links 10 10 5
+  false`
+
+  ![Figura [fig-mp]: Ejemplo del generador de mundos pequeños.](img/image11.png width=151px)
+- **Grafos Aleatorios**. Genera un grafo aleatorio usando
+  el *modelo de Erdös-Rényi*:
+
+  ~~~~ netlogo
+  nw:generate-random raza-tortugas raza-enlaces
+             num-nodos prob-conexion [acciones]
+  ~~~~
+
+  La figura [[##fig-ga]] muestra el resultado de:
+
+  `nw:generate-random turtles links 100 .05`
+
+  ![Figura [fig-ga]: Ejemplo del generador de grafos aleatorios.](img/image10.png width=151px)
+- **Redes de Enlace Preferencial**. Genera una red usando
+  el *algoritmo de Barabási-Albert*, en la que se van añadiendo
+  nodos uno a uno, de forma que en cada paso el nuevo nodo se enlaza
+  con uno de los anteriores (seleccionado con una probabilidad
+  proporcional al grado del nodo). Estas redes verifican la propiedad
+  de *Libres de Escala*, indicando que su distribución de
+  grados sigue una ley de potencias:
+
+  ~~~~ netlogo
+  nw:generate-preferential-attachment raza-nodos
+               raza-enlaces num-nodos [acciones]
+  ~~~~
+
+  Los nodos que se generan son automáticamente del tipo
+  `raza-nodos` y los enlaces del tipo `raza-enlaces`. Si
+  se añade el bloque de acciones, cada nodo lo ejecutará tras haber
+  sido creado.
+
+  La figura [[##fig-ep]] muestra el resultado de:
+
+  `nw:generate-preferential-attachment turtles
+  links 1000`
+
+  ![Figura [fig-ep]: Ejemplo del generador de enlace preferencial.](img/image09.png width=188px)
+- **Anillo**. Genera un ciclo del tamaño indicado:
+
+  ~~~~ netlogo
+  nw:generate-ring raza-tortugas raza-enlaces
+                           num-nodos [acciones]
+  ~~~~
+- **Estrellas**. Genera una estrella del tamaño indicado,
+  donde se coloca un nodo central y los demás están enlazados
+  únicamente con él:
+
+  ~~~~ netlogo
+  nw:generate-star raza-tortugas raza-enlaces
+                         num-nodos [acciones]
+  ~~~~
+- **Ruedas**. Genera ruedas (combinación de ciclos y
+  estrellas); se puede decidir entre enlaces no dirigidos, o dirigidos
+  interiores o exteriores:
+
+  ~~~~ netlogo
+  nw:generate-wheel raza-tortugas raza-links
+                        num-nodos [acciones]
+  nw:generate-wheel-inward raza-tortugas raza-links
+                               num-nodos [acciones]
+  nw:generate-wheel-outward raza-tortugas raza-links
+                                num-nodos [acciones]
+  ~~~~
+
+La figura [[##fig-rueda]] muestra el resultado de:
+
+`nw:generate-wheel turtles links 50`
+
+![Figura [fig-rueda]: Ejemplo del generador de ruedas.](img/image15.png width=188px)
+
+**Manipulando Grafos**
+
+La forma de trabajar con esta extensión es ligeramente distinta a la
+forma en la que trabaja NetLogo con grafos por defecto, ya que antes
+de poder realizar ninguna operación es necesario establecer una
+versión estática del conjunto de nodos y enlaces sobre los que
+operaremos. Para ello tenemos el comando:
+
+`nw:set-context conjunto-agentes conjunto-enlaces`
+
+que construye una representación interna estática con
+`conjunto-agentes` como nodos y `conjunto-enlaces`
+como aristas. Se debe tener en cuenta que, mientras no se vuelva a
+ejecutar esta instrucción, aunque aparezcan o mueran agentes o
+enlaces, estos no serán considerados en muchas de las operaciones
+que se hagan por medio de esta extensión ^[La razón de hacerlo así es porque gran parte del trabajo de cálculo de cada operación se puede reutilizar en las otras, por lo que conviene tener un método que permita almacenar cálculos parciales para ser reutilizados más adelante (y muchos de ellos se realizan en el mismo instante en el que se genera la versión estática), algo que no sería posible si se permite que en cada ejecución el conjunto base cambie.].
+
+Una vez ejecutado el comando anterior, todas las operaciones que
+veremos a continuación se ejecutarán sobre la representación
+estática que hay en memoria. Las agrupamos según el tipo de problema
+que resuelven:
+
+- Procedimientos de caminos y distancias:
+
+  - **Tortugas dentro de un radio**. Son procedimientos de tortuga,
+    y devuelven el conjunto de tortugas que hay a menor distancia
+    (número de enlaces que la separan) que la indicada (figura
+    [[##fig-radio]]). Tiene versiones para enlaces no dirigidos
+    (**`nw:turtles-in-radius r`**), para enlaces dirigidos
+    de salida (**`nw:turtles-in-out-radius r`**), o para
+    enlaces dirigidos de entrada
+    (**`nw:turtles-in-in-radius r`**).
+
+    ![Figura [fig-radio]: Muestra de tortugas dentro de un radio.](img/image16.png width=188px)
+  - **Distancia
+    a una tortuga**. Son procedimientos de tortuga, y devuelven la
+    distancia que la separa de otra tortuga. La expresión más simple es
+    **`nw:distance-to T`**, pero existe una variante
+    (**`nw:weighted-distance-to T "propiedad"`**) que
+    permite calcular la distancia considerando alguna propiedad del
+    enlace que indique su longitud. Observa que la propiedad del enlace
+    se debe dar entre comillas dobles, como cadena.
+  - **Caminos entre tortugas**.
+    Son procedimientos de tortuga, y devuelven los caminos mínimos que
+    encuentra para llegar a otras tortugas (figura [[##fig-caminos]]).
+    Las versión por defecto (**`nw:path-to`**) devuelve los
+    enlaces, pero también existen versiones para devolver las tortugas
+    por las que pasa el camino
+    (**`nw:turtles-on-path-to`**). Existen también versiones
+    que permiten considerar pesos en las aristas.
+
+    ![Figura [fig-caminos]: Caminos mínimos entre nodos: sin considerar los pesos
+    (todo) o con pesos (naranja).](img/image18.png width=188px)
+  - **Tamaño medio de los caminos**. Son procedimientos
+    globales, y devuelven la media de todos los caminos mínimos posibles
+    entre pares de tortugas del grafo
+    (**`nw:mean-path-length`**). Existe también una versión
+    que permite considerar pesos en las aristas.
+- Procedimientos de centralidad:
+
+  - **Centralidad Betweenness**
+    (`**nw:betweenness-centrality**`). Realiza el siguiente
+    algoritmo: se toman todos los posibles pares de tortugas del grafo
+    y, para cada par, se calcula la proporción de los caminos que los
+    unen y que pasan por cada tortuga. El `betweenness centrality`
+    de una tortuga es la suma de estas proporciones (figura
+    [[##fig-centralidad]]). Por el momento no existe versión con pesos.
+  - **Autovalor de Centralidad**
+    (`**nw:eigenvector-centrality**`). Es un procedimiento
+    de tortuga, e indica la proporción de tiempo que un caminante
+    aleatorio que anduviera por el grafo estaría en esa tortuga (por
+    tanto, la suma de todas ellas debería dar 1, pero por cuestiones de
+    desviaciones de coma flotante, esta suma puede ser ligeramente
+    distinta). Solo está definido para grafos conexos y, si no lo es
+    devuelve `false`. Por el momento todos los grafos se tratan
+    como no dirigidos.
+
+    ![Figura [fig-centralidad]: Centralidad de nodos (lo representamos por medio del
+    tamaño).](img/image19.png width=188px)
+  - **Centralidad Closeness**
+    (**`nw:closeness-centrality`**). Es un procedimiento de
+    tortuga, y se define como el inverso de la media de distancias al
+    resto de tortugas. Se calcula por componentes conexas, y si la
+    tortuga está aislada, el resultado es 0. Por ahora no existe versión
+    con pesos.
+- Agrupaciones:
+
+  - **Bicomponentes**
+    (`**nw:bicomponent-clusters**`). Devuelve la lista de
+    bicomponentes del grafo, es decir, los subgrafos maximales que no
+    pueden ser desconectados eliminando un nodo. El resultado se da como
+    una lista de listas de nodos que podrían no ser disjuntas.
+  - **Componentes débiles**
+    (`**nw:weak-component-clusters**`). Devuelve la lista de
+    *componentes débilmente conexas* del grafo, es decir,
+    aquellas en las que hay al menos un camino entre cada par de nodos
+    (las fuertemente conexas son aquellas en las que hay un camino
+    dirigido entre cada par de nodos). El resultado se devuelve como una
+    lista de listas de nodos, que no tienen porqué ser necesariamente
+    disjuntas.
+- Cliques ^[Un **clique** es un subgrafo completo (es decir, un conjunto de nodos que tiene todas las posibles aristas entre ellos).]:
+
+  - **Cliques maximales**
+    (`**nw:maximal-cliques**`). Un clique es maximal si no
+    está contenido en otro mayor. El resultado se devuelve como una
+    lista de listas de nodos (no necesariamente disjuntas). La extensión
+    hace uso del algoritmo de Bron-Kerbosch y solo funciona para grafos
+    no dirigidos.
+  - **Clique maximal mayor**
+    (**`nw:biggest-maximal-clique`**). Devuelve el clique
+    maximal más grande en número de nodos. El resultado es una lista de
+    nodos ^[Como es habitual en NetLogo, si hay más de un clique maximal con el mismo tamaño, devuelve aleatoriamente uno de ellos.].
+
+**Lectura y escritura de grafos**
+
+Para el almacenamiento y posterior
+lectura de redes en ficheros la
+extensión proporciona algunas funciones útiles:
+
+- `**nw:save-matrix**`. Graba los datos de
+  la matriz de adyacencias en un formato de texto plano. La matriz de
+  adyacencias es una matriz de `num-nodos x num-nodos` en la
+  que en cada posición `(i,j)` puede haber un `0` (si el
+  `nodo-i` no conecta con el `nodo-j`) o un `1`
+  (en caso de que sí estén conectados). Por el momento, no considera
+  enlaces con pesos. Su formato es: `**nw:save-matrix
+  fichero**`, y el resultado sería algo como:
+
+  ~~~~ none
+       0.00 1.00 0.00 0.00
+       0.00 0.00 1.00 0.00
+       0.00 0.00 0.00 1.00
+       1.00 0.00 0.00 0.00
+  ~~~~
+- `**nw:load-matrix**`. Genera una nueva red con la información
+  que tenga el fichero como si fuera una matriz de adyacencias. El
+  carácter de dirigidos o no dirigidos en los enlaces viene
+  determinado por `raza-enlaces`, ya que en la matriz del
+  fichero no se diferencia entre unos y otros. Si se proporciona un
+  bloque de acciones, estas serán ejecutadas por las tortugas que se
+  crean durante la generación de la red. Su formato es:
+
+  ~~~~ netlogo
+       nw:load-matrix fichero raza-tortugas raza-enlaces
+            [acciones]
+  ~~~~
+- `**nw:save-graphml**`. Graba el grafo
+  en formato GraphML ^[GraphML es un fichero de intercambio de grafos basado en XML que está ganando mucha popularidad. Permite describir las propiedades estructurales del grafo y representar propiedades adicionales de nodos y aristas.], con todas las propiedades de tortugas y enlaces
+  por medio de campos de datos. Su formato es:
+  `**nw:save-graphml fichero**`.
+
+Ejemplo
+
+Vamos a utilizar esta extensión para resolver un problema de tráfico
+de aviones en una red de aeropuertos. Disponemos de una red de
+aeropuertos conectados y una flota de aviones, cada avión tiene un
+objetivo, que es el aeropuerto al que debe llegar, y busca el camino
+más corto (considerando la distancia real entre ellos) para llegar a
+él. Cuando alcanza su objetivo, se le propone otro al azar y repite
+el proceso de forma indefinida (figura [[##fig-aviones]]).
+
+![Figura [fig-aviones]: Ejemplo de red de aeropuertos.](img/image21.png width=188px)
+
+El código asociado al ejemplo está basado en la idea de usar un
+grafo como soporte, tal y como vimos en un capítulo anterior:
+ ^[Trabajamos con dos razas de tortugas, una para los nodos del grafo y otra para los aviones. Los aviones necesitan una propiedad para su localización en el grafo y otra para almacenar el camino mínimo que deben recorrer. Las aristas del grafo usarán una propiedad adicional para almacenar su longitud.]
+
+!!!side:
+    La red que servirá de soporte será un grafo de mundo pequeño.
+
+!!!side:
+    Tras distribuir el grafo, calculamos las longitudes reales de las aristas.
+
+!!!side:
+    No olvidemos localizar los aviones en uno de los nodos de la red.
+
+!!!side:
+    Fijamos una versión estática del grafo.
+
+!!!side:
+    Si los aviones no tienen camino (es vacío) les asignamos un nuevo objetivo y calculamos el camino mínimo para llegar a él desde donde está.
+
+!!!side:
+    Si tiene un camino asignado, lo hacemos avanzar un paso en su camino.
+
+~~~~ netlogo
+extensions [nw]
+
+breed[nodos nodo]
+breed[aviones avion]
+
+aviones-own [localizacion camino]
+links-own [longitud]
+
+to setup
+  ca
+  ask patches [set pcolor white]
+  nw:generate-small-world nodos links 10 10 10 false [
+    set color blue
+    set shape "square"
+    set size 1.5]
+  repeat 1000 [layout-spring nodos links .7 3 .6]
+  ask links [
+    set longitud link-length
+    set label-color grey
+    set label precision longitud 1]
+  create-aviones num-vehiculos [
+    set shape "airplane"
+    set size 2
+    set localizacion one-of nodos
+    move-to localizacion
+    set camino []]
+  nw:set-context nodos links
+end
+
+to go
+  ask aviones [
+    ifelse camino = [] [
+      let objetivo one-of nodos
+      ask objetivo [set color [color] of myself]
+      let c []
+      ask localizacion [
+        set c nw:turtles-on-weighted-path-to
+                                    objetivo "longitud"]
+      set camino c]
+    [
+      set localizacion first camino
+      set camino bf camino
+      face localizacion
+      move-to localizacion
+      if camino = [] [ask localizacion [set color blue]]]]
+  wait .3
+end
+~~~~
+
+!!!actividad:#
+    Modifica el modelo anterior para que un avión no pueda ocupar un nodo si en ese momento está ocupado.
+
+### Manipulación de controles del interfaz (Goo)
+
+Una de las características que se echan en falta en NetLogo es la
+posibilidad de manipular los controles en tiempo de
+ejecución para modificar su contenido, aspecto, localización, o
+incluso añadir y quitar controles en tiempo de ejecución. La
+extensión Goo (que **no viene preinstalada**) es una primera
+aproximación a ese tipo de funcionalidades, todavía en un estado muy
+inicial, pero ya operativo y que resuelve algunos problemas que de
+otra forma serían muy engorrosos ^[Los controles sobre los que opera se reconocen por su nombre (la etiqueta que muestran en el interfaz), lo que hace que su aplicación sea limitada.]. Se debe
+tener en cuenta que el carácter experimental de esta extensión hace
+que sólo funcione con la aplicación completa, no con applets.
+
+La primitivas proporcionadas son:
+
+- `**goo:show nombre-control**` muestra el control.
+- `**goo:hide nombre-control**` oculta el control.
+- `**goo:move nombre-control dx dy**`: desplaza el control
+  las unidades que se le indiquen.
+
+  Supongamos que tenemos un botón de nombre "Púlsame"; que tiene
+  asociado el procedimiento siguiente:
+
+  ~~~~ netlogo
+  to Pulsame
+    goo:move "Púlsame" (random 10 - 5) (random 10 - 5)
+  end
+  ~~~~
+
+  Cada vez que se pulse el botón, se moverá de sitio.
+- `**goo:add cadena**`. Crea un nuevo control. La cadena
+  específica que hay que pasarle usa el formato que define los
+  controles en los ficheros `.nlogo` en los que se graban los
+  modelos ^[La documentación acerca del formato la puedes encontrar en la página de la extensión.]. Por ejemplo, el siguiente
+  código crea un botón de nombre **beep**, que ejecuta la
+  instrucción `beep` en el contexto del observador y que tiene
+  como esquinas las coordenadas
+  `(10,40)-(90,80)` ^[Recuerda que el comando `\n` representa un salto de línea.]:
+
+  ~~~~ netlogo
+  goo:add "BUTTON\n10\n40\n90\n80\nbeep\nbeep\nNIL\n1\nT
+                       \nOBSERVER\nNIL\nNIL\nNIL\nNIL\n1"
+  ~~~~
+- `**goo:recompile**`. Recompila el modelo, lo
+  que provoca que se detenga ^[Es imprescindible tras la ejecución de `goo:add`, para que el interfaz se refresque.].
+- `**goo:chooser-items nombre-control**`: Devuelve las
+  opciones de un control de tipo selector.
+- `**goo:set-chooser-items nombre-control lista-opciones**`:
+  Cambia las opciones del control (que ha de ser de tipo lista desplegable) por `lista-opciones`.
+
+  El siguiente procedimiento pide al usuario una opción nueva por
+  medio de una ventana de diálogo y la añade al selector **Menú**
+  (que debe existir en el interfaz):
+
+  ~~~~ netlogo
+  to add-menu
+    let opciones goo:chooser-items "Menú"
+    let nueva user-input "Introduce una nueva opción:"
+    set opciones lput nueva opciones
+    goo:set-chooser-items "Menú" opciones
+  end
+  ~~~~
+
+!!!actividad:#
+    Crea un modelo que disponga de una jerarquía de botones en dos
+    niveles, de forma que los botones del primer nivel oculten/muestren
+    los botones del segundo nivel. Ayuda: cada botón del primer nivel
+    tiene asignados algunos botones del segundo nivel, cada vez que
+    pulses en él, se muestran únicamente los botones del segundo nivel
+    que le corresponden y se oculta el resto de botones.)
+
+### Otras extensiones del mismo equipo
+
+Junto a las extensiones anteriores, la distribución de NetLogo
+preinstala algunas más que pueden resultar interesantes:
+
+- **NetLogoLab y Placas
+  GoGo**: Permite conectar NetLogo con el mundo
+  físico real. Se puede usar para manejar robots, realizar arte
+  interactivo, investigación haciendo uso de medidores reales, etc.
+   ^[Por el momento, sólo soporta conexión con la Placa GoGo, aunque se están creando extensiones para poder comunicarse con otros dispositivos existentes (Arduino, Vernier, Pasco, Phidgets, Lego Mindstorm, etc.]
+- **QuickTime**: Permite
+  interactuar e importar información de ficheros de video y de
+  webcams.
+
+Este equipo tiene algunas extensiones más que pueden ser descargadas
+desde el repositorio en GitHub:
+
+- **RayTracing**: Proporciona un interfaz de conexión con el motor de
+  renderizado fotorrealista POV-Ray ^[Puedes encontrar más información sobre este motor en http://www.povray.org/].
+- **Shell**: Permite ejecutar comando a la shell, así como leer
+  y establecer variables de entorno del sistema operativo.
+- **VRML**: Permite crear ficheros VRML ^[El lenguaje VRML permite describir escenas compuestas por objetos 3D a partir de prototipos basados en formas geométricas básicas. Fue diseñado especialmente para su empleo en la web.] desde NetLogo,
+  principalmente orientado a la conexión con impresoras 3D.
+
+## Algunas extensiones desarrolladas por terceros
+
+A continuación vamos a presentar algunas de las extensiones que han
+sido desarrolladas por usuarios independientes que no pertenecen al
+núcleo principal de desarrollo de NetLogo. No haremos una
+presentación exhaustiva, sino que mostraremos únicamente las que
+puedan ser de mayor utilidad a un usuario medio y dispongan de
+cierto grado de estabilidad ^[Todas ellas se pueden encontrar en el repositorio GitHub de extensiones de NetLogo.].
+
+### Graphics
+
+A pesar de trabajar con tortugas, la orientación de NetLogo se
+acerca más a un sistema multiagente que a un entorno Logo clásico;
+por ello quizá, una de las cosas que más echan en falta quienes
+provienen de algún Logo clásico es un mayor control sobre la
+capa de dibujo, que les permita rellenar áreas
+y dibujar figuras directamente.
+
+Graphics, extensión desarrollada por J. McKenzie Alexander, añade un
+conjunto de primitivas que permiten manipular de una forma más rica
+la forma en que las tortugas interaccionan con la capa de dibujo,
+añadiendo también capacidad de texto independiente de las etiquetas
+asociadas a los agentes ^[En su contra, quizás sólo pueda decirse que no ofrece herramientas de geometría intrínseca (tal y como vimos en los primeros capítulos), sino basadas en las coordenadas de los puntos que intervienen.].
+
+El primer comando que ha de ser ejecutado es el que permite asociar
+la capa de dibujo de la extensión con la capa de dibujo de NetLogo:
+
+~~~~ netlogo
+      graphics:initialize  min-pxcor max-pycor patch-size
+~~~~
+
+Las primitivas de dibujo que trae la extensión son las
+siguientes ^[Aunque no se explicite, todas las primitivas comienzan con el prefijo **`graphics:`**, por ejemplo: `graphics:draw-rectangle`.]:
+
+- **Rectángulos**.
+  Proporciona varios procedimientos para dibujar rectángulos.
+  `**draw-rectangle  x y ancho alto**` dibuja un
+  rectángulo de dimensiones `(ancho x alto)`, y cuyo vértice
+  superior izquierdo está en `(x,y)`. Existe una versión,
+  `**fill-rectangle**`, que rellena el rectángulo con el
+  color de relleno actual; `**fill-gradient-rectangle**`
+  lo rellena con el gradiente lineal actual y, si queremos un
+  rellenado con el gradiente radial actual,
+  `**fill-radial-gradient-rectangle**` ^[Para todas las primitivas existen versiones similares, solo presentamos la básica.].
+- **Circunferencias**.
+  La circunferencia de centro `(x,y)` y
+  radio `r` se consigue con `**draw-circle x y r**`.
+
+  ![Figura [fig-gr-demo]: Ejemplo de rectángulos, circunferencias, elipses y arcos.](img/image22.png width=188px)
+- **Elipses**.
+  Dibuja una elipse que está enmarcada en un
+  rectángulo de tamaños `(ancho x alto)` y que tiene su vértice
+  superior izquierdo en las coordenadas `(x,y)`:
+  `**draw-oval  x y ancho alto**`.
+- **Arcos**. Dibuja la sección de un arco de elipse que está
+  enmarcada en un rectángulo de tamaños `(ancho x alto)` y que
+  tiene su vértice superior izquierdo en las coordenadas
+  `(x,y)`. Los ángulos inicial y final determinan el arco de
+  elipse; ha de tenerse en cuenta que  los ángulos que usa esta
+  librería siguen el estándar, no los habituales de NetLogo:
+  `**draw-arc  x y ancho alto ang-ini ang-fin**`.
+
+  ~~~~ netlogo
+  repeat 5 [
+    let alt 1 + random 10
+    let anc 1 + random 10
+    graphics:draw-rectangle rx ry alt anc
+    graphics:draw-circle rx ry random 3
+    graphics:draw-oval rx ry alt anc
+    graphics:draw-arc rx ry alt anc random 360 random 360]
+  (Nota: rx = random-xcor, ry = random-ycor)
+  ~~~~
+- **Polígonos**. Dibuja un polígono con los vértices
+  especificados en orden. Cada vértice es de la forma `[xi,
+  yi]`: `**draw-polygon [ P1 P2 ... PN ]**`. El siguiente
+  ejemplo muestra un uso de las función equivalente con mecanismo de
+  rellenado (figura [[##fig-gr-poligono]]):
+
+  ![Figura [fig-gr-poligono]: Ejemplo de polígonos rellenos.](img/image23.png width=188px)
+
+  ~~~~ netlogo
+  graphics:set-stroke-color [0 0 0]
+  crt 8 [
+    setxy 5 * who - 20 14 - 5 * who
+    set heading 0
+    graphics:set-fill-color n-values 3 [random 256]
+    let pol []
+    let l 10 / (who + 1)
+    repeat who + 3 [
+      set pol lput (list xcor ycor) pol
+      fd l
+      rt 360 / (who + 3)]
+    graphics:fill-polygon pol
+    graphics:draw-polygon pol
+    ht ]
+  ~~~~
+- **Polilíneas**. Dibuja una polilínea entre los puntos
+  especificados en orden: `**draw-line [ P1 ... PN
+  ]**` ^[Esta primitiva no tiene equivalentes para rellenado de áreas.].
+- **Caminos**. Dibuja un camino empezando en `P`.
+  La forma del camino dependerá de los especificadores posteriores:
+  `**draw-path  [ P Esp1 ... EspN ]**`, que puede tomar la
+  forma:
+
+  - `P2...PN` (sucesión de puntos): el resultado es una
+    polilínea uniendo los puntos sucesivos.
+  - `[x1 y1 x2 y2]`: Dibuja una curva cuadrática
+    desde `P` hasta `(x2,y2)` usando
+    `(x1,y1)` como punto de control.
+  - `["moveto" x y]`: Salta al punto `(x,y)` sin dibujar.
+  - `[x1 y1 x2 y2 x3 y3]`: Dibuja una curva de Bezier desde
+    `P` hasta `(x3,y3)` usando `(x1,y1)` y
+    `(x2,y2)` como puntos de control.
+
+  El siguiente código muestra el uso de esta primitiva (figura [[##fig-gr-camino]]). Obsérvese el uso de las
+  primitivas `map` y `reduce` para formar la lista de especificaciones:
+
+  ![Figura [fig-gr-camino]: Ejemplo de caminos.](img/image24.png width=188px)
+
+  ~~~~ netlogo
+  crt 3 [ setxy random-xcor / 4 random-ycor / 4 ]
+  foreach n-values 360 [?] [
+    let g ? * 255 / 360
+    ask turtles [fd .2 rt 1]
+    let P (list (coor turtle 0)
+                (reduce sentence map coor (sort turtles)))
+    graphics:set-stroke-color n-values 4 [g]
+    graphics:draw-path P]
+
+  to-report coor [ag]
+    report (list [xcor] of ag [ycor] of ag)
+  end
+  ~~~~
+- **Texto**: Dibuja la cadena de texto usando las
+  especificaciones: `"C"` (centrado en `(x,y)`),
+  `"N"` (situando `(x,y)` al norte del texto), `"S"`,
+  `"E"`, `"W"`, `"NE"`, `"SE"`, `"SW"`:
+  **`draw-text x y especif cadena`**.
+
+  ![Figura [fig-gr-texto]: Ejemplo de texto.](img/image25.png width=188px)
+
+  ~~~~ netlogo
+  let posiciones ["SW" "C" "N" "S" "E" "W" "NE" "NW" "SE"]
+  (foreach posiciones n-values 9 [?] [
+    crt 1 [
+      set shape "x"
+      set size .3
+      graphics:set-text-color extract-rgb (color - 3)
+      setxy ?2 ?2
+      graphics:draw-text ?2 ?2 ?1 (word "Posición:" ?1)]])
+  ~~~~
+
+**Modificando las características gráficas**
+
+Como hemos visto, el tipo de representaciones en la capa de dibujo
+son lineales, rellenos y texto. Y, aunque no hemos explicado cómo,
+hemos hecho uso de procedimientos que permiten cambiar el color con
+que se representan. Para poder controlar las características
+gráficas de estos elementos, la extensión ofrece los siguientes
+comandos:
+
+- **`set-stroke tipo opciones`**: Permite
+  modificar el tipo de lápiz que se usará para la capa de dibujo. Los
+  posibles tipos son `"solid"` (línea continua),
+  `"dashed"` (línea punteada) y `“custom"`
+  (personalizada). Si se usa alguno de los dos primeros tipos, en
+  `opciones` se espera un valor numérico con el grosor del
+  lápiz. Si se usa el tipo `“custom"`, en
+  `opciones` se debe dar una lista de 6 valores que especifican
+  las características del trazo:
+
+  `[grosor punta tipo-union inglete patron-punteado fase-punteado]`
+
+  Donde:
+
+  - `grosor` es un número indicando el grosor del trazo.
+  - `punta` indica el tipo de punta del lápiz usada para el trazo,
+    que puede ser `"butt"` (punta), `“round"` (redonda) o
+    `"square"` (cuadrado).
+  - `tipo-union` indica cómo se harán las uniones en
+    polilíneas; puede ser `"bevel"`, `"miter"` o
+    `“round"`.
+  - `inglete` es valor numérico que indica el valor máximo que se
+    usará en la unión.
+  - `patron-punteado` es una lista de la forma `[long-trazo
+    long-espacio ...]`, por ejemplo, algo del tipo `[5 5]`, que
+    se repetirá cuando sea necesario.
+  - `fase-punteado` es un número entre 0 y 1 que indica en qué fase
+    del patrón comienza la línea.
+
+  ![Figura [fig-gr-lapiz]: Ejemplo de tipos de lápiz.](img/image26.png width=188px)
+
+  ~~~~ netlogo
+  foreach n-values 5 [?] [
+    graphics:set-stroke "dashed" ?
+    graphics:draw-line (list (list ? 0) (list ? 10))]
+  foreach n-values 6 [?] [
+    graphics:set-stroke "custom"
+                      (list ? "square" "bevel" 1 [5 5] 0)
+    graphics:draw-line
+               (list (list (? + 5) 0) (list (? + 5) 10))]
+  ~~~~
+- **`set-stroke-color color`**: Establece el
+  color del lápiz para el dibujado de líneas ^[En toda la extensión el color se debe dar en formato RGB o RGBA, pero no admite el formato propio de NetLogo.].
+- **`set-stroke-thickness grosor`**: Establece
+  el grosor del lápiz para el dibujado de líneas.
+- **`set-fill-color color`**: Establece
+  el color del lápiz para el rellenado de superficies.
+- **`set-gradient  [x1 y1 color1] [x2 y2 color2]
+  ciclico?`**: Define el gradiente lineal por medio de dos puntos,
+  `(x1, y1)` y `(x2, y2)`, y de los colores que habrá en
+  dichos puntos; los puntos intermedios tendrán el color interpolado
+  entre ellos. El segmento que va del primer al segundo punto indica
+  la dirección del gradiente; cuanto más cercanos, más rápido será el
+  cambio entre el color de los puntos. Si `ciclico?` es
+  `true`, una vez alcanzado los puntos de color máximo se
+  comienza con el color contrario de nuevo; si es `false`, a
+  partir de los valores extremos se mantienen los valores constantes.
+- **`set-radial-gradient x y r l-pesos
+  l-colores metodo-ciclo`**: Establece el modo de gradiente radial (por
+  medio de circunferencias concéntricas en el punto `(x,y)`).
+  La lista de pesos ha de verificar `p1=0 < p2 < ... < pn= 1`,
+  y debe coincidir en longitud con la lista de colores. Para este tipo
+  de gradientes, el color `cn` se consigue en la circunferencia
+  de radio `r`, y admite 3 tipos de métodos cíclicos:
+  `“norepeat”` (cuando llega a esa circunferencia,
+  el color `cn` es el que se repite), `“reflect”` (comienza a reflejarse hasta volver al color
+  `c1`) o `“repeat”` (tras el color
+  `cn`, se vuelve a utilizar el color `c1`).
+
+  ![Figura [fig-gr-gradiente]: Ejemplo de gradientes.](img/image27.png width=188px)
+
+  ~~~~ netlogo
+  graphics:set-gradient [0 0 [0 0 0]]
+                        [10 10 [255 255 255]] true
+  graphics:fill-gradient-rectangle 0 3 10 2
+  graphics:set-radial-gradient 5 5 5 [0 .5 1]
+                [[255 255 255] [0 0 255] [0 0 0]] "repeat"
+  graphics:fill-radial-gradient-circle 5 6.5 3
+  ~~~~
+- **`set-font fuente estilo tamaño`**:
+  Establece la fuente que se usará para la representación de los
+  textos. Los valores para fuente pueden ser: `“Serif”`, `“SansSerif”`, `“Monospaced”`, `“Dialog”`, `“DialogInput”`. Puedes usar otras fuentes, pero no se garantiza
+  que puedan ser representadas en todas las máquinas, ya que depende
+  de la presencia de la fuente en el ordenador en el que se ejecuta el
+  modelo. Los estilos admitidos son `“plain”`,
+  `“italic”`, `“bold”` o una
+  combinación de estos últimos (`“bold italic”` e
+  `“italic bold”` son válidos). El tamaño está
+  expresado en puntos de impresión (1/72 de una pulgada).
+
+  ![Figura [fig-gr-fuente]: Ejemplo de fuentes de texto.](img/image28.png width=188px)
+
+  ~~~~ netlogo
+  let fuentes ["Serif" "SansSerif" "Monospaced" "Dialog"
+                                           "DialogInput"]
+  let estilos [ "plain" "italic" "bold" "bold italic"]
+  let c 0
+  foreach fuentes [
+    let f ?
+    foreach estilos [
+      let tam 9 + c / 2
+      graphics:set-font f ? tam
+      graphics:draw-text 5 c "C" (word f " (" ? ") " tam)
+      set c c + 1]]
+  ~~~~
+- **`set-text-color color`**: Establece el
+  color del texto que se representa en la capa de dibujo.
+- **`set-text-padding x-padding y-padding`**:
+  Establece el margen en píxeles alrededor del texto.
+
+!!!actividad:#
+    Escribe un modelo que genere una teselación del plano por medio
+    de figuras rellenas creadas por tortugas.
+
+### String
+
+Las cadenas de texto (string) es uno de los tipos de datos más
+comunes y útiles que podemos encontrar, por lo que para la
+resolución de muchos problemas es esencial contar con funciones que
+trabajen con ellas de forma cómoda y eficiente ^[Las primitivas que trae NetLogo para esta manipulación, aunque suficientes para poder hacer cualquier operación usual con las cadenas, exigen que el usuario tenga que definirse sus propios métodos generales para una programación cómoda.]. Esta extensión
+viene a cubrir esta carencia con un conjunto de nuevas primitivas
+que simplifican el trabajo de de manipularlas:
+
+- **Comprobar finales de cadenas**: Comprueba si `cad1` acaba con `cad2`. Obsérvese que
+  define un operador infijo; es decir, que aparece en medio de los
+  operandos.
+
+  **`cad1 string:ends-with? cad2`**
+
+  ~~~~ netlogo
+  "abcd" string:ends-with? "cd"  => true
+  "abcd" string:ends-with? "cde" => false
+  ~~~~
+- **Comprobar inicios de cadenas**: Comprueba si `cad1` empieza con `cad2`. Obsérvese que
+  define un operador infijo; es decir, que aparece en medio de los
+  operandos.
+
+  **`cad1 string:starts-with? cad2`**
+
+  ~~~~ netlogo
+  "abcd" string:starts-with? "ab" => true
+  "abcd" string:starts-with? "ac" => false
+  ~~~~
+- **Convertir cadenas en listas**: Convierte `cad` en una lista constituida por los caracteres que
+  la forman.
+
+  `**string:explode cad**`
+
+  ~~~~ netlogo
+  string:explode "abc" => ["a" "b" "c"]
+  string:explode ""    => []
+  ~~~~
+- **Leer ficheros completos a cadenas**: Lee el fichero `fich` completo y lo devuelve como cadena de
+  texto.
+
+  **`string:from-file fich`**
+- **Convertir a minúsculas**: Convierte los caracteres de
+  `cad` que lo permitan a minúsculas.
+
+  `**string:lower-case cad**`
+
+  ~~~~ netlogo
+  string:lower-case "AB"  => "ab"
+  string:lower-case "aBc" => "abc"
+  ~~~~
+- **Convertir a mayúsculas**: Convierte los caracteres de
+  `cad` que lo permitan a mayúsculas.
+
+  **`string:upper-case cad`**
+
+  ~~~~ netlogo
+  string:upper-case "ab"  => "AB"
+  string:upper-case "AbC" => "ABC"
+  ~~~~
+- **Elimina espacios extra**: Elimina los espacios extra
+  de la cadena `cad` ^[Es decir, que donde haya más de uno, lo deja reducido a uno, y también elimina los espacios iniciales y finales de la cadena.].
+
+  `**string:trim cad**`
+
+  ~~~~ netlogo
+  string:trim "    a b c d e f g h  " => "a b c d e f g h"
+  string:trim "a b c d e f g h      " => "a b c d e f g h"
+  ~~~~
+
+Una de las funcionalidades más interesantes de esta extensión es que
+permite trabajar con expresiones regulares. Una **expresión
+regular**, también llamada patrón, es una expresión que describe un
+conjunto de cadenas pero no por medio de la enumeración de sus
+elementos, sino a partir de las condiciones que verifican. Las
+expresiones regulares se expresan en esta extensión como cadenas;
+algunos de los elementos más comunes para representar las
+expresiones regulares son:
+
+- `.`: Representa cualquier carácter (exactamente uno).
+  Por ejemplo `“.”` es un patrón que verifican cadenas como `“a”` o
+  `“3”`. El patrón `“..”` lo verificarían cadenas como `“s3”` o
+  `“aB”`.
+- `*`: Tras otro símbolo indica que se acepta cualquier número de
+  apariciones de dicho símbolo. Por ejemplo, `“a*”` es una expresión
+  que verifican `“aaaa”` o `“a”` y la cadena vacía, pero no
+  `“baaa”`.
+- `\\`: Antes de otro símbolo indica una aparición exacta de ese símbolo.
+  Por ejemplo `“\\a”` solo lo verifica la
+  cadena `“a”`.
+- `[]`: Con una cadena de caracteres dentro, espera la aparición de alguno de los símbolos de esa cadena.
+  Por ejemplo `“[ab]”` lo verifican `“a”` o `“b”`.
+- `^`: Antes de otro símbolo indica que éste no debe
+  aparecer. Por ejemplo `“``^``a”` lo
+  verifica `“b”`, pero no `“a”`.
+
+Lo interesante de estos patrones es que puedes combinarlos en una
+sola expresión para buscar patrones más complicados. Por ejemplo:
+`“.*\\a\\s”`,
+que verifican las cadenas que acaban en `“as”`; `“c.pa”` coincide
+entre otros con `“cepa”`, `“capa”` y `“copa”`.
+
+Las funciones de esta extensión que trabajan con expresiones
+regulares son:
+
+- **Comprobación por expresiones regulares**: Es un reporte booleano que indica si `cad` verifica la
+  expresión regular `exp`.
+
+  **`string:rex-match exp cad`**
+
+  ~~~~ netlogo
+  string:rex-match ".*\\|.*" "Perro|chino"  => true
+  string:rex-match "cadenas" "cadenas!"     => false
+  ~~~~
+- **Reemplazo por expresiones regulares**: Busca las subcadenas de `cad` que verifican la expresión
+  regular `exp` y las sustituye por la cadena `sust`.
+
+  **`string:rex-replace-all exp cad sust`**
+
+  ~~~~ netlogo
+  string:rex-replace-all "\\+" "+Link+" "*" => "*Link*"
+  ~~~~
+- **Reemplazo del primero por expresiones regulares**: Equivalente al anterior, pero solo sustituye la primera aparición.
+
+  **`string:rex-replace-first exp cad sust`**
+
+  ~~~~ netlogo
+  string:rex-replace-first "\\+" "+Link+" "*" => "*Link+"
+  ~~~~
+- **División por expresiones regulares**: Realiza una
+  división de `cad` cortando por sus subcadenas que verifiquen
+  la expresión regular `exp` ^[Las subcadenas que sirvan de puntos de división no se incluyen.].
+
+  **`string:rex-split cad exp`**
+
+  ~~~~ netlogo
+  string:rex-split "a|b|c" "\\|" => ["a" "b" "c"]
+  ~~~~
+
+### Pathdir
+
+Esta extensión proporciona herramientas para manipular el
+directorio de trabajo actual, el del usuario y el
+del modelo, así como para crear, mover, renombrar, identificar y
+eliminar directorios, y listar su contenido. Se puede acceder al
+tamaño y fecha de modificación de los ficheros. Su interés radica en
+que permite definir funciones que sean válidas para los diversos
+sistemas de ficheros que usan los distintos sistemas operativos.
+
+Las operaciones que permite son:
+
+- Conocer el separador de directorios en el path: devuelve
+  ``\\"" para Windows, y ``/""
+  para OSX y Linux ^[Es necesario para poder crear cadenas de texto que se usarán en la creación y búsqueda de directorios.]:
+
+  **`pathdir:get-separator`**
+- Obtener rutas de directorios: del modelo
+  (**`pathdir:get-model`**), del directorio raíz del
+  usuario (**`pathdir:get-home`**), o del directorio
+  actual (**`pathdir:get-current`**).
+- Crear un directorio: **`pathdir:create directorio`**.
+- Saber si un directorio existe:
+  **`pathdir:isDirectory? directorio`**.
+- Listar el contenido de un directorio; la
+  devolución se hace como una lista de cadenas de texto:
+  `**pathdir:list directorio**`.
+- Mover ficheros y directorios:
+  `**pathdir:move origen destino**`. Por ejemplo:
+
+  `pathdir:move “dir1/f1.txt”(word
+  pathdir:get-home “/f2.txt”)`
+- Eliminar un directorio: `**pathdir:delete directorio**`.
+- Obtener propiedades de un fichero: podemos acceder
+  a su tamaño (**`pathdir:get-size fichero`**), o a su
+  fecha de modificación como cadena en formato `“dd-MM-yyyy
+  HH-mm-ss”` (**`pathdir:get-date string`**) o como
+  milisegundos (**`pathdir:get-date-ms string`**).
+
+### R
+
+Esta extensión añade algunas primitivas que permiten a NetLogo
+intercambiar datos con R ^[R es un paquete estadístico que ofrece funciones específicas para manipular datos estadísticos a la vez que un lenguaje de programación. Ha tenido una amplia expansión en los últimos años, y ofrece una gran flexibilidad, una gran potencia y un tiempo de aprendizaje corto.], ejecutar funciones de R
+desde NetLogo y abrir una consola interactiva de R desde NetLogo.
+Recientemente, se ha añadido la funcionalidad contraria, RNetLogo,
+que permite ejecutar modelos de NetLogo desde dentro de R.
+
+!!!side:
+    Como diferencia esencial con el resto de extensiones que se han visto hasta ahora, esta extensión tiene requisitos más elevados porque, además de que necesita tener instalado el software R (que es software libre y se puede encontrar en `http://www.r-project.org/`), puede requerir algunos ajustes en el sistema operativo para que ambos software, NetLogo y R, se puedan conectar adecuadamente.
+
+Cuando cargas un modelo que hace uso de esta extensión se crea un
+nuevo entorno de trabajo en R que almacenará las variables que se
+creen usando esta extensión desde NetLogo; será en este entorno
+donde se ejecuten todas las instrucciones de R que se invoquen desde
+el modelo. Esto asegura que todos los experimentos que se ejecuten
+desde BehaviorSpace emplearán el mismo entorno y puedan hacer
+cálculos cruzados entre distintos experimentos. Si deseas limpiar el
+entorno local que está asociado a tu modelo, haz uso de la primitiva
+**`r:clearLocal`**.
+
+Si necesitas utilizar el entorno global de R tienes varias opciones.
+La primera de ellas es invocar la apertura de una consola
+interactiva de R por medio de **`r:interactiveShell`**,
+que abre una ventana independiente, similar al Centro de Comandos,
+donde puedes introducir comandos de R y obtener los resultados. Por
+otra parte, si quieres asignar una variable al entorno global,
+puedes usar el operador de asignación especial, `<<-`, de R o
+bien ejecutar en R:
+
+`assign(<nombre>,<valor>,envir=.GlobalEnv)`
+
+Para limpiar el entorno global puedes emplear
+**`r:clear`**.
+
+El resto de primitivas que tiene esta extensión son:
+
+- **`r:eval R-comando`**: Evalúa un comando de
+  R que no devuelve ningún valor. Esta evaluación se produce en R y
+  se almacena en su entorno local, por lo que NetLogo tiene que pedir
+  explícitamente los resultados que quiera recibir. Por ejemplo:
+
+  ~~~~ netlogo
+  r:eval "x <- seq(1,10)"
+  ~~~~
+- **`r:get R-comando`**: Evalúa un comando de R que
+  devuelve un valor, y devuelve este resultado, que puede ser una
+  cadena, un número, un booleano, una lista o una lista de listas. Las
+  listas de R se convierten en listas de NetLogo ^[Los *Data.frames* se convierten en listas de listas (donde cada columna se convierte en una lista) y donde se pierden los nombres de las columnas. Las matrices de R también se convierten listas (en una sola lista). Los valores NULL y Na de R no son convertidos y devuelven un error, ya que NetLogo no dispone de valores parecidos.].
+
+  ~~~~ netlogo
+  r:get "rnorm(10)" => [0.28737143 0.16204681 -0.32977737]
+  ~~~~
+- **`r:put nom-var val`**: Crea una variable
+  `nom-var` en R y le asigna el valor `val`. Puede ser una
+  cadena, un número, un booleano o una lista ^[Automáticamente, las listas de NetLogo se convierten en vectores si todos sus elementos son del mismo tipo, y en listas si tienen mezcla de tipos (lo mismo aplica iteradamente a las listas de listas).]. Por ejemplo:
+
+  ~~~~ netlogo
+  r:put "testvar" [size] of turtle 0
+  r:get "testvar"                   => 1
+  ~~~~
+- **`(r:putagent nom-var agente(s) var1 ... varN)`**:
+  Crea una *lista* en R de nombre `nom-var`, en
+  donde almacena las variables del agente, o conjunto de agentes, que se
+  le indiquen, `var1 .... varN` ^[Los agentes se ordenan de forma ascendente según su identificador.]. Por ejemplo:
+
+  ~~~~ netlogo
+  (r:putagent "Ags1" turtles "size" "who")
+  r:get "Ags1$who"                        => [0 1 2]
+  (r:putagent "Ags2" patches "pcolor" "pxcor" "pycor")
+  show r:get "Ags2$pcolor"                => [0 0 0 ... 0]
+  ~~~~
+- **`(r:putagentdf nom-var agente(s) var1 ... varN)`**:
+  Similar al anterior pero crea un *data.frame* en R en vez de una lista.
+
+  ~~~~ netlogo
+  (r:putagentdf "df1" patches "pcolor" "pxcor" "pycor")
+  show r:get "class(df1)"                  => "data.frame"
+  ~~~~
+- **`(r:putlist nombre-var val1 val2 ... )`**:
+  Crea una nueva *lista* de R de nombre `nombre-var` en donde
+  almacena la lista `[val1 val2 ...]`.
+
+  ~~~~ netlogo
+  (r:putlist "l1" 25.5 [25 43 32 53] "test"
+                          [44.3 32.32 321.2])
+  show r:get "class(l1)"                  => "list"
+  show r:get "l1[[1]]"                    => 25.5
+  show r:get "l1$'0'"                     => 25.5
+  show r:get "l1[[2]]"                    => [25 43 32 53]
+  ~~~~
+- **`(r:putnamedlist nombre varnom1 val1
+  varnom2 val2 ... )`**: Similar al anterior, pero nombra los elementos
+  con los nombres de entrada que se le asignen.
+
+  ~~~~ netlogo
+  (r:putnamedlist "l1" "v1" 25.5 "v2" [25 43 32 53] "v3"
+                       "test" "v4" [44.3 32.32 321.2 4.2])
+  show r:get "class(l1)"                         => "list"
+  show r:get "l1[[1]]"                           => 25.5
+  show r:get "l1$v1"                             => 25.5
+  ~~~~
+- **`(r:putdataframe nombre varnom1 val1
+  varnom2 val2 ... )`**: Similar al anterior, pero crea un
+  *data.frame* de R en vez de una lista.
+
+  ~~~~ netlogo
+  (r:putdataframe "df1" "v1" [12 13 14 15 16]
+                        "v2" ["a1" "a2" "a3" "a4" "a5"]
+                        "v3" [1.1 2.2 3.3 4.4 5.5])
+  show r:get "df1$v3"             => [1.1 2.2 3.3 4.4 5.5]
+  ~~~~
+
+  ![Figura [fig-R]: Ventana de gráficos de R.](img/image29.png width=188px)
+- **`r:setPlotDevice`**: Abre una nueva ventana de
+  R para mostrar todas las gráficas que se manden desde
+  él ^[Para hacer uso de este comando debes haber instalado el paquete JavaGD en R. Este interfaz de R permite grabar el gráfico a un fichero o copiarlo al portapapeles. La resolución de los datos de la imagen depende del tamaño de la ventana, por lo que si necesitas más resolución puedes maximizarlas.] (figura [[##fig-R]]).
+
+## Un mundo de extensiones
+
+Junto a las extensiones anteriores hay muchas otras que cubren
+distintos aspectos y necesidades, pero que por motivos de espacio (y
+porque no es nuestro objetivo) no tienen cabida en este libro. Entre
+ellas podemos encontrar una extensión que permite conectar NetLogo
+con bases de datos basadas en SQL, algunas especializadas para
+ampliar primitivas de cálculo numérico (Numanal) o estadística
+(stats), una que permite añadir razonamiento lógico por medio de
+Prolog (NetPrologo), un programador dinámico de tareas
+(dynamic-scheduler), un programador de agentes por metodologías
+orientadas a interacciones (IODA), extensiones que potencian el uso
+del MIDI, otra que conecta NetLogo con aplicaciones que hacen uso
+del protocolo NetStream para grafos (gs), etc. Y sin duda, las
+extensiones crecerán tanto en cantidad como en calidad en un futuro
+cercano.

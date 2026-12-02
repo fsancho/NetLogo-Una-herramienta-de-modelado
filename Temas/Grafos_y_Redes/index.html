@@ -1,0 +1,964 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Grafos/redes en NetLogo
+
+Hasta ahora hemos evitado trabajar con los **enlaces**
+(**links**), principalmente porque necesitábamos conocer
+algunas técnicas de programación para poder aprovecharlos. Este es
+el momento, con lo que hemos aprendido hasta ahora, de empezar a
+conocer cómo funcionan.
+
+## ¿Para qué puede servir un grafo?
+
+En muchos de los problemas que tengamos que modelar nos
+encontraremos que, tan importantes como los objetos que intervienen,
+son las relaciones que se establecen entre ellos. Los
+**grafos** ^[O **redes**, nombre que reciben en áreas como la Física o las Ciencias Sociales, donde han tenido un gran auge en los últimos años.] proporcionan la representación más
+flexible y sencilla para representar esos dos niveles de la
+realidad: los objetos y sus relaciones.
+
+Las relaciones pueden ser reales o figuradas, es decir, admiten
+tanta abstracción como el modelador del problema quiera darles; así,
+pueden representar conexiones físicas en el mundo real (por ejemplo,
+una red de carreteras que conecta entre sí pueblos de una
+determinada región (figura [[##fig-carretera]]), enlaces químicos
+entre átomos de una molécula, etc.) o relaciones abstractas (por
+ejemplo, podemos conectar dos números si tienen algún divisor común,
+palabras que mantienen relaciones semánticas, etc.).
+
+![Figura [fig-carretera]: Red de carreteras.](img/image12.png width=188px)
+
+Una vez representado nuestro problema mediante un grafo,
+descubriremos que muchas de las preguntas que el fenómeno real nos
+plantea se traducen en preguntas similares en el modelo matemático.
+Así, averiguar qué ciudad es la que ofrece mejores condiciones para,
+por ejemplo, colocar un centro de distribución de productos, y
+conocer qué número tiene mayor cantidad de divisores en común con la
+mayoría, son cuestiones que se traducen en analizar, en cada uno de
+los grafos asociados, el número y tipo de conexiones que tienen los
+nodos que representan esos objetos del mundo real.
+
+Debido a que el modelo matemático de los grafos puede representar
+objetos y relaciones tan distintos entre sí como acabamos de
+esbozar, será necesario comenzar con algunas definiciones generales
+que después usaremos para modelar problemas que provienen de
+dominios completamente distintos ^[En la actualidad, las redes sociales, y el uso de internet en general y de buscadores web en particular, han despertado en el gran público el interés por este tipo de objetos matemáticos, ya que la Teoría de Grafos ha ofrecido soluciones allí donde otras herramientas han fracasado.].
+
+Entre los posibles grafos y redes que aparecen en fenómenos reales
+destacan las que se conocen como **redes complejas**, que son
+las que verifican ciertas características que no se dan en redes
+simples. Normalmente, una red compleja suele tener un gran número de
+elementos y evoluciona en el tiempo con una dinámica que hace que
+las propiedades de esos elementos o de las relaciones que los
+conectan varíen de manera impredecible, por lo que, incluso sabiendo
+las reglas simples que hacen que sus nodos se conecten o desconecten
+entre sí, no podemos saber qué aspecto tendrá la red cuando pase un
+tiempo; se hacen más impredecibles cuanto más tiempo de predicción
+queremos adelantar. Ejemplos de redes complejas pueden ser las
+grandes redes sociales que se establecen con herramientas como
+Facebook (definida por los usuarios que la forman y las relaciones
+de amistad que hay entre ellos); la red de comercio mundial
+(definida, por ejemplo, por las corporaciones que actúan a nivel
+mundial y las relaciones contractuales entre ellas); las redes
+neuronales biológicas (definidas por las neuronas y las conexiones
+sinápticas que se producen entre ellas); etc.
+
+Antes de revisar los comandos que permiten manipular los grafos en
+NetLogo, haremos una breve introducción a la Teoría de Grafos.
+
+## Introducción a Teoría de Grafos
+
+La **Teoría de Grafos** estudia las redes complejas desde un
+punto de vista matemático. Formalmente una red compleja se
+representa por un grafo.
+
+Un grafo, $G$, consiste en un conjunto de elementos, $V$, y otro
+conjunto, $E$, formado por pares de elementos de $V$. Los elementos
+de $V$ se llaman **nodos** o **vértices** y los de $E$,
+**lados** o **aristas** ^[En principio, tanto $V$ como $E$ pueden ser conjuntos infinitos, aunque en el caso que nos interesa siempre consideraremos el caso finito.]. Así, el
+conjunto $V$ será de la forma $V=\{v_1,\dots,v_n\}$ y
+$E=\{l_1,\dots,l_k\}$ donde cada $l_i$ es un par de elementos de
+$V$: $l_i=(v_s,v_t)$ para ciertos $s,t\in \{1,\dots,n\}$.
+
+Es usual referirse a cada nodo por el orden que ocupa en el conjunto
+$V$, de modo que el nodo $v_i$ se representa por su índice $i$.
+
+En los **grafos no dirigidos** cada lado, $l$, se define
+mediante un par de nodos, $l=(i,j)$; también suele ser denotado por
+$l_{ij}$, en el que el orden de los nodos no importa (figura
+[[##fig-nodirigido]]).
+
+![Figura [fig-nodirigido]: Grafo no dirigido.](img/image18.png width=151px)
+
+En los **grafos dirigidos** cada lado, $l$, lleva una
+orientación determinada por el orden de escritura de los nodos, de
+forma que $l_{ij}$ y $l_{ji}$ son lados diferentes: el primero
+indica un lado dirigido del nodo $i$ al nodo $j$, mientras que
+$l_{ji}$ representa el lado que va dirigido desde $j$ hasta $i$
+(figura [[##fig-dirigido]]).
+
+![Figura [fig-dirigido]: Grafo  dirigido.](img/image17.png width=151px)
+
+En general si $l=l_{ij}$ diremos que el lado $l$ es
+**incidente** en los nodos $i$ y $j$, o que une los dos nodos.
+Dos nodos unidos mediante un lado se llaman **vecinos** o
+**adyacentes**.
+
+En los grafos no se permiten conexiones de un nodo con él mismo, ni
+tampoco que puedan existir dos nodos conectados por dos o más lados
+distintos. Los **multigrafos** son aquellos grafos en los que
+sí se permite este tipo de conexiones (figura [[##fig-multigrafo]]).
+
+![Figura [fig-multigrafo]: Ejemplo de multigrafo.](img/image06.png width=151px)
+
+también son interesantes los **grafos con peso** o
+**ponderados**, en los que cada lado, $l$, lleva asociado un
+cierto peso, $w_l\in \mathbf{R}$; o, su generalización, los
+**grafos etiquetados**, en los que a sus nodos (o aristas, o
+ambos) se les asocia una etiqueta de algún conjunto.
+Matemáticamente, un etiquetado, por ejemplo en los nodos, no es más
+que una aplicación $et: V \rightarrow D$, donde $D$ es el conjunto
+de etiquetas. En este sentido, un grafo ponderado no es más que un
+grafo en el que sus aristas se etiquetan con números reales.
+
+Dado un grafo $G$, su **tamaño**, $N$, es el número de nodos.
+El número de lados, $K$, se mueve entre $0$ y $N(N-1)/2$, siendo el
+caso extremo aquel en el que todos los nodos son adyacentes. Este
+grafo se conoce como **grafo completo** de orden $N$ y se
+representa por $K_N$. Por ejemplo, $K_3$ es un triángulo.
+
+Un **camino** (en el grafo) del nodo $i$ al nodo $j$ es una
+sucesión alternante de nodos y lados que comienza en el nodo $i$ y
+termina en el nodo $j$, de modo que cada lado de la sucesión conecta
+entre sí los dos nodos que lo delimitan en la sucesión (figura
+[[##fig-camino]]).
+
+![Figura [fig-camino]: Ejemplo de camino entre los nodos 4 y 5. Observa que no es
+el más corto entre esos dos nodos.](img/image19.png width=151px)
+
+La **longitud del camino** es el número de lados de la cadena.
+Un **trail** es un camino en el que no se repiten lados y un
+**path** un camino en el que no se repiten nodos. El camino de
+mínima longitud entre dos nodos, o **geodésica**, es el camino
+más corto entre ellos en cuanto a número de aristas que recorre, y
+su longitud define una distancia entre los nodos dentro del grafo
+(realmente, es la longitud de cualquiera de las geodésicas que los
+une, porque todas deben medir lo mismo). Si no existe un camino
+entre dos nodos su distancia es **infinita**. Un **ciclo**
+es un camino cerrado de al menos tres nodos, en el que no se repiten
+lados. Un ciclo de longitud $k$ se representa por
+$C_k$ ^[$C_3$ es un triángulo, $C_3=K_3$.].
+
+Un **subgrafo** de $G$ es un grafo formado por un subconjunto
+de nodos de $G$ y un subconjunto de aristas de $G$; obviamente, sólo
+podemos quedarnos con aristas que unan nodos que están en el
+subgrafo.
+
+Un grafo es **conexo** si la distancia entre cualesquiera dos
+de sus nodos es finita ^[Es decir, hay un camino que une cualesquiera dos nodos del grafo.]. En caso contrario se llama
+**disconexo**. Una **componente conexa**, o
+**componente**, del grafo es un subgrafo inducido conexo
+maximal para la inclusión; es decir, que es un subgrafo de $G$ que
+no puede crecer añadiendo más nodos de $G$ conectados con él.
+
+El grado es uno de los conceptos más simples que podemos estudiar en
+una red. El **grado**, $k_i$, del nodo $i$ es el número de
+lados que inciden en él. El valor de $k_i$ es un entero no negativo.
+En física a veces esta cantidad se llama **conectividad del
+nodo**.
+
+Un grafo conexo que no tiene ciclos se llama **árbol**. En un
+árbol con $n$ nodos hay exactamente $n - 1$ enlaces. Su importancia
+radica en que los árboles son grafos que conectan todos los nodos
+utilizando el menor número posible de aristas (figura
+[[##fig-arbol]]).
+
+![Figura [fig-arbol]: Ejemplo de árbol.](img/image15.png width=151px)
+
+## Representación de grafos en NetLogo
+
+Pero volvamos a NetLogo. Visto lo anterior, no resulta difícil
+imaginar que la manera en la que vamos a conseguir representar
+grafos pasa por construir agentes de tipo enlace
+(`**link**`) entre pares de agentes móviles (de tipo
+tortuga). De esta forma, los nodos del grafo se representan por los
+agentes de tipo `turtle`, y las relaciones del grafo vienen
+representadas por medio de agentes de tipo `link`.
+
+Es decir, en NetLogo, no sólo los nodos o vértices del grafo son
+agentes que nos limitamos a conectar entre sí, sino que estas
+conexiones se establecen usando otro tipo de agentes, con lo que
+ello conlleva: que estas relaciones pueden tener sus propiedades
+particulares independientes de los nodos, pueden formar familias que
+enriquezcan la interpretación del modelo, pueden realizar acciones y
+tener comportamientos de manera que no sean elementos estáticos del
+modelo, etc. ^[Ya comentamos que los links (enlaces) no son agentes móviles, en el sentido de que no puedo situarlos donde quiero; pero tampoco son estáticos, pues su posición depende de los agentes móviles que conecta, que sí se pueden desplazar.]
+
+Las propiedades que tiene un link por defecto (que se pueden
+ampliar, como veremos, siguiendo el mismo método que en la
+definición de propiedades adicionales para los otros tipos de
+agentes) se muestran en su ventana de inspección, a la que se puede
+acceder, como en los otros casos, seleccionándola en el menú
+emergente que aparece al hacer clic con el botón derecho sobre el
+enlace (figura [[##fig-proplink]]).
+
+![Figura [fig-proplink]: Ventana de inspección de links.](img/image08.png width=151px)
+
+- **`end1`**, **`end2`**: representan
+  los dos extremos del enlace, es decir, qué agentes móviles son los
+  que quedan relacionados por él. El orden depende de cómo se haya
+  formado el enlace, y será relevante para el caso en que el enlace
+  sea dirigido; aunque podemos modificarlo, se representa por defecto
+  como una flecha que parte de `end1` y llega a `end2`.
+  En cambio, si es no dirigido, `end1` será el agente que tenga
+  el identificador (`who`) más bajo.
+- **`color`**, **`label`**,
+  **`label-color`**, **`hidden?`**,
+  **`breed`**, **`shape`**: tienen la misma
+  función que en los agentes de tipo tortuga.
+- **`thickness`** es el grosor de la línea que se usa
+  para representarlo en el mundo; se mide en unidades de patch, siendo
+  0 la medida mínima, que se corresponde con un pixel.
+- **`tie-mode`**: establece si el enlace entre las
+  dos tortugas hace que el movimiento de una de ellas afecte al de la
+  otra ^[Esta característica, que denominaremos *atadura*, se verá con más detalle en las siguientes páginas.].
+
+Como hemos visto, los links pueden ser dirigidos o no dirigidos,
+pero existe una restricción importante: **en cada familia de
+links sólo puede haber de un tipo**. Esta restricción no es tal si
+tenemos en cuenta que podemos crear familias de links, por lo que la
+única exigencia que impone en este sentido NetLogo es que los
+enlaces se agrupen por familias. Sin embargo, sí existe otra
+restricción que, aunque salvable en la mayoría de los casos, puede
+limitar algunas de las posibilidades de modelado por medio de links:
+de cada familia, sólo podrá haber un enlace como máximo uniendo dos
+nodos, y no hay forma de enlazar un agente con él mismo; es decir,
+**para cada familia de links, sólo se pueden definir grafos
+simples, no multigrafos**. sí está permitido que dos nodos se unan
+con diversos enlaces, siempre y cuando sean de familias distintas, o
+bien sean dirigidos y estén orientados en direcciones
+contrarias ^[Esto se aplica también al caso en que no haya razas de links definidas, por lo que la raza por defecto, `links` (al igual que existían `turtles` y `patches`) tendrá que estar formada o bien sólo por enlaces dirigidos, o bien sólo por enlaces no dirigidos. Qué tipo de enlaces contenga vendrá determinado por el primer link que se cree: si es dirigido, todos tendrán que ser dirigidos, si es no dirigido, todos tendrán que ser no dirigidos. Sin embargo, si se eliminan todos los links, el proceso puede empezar de cero y será el primer link nuevo el que determine el tipo de los siguientes.].
+
+## Cómo crear enlaces entre agentes
+
+Existen varias formas de  crear enlaces que dependerán, entre otras
+cosas, del tipo de enlace que queramos crear. En general, para crear
+un enlace siempre es necesario que sea uno de los agentes el que se
+decida a crearlo ^[Es decir, todos los comandos que veremos son comandos de tortuga.]. Los modos más comunes son:
+
+- **`create-link-with agente2`**: el agente que
+  ejecuta esta instrucción crea un link no dirigido con
+  `agente2`. En caso de que ya existiera este link, no produce
+  ningún efecto.
+- **`create-links-with conj-agentes`**: el agente
+  que ejecuta esta instrucción crea un link no dirigido con cada uno
+  de los agentes que hay en `conj-agentes`. Los enlaces que ya
+  pudieran existir se omiten.
+- **`create-link-to agente2`**: el agente que
+  ejecuta esta instrucción crea un link dirigido que comienza en él y
+  acaba en `agente2`. En caso de que ya existiera este link, no
+  produce ningún efecto.
+- **`create-links-to conj-agentes`**: equivalente al
+  anterior, pero para crear enlaces dirigidos con conjuntos de
+  agentes.
+- **`create-link-from agente2`**: el agente que ejecuta
+  esta instrucción crea un link dirigido que comienza en
+  `agente2` y acaba en él. En caso de que ya existiera este
+  link, no produce ningún efecto.
+- **`create-links-from conj-agentes`**: equivalente al
+  anterior, pero para crear enlaces dirigidos desde conjuntos de
+  agentes.
+
+Si quisiéramos crear razas de enlaces, se definen  en la cabecera
+del código, tal y como vimos para el resto de razas, pero debemos
+especificar si la raza contendrá enlaces dirigidos o no dirigidos
+usando un comando específico para cada caso:
+
+`undirected-link-breed [raza-links-plural raza-links-singular]`
+
+`directed-link-breed [raza-links-plural raza-links-singular]`
+
+Posteriormente, por medio de la partícula **`-own`**
+podemos definir nuevas propiedades para los links (o para razas de
+links definidas en el código).
+
+Vamos a hacer como ejemplo un procedimiento que reciba como dato de
+entrada el número de nodos y genere un grafo no dirigido que conecte
+todos los nodos entre sí; es decir, un grafo completo (figura
+[[##fig-completo]]):
+
+![Figura [fig-completo]: Grafo completo en el toro.](img/image02.png width=151px)
+
+~~~~ netlogo
+to Grafo-Completo [n]
+  ca
+  crt n [
+    setxy random-xcor random-ycor
+    set shape "circle"
+    set color blue ]
+  ask turtles [ create-links-with other turtles ]
+end
+~~~~
+
+Destaquemos dos detalles:
+
+1. Realmente, en el procedimiento anterior, cada link se intenta crear dos veces.
+
+!!!actividad:#
+    ¿Por qué?, ¿cómo podrías resolver esta duplicidad innecesaria?
+
+2. Los enlaces que se generan *viven* en el toro
+   (que es la topología por defecto en NetLogo); esta es la razón por
+   la que algunos de los enlaces se ven cruzando el mundo por los lados
+   identificados, ya que buscan la distancia más corta en el toro
+   evitando unir ambos nodos. Si quisiéramos que esto no fuera así,
+   deberíamos cambiar la topología para que no se identifiquen los
+   límites. La figura [[##fig-completo2]] muestra el mismo grafo
+   completo, pero sin las identificaciones entre límites del mundo.
+
+   ![Figura [fig-completo2]: Grafo completo.](img/image01.png width=151px)
+
+también podemos pedirles a los links que realicen una acción tras
+ser creados. Por ejemplo:
+
+~~~~ netlogo
+ask one-of turtles[
+    create-link-with one-of other turtles [set color red]]
+~~~~
+
+provocará que el link recién creado se ponga de color
+rojo.
+
+Los enlaces cuentan con algunos reportes exclusivos; por ejemplo,
+**`link-length`** devuelve la longitud del enlace, esto
+es, la distancia entre sus extremos.
+
+Pero no sólo se puede interactuar con los links desde  las tortugas,
+una vez creado un link, él mismo puede acceder a sus dos extremos
+usando las propiedades `end1` y `end2`, o bien usando
+el reporte **`both-ends`** que los links pueden
+ejecutar, que devuelve el conjunto de agentes formado por sus dos
+extremos ^[Es decir, `both-ends` = {`end1`, `end2`}.].
+
+Podemos eliminar todos los links con la instrucción
+**`clear-links`**; también identificar agentes que
+ sean enlaces y, si lo son, su tipo, mediante los reportes booleanos
+**`is-link?`**, **`is-directed-link?`**,
+**`is-undirected-link?`**.
+
+Al establecer una relación entre dos agentes por medio de un
+enlace se genera una relación de vecindad similar a la que los
+patches tienen por su distribución en el plano: los vecinos de un
+agente serán los otros agentes que están conectados con él por medio
+de enlaces.
+
+El reporte más simple para obtener los vecinos de una tortuga es
+**`link-neighbors`**, que devuelve el conjunto de
+tortugas que están conectadas con ella por medio de enlaces no
+dirigidos. Por ejemplo (figura [[##fig-grafovecinos]]):
+
+![Figura [fig-grafovecinos]: Vecinos en el grafo.](img/image05.png width=151px)
+
+~~~~ netlogo
+ask one-of turtles [
+    set color green
+    ask link-neighbors [set color red] ]
+~~~~
+
+De forma análoga, si quisiéramos calcular los vecinos respecto de
+una raza de enlaces no dirigidos tenemos:
+**`raza-neighbors`**.
+
+Para el caso de enlaces dirigidos las tortugas disponen de dos
+posibilidades: preguntar por los vecinos que le apuntan a ella, o
+preguntar por los vecinos a los que ella apunta. Los comandos en el
+caso general son, respectivamente:
+**`in-link-neighbors`**,
+**`out-link-neighbors`** (figura
+[[##fig-vecinosdirigidos]]). O en sus versiones para razas:
+**in-raza-neighbors**, **out-raza-neighbors**.
+
+![Figura [fig-vecinosdirigidos]: Vecinos en el grafo dirigido.](img/image10.png width=151px)
+
+~~~~ netlogo
+ask one-of turtles [
+    set color green
+    ask in-link-neighbors  [set color red]
+    ask out-link-neighbors [set color yellow]]
+~~~~
+
+también podemos hacer que un agente pregunte directamente si otro
+está en su vecindad:
+
+- **`link-neighbor? tortuga2`** (o la versión
+  **`raza-neighbor? tortuga2`**): devuelve `true`
+  si existe un enlace no dirigido (de tipo `raza`) entre la
+  tortuga que ejecuta el reporte y `tortuga2`.
+- **`in-link-neighbor? tortuga2`** (o
+  **`in-raza-neighbor? tortuga2`**) : devuelve
+  `true` si existe un enlace dirigido (de tipo `raza`)
+  que llega a  la tortuga que ejecuta el reporte desde
+  `tortuga2`.
+- **`out-link-neighbor? tortuga2`** (o
+  **`out-raza-neighbor? tortuga2`**): devuelve
+  `true` si existe un enlace dirigido (de tipo `raza`)
+  que va desde la tortuga que ejecuta el reporte hasta
+  `tortuga2`.
+
+O, desde alguna de las tortugas, podemos encontrar el enlace que la
+une a otra, si existe; si no, los siguientes reportes devuelven
+`nobody`:
+
+- **`link-with tortuga2`** (o
+  **`raza-with tortuga2`**): devuelve el link no dirigido
+  (de tipo `raza`) entre la tortuga que ejecuta el reporte y
+  `tortuga2`.
+- **`in-link-from tortuga2`** (o
+  **`in-raza-from tortuga2`**): devuelve el link dirigido
+  (de tipo `raza`) que va desde `tortuga2` hasta la
+  tortuga que ejecuta el reporte.
+- **`out-link-to tortuga2`** (o
+  **`out-raza-to tortuga2`**): devuelve el link dirigido
+  (de tipo `raza`) que va desde la tortuga que ejecuta el
+  reporte hasta la `tortuga2`.
+
+De igual forma, si conocemos los dos agentes que están conectados,
+podemos acceder directamente al link que los une por medio del
+reporte:
+
+`link agente1 agente2`
+
+o sus equivalentes: **`directed-link`** y
+**`raza-link`**.
+
+Por último, cada agente puede tener acceso directo al conjunto de
+enlaces a los que pertenece ejecutando los siguientes reportes:
+
+- **`my-links`** (**`my-raza`**):
+  devuelve el conjunto de todos los enlaces no dirigidos (de tipo
+  `raza`) que están conectados con el agente (figura
+  [[##fig-grado]]).
+- **`my-in-links`** (**`my-in-raza`**):
+  devuelve el conjunto de todos los enlaces dirigidos (de tipo
+  `raza`) que apuntan al agente.
+- **`my-out-links`** (**`my-out-raza`**):
+  devuelve el conjunto de todos los enlaces dirigidos (de tipo
+  `raza`) que salen del agente.
+
+![Figura [fig-grado]: Grado de los nodos de un grafo.](img/image09.png width=151px)
+
+~~~~ netlogo
+  ask turtles [ set label count my-links ]
+~~~~
+
+Las instrucciones para formar conjuntos de enlaces son:
+
+`link-set valor`
+
+`(link-set valor1 valor2...)`
+
+El reporte anterior devuelve el conjunto de agentes formado por la
+unión de todos los enlaces que recibe como entrada, que pueden ser
+enlaces individuales, conjuntos de enlaces, nobody, o listas
+(incluso listas enlazadas) que contengan los anteriores. Por
+ejemplo:
+
+~~~~ netlogo
+link-set [links] of turtles with [ color = blue ]
+~~~~
+
+O, por ejemplo (figura [[##fig-link-set]]):
+
+![Figura [fig-link-set]: Ejemplo de uso de `link-set`.](img/image07.png width=151px)
+
+~~~~ netlogo
+ask one-of turtles [
+  let enlaces (link-set my-in-links my-out-links)
+  ask enlaces [ set color red ] ]
+~~~~
+
+Para saber si una variable almacena un conjunto de enlaces
+disponemos del reporte booleano **`is-link-set?`**. El
+reporte **`no-links`** devuelve el conjunto de enlaces
+vacío.
+
+!!!actividad:#
+    Crea un procedimiento para generar grafos bipartitos completos.
+    Para ello, crea tortugas que sean de 2 colores y después genera los
+    enlaces que conecten todas las de un color con todas las del otro
+    color.
+
+### Los enlaces como ataduras
+
+Un enlace se puede establecer  como una *atadura*
+(**tie**) entre los agentes que conecta, de forma que el
+movimiento de uno de ellos afecte al otro y provoque cambios en su
+localización y orientación. Para controlar el tipo de atadura que un
+enlace produce entre los nodos que conecta podemos asignar alguno de
+los valores siguientes a la propiedad `**tie-mode**` del
+enlace:
+
+- **none**: no existe atadura entre los agentes y sus movimientos
+  son independientes.
+- **fixed**: el enlace transmite el movimiento y orientación de
+  una tortuga a la otra; si una se mueve, la otra se mueve en la misma
+  dirección y longitud, y si una gira un ángulo, la otra también lo
+  hará.
+- **free**: el enlace transmite el movimiento, pero no la orientación.
+
+Se debe tener en cuenta que si el enlace es dirigido, la transmisión
+se produce en una sola dirección: los movimientos de `end1` se
+transmiten a `end2`, pero no al revés.
+
+Además del acceso directo a la propiedad anterior, existen varios
+comandos que pueden ejecutar los enlaces y que modifican el valor de
+dicha propiedad: **`tie`**, establece el valor de
+`tie-mode` del enlace a **fixed**;
+**`untie`**, establece su valor **none**. Para
+asignar el valor **free** se debe hacer directamente `set tie-mode "free"`, no existe un comando directo.
+
+!!!actividad:#
+    Explora el funcionamiento del modelo **Tie System
+    Example**, que puedes encontrar en la carpeta de **Code
+    Examples**.
+
+## Representación visual de los grafos
+
+Hasta el momento simplemente podemos crear los enlaces, pero la
+distribución que tienen los nodos en el mundo no mantiene relación
+con la distribución del grafo que conforman. Normalmente suele ser
+complicado ver la distribución que hay entre los nodos si no se
+ordenan adecuadamente, y las relaciones que se establecen pueden
+llegar a ser tan complejas, que muchas veces una buena distribución
+visual es el mejor modo de aproximarnos a entenderlas.
+
+NetLogo proporciona un conjunto de procedimientos automáticos de
+distribución (`**layouts**`) que es aconsejable conocer
+para poder extraer más conocimiento de las redes que se construyan.
+
+### distribución circular
+
+La distribución más simple es la representación circular:
+
+`layout-circle nodos r`
+
+Sitúa los nodos uniformemente distribuidos en un círculo centrado en
+el mundo con radio `r` (figura [[##fig-circular]]). Por lo
+general, espera que `nodos` sea un conjunto de agentes, pero
+si se le pasa una lista de agentes usa el orden de la lista para
+ordenar los nodos por ángulos crecientes.
+
+![Figura [fig-circular]: Ejemplo de distribución circular.](img/image00.png width=151px)
+
+### distribución radial
+
+La distribución radial es adecuada para grafos que tienen pocos
+ciclos y se parecen a árboles. El comando para aplicar esta
+distribución es:
+
+`layout-radial nodos enlaces raiz`
+
+Toma como dato de entrada los `nodos` que se redistribuirán,
+los `enlaces` que se considerarán para la
+distribución ^[A diferencia de la distribución circular, donde no tiene sentido, la distribución radial permite utilizar sólo un subconjunto de los enlaces para considerarlos en la nueva distribución.], y el agente que se convertirá en `raíz` del
+árbol (figura [[##fig-radial]]). El proceso interno que se sigue en
+la distribución de los nodos es el siguiente:
+
+![Figura [fig-radial]: Ejemplo de distribución radial.](img/image04.png width=151px)
+
+1. Toma el agente que será `raíz` y lo sitúa en el origen del mundo.
+2. Los `nodos` que están conectados con él por medio de `enlaces` los sitúa en círculo alrededor de él.
+3. Repite este proceso usando circunferencias concéntricas de radio creciente
+   y situando los nuevos `nodos` en los sectores cercanos a los
+   nodos con los que están conectados (por medio de `enlaces`).
+
+### distribución Tutte
+
+Esta distribución ^[Su nombre viene del matemático William Thomas Tutte, que fue quien la propuso.] aplica un algoritmo de
+aproximaciones sucesivas que converge a una posición estable para
+distribuir los nodos en el plano. El comando para obtener esta
+distribución es:
+
+`layout-tutte nodos enlaces radio`
+
+A grandes rasgos, el algoritmo interno que se sigue para obtener la
+distribución es el siguiente:
+
+1. Los agentes que están conectados por `enlaces`, pero
+   que no aparecen en `nodos`, se sitúan en una circunferencia
+   centrada en el mundo y del `radio` indicado. Debe haber, al
+   menos, tres agentes verificando esta condición.
+2. Los agentes que están en `nodos` se distribuyen de la
+   siguiente forma: cada agente se sitúa en el centroide (centro
+   geométrico o baricentro) del polígono formado por sus vecinos en
+   `enlaces`.
+3. Como es posible que la colocación secuencial de los agentes
+   desplace el centroide de otros agentes ya situados, el proceso se
+   repite. Al demostrarse que hay convergencia, estas repeticiones
+   llevan finalmente a una distribución estable.
+
+Los agentes iniciales (que se sitúan en la circunferencia exterior)
+sirven para que el procedimiento iterado no colapse en un punto.
+Puedes ver un resultado de su aplicación en la figura
+[[##fig-tutte]].
+
+![Figura [fig-tutte]: Ejemplo de distribución Tutte.](img/image11.png width=151px)
+
+### distribución spring
+
+Pertenece a una colección de distribuciones basadas en fuerza,
+porque se consiguen modelando fuerzas de atracción y repulsión entre
+los agentes que intervienen. En la aplicación del algoritmo interno
+que se aplica para obtener esta distribución se supone que
+intervienen dos tipos de fuerzas contrapuestas:
+
+- Los agentes se **repelen** entre sí como si fueran cargas
+  eléctricas del mismo signo.
+- Los enlaces actúan como **muelles** con una longitud ideal
+  que, al ser estirados o comprimidos, actúan como reguladores de la
+  distancia entre los agentes que están en sus extremos.
+
+El comando para obtener esta distribución es:
+
+~~~~ netlogo
+             layout-spring nodos-S enlaces-S f-muelle
+                           long-muelle f-repulsion
+~~~~
+
+Se deben tener en cuenta los siguientes detalles (figura [[##fig-spring]]):
+
+![Figura [fig-spring]: Ejemplo de distribución spring.](img/image03.png width=151px)
+
+- sólo ordena los nodos que están en `nodos-S` y considera
+  como muelles los enlaces de `enlaces-S`. Los enlaces que hay
+  en el mundo pero no están en `enlaces-S` son ignorados; los
+  nodos que no están en `nodos-S` pero hacen uso de enlaces de
+  `enlaces-S` son tratados como puntos de anclaje y no se
+  mueven.
+- La `f-muelle` indica la **dureza del muelle**, la resistencia
+  a cambiar de longitud (teniendo como ideal el valor
+  `long-muelle`). Formalmente, es la fuerza que el muelle
+  ejerce si su longitud cambia en 1 unidad (si su longitud es
+  `long-muelle`, esta fuerza es 0). La dirección de la fuerza
+  es opuesta al cambio, de forma que si el muelle se estira, sus nodos
+  extremos estarán bajo una fuerza que los tiende a acercar; y si se
+  comprime, intentará separarlos.
+- La `f-repulsion` indica **la repulsión que hay
+  entre nodos**. Formalmente es la fuerza que dos nodos que están a
+  distancia 1 sienten. Si no hubiera enlaces, los nodos tenderían a
+  separarse continuamente, y es su acción conjunta con los muelles la
+  que produce una distribución estable.
+- La distribución spring se consigue por un procedimiento de
+  aproximaciones sucesivas, por lo que debemos indicar el número de
+  repeticiones que se le permitirá dar, o bien poner su ejecución
+  dentro de un botón **forever** para poder iniciarlo o pararlo a
+  voluntad.
+
+Respecto a este tipo de distribución se debe indicar lo siguiente:
+
+- Proporciona buenos resultados cuando el número de nodos del
+  grafo no es muy elevado o cuando no tiene muchos enlaces en
+  proporción al número de nodos.
+- La implementación que incluye NetLogo exige que la longitud
+  ideal de todas las aristas sea la misma, aunque se pudiera conseguir
+  una mayor estabilidad permitiendo aristas de distinto tamaño.
+- Es una distribución muy flexible, por lo que puede adaptarse
+  añadiendo propiedades adicionales, como son fuerzas en una sola
+  dirección para grafos dirigidos, distribución de nodos en espacios
+  3D, mezcla con otros métodos de distribución, etc.
+- Es muy intuitivo en su funcionamiento, por lo que el ajuste
+  de sus parámetros resulta más fácil que en otros algoritmos.
+- Es relativamente sencillo de implementar.
+- Permite un comportamiento interactivo, de forma que puedes
+  manipular los nodos a la misma vez que se está ejecutando esta
+  distribución.
+- Se fundamenta en resultados teóricos sólidos.
+- Debe tenerse en cuenta que, si el grafo es muy grande, puede
+  precisar de muchas iteraciones para una distribución correcta.
+- Y, por último, no siempre converge a la mejor representación,
+  sino que puede depender de la situación de la que se
+  parta ^[Por lo que muchas veces se combina con otras distribuciones que dan una distribución inicial que se usa como punto de partida de la distribución spring.].
+
+!!!actividad:#
+    Crea un modelo que genere grafos al azar y que se ordenen con
+    un botón **forever** por medio de la distribución
+    `spring`. Añade controles de tipo **slider** para
+    manipular en tiempo de ejecución los parámetros de los que depende
+    esta distribución y comprueba los efectos de cada uno de ellos.
+
+## Ejemplos completos
+
+Vamos a ver algunos ejemplos de algoritmos en grafos que pueden
+resolverse de forma muy sencilla usando NetLogo. Serán planteados
+como actividades, así que intenta resolverlos antes de mirar la
+solución que se propone. En todos ellos supondremos que hemos creado
+una familia nueva de tortugas, llamada `nodos`, para mantener
+los nodos del grafo:
+
+`breed [nodos nodo] `
+
+### Grafo completo
+
+!!!actividad:#
+    Escribe un procedimiento que, dado `n`, genere el grafo
+    completo de `n` nodos (es decir, con todas las posibles
+    aristas entre ellos).
+
+~~~~ netlogo
+to K-grafo [n]
+  create-nodos n  [
+    set shape "circle"
+    set color blue
+    create-links-with other nodos  ]
+  layout-circle nodos (world-width / 2) - 2
+end
+~~~~
+
+### Grafo aleatorio
+
+!!!actividad:#
+    Escribe un procedimiento que, dados `n` y `m`,
+    genere un grafo aleatorio no dirigido de `n` nodos y
+    `m` enlaces. Debe controlarse el valor de `m` para que
+    el grafo se pueda construir. ¿Cuál es el valor máximo que puede
+    tomar `m`?.
+
+~~~~ netlogo
+to Grafo-aleatorio [n m]
+  create-nodos n  [
+    set shape "circle"
+    set color blue ]
+  ; Creamos aristas aleatoriamente entre nodos, hasta
+  ; que lleguemos a tener la cantidad deseada
+  while [count links < m] [
+    ask one-of nodos [create-link-with one-of other nodos]]
+  layout-circle nodos (world-width / 2) - 2
+end
+~~~~
+
+### Distancias en grafos
+
+!!!actividad:#
+    Haz un procedimiento que, suponiendo que ya hay un grafo creado
+    que hace uso de nodos y links, reciba como dato un nodo del grafo y
+    etiquete el resto de nodos del mismo con la distancia a él.
+
+Vamos a dar dos soluciones a este problema. En la primera de ellas
+aplicaremos un algoritmo que consiste en ir trabajando por niveles:
+supuesto que tenemos etiquetados todos los nodos de nivel
+`i`, les pedimos a sus vecinos no etiquetados que se
+etiqueten con la etiqueta `i+1`. Una vez acabado ese nivel,
+incrementamos el valor de `i` para rellenar el siguiente.
+
+~~~~ netlogo
+to Distancia-desde [nod-inicio]
+  ask nodos [set label ""]
+  ask nod-inicio [set label 0]
+  let i 0
+  while [any? nodos with [label = i]] [
+    ask nodos with [label = i] [
+      ask link-neighbors with [label = ""]
+      [set label i + 1]]
+    set i i + 1 ]
+end
+~~~~
+
+La segunda solución la hacemos sin contador, trabajando sobre los
+vecinos de los nodos ya etiquetados ^[Es equivalente a la anterior, pero usa la información que hay en las etiquetas de los nodos directamente, sin necesidad de un contador externo.]
+(figura [[##fig-distancia]]).
+
+![Figura [fig-distancia]: Ejemplo de distancias sobre un grafo.](img/image16.png width=227px)
+
+~~~~ netlogo
+to Distancia-desde2 [nod]
+  ask nodos [set label ""]
+  ask nod [set label 0]
+  while [any? nodos with
+                 [label != "" and
+                  any? link-neighbors with [label = ""]]][
+    ask nodos with
+            [label != "" and
+            any? link-neighbors with [label = ""]][
+      let l label
+      ask link-neighbors with [label = ""]
+      [set label l + 1]]]
+end
+~~~~
+
+### Componentes conexas
+
+!!!actividad:#
+    Escribe un procedimiento que etiquete cada nodo con un
+    identificador que corresponda a la *componente conexa* a la
+    que pertenece. Es decir, se numeran las componentes conexas y se
+    etiquetan los nodos de cada componente con la etiqueta de la
+    componente a la que pertenecen.
+
+El algoritmo que usaremos para calcular las componentes conexas es
+simple:
+
+- Numeraremos las componentes conexas con valores consecutivos: $1$, $2$, $3$,...
+- Cada nodo almacenará en su etiqueta el número correspondiente a la componente conexa a la que
+  pertenece.
+- Para cubrir toda una componente, se miran si quedan nodos sin etiquetar.
+  Si es así, se toma al azar uno de ellos y se le asigna el número
+  nuevo de componente. A continuación, su etiqueta se propaga de forma
+  recursiva entre sus vecinos.
+
+El algoritmo es muy parecido al que se hizo para numerar los grupos
+de colores en patches, pero ahora la vecindad que se considera es la
+que viene determinada por los enlaces (figura [[##fig-componente]]):
+
+![Figura [fig-componente]: Ejemplo de cálculo de componentes.](img/image13.png width=227px)
+
+~~~~ netlogo
+to componentes-conexas
+  ask nodos [set label ""]
+  let cont 0 ; contador para la componente actual
+  ; Si hay nodos sin etiquetar es que
+  ; hay componentes no marcadas
+  while [any? nodos with [label = ""]] [
+    set cont cont + 1
+    ask one-of nodos with [label = ""] [
+      set label cont
+      extiende-componente cont ] ]
+end
+~~~~
+
+!!!actividad:#
+    Modifica la solución aquí dada para que, en vez de
+    etiquetar los nodos por componentes, adopten un color por cada
+    componente.
+
+Al final del proceso, la variable `cont` almacena el número
+total de componentes conexas encontradas. El procedimiento auxiliar
+que propaga la etiqueta a los vecinos no marcados es:
+
+~~~~ netlogo
+to extiende-componente [cont]
+  ask link-neighbors with [label = ""] [
+    set label cont
+    extiende-componente cont ]
+end
+~~~~
+
+### Grafos geométricos
+
+!!!actividad:#
+    Escribe un procedimiento que, dados el número de nodos y el
+    radio, genere un grafo geométrico. Un *grafo geométrico* es
+    aquel que tiene sus nodos distribuidos en un espacio métrico (un
+    espacio en el que podemos medir distancias), y dos nodos están
+    conectados si su distancia es menor que el radio de conectividad
+    (figura [[##fig-geometrico]]).
+
+![Figura [fig-geometrico]: Ejemplo de grafo geométrico.](img/image14.png width=188px)
+
+~~~~ netlogo
+to grafo-geometrico [n r]
+  ca
+  create-nodos n [setxy random-xcor random-ycor]
+  ask nodos [create-links-with other nodos in-radius r]
+end
+~~~~
+
+## Ejercicios
+
+1. Haz un procedimiento que, supuesto que existe un grafo
+   con nodos y links, reciba como dato de entrada dos nodos y devuelva,
+   si existe, un **camino mínimo** en el grafo que una esos dos
+   nodos ^[Puedes basarte en los que hemos visto relacionados con distancias.].
+2. Haz un procedimiento que, dado un grafo,
+   calcule su **distribución de grados** ^[La distribución de grados es el histograma asociado a los grados de los nodos.] y la
+   represente como un histograma.
+3. Haciendo uso de las instrucciones para manejar el ratón,
+   genera un procedimiento (que se ejecutará por medio de un botón
+   **forever**) que permita seleccionar un nodo de un grafo y
+   resalte las aristas incidentes en él y sus vecinos.
+4. Haz un procedimiento de **transmisión de mensajes en un
+   grafo**; dado un grafo ^[Puedes usar cualquiera de los que hemos ido generando en este capítulo.]:
+
+   1. El usuario puede seleccionar qué nodo será el que emita por
+      primera vez el mensaje.
+   2. El procedimiento general es que cada nodo que tiene un
+      mensaje se lo transmite a sus vecinos.
+   3. El procedimiento debe acabar automáticamente si no hay más
+      opciones de transmisión. ¿Qué condiciones son necesarias para que
+      esto ocurra?
+
+   ¿Cuál es el número máximo de pasos que hace falta dar? ¿Tiene alguna
+   relación con alguno de los procedimientos que hemos visto antes?
+5. Busca información acerca del **coeficiente de
+   clustering** y haz un procedimiento que calcule dicho coeficiente
+   para todos los nodos de un grafo y lo use como etiqueta de cada
+   nodo. Haz una representación de la distribución (histograma) de
+   clustering del grafo.
+6. Haz un procedimiento que, dado un grafo, $G$, y un subconjunto
+   de nodos suyo, calcule el subgrafo de $G$
+   generado ^[El subgrafo generado es el mayor grafo que puedes conseguir con esos nodos y haciendo uso de aristas de $G$.] por ese subconjunto. Por ejemplo, coloreando nodos y aristas
+   para resaltarlo. Haz también una variante en la que sea un reporte
+   que devuelva el conjunto de agentes dado por las aristas que
+   correspondan.
+7. Haz un procedimiento que, dado un grafo conexo, calcule un
+   árbol dentro que tenga todos los nodos; es lo que se llama
+   *un* **árbol spanning** del grafo. Comprueba que, en
+   general, este árbol no es único (figura [[##fig-spa]]).
+
+   ![Figura [fig-spa]: árbol spanning de un grafo geométrico.](img/image23.png width=151px)
+8. Haciendo uso de las ataduras (`tie`) haz un
+   procedimiento que dibuje **cicloides** ^[Una *cicloide*, en su versión más simple, es una curva generada por un punto perteneciente a una circunferencia generatriz al rodar sobre una línea recta directriz sin deslizarse.]. Puedes componer
+   distintos movimientos para conseguir cicloides muy variadas:
+
+   ![](img/hipotrocoide.svg width=189px)![](img/cicloide.svg width=189px)
+9. Generación de grafos por **enlace preferencial**:
+
+   1. Abre el modelo **Preferential Attachment** ^[Este modelo propone un método para generar grafos que entran dentro de la denominación de Libre de escala, y que son muy habituales en redes relacionadas con sistemas complejos (figura [[##fig-libre]]).] de la
+      Biblioteca de NetLogo.
+
+      ![Figura [fig-libre]: Grafo libre de escala.](img/image22.png width=188px)
+   2. Ejecuta el modelo varias veces y observa la gráfica que
+      muestra su distribución de grados y la representación
+      `log-log` de dicha distribución. ¿Qué significa que esta
+      segunda gráfica sea (aproximadamente) lineal?
+   3. Lee la información que viene en su pestaña de código e intenta
+      comprender el procedimiento que sigue para formarse.
+   4. Asigna una propiedad adicional a los nodos, y haz que la
+      probabilidad de que un nodo sea seleccionado en cada paso dependa de
+      su grado y de esta nueva propiedad (puedes introducir un
+      **slider** para controlar cuánto afecta cada una de estas
+      cantidades y observar los diversos comportamientos que surgen).
+10. **Difusión de propiedades numéricas en grafos**:
+
+    Ya hemos visto un procedimiento, llamado `diffuse`, que
+    permite diseminar una propiedad entre los patches (toma una
+    propiedad numérica y en cada iteración cada patch disemina una
+    cierta proporción de su valor entre sus vecinos). En este ejercicio
+    vamos a realizar un procedimiento similar para
+    grafos ^[Un procedimiento similar a este que se describe aquí es el que se puede usar para obtener el valor de influencia entre páginas web usado en el algoritmo *Pagerank*, que fue usado originalmente por el buscado *Google*.]:
+
+    1. Añade a los nodos del grafo una propiedad numérica,
+       `valor`, que será la que vamos a diseminar, y crea otra
+       propiedad que usaremos como auxiliar, llamada
+       `diseminado-de-vecinos`.
+    2. Haz un procedimiento ^[Normalmente, usaremos este procedimiento dentro de una estructura repetitiva tipo `repeat` o en un botón **forever**.] que reciba como
+       dato de entrada un número, $\texttt{p} \in [0,1]$, que indicará la
+       proporción de `valor` que cada nodo distribuirá entre sus
+       vecinos. En un primer paso, hacemos que la propiedad
+       `diseminado-de-vecinos` valga `0` en todos los nodos.
+       Después, cada nodo distribuye `p*valor` uniformemente entre
+       sus vecinos (para ello, hacemos que sus vecinos acumulen en
+       `diseminado-de-vecinos` esta cantidad). Y por último, cada
+       nodo pone `valor = (1-p)valor + diseminado-por-vecinos`, es
+       decir, lo que no había repartido junto con lo que ha recibido de los
+       demás. ^[¿Por qué crees que es necesario seguir estos pasos y no hacerlo todo de una vez?]
+    3. Asignando unos valores aleatorios iniciales a `valor`, ejecuta
+       el procedimiento anterior varias veces y haz que los nodos muestren
+       en su etiqueta este valor. ¿Observas algún comportamiento en la
+       variación de los valores?
+    4. Si comienzas por los mismos valores aleatorios, ¿cómo afecta
+       el valor de `p` al proceso?
+    5. ¿Puedes dar alguna relación entre los nodos que obtienen
+       mayores beneficios y la posición que ocupan en el grafo?
+    6. Puedes hacer una modificación del procedimiento anterior para
+       que funcione sobre grafos dirigidos, donde la diseminación se
+       produce únicamente hacia los nodos vecinos a los que podemos acceder
+       de forma dirigida.

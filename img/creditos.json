@@ -1,0 +1,4744 @@
+{
+ "Temas/Agentes_Moviles_y_Redes/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Agentes_Moviles_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-teshexagonal]]). ![Figura [fig-teshexagonal]: Teselación hexagonal del plano.](img/image00.png width=188px) Si nos fijamos en la figura anterior, podemos observar que"
+  ],
+  "alt": "Figura [fig-teshexagonal]: Teselación hexagonal del plano.",
+  "existe": true
+ },
+ "Temas/Agentes_Moviles_y_Redes/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Agentes_Moviles_y_Redes/index.html"
+  ],
+  "contexto": [
+   "requerida (figura [[##fig-teshexagonal1]]). ![Figura [fig-teshexagonal1]: Primer paso para conseguir la teselación hexagonal del plano.](img/image01.png width=151px) 2. Y ahora vamos a desplazar las columnas alternas media unidad"
+  ],
+  "alt": "Figura [fig-teshexagonal1]: Primer paso para conseguir la teselación hexagonal del\n   plano.",
+  "existe": true
+ },
+ "Temas/Agentes_Moviles_y_Redes/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Agentes_Moviles_y_Redes/index.html"
+  ],
+  "contexto": [
+   "rastro (figura [[##fig-movhex]]). ![Figura [fig-movhex]: Movimiento de una tortuga por el plano con teselación hexagonal.](img/image02.png width=151px)"
+  ],
+  "alt": "Figura [fig-movhex]: Movimiento de una tortuga por el plano con teselación\nhexagonal.",
+  "existe": true
+ },
+ "Temas/Agentes_Moviles_y_Redes/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Agentes_Moviles_y_Redes/index.html"
+  ],
+  "contexto": [
+   "controles: ![](img/image03.png width=378px) - **`radio`**: slider que controla el radio del"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Agentes_Moviles_y_Redes/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Agentes_Moviles_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-teshexagonal2]]). ![Figura [fig-teshexagonal2]: Segundo paso para conseguir la teselación hexagonal del plano.](img/image04.png width=151px)"
+  ],
+  "alt": "Figura [fig-teshexagonal2]: Segundo paso para conseguir la teselación hexagonal del\n   plano.",
+  "existe": true
+ },
+ "Temas/Agentes_Moviles_y_Redes/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Agentes_Moviles_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-hex2]]). ![Figura [fig-hex2]: Tres familias de móviles en la teselación hexagonal.](img/image05.png width=151px) 2. Adapta, en aquellos que tenga sentido, los modelos que hayamos visto en capítulos anteriores al caso en el que el soporte físico de"
+  ],
+  "alt": "Figura [fig-hex2]: Tres familias de móviles en la teselación hexagonal.",
+  "existe": true
+ },
+ "Temas/Agradecimientos/img/cultureplex.png": {
+  "tipo": "logo",
+  "origen": "ajena_libre",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Logotipo del Laboratorio CulturePlex (Western University), en el agradecimiento: confirmar que se puede usar.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Agradecimientos/index.html"
+  ],
+  "contexto": [
+   "Este trabajo ha sido posible gracias al apoyo del **Social Sciences and Humanities Research Council** de Canadá a través de una **Major Collaborative Research Initiative** de título \"*The Hispanic Baroque: Complexity in the First Atlantic Culture*\" liderada por el **Laboratorio CulturePlex**, de la Universidad de Western Ontario (London, Canadá). ![](img/cultureplex.png) A mí"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Agradecimientos/img/tortuga_marina.svg": {
+  "tipo": "ilustracion",
+  "origen": "ajena_libre",
+  "autor": "horse50 (Openclipart)",
+  "fuente": "https://openclipart.org/detail/74233/green-sea-turtle-line-art",
+  "licencia": "CC0 1.0",
+  "accion": "mantener",
+  "nota": "«Green sea turtle line art», de Openclipart (CC0, comprobado el 03-12-2026); sustituye a un dibujo de origen desconocido.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Agradecimientos/index.html"
+  ],
+  "contexto": [
+   "*Los Enlaces* ![](img/tortuga_marina.svg width=340px) A la tortuga que todos hemos tenido de niños"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "continuación ^[Observa la forma que sale en la gráfica, porque es muy característica de este tipo de procesos.]: ![](img/image00.png width=378px) En la figura siguiente se muestran los datos necesarios para el"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "Otro ejemplo de interacción entre tortugas y patches sobre los que se sitúan es el siguiente (figura [[##fig-comunicacion]]): ![Figura [fig-comunicacion]: Comunicación tortuga-patch.](img/image01.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-comunicacion]: Comunicación tortuga-patch.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "tarea y que reproducimos a continuación: ![Figura [fig-segmentos]: Interfaz del modelo de **Intersección de segmentos**.](img/image02.png width=189px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-segmentos]: Interfaz del modelo de **Intersección de segmentos**.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "entender cómo funcionan (figura [[##fig-max]]): ![Figura [fig-max]: Resultado del código.](img/image03.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-max]: Resultado del código.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "tortuga que comparten patch con ella ^[En esta devolución se incluye ella misma; si queremos excluirla podemos hacer uso de `other`.] (figura [[##fig-turtleshere]]): ![Figura [fig-turtleshere]: Ejemplo de `turtles-here`.](img/image04.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-turtleshere]: Ejemplo de `turtles-here`.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "manera similar a como se muestra en la siguiente figura. ![](img/image05.png width=302px) El código asociado es: ^[Observa que el código se ha preparado para que el bucle de la ejecución se realice en la propia función `propaga`.]"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-hatch]: Ejemplo de `hatch`.](img/image15.png width=151px) ![Figura [fig-sprout]: Ejemplo de `sprout`.](img/image06.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-sprout]: Ejemplo de `sprout`.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-inradius]]): ![Figura [fig-inradius]: Ejemplo de `in-radius`.](img/image07.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-inradius]: Ejemplo de `in-radius`.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-vida]]. ![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png width=188px) Los procedimientos que tenemos son:"
+  ],
+  "alt": "Figura [fig-vida]: Interfaz del **Juego de la vida**.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "que le rodean ^[4 en las direcciones principales y 4 en las diagonales.] (figura [[##fig-vecinos]]): ![Figura [fig-vecinos]: `neighbors` de un patch.](img/image09.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-vecinos]: `neighbors` de un patch.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-patchset]]): ![Figura [fig-patchset]: Ejemplo de `patchset`.](img/image10.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-patchset]: Ejemplo de `patchset`.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "control **plot**: ![](img/image11.png width=416px) Y el código responsable de que todo funcione es:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-fuerte]]). ![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png width=188px) El procedimiento `juego` es el que contiene toda la lógica"
+  ],
+  "alt": "Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-turtle-set]]): ![Figura [fig-turtle-set]: Ejemplo de `turtle-set`.](img/image13.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-turtle-set]: Ejemplo de `turtle-set`.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-in-cone]]): ![Figura [fig-in-cone]: Ejemplo de `in-cone`.](img/image14.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-in-cone]: Ejemplo de `in-cone`.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-sprout]]): ![Figura [fig-hatch]: Ejemplo de `hatch`.](img/image15.png width=151px) ![Figura [fig-sprout]: Ejemplo de `sprout`.](img/image06.png width=151px)"
+  ],
+  "alt": "Figura [fig-hatch]: Ejemplo de `hatch`.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image16.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-other]]): ![Figura [fig-other]: Resultado del código.](img/image16.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-other]: Resultado del código.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image17.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "(horizontal y vertical, como muestra la figura [[##fig-vecinos4]]): ![Figura [fig-vecinos4]: `neighbors4` de un patch.](img/image17.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-vecinos4]: `neighbors4` de un patch.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image18.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "ello: ![Figura [fig-escaladoras]: Tortugas escaladoras.](img/image18.png width=151px) 1. Añade una propiedad `altura` en los patches y asigna a cada uno"
+  ],
+  "alt": "Figura [fig-escaladoras]: Tortugas escaladoras.",
+  "existe": true
+ },
+ "Temas/Conjuntos_de_Agentes/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_de_Agentes/index.html"
+  ],
+  "contexto": [
+   "10. **Modelo de segregación racial de Schelling**: ![Figura [fig-seg]: Modelo de Schelling, inspirado en un trabajo de Thomas Schelling de 1971, *Dynamic Models of Segregation*.](img/image19.png width=151px)"
+  ],
+  "alt": "Figura [fig-seg]: Modelo de Schelling, inspirado en\n    un trabajo de Thomas Schelling de 1971, *Dynamic Models of\n    Segregation*.",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "ajena_libre",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "atribuir",
+  "nota": "Icono de flecha sobre paisaje: ¿de dónde sale el icono original? (las otras tres son su importación con import-pcolors, import-pcolors-rgb e import-drawing).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "`import-drawing`) sobre una malla de 33x33 patches. ![](img/image01.png width=113px) ![](img/image06.png width=113px) ![](img/image00.png width=113px) Aprovechando la capacidad de importación de imágenes y la interacción de las tortuga con la información almacenada en los patches, vamos a hacer un pequeño programa que simule distintos estilos pictóricos a partir de una imagen que carga el usuario."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image01.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "atribuir",
+  "nota": "Importación en NetLogo del icono de flecha (origen del icono por confirmar).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "`import-drawing`) sobre una malla de 33x33 patches. ![](img/image01.png width=113px) ![](img/image06.png width=113px) ![](img/image00.png width=113px) Aprovechando la capacidad de importación de imágenes y la interacción de las tortuga con la información almacenada en los patches, vamos a hacer un pequeño programa que simule distintos estilos pictóricos a partir de una imagen que carga el usuario."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "[[##fig-exportacion]]): ![Figura [fig-exportacion]: Menú de exportación.](img/image02.png width=188px) - **Export World** (**Exporta Mundo**): graba en un fichero toda la información del mundo: las variables con sus valores actuales, el estado actual de todas las tortugas y patches, la capa de dibujo, las gráficas, el área de salida y el estado de las semillas aleatorias (las que determinan la gen"
+  ],
+  "alt": "Figura [fig-exportacion]: Menú de exportación.",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image03.png": {
+  "tipo": "foto",
+  "origen": "desconocido",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "atribuir",
+  "nota": "Foto de un pueblo con canales pintada con «pinceles» de tortugas: ¿la foto es vuestra?",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "Como muestran las imágenes siguientes, si se modifica la forma de las tortugas para generar formas de pinceles y se añaden comportamientos dependiendo del pincel, se pueden obtener resultados muy variados. ![](img/image03.png width=180px) ![](img/image05.png width=227px) !!!actividad:#"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image04.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "atribuir",
+  "nota": "Importación en NetLogo del icono de flecha (origen del icono por confirmar).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-efecto]]). ![Figura [fig-efecto]: Resultado del programa anterior sobre una imagen de muestra.](img/image04.png width=188px) Como muestran las imágenes siguientes, si se modifica la forma de las tortugas para generar formas de pinceles y se añaden comportamientos dependiendo del pincel, se pueden obtener resultados muy variados."
+  ],
+  "alt": "Figura [fig-efecto]: Resultado del programa anterior sobre una imagen de muestra.",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image05.png": {
+  "tipo": "foto",
+  "origen": "ajena_libre",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "atribuir",
+  "nota": "Foto de un pueblo con canales pintada con «pinceles» de tortugas: ¿la foto es vuestra?",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "Como muestran las imágenes siguientes, si se modifica la forma de las tortugas para generar formas de pinceles y se añaden comportamientos dependiendo del pincel, se pueden obtener resultados muy variados. ![](img/image03.png width=180px) ![](img/image05.png width=227px) !!!actividad:#"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image06.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "atribuir",
+  "nota": "Importación en NetLogo del icono de flecha (origen del icono por confirmar).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "`import-drawing`) sobre una malla de 33x33 patches. ![](img/image01.png width=113px) ![](img/image06.png width=113px) ![](img/image00.png width=113px) Aprovechando la capacidad de importación de imágenes y la interacción de las tortuga con la información almacenada en los patches, vamos a hacer un pequeño programa que simule distintos estilos pictóricos a partir de una imagen que carga el usuario."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Entrada_y_Salida/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Entrada_y_Salida/index.html"
+  ],
+  "contexto": [
+   "Respecto a las opciones de importación (figura [[##fig-importacion]]): ![Figura [fig-importacion]: Menú de importación.](img/image07.png width=188px) - **Import World**"
+  ],
+  "alt": "Figura [fig-importacion]: Menú de importación.",
+  "existe": true
+ },
+ "Temas/Epilogo/img/tortuga_marina.svg": {
+  "tipo": "ilustracion",
+  "origen": "ajena_libre",
+  "autor": "horse50 (Openclipart)",
+  "fuente": "https://openclipart.org/detail/74233/green-sea-turtle-line-art",
+  "licencia": "CC0 1.0",
+  "accion": "mantener",
+  "nota": "«Green sea turtle line art», de Openclipart (CC0, comprobado el 03-12-2026); sustituye a un dibujo de origen desconocido.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Epilogo/index.html"
+  ],
+  "contexto": [
+   "que nos rodea. ![](img/tortuga_marina.svg width=340px)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-array]]). ![Figura [fig-array]: Representación de un array.](img/image01.png width=188px) - Las **tablas** son útiles cuando se necesita asociar unos valores con otros. La idea es pensar en una estructura de tipo"
+  ],
+  "alt": "Figura [fig-array]: Representación de un array.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "`**gis:set-transformation**` ^[Existen variantes de estas funciones que permiten, por ejemplo, calcular la envolvente común de varios datos cargados, trabajar con envolventes distintas para cada conjunto de datos cargado, o para aplicar transformaciones con escalas.]. ![](img/image02.png width=416px) 4. **Operar** con los conjuntos de datos cargados, bien sea para leer la información de sus distin"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "las rectas giran aleatoriamente (figura [[##fig-cortesmatrices]]). ![Figura [fig-cortesmatrices]: Interfaz del ejemplo de Matrices.](img/image05.png width=188px) Para la solución, además de cargar la extensión matrix, se han"
+  ],
+  "alt": "Figura [fig-cortesmatrices]: Interfaz del ejemplo de Matrices.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "los patches. ![Figura [fig-sonido]: Interfaz del ejemplo de sonido.](img/image06.png width=151px) ^[La variable de patch `duracion` almacenará la longitud de la nota tocada.] ^[El color de los patches se convierte en la nota que ha de tocarse. Para que los cambios no sean muy bruscos, difuminamos el color entre los patches vecinos.]"
+  ],
+  "alt": "Figura [fig-sonido]: Interfaz del ejemplo de sonido.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "mayor calidad (figura [[##fig-bitmap]]): ![Figura [fig-bitmap]: Ejemplo de uso de la extensión bitmap.](img/image07.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-bitmap]: Ejemplo de uso de la extensión bitmap.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "que manipule los datos: ![](img/image08.png width=491px) El código del modelo, comentado al margen, es el siguiente:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "links 1000` ![Figura [fig-ep]: Ejemplo del generador de enlace preferencial.](img/image09.png width=188px) - **Anillo**. Genera un ciclo del tamaño indicado:"
+  ],
+  "alt": "Figura [fig-ep]: Ejemplo del generador de enlace preferencial.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "`nw:generate-random turtles links 100 .05` ![Figura [fig-ga]: Ejemplo del generador de grafos aleatorios.](img/image10.png width=151px) - **Redes de Enlace Preferencial**. Genera una red usando el *algoritmo de Barabási-Albert*, en la que se van añadiendo"
+  ],
+  "alt": "Figura [fig-ga]: Ejemplo del generador de grafos aleatorios.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "false` ![Figura [fig-mp]: Ejemplo del generador de mundos pequeños.](img/image11.png width=151px) - **Grafos Aleatorios**. Genera un grafo aleatorio usando el *modelo de Erdös-Rényi*:"
+  ],
+  "alt": "Figura [fig-mp]: Ejemplo del generador de mundos pequeños.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "false` ![Figura [fig-malla]: Ejemplo del generador de mallas.](img/image12.png width=151px) - **Redes de Mundo Pequeño**. Genera una red de mundo pequeño siguiendo el *modelo de Kleinberg*:"
+  ],
+  "alt": "Figura [fig-malla]: Ejemplo del generador de mallas.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "`nw:generate-wheel turtles links 50` ![Figura [fig-rueda]: Ejemplo del generador de ruedas.](img/image15.png width=188px) **Manipulando Grafos**"
+  ],
+  "alt": "Figura [fig-rueda]: Ejemplo del generador de ruedas.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image16.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "(**`nw:turtles-in-in-radius r`**). ![Figura [fig-radio]: Muestra de tortugas dentro de un radio.](img/image16.png width=188px) - **Distancia a una tortuga**. Son procedimientos de tortuga, y devuelven la"
+  ],
+  "alt": "Figura [fig-radio]: Muestra de tortugas dentro de un radio.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image18.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "que permiten considerar pesos en las aristas. ![Figura [fig-caminos]: Caminos mínimos entre nodos: sin considerar los pesos (todo) o con pesos (naranja).](img/image18.png width=188px) - **Tamaño medio de los caminos**. Son procedimientos"
+  ],
+  "alt": "Figura [fig-caminos]: Caminos mínimos entre nodos: sin considerar los pesos\n    (todo) o con pesos (naranja).",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "como no dirigidos. ![Figura [fig-centralidad]: Centralidad de nodos (lo representamos por medio del tamaño).](img/image19.png width=188px) - **Centralidad Closeness**"
+  ],
+  "alt": "Figura [fig-centralidad]: Centralidad de nodos (lo representamos por medio del\n    tamaño).",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image21.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "el proceso de forma indefinida (figura [[##fig-aviones]]). ![Figura [fig-aviones]: Ejemplo de red de aeropuertos.](img/image21.png width=188px) El código asociado al ejemplo está basado en la idea de usar un"
+  ],
+  "alt": "Figura [fig-aviones]: Ejemplo de red de aeropuertos.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image22.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "radio `r` se consigue con `**draw-circle x y r**`. ![Figura [fig-gr-demo]: Ejemplo de rectángulos, circunferencias, elipses y arcos.](img/image22.png width=188px) - **Elipses**. Dibuja una elipse que está enmarcada en un"
+  ],
+  "alt": "Figura [fig-gr-demo]: Ejemplo de rectángulos, circunferencias, elipses y arcos.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image23.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "rellenado (figura [[##fig-gr-poligono]]): ![Figura [fig-gr-poligono]: Ejemplo de polígonos rellenos.](img/image23.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-gr-poligono]: Ejemplo de polígonos rellenos.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image24.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "primitivas `map` y `reduce` para formar la lista de especificaciones: ![Figura [fig-gr-camino]: Ejemplo de caminos.](img/image24.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-gr-camino]: Ejemplo de caminos.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image25.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "**`draw-text x y especif cadena`**. ![Figura [fig-gr-texto]: Ejemplo de texto.](img/image25.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-gr-texto]: Ejemplo de texto.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image26.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "del patrón comienza la línea. ![Figura [fig-gr-lapiz]: Ejemplo de tipos de lápiz.](img/image26.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-gr-lapiz]: Ejemplo de tipos de lápiz.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image27.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "`cn`, se vuelve a utilizar el color `c1`). ![Figura [fig-gr-gradiente]: Ejemplo de gradientes.](img/image27.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-gr-gradiente]: Ejemplo de gradientes.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image28.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "expresado en puntos de impresión (1/72 de una pulgada). ![Figura [fig-gr-fuente]: Ejemplo de fuentes de texto.](img/image28.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-gr-fuente]: Ejemplo de fuentes de texto.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/image29.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [fig-R]: Ventana de gráficos de R.](img/image29.png width=188px) - **`r:setPlotDevice`**: Abre una nueva ventana de R para mostrar todas las gráficas que se manden desde"
+  ],
+  "alt": "Figura [fig-R]: Ventana de gráficos de R.",
+  "existe": true
+ },
+ "Temas/Extensiones/img/proyecciones_cartograficas.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Los tres tipos de proyección cartográfica (cónica, cilíndrica y azimutal); sustituye a una imagen de origen desconocido.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "anterior ^[Si es así, no es necesario hacer una carga global, sino que se leerá automáticamente esta información de cada fichero de datos al cargarlo. Si no es así, se supone que los datos cargados hacen uso de la proyección general que se haya establecido.]. ![](img/proyecciones_cartograficas.svg width=340px) 2. Una vez definido el sistema de coordenadas ^[Algo que, como hemos visto, no es necesa"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Extensiones/img/tabla_clave_valor.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Una tabla (diccionario) clave → valor.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Extensiones/index.html"
+  ],
+  "contexto": [
+   "un diccionario) (figura [[##fig-tabla]]). ![Figura [fig-tabla]: Representación de una tabla.](img/tabla_clave_valor.svg width=188px) - Las **matrices**, que podrían considerarse como *arrays de arrays*, tienen la limitación de almacenar"
+  ],
+  "alt": "Figura [fig-tabla]: Representación de una tabla.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/capas.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "agentes ^[Esta capa puede borrarse por medio de **`clear-drawing`**, o **`cd`** en su versión abreviada.]. ![](img/capas.png width=416px) A diferencia de otros Logos, en NetLogo no existen instrucciones de"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "resultado. ![Figura [fig-contextos-patches]: Ejecución de un comando por los patches. En la ventana se muestran los últimos patches en su devolución, por ejemplo, el patch que está situado en las coordenadas `(4, 2)` devuelve:"
+  ],
+  "alt": "Figura [fig-contextos-patches]: Ejecución de un comando por los patches. En la ventana se\nmuestran los últimos patches en su devolución, por ejemplo, el patch\nque está situado en las coordenadas `(4, 2)` devuelve:\n`(patch 4 2): 2`, al igual que el patch de  coordenadas\n`(1,2)`. No te preocupes si al ejecutarlo has obtenido otro\norden en la lista de patches, más adelante sabremos porqué.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "interactuar con los patches del terreno y entre sí. ![](img/image01.png width=38px) 3. Los **links** (**enlaces**) definen relaciones entre agentes móviles (tortugas) a modo de aristas de un grafo. No son"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image02a.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "pueden utilizarse y con un editor de formas para crearlas. ![](img/image02a.png width=227px) - **`label`**: etiqueta que la tortuga mostrará en pantalla (si no es vacía) ^[En la figura [[##fig-coor]] se muestran las coordenadas de la tortuga por medio de su etiqueta.]."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "patch...** (figura [[##fig-inspectpatch]]). ![Figura [fig-inspectpatch]: Ventana de inspección de patches.](img/image03.png width=188px) La ventana emergente nos muestra una visión local y ampliada del"
+  ],
+  "alt": "Figura [fig-inspectpatch]: Ventana de inspección de patches.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "de la tortuga para que no deje rastro en su movimiento. ![](img/image04.png width=378px) Observa que al ejecutar `heading` la tortuga ejecuta"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "calculadora extendida: ![](img/image05.png width=416px) El Centro de Comandos se compone de una barra inferior, donde se"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "defecto es 1 (figura [[##fig-pensize]]). ![Figura [fig-pensize]: Una figura realizada con variaciones de tamaño de lápiz.](img/image06.png width=188px) Al igual que en el caso de los patches, podemos cambiar los valores"
+  ],
+  "alt": "Figura [fig-pensize]: Una figura realizada con variaciones de tamaño de lápiz.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "no entraremos por ahora (figura [[##fig-mundosetting]]). ![Figura [fig-mundosetting]: Ventana de edición de las características del mundo.](img/image08.png width=188px) Respecto a la **topología** del mundo hemos de"
+  ],
+  "alt": "Figura [fig-mundosetting]: Ventana de edición de las características del mundo.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "fácil entender su significado (figura [[##fig-contextos]]). ![Figura [fig-contextos]: Contextos del Centro de Comandos.](img/image09.png width=113px) Fijémonos que de las cuatro opciones que aparecen, tres de ellas son"
+  ],
+  "alt": "Figura [fig-contextos]: Contextos del Centro de Comandos.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "inferior (identificación en el eje vertical). ![](img/toro.svg width=189px) ![](img/image10.png width=151px) Cada patch del mundo (como cualquier otro agente) tiene un conjunto"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "consecutivos (figura [[##fig-coor]]). ![Figura [fig-coor]: Coordenadas de la tortuga.](img/image11.png width=113px) - **`shape`**: forma de la tortuga. Por defecto es la que se muestra en las imágenes, pero los modelos vienen con diversas formas que"
+  ],
+  "alt": "Figura [fig-coor]: Coordenadas de la tortuga.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "efectos decir `orange` y `25` es lo mismo ^[Si queremos obtener un color de la gama del verde más clara, basta escribir algo del tipo `(green + 2)`, un rojo oscuro puede ser `(red - 2)`. Se trata de un método directo para trabajar con colores al que le sacaremos mucho provecho.]: ![](img/image12.png width=321px) ### Presentando a las tortugas"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "seleccionemos la tortuga que corresponda. ![](img/image13.png width=227px) Como queremos acceder a las propiedades de la tortuga, pulsamos"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "el mundo y son inmóviles. ![](img/image14.png width=151px) 2. Las **turtles** (o **tortugas**) son una extensión de la tortuga de Logo y pueden desplazarse por el mundo e"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "exclusivamente de la posición de los agentes que relacionan. ![](img/image15.png width=113px) Por el momento nos centraremos en los patches y las tortugas, en un"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image16.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "[[##fig-commandcenter]]). ![Figura [fig-commandcenter]: El centro de comandos ocupa, por defecto, la zona horizontal inferior de la pestaña de Interfaz, aunque podemos cambiarla a la zona vertical derecha. Su tamaño se puede cambiar"
+  ],
+  "alt": "Figura [fig-commandcenter]: El centro de comandos ocupa, por defecto, la zona\nhorizontal inferior de la pestaña de Interfaz, aunque podemos\ncambiarla a la zona vertical derecha. Su tamaño se puede cambiar\narrastrando la barra que lo separa del interfaz, y su contenido se\npuede borrar por medio del botón **Clear** que\nproporciona.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image17.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-tortuganueva]]). ![Figura [fig-tortuganueva]: Tortuga recién creada en el centro del mundo.](img/image17.png width=113px) Al hacer click con el botón derecho sobre la tortuga accedemos al"
+  ],
+  "alt": "Figura [fig-tortuganueva]: Tortuga recién creada en el centro del mundo.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image18.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "[[##fig-heading]]). ![Figura [fig-heading]: Sistema de orientación de NetLogo.](img/image18.png width=132px) - **`xcor`**, **`ycor`**: coordenadas de la posición que ocupa en el espacio. Se mide en unidades de patches pero, a diferencia de"
+  ],
+  "alt": "Figura [fig-heading]: Sistema de orientación de NetLogo.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "[[##fig-inspectturtle]]). ![Figura [fig-inspectturtle]: Ventana de inspección de tortugas.](img/image19.png width=151px) Las propiedades que por defecto tiene una tortuga (algunas más que"
+  ],
+  "alt": "Figura [fig-inspectturtle]: Ventana de inspección de tortugas.",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/plano_a_toro.png": {
+  "tipo": "ilustracion",
+  "origen": "ajena_libre",
+  "autor": "Lucas Vieira (LucasVB)",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Torus_from_rectangle.gif",
+  "licencia": "Dominio público",
+  "accion": "mantener",
+  "nota": "Cinco fotogramas de la animación «Torus from rectangle.gif» (dominio público, comprobado el 03-12-2026), en fila.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "**toro**. ![](img/plano_a_toro.png width=100%) Una vez establecida alguna de estas identificaciones en los"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Familiarizandonos/img/toro.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Un toro en malla gris.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Familiarizandonos/index.html"
+  ],
+  "contexto": [
+   "inferior (identificación en el eje vertical). ![](img/toro.svg width=189px) ![](img/image10.png width=151px) Cada patch del mundo (como cualquier otro agente) tiene un conjunto"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/cicloide.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "La cicloide, por su ecuación paramétrica.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "distintos movimientos para conseguir cicloides muy variadas: ![](img/hipotrocoide.svg width=189px)![](img/cicloide.svg width=189px) 9. Generación de grafos por **enlace preferencial**:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/hipotrocoide.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Una hipotrocoide (circunferencia que rueda dentro de otra), por su ecuación paramétrica.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "distintos movimientos para conseguir cicloides muy variadas: ![](img/hipotrocoide.svg width=189px)![](img/cicloide.svg width=189px) 9. Generación de grafos por **enlace preferencial**:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "ordenar los nodos por ángulos crecientes. ![Figura [fig-circular]: Ejemplo de distribución circular.](img/image00.png width=151px) ### distribución radial"
+  ],
+  "alt": "Figura [fig-circular]: Ejemplo de distribución circular.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "completo, pero sin las identificaciones entre límites del mundo. ![Figura [fig-completo2]: Grafo completo.](img/image01.png width=151px) también podemos pedirles a los links que realicen una acción tras"
+  ],
+  "alt": "Figura [fig-completo2]: Grafo completo.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-completo]]): ![Figura [fig-completo]: Grafo completo en el toro.](img/image02.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-completo]: Grafo completo en el toro.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "Se deben tener en cuenta los siguientes detalles (figura [[##fig-spring]]): ![Figura [fig-spring]: Ejemplo de distribución spring.](img/image03.png width=151px) - sólo ordena los nodos que están en `nodos-S` y considera"
+  ],
+  "alt": "Figura [fig-spring]: Ejemplo de distribución spring.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "la distribución de los nodos es el siguiente: ![Figura [fig-radial]: Ejemplo de distribución radial.](img/image04.png width=151px) 1. Toma el agente que será `raíz` y lo sitúa en el origen del mundo."
+  ],
+  "alt": "Figura [fig-radial]: Ejemplo de distribución radial.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "dirigidos. Por ejemplo (figura [[##fig-grafovecinos]]): ![Figura [fig-grafovecinos]: Vecinos en el grafo.](img/image05.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-grafovecinos]: Vecinos en el grafo.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "sí se permite este tipo de conexiones (figura [[##fig-multigrafo]]). ![Figura [fig-multigrafo]: Ejemplo de multigrafo.](img/image06.png width=151px) también son interesantes los **grafos con peso** o"
+  ],
+  "alt": "Figura [fig-multigrafo]: Ejemplo de multigrafo.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "O, por ejemplo (figura [[##fig-link-set]]): ![Figura [fig-link-set]: Ejemplo de uso de `link-set`.](img/image07.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-link-set]: Ejemplo de uso de `link-set`.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "enlace (figura [[##fig-proplink]]). ![Figura [fig-proplink]: Ventana de inspección de links.](img/image08.png width=151px) - **`end1`**, **`end2`**: representan"
+  ],
+  "alt": "Figura [fig-proplink]: Ventana de inspección de links.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "`raza`) que salen del agente. ![Figura [fig-grado]: Grado de los nodos de un grafo.](img/image09.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-grado]: Grado de los nodos de un grafo.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "**in-raza-neighbors**, **out-raza-neighbors**. ![Figura [fig-vecinosdirigidos]: Vecinos en el grafo dirigido.](img/image10.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-vecinosdirigidos]: Vecinos en el grafo dirigido.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-tutte]]. ![Figura [fig-tutte]: Ejemplo de distribución Tutte.](img/image11.png width=151px) ### distribución spring"
+  ],
+  "alt": "Figura [fig-tutte]: Ejemplo de distribución Tutte.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "palabras que mantienen relaciones semánticas, etc.). ![Figura [fig-carretera]: Red de carreteras.](img/image12.png width=188px) Una vez representado nuestro problema mediante un grafo,"
+  ],
+  "alt": "Figura [fig-carretera]: Red de carreteras.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "que viene determinada por los enlaces (figura [[##fig-componente]]): ![Figura [fig-componente]: Ejemplo de cálculo de componentes.](img/image13.png width=227px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-componente]: Ejemplo de cálculo de componentes.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-geometrico]]). ![Figura [fig-geometrico]: Ejemplo de grafo geométrico.](img/image14.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-geometrico]: Ejemplo de grafo geométrico.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-arbol]]). ![Figura [fig-arbol]: Ejemplo de árbol.](img/image15.png width=151px) ## Representación de grafos en NetLogo"
+  ],
+  "alt": "Figura [fig-arbol]: Ejemplo de árbol.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image16.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-distancia]]). ![Figura [fig-distancia]: Ejemplo de distancias sobre un grafo.](img/image16.png width=227px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-distancia]: Ejemplo de distancias sobre un grafo.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image17.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-dirigido]]). ![Figura [fig-dirigido]: Grafo dirigido.](img/image17.png width=151px) En general si $l=l_{ij}$ diremos que el lado $l$ es"
+  ],
+  "alt": "Figura [fig-dirigido]: Grafo  dirigido.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image18.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-nodirigido]]). ![Figura [fig-nodirigido]: Grafo no dirigido.](img/image18.png width=151px) En los **grafos dirigidos** cada lado, $l$, lleva una"
+  ],
+  "alt": "Figura [fig-nodirigido]: Grafo no dirigido.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-camino]]). ![Figura [fig-camino]: Ejemplo de camino entre los nodos 4 y 5. Observa que no es el más corto entre esos dos nodos.](img/image19.png width=151px)"
+  ],
+  "alt": "Figura [fig-camino]: Ejemplo de camino entre los nodos 4 y 5. Observa que no es\nel más corto entre esos dos nodos.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image22.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "Biblioteca de NetLogo. ![Figura [fig-libre]: Grafo libre de escala.](img/image22.png width=188px) 2. Ejecuta el modelo varias veces y observa la gráfica que muestra su distribución de grados y la representación"
+  ],
+  "alt": "Figura [fig-libre]: Grafo libre de escala.",
+  "existe": true
+ },
+ "Temas/Grafos_y_Redes/img/image23.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Grafos_y_Redes/index.html"
+  ],
+  "contexto": [
+   "general, este árbol no es único (figura [[##fig-spa]]). ![Figura [fig-spa]: árbol spanning de un grafo geométrico.](img/image23.png width=151px) 8. Haciendo uso de las ataduras (`tie`) haz un procedimiento que dibuje **cicloides** ^[Una *cicloide*, en su versión más simple, es una curva generada por un punto perteneciente a una circunferencia generatriz al rodar sobre una línea recta directriz sin"
+  ],
+  "alt": "Figura [fig-spa]: árbol spanning de un grafo geométrico.",
+  "existe": true
+ },
+ "Temas/Herramientas_Adicionales/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Herramientas_Adicionales/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-BS1]]). ![Figura [fig-BS1]: Ventana de Diálogo de BehaviorSpace.](img/image00.png width=188px) Este mini gestor de experimentos nos mostrará los experimentos"
+  ],
+  "alt": "Figura [fig-BS1]: Ventana de Diálogo de BehaviorSpace.",
+  "existe": true
+ },
+ "Temas/Herramientas_Adicionales/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Herramientas_Adicionales/index.html"
+  ],
+  "contexto": [
+   "every step** seleccionada en el experimento. ![Figura [fig-BS3]: Ventana de diálogo de ejecución de experimentos.](img/image01.png width=188px) El formato *Tabla* genera una tabla en la que se"
+  ],
+  "alt": "Figura [fig-BS3]: Ventana de diálogo de ejecución de experimentos.",
+  "existe": true
+ },
+ "Temas/Herramientas_Adicionales/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Herramientas_Adicionales/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-BS2]]): ![Figura [fig-BS2]: Ventana de definición de experimentos.](img/image02.png width=188px) - **Nombre del experimento**: que después servirá para reconocerlo"
+  ],
+  "alt": "Figura [fig-BS2]: Ventana de definición de experimentos.",
+  "existe": true
+ },
+ "Temas/Herramientas_Adicionales/img/image03.jpg": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Slime",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Slime (como applet)» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Herramientas_Adicionales/index.html"
+  ],
+  "contexto": [
+   "HTML, como mostraba el cuadro anterior. ![Figura [fig-applet]: Applet asociado a un modelo.](img/image03.jpg width=188px) Los applets pueden leer ficheros del servidor, siempre y cuando se"
+  ],
+  "alt": "Figura [fig-applet]: Applet asociado a un modelo.",
+  "existe": true
+ },
+ "Temas/Interaccion_con_el_Usuario/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interaccion_con_el_Usuario/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [fig-mensaje]: Ventana de mensajes.](img/image00.png width=188px) Como resultado, su ejecución detiene el procedimiento en el que se haya ejecutado y espera hasta que el usuario pulse uno de los dos botones:"
+  ],
+  "alt": "Figura [fig-mensaje]: Ventana de mensajes.",
+  "existe": true
+ },
+ "Temas/Interaccion_con_el_Usuario/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interaccion_con_el_Usuario/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-raton]]): ![Figura [fig-raton]: Ejemplo de uso del ratón en un modelo.](img/image01.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-raton]: Ejemplo de uso del ratón en un modelo.",
+  "existe": true
+ },
+ "Temas/Interaccion_con_el_Usuario/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interaccion_con_el_Usuario/index.html"
+  ],
+  "contexto": [
+   "Por ejemplo (figura [[##fig-sino]]): ![Figura [fig-sino]: Ventana de Sí/No.](img/image02.png width=189px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-sino]: Ventana de Sí/No.",
+  "existe": true
+ },
+ "Temas/Interaccion_con_el_Usuario/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interaccion_con_el_Usuario/index.html"
+  ],
+  "contexto": [
+   "**color** (figura [[##fig-color]]). ![Figura [fig-color]: Ventana de Diálogo **Color Swatches**.](img/image03.png width=188px) Otras ventanas de diálogo disponibles son las que analizaremos a continuación."
+  ],
+  "alt": "Figura [fig-color]: Ventana de Diálogo **Color Swatches**.",
+  "existe": true
+ },
+ "Temas/Interaccion_con_el_Usuario/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interaccion_con_el_Usuario/index.html"
+  ],
+  "contexto": [
+   "directamente. Por ejemplo (figura [[##fig-seleccion]]): ![Figura [fig-seleccion]: Ventana de selección.](img/image04.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-seleccion]: Ventana de selección.",
+  "existe": true
+ },
+ "Temas/Interaccion_con_el_Usuario/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interaccion_con_el_Usuario/index.html"
+  ],
+  "contexto": [
+   "el diálogo mostrado en la figura [[##fig-input]]: ![Figura [fig-input]: Ventana de introducción de datos.](img/image05.png width=189px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-input]: Ventana de introducción de datos.",
+  "existe": true
+ },
+ "Temas/Interaccion_con_el_Usuario/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interaccion_con_el_Usuario/index.html"
+  ],
+  "contexto": [
+   "[[##fig-user-file]]): ![Figura [fig-user-file]: Ventana de selección de fichero.](img/image06.png width=189px) 1. Selección de directorio: **`user-directory`**, que devuelve una cadena con el path absoluto ^[Esto es, la localización completa del fichero dentro del sistema de archivos del ordenador.] del directorio seleccionado; si el usuario pulsa en **Cancel**, la devolución será `false`:"
+  ],
+  "alt": "Figura [fig-user-file]: Ventana de selección de fichero.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "resto del código. ![](img/image00.png width=378px) ![](img/image11.png width=265px)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "después en la parte donde se quiera situar . ![Figura [fig-barracontroles]: Menú desplegable de controles.](img/image01.png width=76px) ![](img/image14.png width=265px)"
+  ],
+  "alt": "Figura [fig-barracontroles]: Menú desplegable de controles.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "numérica y permite de forma sencilla asignarle un valor. ![](img/image02.png width=302px) Los parámetros de los que depende son:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "Con lo aprendido en este capítulo podemos montar un interfaz (no precisará mucha elaboración) que disponga de dos botones: uno para crear un mundo y otro para calcular los grupos que existen; y un monitor para mostrar el número de grupos encontrados: ![](img/image12.png width=208px) ![](img/image03.png width=208px) Proponemos el siguiente código como posible solución al problema ^[Como es habitual"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "que proporciona NetLogo permite representar valores numéricos de una forma más visual e intuitiva con distintos tipos de gráficas ^[La forma en que funcionan las gráficas en NetLogo es ligeramente distinta desde la versión 5.0, ya que el código que maneja las acciones de iniciación y actualización de las gráficas se añaden en el propio control, lo que quiere decir que en los casos más habituales n"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "Se propone una interfaz como la que puedes ver en la figura [[##fig-multidibujo]]. ![Figura [fig-multidibujo]: Interfaz del programa de Multidibujo.](img/image05.png width=227px) Y el código asociado, que solo consta de dos procedimientos, uno de creación del mundo y otro de ejecución, es el siguiente:"
+  ],
+  "alt": "Figura [fig-multidibujo]: Interfaz del programa de Multidibujo.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "booleanos o listas) se hace aquí por medio de una lista desplegable. ![](img/image06.png width=302px) Los parámetros de los que depende este control son:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "Los controles disponibles son: ![](img/image07.png width=302px) 1. **Button / Botón**: Su funcionalidad es sencilla, al pulsarlo"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "- Si es de **tipo Color**, el control muestra el valor del color seleccionado de forma visual y usa la herramienta **Color Swatches** para proporcionar al usuario el entorno de selección de colores (figura [[##fig-inputcolor]]). ![Figura [fig-inputcolor]: Aspecto de un control selector de color.](img/image08.png width=76px) - Debido a su bajo uso, las opciones de **string (reporter)** y **string ("
+  ],
+  "alt": "Figura [fig-inputcolor]: Aspecto de un control selector de color.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "arrastrándolo (figura [[##fig-puntosdecontrol]]). ![Figura [fig-puntosdecontrol]: Puntos de control.](img/image09.png width=113px) Por el método del arrastre se pueden seleccionar varios controles"
+  ],
+  "alt": "Figura [fig-puntosdecontrol]: Puntos de control.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "que proporciona NetLogo permite representar valores numéricos de una forma más visual e intuitiva con distintos tipos de gráficas ^[La forma en que funcionan las gráficas en NetLogo es ligeramente distinta desde la versión 5.0, ya que el código que maneja las acciones de iniciación y actualización de las gráficas se añaden en el propio control, lo que quiere decir que en los casos más habituales n"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "![](img/image00.png width=378px) ![](img/image11.png width=265px) NetLogo, además de la opción anterior (que comparte con todos los"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "Con lo aprendido en este capítulo podemos montar un interfaz (no precisará mucha elaboración) que disponga de dos botones: uno para crear un mundo y otro para calcular los grupos que existen; y un monitor para mostrar el número de grupos encontrados: ![](img/image12.png width=208px) ![](img/image03.png width=208px) Proponemos el siguiente código como posible solución al problema ^[Como es habitual"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "[[##fig-listaemergente]]). ![Figura [fig-listaemergente]: Lista emergente de controles.](img/image13.png width=113px) Tras añadirlo, sea por el método que sea, aparece una ventana de diálogo para rellenar los"
+  ],
+  "alt": "Figura [fig-listaemergente]: Lista emergente de controles.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-barracontroles]: Menú desplegable de controles.](img/image01.png width=76px) ![](img/image14.png width=265px) También existe la opción de pulsar con el botón derecho sobre alguna",
+   "se le asigna. ![](img/image14.png width=227px) 4. **Chooser / Selector desplegable**: define también una variable global, pero la selección de su valor (de tipo cadena, números,"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "2. Para modificar un control previamente hay que seleccionarlo, bien por medio del arrastre del ratón (como se haría para seleccionar una sección de texto en un editor tradicional), bien con el botón derecho sobre el control y pulsando en **Select** del menú emergente (figura [[##fig-select]]). ![Figura [fig-select]: **Select** en menú emergente.](img/image15.png width=113px) Una vez seleccionado "
+  ],
+  "alt": "Figura [fig-select]: **Select** en menú emergente.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image16.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "5. **Input / Caja de entrada**: define una variable global como en los casos anteriores, pero proporciona interfaces adecuadas para poder contener números, cadenas y colores ^[Como vimos, NetLogo maneja los colores como números, pero por medio de esta caja se pueden seleccionar de forma visual.]. Además del nombre, permite seleccionar qué tipo de dato contendrá la caja. Una vez en funcionamiento, "
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image17.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "que proporciona NetLogo permite representar valores numéricos de una forma más visual e intuitiva con distintos tipos de gráficas ^[La forma en que funcionan las gráficas en NetLogo es ligeramente distinta desde la versión 5.0, ya que el código que maneja las acciones de iniciación y actualización de las gráficas se añaden en el propio control, lo que quiere decir que en los casos más habituales n"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image18.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "directa ^[El funcionamiento de estas flechas no es el mismo que el que se obtiene por medio del arrastre de los puntos de control cuando está seleccionado, sino que modifican el número de patches directamente (las flechas diagonales reducen o amplían ambas direcciones simultáneamente, las flechas horizontales reducen o amplían el número de patches en el eje `X`, y las flechas verticales lo hacen e"
+  ],
+  "alt": "Figura [fig-flechas]: Flechas para control del mundo.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "6. **Monitor**: los monitores permiten mostrar el valor de un reporte en tiempo real. En la caja **Reporter** se puede poner directamente el nombre de una variable, una *fórmula* que devuelva un valor, o el nombre de cualquier reporte existente. Se puede establecer el **nombre** con el que se mostrará, seleccionar la **precisión** en caso de que el resultado sea numérico y definir el **tamaño de f"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image20.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "- Si es de **tipo cadena** (`String`) se puede decidir si se quiere una caja de texto multilínea ^[En este caso añade un botón, **Change**, al control que se muestra en el interfaz para cambiar su contenido por medio de un mini editor de texto muy básico, pero que admite el retorno de carro.]. ![](img/image20.png width=302px) - Si es de **tipo Color**, el control muestra el valor del color selecci"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image22.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "diálogo ^[Es uno de los más usados en los modelos, ya que es el único que permite ejecutar código directamente y, por tanto, evita el uso del Centro de Comandos.]. ![](img/image22.png width=302px) Tiene funcionalidades añadidas que lo hacen aún más"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image23.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "[[##fig-barrainterfaz]]). ![Figura [fig-barrainterfaz]: Barra de herramientas de controles.](img/image23.png width=151px) Primero vamos a ver cómo añadir estos controles a la"
+  ],
+  "alt": "Figura [fig-barrainterfaz]: Barra de herramientas de controles.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image24.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "Al crear un plot aparece la siguiente la ventana de diálogo : ![](img/image24.png width=378px) Depende de los siguientes parámetros:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image25.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "9. **Note / Nota**: permite añadir etiquetas de texto al interfaz. Su contenido no puede ser modificado por medio de código, sino únicamente accediendo a su diálogo de edición (figura [[##fig-note]]). ![Figura [fig-note]: Ventana de diálogo del control **Note**.](img/image25.png width=188px) Obsérvese que NetLogo colorea los controles según su funcionalidad: gris los de **ejecución** (solo los bot"
+  ],
+  "alt": "Figura [fig-note]: Ventana de diálogo del control **Note**.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image26.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "o personalizar parámetros adicionales: ![](img/image26.png width=302px) - **Mode** permite cambiar el tipo de lápiz que se usará para representar el trozo de gráfica que dibujará este lápiz ^[Las posibles opciones son: línea (**line**, que genera una gráfica continua de puntos unidos por líneas), de barras (**bar**) o de puntos (**point**, que genera una gráfica de puntos individuales).]."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image27.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "origen de coordenadas, haciendo uso de tres lápices distintos (figura [[##fig-demo-plot]]). ![Figura [fig-demo-plot]: Interfaz del modelo.](img/image27.png width=188px) El código asociado sólo tiene dos procedimientos definidos:"
+  ],
+  "alt": "Figura [fig-demo-plot]: Interfaz del modelo.",
+  "existe": true
+ },
+ "Temas/Interfaz_de_Uso/img/image28.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Interfaz_de_Uso/index.html"
+  ],
+  "contexto": [
+   "Y la definición de los procedimientos de dibujo en la ventana de diálogo del control es: ![](img/image28.png width=416px) Obsérvese el uso de tres lápices distintos con las instrucciones que cada uno de ellos ha de usar para la actualización del plot en cada tick."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Listas/img/cesar.png": {
+  "tipo": "diagrama",
+  "origen": "ajena_libre",
+  "autor": "Matt_Crypto",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Caesar_cipher_left_shift_of_3.svg",
+  "licencia": "Dominio público",
+  "accion": "atribuir",
+  "nota": "Cifrado César con desplazamiento 3, de Wikimedia Commons (comprobado el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Listas/index.html"
+  ],
+  "contexto": [
+   "cadena usando como valor de traslación $n$. ![](img/cesar.png width=188px)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Listas/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Listas/index.html"
+  ],
+  "contexto": [
+   "lápices ^[Recuerda que si quieres que aparezcan las barras en el histograma necesitarás modificar las propiedades del lápiz asociado, así como el intervalo para que el número de barras utilizado sea mayor.]: ![](img/image00.png width=416px) Por supuesto, unos cálculos equivalentes se pueden aplicar a"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Listas/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Listas/index.html"
+  ],
+  "contexto": [
+   "aleatoria ^[A este tipo de movimiento se le llama un **movimiento browniano** (en nuestro caso, al ser discreto, suele recibir el nombre de **camino aleatorio**).]; la pregunta es, ¿cuánto puede alejarse la tortuga con este tipo de movimiento en, por ejemplo, 100 pasos? Para responder podemos lanzar 1000 veces el experimento de crear una tortuga en el centro y moverla, o bien podemos crear 1000 to"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Listas/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Listas/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![](img/image02.png width=378px) ## Sistemas de ordenación en listas"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Listas/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Listas/index.html"
+  ],
+  "contexto": [
+   "[[##fig-matriztest]] se muestra un ejemplo de uso: ![Figura [fig-matriztest]: Ejecución de `test`.](img/image03.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-matriztest]: Ejecución de `test`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "deslizador de velocidad que hay en la barra de botones. ![](img/image00.png width=151px) 3. Desde el Centro de Comandos, en el contexto `observer`, ejecuta `setup`."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "manejar su paso. ![](img/image01.png width=189px) Podemos cambiar el modo temporal por medio del desplegable de la"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [fig-azules]: Resultado de la ejecución de `setup`.](img/image02.png width=151px) El proceso parece ser paralelo, es decir, que lo realizan todas las tortugas"
+  ],
+  "alt": "Figura [fig-azules]: Resultado de la ejecución de `setup`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image03.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "original ^[Aunque las tortugas están inicialmente situadas sobre los centros de los patches, al tener orientaciones aleatorias, con mucha probabilidad, tras varias ejecuciones de `avanza`, algunas de ellas acabarán ocupando zonas intermedias, porque se mueven en un mundo continuo (hasta la precisión que permite el ordenador); pero no confundamos la zona que ocupa la tortuga con su posición: su tam"
+  ],
+  "alt": "Figura [fig-setupavanza]: Resultado de la ejecución de `avanza`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "7. **Persecuciones**: ![Figura [fig-pursuit]: Perseguidoras en acción.](img/image04.png width=151px) 1. Lanza una tortuga, la presa, cuyo movimiento, sin dejar rastro,"
+  ],
+  "alt": "Figura [fig-pursuit]: Perseguidoras en acción.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "6. **Enumerando patches**: ![](img/image05.png width=170px) ![](img/image08.png width=170px) 1. A partir de las coordenadas de los patches genera un procedimiento que los etiquete de la forma que aparece en la figura de la izquierda."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-patron1]: Resultado de la ejecución de `patron1`.](img/image11.png width=151px) ![Figura [fig-patron2]: Resultado de la ejecución de `patron2`.](img/image06.png width=151px) ![Figura [fig-patron3]: Resultado de la ejecución de `patron3`.](img/image12.png width=151px)"
+  ],
+  "alt": "Figura [fig-patron2]: Resultado de la ejecución de `patron2`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "`ask`: ![Figura [fig-unpatch]: Acción de `ask` sobre un patch.](img/image07.png)"
+  ],
+  "alt": "Figura [fig-unpatch]: Acción\nde `ask` sobre un patch.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "6. **Enumerando patches**: ![](img/image05.png width=170px) ![](img/image08.png width=170px) 1. A partir de las coordenadas de los patches genera un procedimiento que los etiquete de la forma que aparece en la figura de la izquierda."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-damero]]: ![Figura [fig-damero]: Resultado de la ejecución de `damero`.](img/image09.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-damero]: Resultado de la ejecución de `damero`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "pestaña de interfaz: ![](img/image10.png width=76px) ¿Qué implicaciones tiene esta *continuidad*? Depende del"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-damero2]: Resultado de la ejecución de `crea-damero2`.](img/image14.png width=151px) ![Figura [fig-patron1]: Resultado de la ejecución de `patron1`.](img/image11.png width=151px) ![Figura [fig-patron2]: Resultado de la ejecución de `patron2`.](img/image06.png width=151px)"
+  ],
+  "alt": "Figura [fig-patron1]: Resultado de la ejecución de `patron1`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-patron2]: Resultado de la ejecución de `patron2`.](img/image06.png width=151px) ![Figura [fig-patron3]: Resultado de la ejecución de `patron3`.](img/image12.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-patron3]: Resultado de la ejecución de `patron3`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "de `ask` sobre un patch.](img/image07.png) ![Figura [fig-unatortuga]: Acción de `ask` sobre una tortuga.](img/image13.png)"
+  ],
+  "alt": "Figura [fig-unatortuga]: Acción\nde `ask` sobre una tortuga.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "Las figuras [[##fig-damero2]], [[##fig-patron1]], [[##fig-patron2]] y [[##fig-patron3]] son una pequeña muestra de lo que podemos conseguir jugando con las propiedades básicas de los patches: ![Figura [fig-damero2]: Resultado de la ejecución de `crea-damero2`.](img/image14.png width=151px) ![Figura [fig-patron1]: Resultado de la ejecución de `patron1`.](img/image11.png width=151px)"
+  ],
+  "alt": "Figura [fig-damero2]: Resultado de la ejecución de `crea-damero2`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "4. Puedes mostrar también el decimal asociado por medio de la etiqueta del patch. ![Figura [fig-decimal]: Representación decimal.](img/image15.png width=151px) 5. Cambia las dimensiones del mundo para observar diferentes patrones. 9. Genera un procedimiento que haga que una tortuga se mueva por todos los patches sin repetir y que vaya dejando el rastro para ver el recorrido que ha formado. Hazlo p"
+  ],
+  "alt": "Figura [fig-decimal]: Representación decimal.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image16.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "[[##fig-setup1]]): ![Figura [fig-setup1]: Resultado de la ejecución de `setup`.](img/image16.png width=188px) - Tras limpiar el mundo, les pedimos a los patches que"
+  ],
+  "alt": "Figura [fig-setup1]: Resultado de la ejecución de `setup`.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image17.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "orientación y color distintos (aleatorios) (figura [[##fig-crt10]]). ![Figura [fig-crt10]: Efecto de la creación de 10 tortugas en el mundo.](img/image17.png width=113px) El comando `create-turtles` tiene una estructura un poco más"
+  ],
+  "alt": "Figura [fig-crt10]: Efecto de la creación de 10 tortugas en el mundo.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image18.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "4. Haz que la tortuga orientada con ángulo $360k/N$ se disponga a distancia $5(1-\\cos(360k/N))$. Esta figura se llama *cardioide* (figura [[##fig-cardio]]). ![Figura [fig-cardio]: Cardioide.](img/image18.png width=113px) 5. Haz que la tortuga orientada con ángulo $360k/N$ se disponga a distancia $5(|\\sin(4 \\times 360k/N|)$. Esta figura se llama"
+  ],
+  "alt": "Figura [fig-cardio]: Cardioide.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "modificaciones necesarias para conseguir distinto tamaño y número de pétalos. ![Figura [fig-rosa]: Rosa de 8 pétalos.](img/image19.png width=151px) 6. Prueba con otras dependencias de la distancia al centro en función del ángulo de cada tortuga. 3. Genera distintos patrones en la composición de los patches del"
+  ],
+  "alt": "Figura [fig-rosa]: Rosa de 8 pétalos.",
+  "existe": true
+ },
+ "Temas/Multiples_Agentes/img/image20.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Multiples_Agentes/index.html"
+  ],
+  "contexto": [
+   "3. Ejecuta el modelo para un mundo de tamaño $100\\times 100$ y observa los patrones generados: son una especie de ciudades y carreteras por las que desplazarse con rapidez (figura [[##fig-ant]]). ![Figura [fig-ant]: Hormiga de Langton.](img/image20.png width=151px) 4. Observa cómo en el procedimiento `turn` la tortuga ejecuta una acción sobre el patch sobre el que está situada."
+  ],
+  "alt": "Figura [fig-ant]: Hormiga de Langton.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/ejes_3d.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Los ejes de NetLogo 3D y el punto (5,3,7).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-ejes3D]]). ![Figura [fig-ejes3D]: Sistema de coordenadas 3D.](img/ejes_3d.svg width=188px) Al introducir una tercera dimensión, la orientación de los agentes"
+  ],
+  "alt": "Figura [fig-ejes3D]: Sistema de coordenadas 3D.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/giros_avion.png": {
+  "tipo": "ilustracion",
+  "origen": "ajena_libre",
+  "autor": "ZeroOne",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Flight_dynamics.png",
+  "licencia": "CC BY 2.5",
+  "accion": "atribuir",
+  "nota": "«Flight dynamics.png», de Wikimedia Commons; el autor ofrece GFDL, CC BY-SA 3.0 o CC BY 2.5, y se usa la CC BY 2.5 (comprobado el 03-12-2026).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "en español: ![Los tres giros de un avión: alabeo (en rojo), cabeceo (en amarillo) y guiñada (en magenta).](img/giros_avion.png width=302px) Las propiedades que miden cada una de estas posiciones son:"
+  ],
+  "alt": "Los tres giros de un avión: alabeo (en rojo), cabeceo (en amarillo) y guiñada (en magenta).",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "de programación. ![Figura [fig-settings3D]: Propiedades del mundo en NetLogo 3D.](img/image00.png width=188px) ## El observador"
+  ],
+  "alt": "Figura [fig-settings3D]: Propiedades del mundo en NetLogo 3D.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "botón **Dibuja Figura**, que es: ![Figura [fig-interfaz3D]: Interfaz del modelo Fractales 3D.](img/image02.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-interfaz3D]: Interfaz del modelo Fractales 3D.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "in-radius 3 (azul). ![](img/image04.png width=265px) Para los enlaces, además del reporte"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "Algunas figuras que se pueden conseguir son: ![](img/image05.png width=189px) ![](img/image12.png width=208px) La interfaz de uso se muestra en la figura [[##fig-interfaz3D]]; en"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "usar únicamente un color, pero admiten transparencias. ![Figura [fig-formas3D]: Formas básicas de las tortugas 3D.](img/image06.png width=188px) Además, permite importar formas 3D por medio del comando"
+  ],
+  "alt": "Figura [fig-formas3D]: Formas básicas de las tortugas 3D.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "mundo ^[Está planeado que, eventualmente, ambas versiones acaben unidas en un solo programa en el que podremos decidir si trabajamos en un entorno 2D o 3D.] (figura [[##fig-vista3D]]). ![Figura [fig-vista3D]: Mundo en NetLogo 3D.](img/image07.png width=188px) Antes de empezar a detallar los comandos adicionales de la versión"
+  ],
+  "alt": "Figura [fig-vista3D]: Mundo en NetLogo 3D.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "encontrar en el manual de NetLogo)(figura [[##fig-importar3D]]). ![Figura [fig-importar3D]: Ejemplo de importación de forma 3D compleja.](img/image08.png width=188px) ## Geometría esférica"
+  ],
+  "alt": "Figura [fig-importar3D]: Ejemplo de importación de forma 3D compleja.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "Koch*) de forma recursiva (figura [[##fig-koch3D]]): ![Figura [fig-koch3D]: Curva de Koch sobre la esfera.](img/image09.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-koch3D]: Curva de Koch sobre la esfera.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "independiente: ![](img/image10.png width=378px) Obviamente, una diferencia que encontraremos en la configuración del"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "vimos en uno de los primeros capítulos. ![Figura [fig-geoesf]: Geometría esférica en NetLogo3D.](img/image11.png width=188px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-geoesf]: Geometría esférica en NetLogo3D.",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "Algunas figuras que se pueden conseguir son: ![](img/image05.png width=189px) ![](img/image12.png width=208px) La interfaz de uso se muestra en la figura [[##fig-interfaz3D]]; en"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/NetLogo_3D/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/NetLogo_3D/index.html"
+  ],
+  "contexto": [
+   "vista de observación por medio del ratón. ![](img/image13.png width=378px) Ha de tenerse en cuenta que para establecer una observación en 3D se"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "Es aconsejable que el código se estructure de la siguiente forma: ![](img/image00.png width=265px) Una vez definida, una raza nueva se comporta como un nuevo tipo de"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "6. Haz un modelo en el que se comience por 3 tortugas situadas al azar y después, en cada ejecución de un procedimiento que se definirá a tal fin, se cree una tortuga que se sitúe en el punto medio de dos de las tortugas existentes (figura [[##fig-medio]]). ¿Puedes decir algo acerca del punto del triángulo en el que se concentran las tortugas? ![Figura [fig-medio]: Resultado esperado para el ejerc"
+  ],
+  "alt": "Figura [fig-medio]: Resultado esperado para el ejercicio 6.",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "**`globals`** ^[Debemos precisar que éstas no son las únicas variables globales que admite NetLogo: algunos de los controles que veremos en el capítulo siguiente llevan asociados una variable global por defecto.]. ![](img/image02.png width=227px) Las variables globales deben cumplir las mismas restricciones en"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image031.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [fig-peaton]: Propiedades del tipo `peaton`.](img/image031.png width=132px) ![Figura [fig-coche]: Propiedades del tipo `coche`.](img/image032.png width=132px)"
+  ],
+  "alt": "Figura [fig-peaton]: Propiedades del tipo `peaton`.",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image032.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-peaton]: Propiedades del tipo `peaton`.](img/image031.png width=132px) ![Figura [fig-coche]: Propiedades del tipo `coche`.](img/image032.png width=132px) En las figuras [[##fig-peaton]] y [[##fig-coche]] se muestran"
+  ],
+  "alt": "Figura [fig-coche]: Propiedades del tipo `coche`.",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "llamada `altura` (figura [[##fig-altura2]]). ![Figura [fig-altura2]: Definición de propiedades para los patches.](img/image04.png width=151px) Debe tenerse en cuenta que, por defecto, cada propiedad nueva se"
+  ],
+  "alt": "Figura [fig-altura2]: Definición de propiedades para los patches.",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "código (figura [[##fig-altura]]). ![Figura [fig-altura]: Definición de propiedades para los patches.](img/image05.png width=151px) !!!actividad:#"
+  ],
+  "alt": "Figura [fig-altura]: Definición de propiedades para los patches.",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "pestañas adicionales con su nombre. ![](img/image06.png width=151px) ## Ejercicios"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image07.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "8. **Movimiento con rebotes**: ![Figura [fig-rebote]: Tortugas rebotando con las paredes.](img/image07.png width=189px) 1. Colorea los patches del borde del mundo de color rojo."
+  ],
+  "alt": "Figura [fig-rebote]: Tortugas rebotando con las paredes.",
+  "existe": true
+ },
+ "Temas/Procedimientos_y_Modelos/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Procedimientos_y_Modelos/index.html"
+  ],
+  "contexto": [
+   "y cuanto más cerca de `rango2`, más claro. ![Figura [fig-gama]: Aplicación de gama-color.](img/image08.png width=189px) 2. Utiliza el reporte anterior para generar un procedimiento que, dada una propiedad `altura` en los patches, asigne a cada patch un valor aleatorio (entre `0` y `100`) para esta propiedad y calcule adecuadamente un color asociado para representar el mapa de alturas según la tona"
+  ],
+  "alt": "Figura [fig-gama]: Aplicación de gama-color.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "introducido modificaciones como: ![Figura [fig-snake2]: El juego Snake en una versión más actual.](img/image05.png width=151px) - La aparición de niveles cada cierto número de objetos comidos."
+  ],
+  "alt": "Figura [fig-snake2]: El juego Snake en una versión más actual.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "$0$. ![](img/image10.png width=113px) ![](img/image11.png width=113px) ![](img/image12.png width=113px) ![](img/image13.png width=113px)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "$0$. ![](img/image10.png width=113px) ![](img/image11.png width=113px) ![](img/image12.png width=113px) ![](img/image13.png width=113px)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "![](img/image10.png width=113px) ![](img/image11.png width=113px) ![](img/image12.png width=113px) ![](img/image13.png width=113px) Se proponen las siguientes tareas para practicar con el modelo de"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "![](img/image10.png width=113px) ![](img/image11.png width=113px) ![](img/image12.png width=113px) ![](img/image13.png width=113px) Se proponen las siguientes tareas para practicar con el modelo de"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "coches en el sistema (figura [[##fig-BML]]). ![Figura [fig-BML]: Modelo BML.](img/image14.png width=188px) En cada paso discreto de tiempo se realiza un proceso en dos pasos:"
+  ],
+  "alt": "Figura [fig-BML]: Modelo BML.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "medio de la similitud de colores (figura [[##fig-axel]]). ![Figura [fig-axel]: Diversidad de culturas tras algunas ejecuciones del modelo.](img/image15.png width=151px) - Analiza el comportamiento global en función del número de rasgos"
+  ],
+  "alt": "Figura [fig-axel]: Diversidad de culturas tras algunas ejecuciones del\n  modelo.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image17.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "con la interpretación: ![Figura [fig-Lsistema2]: Interpretación de una cadena en el movimiento de la tortuga.](img/image17.png width=151px)"
+  ],
+  "alt": "Figura [fig-Lsistema2]: Interpretación de una cadena en el movimiento de la\ntortuga.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image18.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "> ambos confesáis, a cada uno os tocará $6$ años de cárcel. ![](img/image18.png width=302px) Cada sospechoso puede razonar como sigue:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "características del grafo soporte. ![Figura [fig-DP]: Un momento de la evolución del DP iterado.](img/image19.png width=188px)"
+  ],
+  "alt": "Figura [fig-DP]: Un momento de la evolución del DP iterado.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image20.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "existen otras posibilidades (figura [[##fig-major]]). ![Figura [fig-major]: Resultado de la regla de la mayoría sobre un espacio bidimensional.](img/image20.png width=188px)"
+  ],
+  "alt": "Figura [fig-major]: Resultado de la regla de la mayoría sobre un espacio\nbidimensional.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/image21.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "en la dinámica del sistema (figura [[##fig-CA1]]). ![Figura [fig-CA1]: Evolución del autómata 150 partiendo de una configuración inicial simple.](img/image21.png width=188px) 2. Observa los patrones de evolución de las reglas 30, 90,"
+  ],
+  "alt": "Figura [fig-CA1]: Evolución del autómata 150 partiendo de una configuración\n   inicial simple.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/sistema_l_evolucion.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Iteraciones de un sistema-L con corchetes, calculadas.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "reescritura* o de producción (figura [[##fig-Lsistema]]). ![Figura [fig-Lsistema]: Evolución de un sistema-L.](img/sistema_l_evolucion.svg width=188px) Formalmente viene dado por $SL=\\{V,Ax,P\\}$, donde:"
+  ],
+  "alt": "Figura [fig-Lsistema]: Evolución de un sistema-L.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/sistema_l_plantas.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Plantas generadas con sistemas-L clásicos (reglas de Prusinkiewicz y Lindenmayer); sustituye a un render ajeno.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "del alfabeto como objetos 3D ^[Recientemente, se han usado estos sistemas de producción en el mundo de la arquitectura para conseguir estructuras 3D muy interesantes.]. ![](img/sistema_l_plantas.svg width=378px) ## Juego de la serpiente"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/snake_esfera.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Una serpiente de bolitas sobre una esfera (sustituye a la captura de un juego ajeno).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "[[##fig-snake3]]). ![Figura [fig-snake3]: Snake sobre una superficie 3D.](img/snake_esfera.svg width=188px) - Movimiento no restringido a una cuadrícula (donde los giros posibles solo son de 90 grados en una de los dos direcciones); sino"
+  ],
+  "alt": "Figura [fig-snake3]: Snake sobre una superficie 3D.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/snake_pantalla.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Esquema de una pantalla del juego Snake (sustituye a la captura de Hyper-Wurm).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "clásicos del mundo de los videojuegos ^[Sufrió una revitalización al venir precargado de fábrica con los teléfonos Nokia a partir de 1998.] (figura [[##fig-snake1]]). ![Figura [fig-snake1]: Esquema del juego Snake, en una pantalla monocroma como la de sus primeras versiones.](img/snake_pantalla.svg width=151px) En el juego, el jugador controla una criatura larga y delgada, en"
+  ],
+  "alt": "Figura [fig-snake1]: Esquema del juego Snake, en una pantalla monocroma como la de sus primeras versiones.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/topologias.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Toro, botella de Klein y plano proyectivo (superficie de Boy) por identificación de los lados de un cuadrado.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "[[##fig-Klein]]). ![Figura [fig-Klein]: Ejemplos de topologías: flechas opuestas representan identificaciones opuestas.](img/topologias.svg width=188px) 5. Intenta idear un experimento similar al anterior en el que los coches se"
+  ],
+  "alt": "Figura [fig-Klein]: Ejemplos de topologías: flechas opuestas representan\n   identificaciones opuestas.",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image00.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Pestaña de código del modelo «Diffusion Graphics» de la biblioteca de NetLogo (identificado por su código: heat, turtle-heat, diffusion-rate, wander?; «Copyright 1997 Uri Wilensky»), 03-12-2026.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "modelo ^[Proporciona las herramientas mínimas imprescindibles para una correcta edición del código.]. ![](img/image00.png width=265px) Como es habitual en todos los programas que trabajan con ventanas,"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image01.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Diffusion Graphics» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "principales sobre las que definiremos nuestros modelos: ![](img/image01.png width=265px) 1. **Pestaña de interfaz** (**Interface**): en la que se"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image03.jpg": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Slime",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Slime (como applet)» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "pero admite la casi totalidad de ejemplos habituales. ![](img/image03.jpg width=246px) A pesar de que ambas son válidas para la ejecución interactiva de"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image04.jpg": {
+  "tipo": "logo",
+  "origen": "ajena_libre",
+  "autor": "",
+  "fuente": "LaTeX original",
+  "licencia": "",
+  "accion": "atribuir",
+  "nota": "Cabecera de NetLogo (CCL, Northwestern University): logotipo ajeno, confirmar que se puede usar.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "# Un paseo por NetLogo. Antecedentes y entorno ![](img/image04.jpg width=416px) Debemos iniciar este libro con una breve revisión de qué significa"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "líneas e indicadores. ![](img/image05.png width=113px) - **BehaviorSpace**: Permite definir y lanzar conjuntos de experimentos sobre el modelo y grabar automáticamente todos sus"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "pueda tener sentido. ![Figura [fig-menuficheros]: Menú de Ficheros.](img/image06.png width=188px) Por medio del menú de **Ficheros** (figura"
+  ],
+  "alt": "Figura [fig-menuficheros]: Menú de Ficheros.",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image07.jpg": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Slime",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Slime (como applet)» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "aplicación. ![](img/image07.jpg width=265px) 2. Por medio de un navegador web accediendo (en local o en un servidor en internet) al fichero asociado al applet. Esta modalidad"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "con el programa. ![](img/image08.png width=208px) !!!actividad:#"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "externas ^[Además, si disponemos de un ordenador con multiprocesador, permite hacer paralelismo real en su ejecución, lanzando experimentos independientes en cada uno de ellos.]. ![](img/image09.png width=265px) - **System Dynamics Modeler**: Abre una funcionalidad de NetLogo que permite diseñar un modelo de NetLogo por medio de"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "dinámicos ^[En la actualidad tiene muy poco uso, aunque es una funcionalidad que para ciertos tipos de problemas puede resultar muy cómoda.]. ![](img/image10.png width=265px) - **HubNet Client Editor**: Abre el editor de interfaces de clientes para los experimentos colaborativos que se pueden ejecutar"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "colores de forma interactiva. ![](img/image11.png width=265px) !!!actividad:#"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "los modelos agrupados según un criterio muy claro: ![](img/image12.png width=302px) - **Sample Models**: Contiene los modelos clasificados"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "por medio de **HubNet**. ![](img/image14.png width=265px) ## La Biblioteca de modelos"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image15.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Diffusion Graphics (pestaña Info)» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "modelo real que simula, etc. ^[El editor que proporciona es muy sencillo pero, usando un formato parecido al de las wikis, podemos conseguir resultados similares a los de cualquier página HTML.] ![](img/image15.png width=265px) 3. **Pestaña de código** (**Code**): donde se escriben los procedimientos y declaraciones que definen el comportamiento del"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image16.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Diffusion Graphics» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "*velocidad* de las tortugas. ![Figura [fig-d-g]: Diffusion Graphics.](img/image16.png width=188px) 3. Abre la **pestaña de información** y lee las explicaciones y comentarios del modelo."
+  ],
+  "alt": "Figura [fig-d-g]: Diffusion Graphics.",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image17.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Termites",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Termites» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "2. **Termites** (figura [[##fig-ter]]): ![Figura [fig-ter]: Termites.](img/image17.png width=188px) 1. Localiza el modelo **Termites** en el apartado"
+  ],
+  "alt": "Figura [fig-ter]: Termites.",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image18.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1998), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Flocking",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Flocking» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "**Biology** y cárgalo en NetLogo. ![Figura [fig-flock]: Flocking.](img/image18.png width=188px) 2. Lee el apartado de información para hacerte una idea de lo que pretende el modelo."
+  ],
+  "alt": "Figura [fig-flock]: Flocking.",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image19.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (2003), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/TrafficGrid",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Traffic Grid» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "4. **Traffic grid** (figura [[##fig-tg]]): ![Figura [fig-tg]: Traffic grid.](img/image19.png width=188px) 1. Localiza el modelo **Traffic grid** que viene bajo la"
+  ],
+  "alt": "Figura [fig-tg]: Traffic grid.",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image20.png": {
+  "tipo": "captura",
+  "origen": "ajena_libre",
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Fire",
+  "licencia": "CC BY-NC-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Captura del modelo «Fire» de la biblioteca de NetLogo (licencia comprobada el 02-12-2026).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "5. **Fire** (figura [[##fig-fire]]): ![Figura [fig-fire]: Fire.](img/image20.png width=188px) 1. Localiza el modelo **Fire** en el apartado"
+  ],
+  "alt": "Figura [fig-fire]: Fire.",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image22.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "construir un buen modelo: ![](img/image22.png width=340px) 1. A partir del fenómeno real, tras una fase de interpretación"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image23.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "expuesto. ![](img/image23.png width=378px) Al tratarse de un lenguaje de programación, el proceso de"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/tortuga_cuadrado.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Una tortuga trazando un cuadrado orden a orden (sustituye a la figura de la Logo Foundation).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "[[##fig-tortugareal]], incluso a veces han tomado forma física. ![](img/tortuga_cuadrado.svg width=227px) Aunque realmente hablamos de Logo como *un lenguaje*, se"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/tortuga_valiant.jpg": {
+  "tipo": "foto",
+  "origen": "ajena_libre",
+  "autor": "Valiant Technology Ltd.",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Turtle_draw.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "accion": "atribuir",
+  "nota": "La Valiant Turtle junto a un dibujo suyo, de Wikimedia Commons (permiso VRT 2012051910003091; comprobado el 03-12-2026). Sin modificar.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Un_Paseo_por_NetLogo/index.html"
+  ],
+  "contexto": [
+   "niños y jóvenes (figura [[##fig-tortugareal]]). ![Figura [fig-tortugareal]: Implementación hardware de una tortuga para dibujar.](img/tortuga_valiant.jpg width=188px) Sin embargo, a pesar de estas intenciones didácticas, no debemos"
+  ],
+  "alt": "Figura [fig-tortugareal]: Implementación hardware de una tortuga para dibujar.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/aros.svg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Cinco aros entrelazados, como los dibujaría la tortuga (sin los colores del símbolo olímpico).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "aros olímpicos. ![](img/aros.svg width=189px) 3. Haz un procedimiento que dibuje el símbolo del *Yin y Yang* (figura [[##fig-ying]])."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image00.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "orientación y color aleatorios. ![Figura [fig-cuadrado]: Procedimiento `cuadrado` definido en la pestaña de código.](img/image00.png width=113px)"
+  ],
+  "alt": "Figura [fig-cuadrado]: Procedimiento `cuadrado` definido en la pestaña de\ncódigo.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image01.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "[[##fig-policonrep2]] y [[##fig-policonrep3]]). ![Figura [fig-policonrep1]: `poli-con-rep 10 144 10`](img/image01.png width=113px) ![Figura [fig-policonrep2]: `poli-con-rep 10 150 10`](img/image15.png width=113px)"
+  ],
+  "alt": "Figura [fig-policonrep1]: `poli-con-rep 10 144 10`",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image02.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "incrementando el número de lados? ![Figura [fig-poligono]: Uso de `poligono` desde el Centro de Comandos.](img/image02.png width=378px) Vista globalmente, la figura obtenida se parecería cada vez más a"
+  ],
+  "alt": "Figura [fig-poligono]: Uso de `poligono` desde el Centro de Comandos.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image03.jpg": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "11. Haz un procedimiento que genere la figura [[##fig-circulos]]. ![Figura [fig-circulos]: Patrón de círculos.](img/image03.jpg width=227px) 12. Escribe un procedimiento que devuelva el término $n$-ésimo de la sucesión de"
+  ],
+  "alt": "Figura [fig-circulos]: Patrón de círculos.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image04.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "- Dispone de un menú desplegable que permite acceder por orden alfabético a los procedimientos definidos en el código. ![](img/image04.png width=378px) La imagen anterior muestra el trozo relevante del editor en el que"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image05.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "cambios que no han sido comprobados ^[Pero no te preocupes, si te olvidas de pulsar el botón **Check** e intentas ir directamente a la pestaña de interfaz para ejecutar los procedimientos definidos, será NetLogo quien haga la comprobación por ti de forma automática y te indique el error, si lo hubiera. Por ello, si el código es especialmente largo, podremos notar una cierta latencia entre la pulsa"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image06.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "anteriores (figura [[##fig-espiro]]): ![Figura [fig-espiro]: `espiro 1 144 8 6`](img/image06.png width=151px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-espiro]: `espiro 1 144 8 6`",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image08.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "grados. Haz lo mismo pero con otras figuras distintas. ![Figura [fig-rosquilla]: Ejemplo de una rosquilla.](img/image08.png width=188px) 5. Haz un procedimiento que dependa de tres parámetros: `r` (radio menor), `R` (radio mayor) y `N`"
+  ],
+  "alt": "Figura [fig-rosquilla]: Ejemplo de una rosquilla.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image09.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [fig-proccirc]: Ejemplo de uso del procedimiento circunferencia.](img/image09.png width=151px) Partiendo de la idea del polígono y de su uso en la circunferencia,"
+  ],
+  "alt": "Figura [fig-proccirc]: Ejemplo de uso del procedimiento circunferencia.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image10.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "cambios que no han sido comprobados ^[Pero no te preocupes, si te olvidas de pulsar el botón **Check** e intentas ir directamente a la pestaña de interfaz para ejecutar los procedimientos definidos, será NetLogo quien haga la comprobación por ti de forma automática y te indique el error, si lo hubiera. Por ello, si el código es especialmente largo, podremos notar una cierta latencia entre la pulsa"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image11.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-policonrep2]: `poli-con-rep 10 150 10`](img/image15.png width=113px) ![Figura [fig-policonrep3]: `poli-con-rep 6 72 10`](img/image11.png width=113px) A continuación mostramos cómo conseguir variantes geométricas realizando una pequeña modificación al procedimiento anterior (figura [[##fig-poli2conrep]]):"
+  ],
+  "alt": "Figura [fig-policonrep3]: `poli-con-rep 6 72 10`",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image12.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "[[##fig-estrella]]: ![Figura [fig-estrella]: Ejecución del procedimiento `aspa`.](img/image12.png width=188px) 1. Elige el valor de los parámetros para los que el siguiente"
+  ],
+  "alt": "Figura [fig-estrella]: Ejecución del procedimiento `aspa`.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image13.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "propiedades extrínsecas. ![Cuadrados realizados por la misma tortuga.](img/image13.png width=265px) Una segunda diferencia se basa en la descripción que se"
+  ],
+  "alt": "Cuadrados realizados por la misma tortuga.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image14.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "**la curva de Koch**: ![](img/image17.png width=208px) ![](img/image14.png width=208px) 1. Analiza el siguiente procedimiento de tortugas que"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image15.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-policonrep1]: `poli-con-rep 10 144 10`](img/image01.png width=113px) ![Figura [fig-policonrep2]: `poli-con-rep 10 150 10`](img/image15.png width=113px) ![Figura [fig-policonrep3]: `poli-con-rep 6 72 10`](img/image11.png width=113px)"
+  ],
+  "alt": "Figura [fig-policonrep2]: `poli-con-rep 10 150 10`",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image16.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [fig-procarco]: Ejemplos de uso de los procedimientos `arco-i` y `arco-d`.](img/image16.png width=188px)"
+  ],
+  "alt": "Figura [fig-procarco]: Ejemplos de uso de los procedimientos `arco-i` y\n`arco-d`.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image17.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "**la curva de Koch**: ![](img/image17.png width=208px) ![](img/image14.png width=208px) 1. Analiza el siguiente procedimiento de tortugas que"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image19.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [fig-poli2conrep]: `poli2-con-rep 10 144 10`](img/image19.png width=113px) !!!actividad:#"
+  ],
+  "alt": "Figura [fig-poli2conrep]: `poli2-con-rep 10 144 10`",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image20.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "Otro ejemplo (figura [[##fig-poliarc]]): ![Figura [fig-poliarc]: `poliarc 1 0 30 10`](img/image20.png width=113px) ~~~~ netlogo"
+  ],
+  "alt": "Figura [fig-poliarc]: `poliarc 1 0 30 10`",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image21.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "y Yang* (figura [[##fig-ying]]). ![Figura [fig-ying]: Simbolo del Yin y Yang.](img/image21.png width=113px) 4. Escribe un procedimiento, llamado `rosquilla`, que dependa de dos parámetros $R$ (radio) y $G$ (ángulo de giro) y"
+  ],
+  "alt": "Figura [fig-ying]: Simbolo del Yin y Yang.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image22.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "(figura [[##fig-espcuad]]). ![Figura [fig-espcuad]: Ejemplo de una espiral cuadrada.](img/image22.png width=113px) 7. Haz un procedimiento que dibuje un polígono regular de `N` lados inscrito en una circunferencia de radio"
+  ],
+  "alt": "Figura [fig-espcuad]: Ejemplo de una espiral cuadrada.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/image23.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "importada de LaTeX",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "procedimiento. ![Figura [fig-arboles]: Un árbol fractal.](img/image23.png width=188px) 2. Determina el valor de $l$ máximo para el cual no se cortan las ramas."
+  ],
+  "alt": "Figura [fig-arboles]: Un árbol fractal.",
+  "existe": true
+ },
+ "Temas/Una_Sola_Tortuga/img/triangulo_coseno.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Triángulo con la notación del teorema del coseno.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Una_Sola_Tortuga/index.html"
+  ],
+  "contexto": [
+   "y $c$ de los tres lados. ![](img/triangulo_coseno.svg width=113px) 10. Vamos a analizar un procedimiento para dibujar la figura [[##fig-estrella]]:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "img/portada.jpg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "herramientas/imagenes/portada/ (plantilla del sistema)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Portada de la ficha del libro en el portal (300×400, la que se publica). Se rehace con: node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada.jpg \"siglas=NL&l1=NetLogo&l2=&l3=Una%20herramienta%20de%20modelado&autor=Juan%20Carlos%20Garc%C3%ADa%20V%C3%A1zquez%0Ay%20Fernando%20Sancho%20Caparrini&anio=Anno%20MMXXVI\" 300",
+  "revisado": true,
+  "paginas": [],
+  "contexto": []
+ },
+ "img/portada_original.png": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "herramientas/imagenes/portada/ (plantilla del sistema)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Original (900×1200) de la portada: se guarda sin publicar ([web] excluir). Se rehace con: node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada_original.png \"siglas=NL&l1=NetLogo&l2=&l3=Una%20herramienta%20de%20modelado&autor=Juan%20Carlos%20Garc%C3%ADa%20V%C3%A1zquez%0Ay%20Fernando%20Sancho%20Caparrini&anio=Anno%20MMXXVI\"",
+  "revisado": true,
+  "paginas": [],
+  "contexto": []
+ }
+}

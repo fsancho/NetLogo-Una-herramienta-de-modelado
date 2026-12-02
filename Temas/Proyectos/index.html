@@ -1,0 +1,697 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Propuesta de proyectos
+
+A lo largo de los capítulos anteriores hemos recorrido todas las
+opciones que ofrece NetLogo para utilizar el modelado multiagente en
+la resolución de problemas, aunque la mayoría de los ejemplos
+planteados tenían como objetivo adquirir las destrezas de
+programación necesarias. En los tres últimos capítulos hemos
+presentado algunas herramientas y funcionalidades adicionales que
+permiten realizar experimentos masivos de forma controlada (algo
+imprescindible para comprender mejor los fenómenos modelados) o
+ampliar la funcionalidad del lenguaje por medio de extensiones que
+facilitan la tarea de modelado.
+
+Vamos a dedicar este capítulo a algunos proyectos de tamaño
+relativamente pequeño pero que resuelven problemas del mundo real,
+algunos de ellos de reciente aparición en artículos de
+investigación.
+
+## Procesos de evolución sobre redes
+
+Tradicionalmente, los procesos de dinámicas evolutivas de
+poblaciones se han estudiado en un contexto  de poblaciones
+homogéneas, como es el caso del proceso introducido por Moran, que
+describe la evolución estocástica de una cantidad fija de individuos
+pertenecientes a dos especies distintas. A grandes rasgos, el
+procedimiento que se sigue es el siguiente: en cada paso discreto de
+tiempo, un individuo es elegido para reproducirse con una
+probabilidad proporcional a la capacidad de reproducción de su
+especie; un segundo individuo es elegido para morir y ser
+reemplazado por la descendencia del primero.
+
+En el artículo *Dinámica
+evolutiva en grafos* ^[Eres Lieberman, Christoph Hauert and Martin Nowak, *Evolutionary Dynamics on graphs*, **Nature** 2005, 433 312–316. Desde el punto de vista matemático, este modelo es una cadena de Markov estacionaria, un modelo probabilístico bien conocido.] se generaliza y enriquece el
+proceso dotando a la población de una estructura de grafo como se
+indica a continuación.
+
+Sea $G$ un grafo, y supongamos que dos especies distintas, que
+llamaremos *rojos* y *azules*, ocupan los vértices de
+$G$. Cada especie tiene una cierta capacidad de reproducción, algo
+que será representado por una magnitud llamada
+*fitness* ^[Como lo que importa es la relación entre los valores de ambas magnitudes, podemos suponer, sin pérdida de generalidad, que los azules tendrán un fitness igual a $1$, mientras que los rojos tendrán un fitness $r > 0$.].
+
+Sobre los nodos de este grafo se introduce la siguiente dinámica
+evolutiva: en cada unidad  de tiempo se elige al azar un nodo con
+una probabilidad proporcional al fitness de cada tipo y el individuo
+elegido selecciona al azar uno de sus nodos vecinos para
+reemplazarlo con su descendencia (es decir, un elemento de su mismo
+tipo) ^[El modelo de Moran es un caso particular en el que el grafo es el grafo completo.].
+
+Estados como *todos los nodos rojos* o *todos los
+nodos  azules* se llaman **estados absorbentes** del sistema,
+puesto que una vez que se llega a uno de ellos, el sistema no puede
+cambiar a otros estados. Estos casos, en los que una sola especie
+sobrevive, se interpretan como un proceso de **fijación**
+evolutiva.
+
+Si suponemos que inicialmente se coloca un único individuo rojo en
+una  población de azules, podemos pensar también en él como en la
+aparición de un *mutante* sobre una población normal. Una
+primera cuestión interesante podría ser: ¿cuál es la probabilidad de
+fijación, $p_R$, para la especie roja en función del fitness $r$? De
+manera natural aparecen más cuestiones interesantes, por ejemplo:
+¿juega algún papel el grafo soporte en la dinámica establecida?;
+esto es, ¿cómo depende la probabilidad de fijación $p_R$ de la
+estructura del grafo?, ¿existen grafos que aumenten la probabilidad
+de fijación del nodo mutante?, ¿existen grafos que puedan eliminar
+el efecto de la selección natural? ^[Este tipo de cuestiones pueden ser interesantes en campos como el de *genética de poblaciones* o *evolución cultural*, dentro de *sociología*.]
+
+Sobre la idea que se acaba de exponer proponemos las siguientes tareas:
+
+1. Crea un procedimiento que genere y permita elegir algunos de los
+   grafos considerados en el artículo en el que nos basamos: ciclo,
+   estrella, retículo cuadrado, retículo hexagonal,
+   etc. ^[Considera la opción de trabajar con la extensión `NW` que se ha visto en el capítulo anterior para la generación de los grafos.]
+2. Crea un procedimiento que permita llevar a cabo la dinámica
+   expuesta sobre el grafo elegido.
+3. Usa **Behavior Space** para llevar a cabo una serie de
+   experimentos para diferentes valores de $r$ en algunos de estos
+   grafos, y comprueba que los valores de $p_R$ coinciden con los
+   obtenidos en el artículo anterior.
+4. Podemos generalizar un poco más el proceso suponiendo que
+   $G$ es un grafo dirigido  con  pesos ^[Esto es, tal y como vimos en el capítulo sobre grafos, a cada lado, $l$, se le asocia un cierto peso, $w_l$.]. En este caso, tras haber elegido al azar un
+   individuo para reproducirse, este elegirá a uno de sus vecinos
+   dirigidos con una probabilidad proporcional al peso de la arista que
+   los une. Crea procedimientos que permitan generar este tipo de
+   grafos y que simulen la dinámica para ellos ^[Puedes considerar el caso de los grafos geométricos.].
+5. Propón alguna variante en la que el grafo sea solo el soporte
+   y en cada unidad de tiempo los individuos puedan desplazarse por el
+   grafo, de forma que su vecindad cambie en función de su
+   localización.
+
+## Sistemas de Lindenmayer (o sistemas-L)
+
+El concepto de **Sistemas de
+Lindenmayer** fue creado por el biólogo y botánico teórico Aristid
+Lindenmayer en 1968. Aunque su primera intención fue la de dar un
+sistema para expresar teóricamente la ordenación y crecimiento de
+estructuras vegetales, tras el trabajo realizado por dos de sus
+alumnos toma fuerza la idea de usarlos para representación gráfica
+de estructuras complejas ^[Utilizados originalmente para modelar el proceso de crecimiento de las plantas, en tiempos posteriores se ha usado para modelar la morfología de una gran variedad de organismos y formas complejas.].
+
+Un sistema-L es un
+lenguaje definido por medio de una gramática formal que se obtiene
+por aplicación paralela de un conjunto de reglas sobre los símbolos
+del lenguaje (su alfabeto). El concepto central de los sistemas-L es
+el de **re-escritura**, que consiste en ir reemplazando
+sucesivamente partes de un objeto inicial simple (el
+*axioma*), mediante un conjunto de *reglas de
+reescritura* o de producción (figura [[##fig-Lsistema]]).
+
+![Figura [fig-Lsistema]: Evolución de un sistema-L.](img/sistema_l_evolucion.svg width=188px)
+
+Formalmente viene dado por $SL=\{V,Ax,P\}$, donde:
+
+- $V$: El *alfabeto*; es un conjunto de símbolos que
+  pueden usarse para las cadenas que representan las formas
+  resultantes.
+- $Ax$: El *axioma*; es la cadena de $V$ que describe
+  el sistema en su estado inicial.
+- $P$: *Reglas de producción*; son las transformaciones
+  que serán aplicadas al axioma y, sucesivamente, a las cadenas
+  generadas. Definen la forma en la que los símbolos pueden ser
+  reemplazados por cadenas ^[Las reglas de producción se aplican simultáneamente a todos los símbolos de la cadena de entrada, reflejando el origen biológico de los sistemas-L, ya que los organismos vivos crecen simultáneamente en todas sus partes y no secuencialmente.].
+
+A la hora de representar los objetos expresados por las cadenas del
+lenguaje habrá que interpretar gráficamente los símbolos del
+alfabeto (figura [[##fig-Lsistema2]]). Por ejemplo, la curva de
+Koch, que ya hemos visto anteriormente, se puede obtener por medio del
+siguiente sistema-L:
+
+$V=\{F,+,-\}$, $Ax=F$, $P=\{F\rightarrow F-F++F-F\}$
+
+con la interpretación:
+
+![Figura [fig-Lsistema2]: Interpretación de una cadena en el movimiento de la
+tortuga.](img/image17.png width=151px)
+
+- $F$: avanza la tortuga una unidad (con el lápiz bajado, para que deje rastro).
+- $+$: giro a la derecha de 60 grados.
+- $-$: giro a la izquierda de 60 grados.
+
+Junto a los símbolos habituales que se interpretan como avances y
+giros es habitual considerar los siguientes:
+
+- $f$: avanza la tortuga pero con el lápiz subido, de forma que
+  no deja rastro.
+- $[...]$: representa límites de ramificaciones.
+
+Hay varias posibles interpretaciones del uso de ramificaciones, que
+dependen de si estamos empleando una sola tortuga para interpretar
+la cadena generada o varias. Si usamos una sola tortuga, los
+corchetes se interpretan como una pila en la que se van almacenando
+las posiciones para recuperarlas cuando se ha interpretado el
+interior del corchete. Si se usan varias tortugas, los corchetes
+generan un nuevo clon en ese punto que se encarga de interpretar el
+contenido interior; este clon desaparece al llegar al corchete de
+cierre.
+
+Es relativamente fácil hacer un generador simple de sistemas-L en
+NetLogo por medio de, por ejemplo, listas. Crea un modelo que permita
+definir sistemas-L con las siguientes características:
+
+1. El usuario puede definir el axioma, y el conjunto de reglas de
+   forma amigable.
+2. Por medio de una parametrización adecuada, el usuario define los
+   valores asociados a los símbolos del alfabeto ^[Por ejemplo, cuánto avance o giro supone cada aparición del símbolo.].
+3. Se puede decidir por medio de un control el número de veces que
+   se aplicarán las reglas.
+4. Hay muchos recursos donde puedes conseguir información sobre
+   sistemas-L. Encontrarás extensiones que permiten enriquecer el
+   alfabeto para conseguir figuras más complejas e interesantes.
+   Intenta implementar algunas de estas extensiones ^[Como, por ejemplo, el uso de [ ] para representar la aparición de ramificaciones, que puedes ejecutar por clonación de tortugas.] en
+   NetLogo.
+5. También puedes pensar en una extensión de los sistemas-L haciendo
+   uso de NetLogo 3D, no solo para realizar los movimientos lineales de
+   las tortugas en una dimensión más, sino interpretando los símbolos
+   del alfabeto como objetos 3D ^[Recientemente, se han usado estos sistemas de producción en el mundo de la arquitectura para conseguir estructuras 3D muy interesantes.].
+
+   ![](img/sistema_l_plantas.svg width=378px)
+
+## Juego de la serpiente
+
+El **juego de la serpiente**
+(también conocido por su nombre original en inglés,
+**Snake**) es un videojuego que se creó a finales
+de los años 70 para las máquinas arcade y que ha conseguido mantener
+su popularidad a los largo de los años, convirtiéndose en uno de los
+clásicos del mundo de los videojuegos ^[Sufrió una revitalización al venir precargado de fábrica con los  teléfonos Nokia a partir de 1998.] (figura [[##fig-snake1]]).
+
+![Figura [fig-snake1]: Esquema del juego Snake, en una pantalla monocroma como la de sus primeras versiones.](img/snake_pantalla.svg width=151px)
+
+En el juego, el jugador controla una criatura larga y delgada, en
+forma  de serpiente, que se mueve alrededor de un mundo reticular
+cuadrado acotado por paredes. Durante su recorrido, la serpiente
+consigue puntos al comer los objetos que van apareciendo
+aleatoriamente por el mundo, y pierde una vida si choca contra las
+paredes exteriores, los obstáculos del mundo o su propia cola. Los
+controles para manejar la cabeza de la serpiente solo son dos:
+izquierda y derecha, pues la serpiente avanza de manera imparable, y
+el resto del cuerpo sigue a la cabeza. Cada vez que la serpiente
+come alguno de los objetos del mundo, su tamaño crece, de forma que
+la complejidad del juego se incrementa continuamente (figura
+[[##fig-snake2]]). A pesar de que estas son las reglas básicas, las
+diversas variantes del juego que han surgido desde su creación han
+introducido modificaciones como:
+
+![Figura [fig-snake2]: El juego Snake en una versión más actual.](img/image05.png width=151px)
+
+- La aparición de niveles cada cierto número de objetos comidos.
+  Un nivel más alto puede implicar un movimiento más rápido de la
+  serpiente o mayor número de obstáculos en el mundo.
+- La posibilidad de crear el juego en modo multijugador, de forma
+  que cada jugador controla una serpiente distinta y compiten con la
+  obtención de comida a la vez que intentan evitar chocarse.
+- Diferencias en las recompensas ganadas al comerse los objetos
+  (algunos pueden provocar un acortamiento de la longitud de la
+  serpiente, vidas extras, puntos extras, pasar de nivel directamente,
+  desaparición de obstáculos, etc.).
+- Cambio en la topología del mundo en el que se
+  mueve la serpiente, por ejemplo, sobre una esfera 3D (figura
+  [[##fig-snake3]]).
+
+  ![Figura [fig-snake3]: Snake sobre una superficie 3D.](img/snake_esfera.svg width=188px)
+- Movimiento no restringido a una cuadrícula (donde los giros
+  posibles solo son de 90 grados en una de los dos direcciones); sino
+  sobre una superficie continua.
+
+Es relativamente fácil hacer una versión simple con NetLogo por
+medio de patches y tortugas. Te proponemos que implementes una
+versión básica del juego y que después intentes ir añadiendo más
+funcionalidades... e incluso que saltes al mundo 3D.
+
+## Autómatas celulares
+
+Un autómata celular unidimensional es una máquina de computación
+formada por  diferentes celdas  (los
+*autómatas*), todas ellas iguales,
+dispuestas en línea. Cada una de las celdas puede estar en uno de
+dos estados posibles (estado $1$ o estado $0$, por ejemplo) y puede
+comunicarse con los autómatas situados a la izquierda y derecha
+obteniendo de ellos información sobre el estado que presentan.
+Partiendo de una configuración inicial ^[En el que cada celda tiene asignado un estado de partida de acuerdo con cierta regla, ya sea determinista o probabilística.], cada uno de los autómatas
+aplicará una regla de transición (todos aplican la misma regla y de
+forma simultánea) de modo que, en función del estado que él tenga y
+el de sus vecinos, decidirá cual será el nuevo estado.
+
+Por ejemplo, supongamos que la regla de decisión es la siguiente:
+para determinar el próximo estado, cada celda calcula la suma de los
+estados de sus vecinos a izquierda y derecha junto con el suyo, en
+aritmética módulo 2.  La regla se puede representar mediante una
+tabla:
+
+$$ \begin{array}{ c c c c c c c c }
+\hline \hline
+111 & 110 & 101 & 100 & 011 & 010 & 001 & 000\\
+\hline
+ 1 & 0 & 0 & 1 & 0 & 1 & 1 & 0\\
+ \hline
+ \hline
+ \end{array}
+   \vspace{0.5cm} $$
+
+En la fila superior aparecen las ocho posibles configuraciones de
+una celda y sus vecinas, y la fila inferior representa el siguiente
+estado ^[Por ejemplo, si la celda se encuentra en estado 1, y sus vecinos a izquierda y derecha también (configuración 111), el siguiente estado a mostrar es 1; si la celda se encuentra en estado 1, la celda de la izquierda en estado 1 y la de la derecha en estado 0 (configuración 110), el siguiente estado será 0, etc.].
+
+Existen $2^8=256$ reglas (llamadas elementales), dependiendo de la
+asignación de estados que se haga a cada configuración. Cada regla
+elemental tiene asignado un número entre 0 y 255, que es el número
+decimal asociado al número binario de ocho dígitos que aparece en la
+fila inferior de la tabla utilizada para representar la regla de
+evolución ^[Por ejemplo, la regla descrita anteriormente es la regla $150=2^7+2^4+2^2+2^1$.].
+
+Para familiarizarte con los autómatas celulares puedes comenzar
+realizando los siguientes ejercicios:
+
+1. Abre el modelo **CA 1D Elementary** de la Biblioteca de modelos de
+   NetLogo. En él podrás elegir la regla asignando estados (on=1,
+   off=0) a cada posible configuración mediante los controles de tipo
+   **switch**, y la configuración inicial mediante los botones
+   **setup single** y **setup random** (el **slider**
+   `density` permite elegir la densidad inicial de celdas en
+   estado $1$). Mediante el botón **go** ejecuta diversas reglas
+   con diversas condiciones iniciales y observa los patrones obtenidos
+   en la dinámica del sistema (figura [[##fig-CA1]]).
+
+   ![Figura [fig-CA1]: Evolución del autómata 150 partiendo de una configuración
+   inicial simple.](img/image21.png width=188px)
+2. Observa los patrones de evolución de las reglas 30, 90,
+   150, 184 (regla de tráfico de partículas) y 232 (regla de la
+   mayoría).
+3. Los autómatas celulares se pueden generalizar de muchas
+   formas; por ejemplo: más de dos estados, distintas relaciones de
+   vecindad, más dimensiones, etc. Abre el modelo CA 1D totalistic para
+   ver un ejemplo con tres estados y echa un vistazo a otras variantes.
+4. El autómata celular del **juego de la vida de Conway** es un caso
+   paradigmático de la complejidad que puede alcanzar este modelo de
+   computación ^[El juego de la vida se presentó como ejemplo desarrollado en el capítulo 7.].
+
+En el siguiente miniproyecto proponemos una aplicación de los
+autómatas celulares en dos dimensiones al modelado de los llamados
+**medios excitables**. Los medios excitables son sistemas
+capaces de propagar señales a largas distancias ^[Han sido modelados de forma extensiva mediante distintas técnicas, desde ecuaciones en derivadas parciales hasta métodos discretos como los autómatas celulares.] y presentan aplicaciones muy
+variadas ^[Por ejemplo, en ciencias de la vida, la propagación espacio-temporal de enfermedades o la migración de algunas aves pueden ser simuladas considerando a la población o al territorio como un medio excitable; en el estudio de los procesos de reacción-difusión, la propagación de las ondas químicas también puede acomodarse en este contexto.].
+
+Para modelarlos con NetLogo supondremos que  cada celda puede
+aparecer en uno de los tres estados siguientes:
+
+- estado *activo* o *excitado*;
+- estado *refractario* o *de recuperación*;
+- estado *de reposo*.
+
+Las *celdas activas* representan el momento donde ocurren las
+reacciones  o donde el proceso de infección puede tener lugar. Las
+*celdas en reposo* representan el momento donde el fenómeno
+anterior no puede darse, pero si el vecindario de la celda es
+adecuado, la celda puede convertirse en activa y susceptible, por lo
+tanto, de presentar el fenómeno correspondiente de nuevo.
+Usualmente, la celda en reposo se activará si el número de celdas
+excitadas en su vecindario excede un cierto valor límite o cumple
+cierta condición específica.  Una vez excitada, una celda pasa a
+*estado refractario o de recuperación* y una celda
+refractaria pasará al estado de reposo. La frontera de la región
+formada por las celdas excitables se llama *frente*.
+
+Se proponen las siguientes tareas para trabajar sobre medios
+excitables:
+
+1. Genera un modelo de NetLogo para reflejar el
+   **Modelo de
+   Greenberg, Hassard and Hastings** (1978):  tiene lugar en el retículo
+   cuadrado, una celda en reposo es excitada si al menos uno de los
+   vecinos está excitado; una celda excitada pasa a estado de
+   recuperación y una celda en estado de recuperación pasa a estado de
+   reposo.  La actualización se lleva a cabo de forma sincronizada:
+   todas las celdas se actualizan a la vez.
+2. Ejecuta el modelo anterior con diferentes condiciones
+   iniciales ^[Puedes hacer, por ejemplo, que el usuario elija algunas celdas excitadas o refractarias al inicio con el ratón o por consola.].
+3. Cambia en el modelo básico anterior el retículo cuadrado por
+   uno hexagonal o, de forma más general, por un grafo.
+4. Considera diferentes tipos de vecindarios (de Moore, de von
+   Neumann, con diferentes radios).
+5. En un contexto más general, una celda en reposo se activará si
+   el número de celdas vecinas  activas pertenece a un intervalo fijado
+   $[\theta_1,\theta_2]$. Prueba con diferentes intervalos de
+   excitación y con diferentes radios de vecindario y observa los
+   patrones obtenidos ^[A este intervalo se llama *intervalo de excitación* y, con ellos, los nuevos modelos que se consiguen, llamados de *segunda generación*, son capaces de producir efectos de curvatura en los frentes.].
+6. Puedes probar con otras posibilidades; por ejemplo, puedes
+   introducir un parámetro de retardo que haga que una celda excitada o
+   en reposo permanezca en ese estado durante una cantidad de pasos;
+   introducir ruido suponiendo que existe una probabilidad,
+   $\varepsilon$, de que la celda lea mal el estado de cada uno de sus
+   vecinos; etc.
+
+## Modelo diseminación cultural
+
+En 1997, en su artículo *La Diseminación de la cultura*,
+Axelrod ^[Robert Axelrod, *The Dissemination of Culture*, Journal of Conflict Resolution, Vol. 41, N2, 1997, 203–226.] afronta el problema de la persistencia de la diversidad
+cultural planteando la siguiente cuestión:
+
+> Si cuando las personas se relacionan tienden a hacerse más parecidas
+> en  sus creencias, gustos y comportamientos, ¿por qué no desaparecen
+> con el tiempo las diferencias culturales?
+
+Para responder a esta pregunta genera un modelo basado en agentes
+ ^[Que pueden representar individuos o sociedades completas.]
+que, mediante sus interacciones sociales, intercambian opiniones y
+llegan a establecer una serie de rasgos o atributos comunes. La
+conclusión que se puede extraer del modelo es que, aunque las reglas
+de evolución locales hacen que dos agentes concretos tiendan a tener
+rasgos culturales más parecidos, desde un punto de vista global se
+tiende a un estado multicultural, sin alcanzar necesariamente
+uniformidad cultural.
+
+En este modelo, una *cultura* está formada por un conjunto
+finito de elementos llamados *rasgos
+culturales* ^[Ejemplos de estos rasgos pueden ser: el lenguaje, la religión, los gustos musicales, la opción política, etc.]. Por supuesto, en el contexto del modelo, es necesario que
+estos rasgos puedan ser modificados por medio de las interacciones
+sociales ^[En consecuencia, rasgos como raza, color de piel u otras características físicas no son considerados como rasgos culturales.]. Los posibles valores que pueden tomar estos rasgos se
+mueven en otro conjunto finito de
+posibilidades ^[Aunque la realidad es que este conjunto de opciones depende del rasgo cultural, en el modelo de Axelrod simplificamos el proceso para suponer que el número de posibilidades es igual para cada uno de los rasgos].
+
+Por tanto, el individuo $i$-ésimo (con $i=1,\dots,N$) vendrá
+representado por un  vector $(r_{i1},r_{i2},\dots,r_{iF})$, donde
+$r_{ij}$ es una variable que toma valores en
+$\{0,1,2,\dots,q-1\}$ ^[Por supuesto, a pesar de tener el mismo número de posibles valores, cada uno de esos posibles valores podrá interpretarse de manera individual para cada rasgo.].Una cultura se define como un conjunto de valores para cada
+uno de los rasgos culturales, y existen, por tanto, $q^F$ posibles
+culturas.
+
+En la dinámica se considera la interacción entre los distintos
+rasgos culturales de agentes que ocupan posiciones vecinas. El concepto
+de vecindad puede venir dado, de forma general, por las relaciones
+existentes en un grafo soporte. El funcionamiento básico del modelo
+de Axelrod consiste en que la interacción entre agentes hace que,
+bajo ciertas condiciones, uno de ellos cambie uno de sus rasgos al
+valor que tiene el otro agente. El mecanismo por el cual se produce
+este cambio es el siguiente: la probabilidad de que un agente cambie uno de sus
+rasgos culturales al valor de uno de los vecinos es proporcional al
+número de rasgos culturales que ya son iguales entre ambos ^[Por tanto, si dos agentes no comparten ningún rasgo cultural, no se producirá ningún acercamiento entre ellos.]. De esta forma, hacemos
+depender la influencia de uno sobre otro de la similitud entre
+ambos.
+
+Las simulaciones de este modelo muestran cómo puede llegarse a  un
+estado de polarización, es decir, en el que no hay evolución
+dinámica. Hay dos situaciones posibles para esta polarización:
+cuando los vecinos ya comparten todos los rasgos (*máximo
+solapamiento*), dando lugar a lo que se conoce como
+*globalización cultural*; o cuando los vecinos no comparten
+ningún rasgo (*solapamiento nulo*), dando lugar a lo que se
+conoce como *polarización cultural*. Es interesante observar
+que es precisamente el criterio de similitud el que lleva a la
+polarización cultural y frena la evolución hacia un estado de
+cultura global ^[De hecho, si no se usa la similitud para decidir la probabilidad  de una interacción, el sistema siempre alcanza un estado de globalización cultural.].
+
+Se proponen las siguientes tareas para trabajar con este modelo:
+
+- Crea un modelo de NetLogo que permita simular el modelo de
+  Axelrod para el caso de la malla cuadrada con los vecinos
+  habituales. Representa visualmente la similitud de los vecinos por
+  medio de la similitud de colores (figura [[##fig-axel]]).
+
+  ![Figura [fig-axel]: Diversidad de culturas tras algunas ejecuciones del
+  modelo.](img/image15.png width=151px)
+- Analiza el comportamiento global en función del número de rasgos
+  culturales y del número de posibles valores para estos rasgos.
+  Diseña para ello experimentos con
+  **Behavior Space** que te ayuden a extraer
+  algunas conclusiones.
+- Haz una versión en la que haya un grafo soporte con diferentes
+  características (de los que ya hemos visto) y comprueba si los
+  resultados que has obtenido con la malla cuadrada siguen
+  verificándose en estos casos.
+
+## La regla de la mayoría y otras reglas de decisión
+
+Muchos sistemas naturales y sociales muestran habilidades de
+coordinación global sin la presencia de un control centralizado. En
+gran parte de los casos, los orígenes de estas habilidades son un
+enigma y conforman un tópico de enorme interés. Un problema típico
+en este contexto es el problema de *clasificación de mayorías*, que se toma
+como modelo de coordinación y procesado de información en
+sistemas
+descentralizados ^[Andre A. Moreira, Abhishek Mathur, Daniel Diermeier y Luis A. N. Amaral, *Efficient system-wide coordination in noisy environments*, PNAS, (2004) vo. 101 no. 33 12085–12090.].
+
+El problema se puede presentar como sigue: supóngase que tenemos una
+colección de individuos que pueden adoptar dos opiniones diferentes
+respecto a cierto tema (ideales de izquierda y de derecha, por
+ejemplo). Supongamos que, inicialmente, las opiniones se distribuyen
+al azar entre la población. En cada paso discreto de tiempo, de
+forma sincronizada, cada individuo actualiza su opinión siguiendo
+una regla establecida que, en cualquier caso, debe depender de las
+opiniones de sus vecinos. Entre las opciones para decidir su opinión
+puede hacer uso de la regla de la mayoría ^[Cada individuo cambia su opinión para estar de acuerdo con la mayoría de su vecindad. Para contabilizar esta mayoría también considera su opinión en ese momento.], que es el ejemplo más sencillo, pero
+existen otras posibilidades (figura [[##fig-major]]).
+
+![Figura [fig-major]: Resultado de la regla de la mayoría sobre un espacio
+bidimensional.](img/image20.png width=188px)
+
+Este proceso define una dinámica en la población. La primera
+pregunta que se plantea es si el sistema global, siguiendo la regla
+que se haya dado a cada individuo para adoptar su posición, tiende a
+uniformizar la opinión de modo que todos los individuos terminan
+adquiriendo la opinión que al inicio era mayoritaria (en cuyo caso
+se dice que la regla *ha clasificado correctamente*) o no.
+Una manera de medir la eficiencia de una regla es por medio del
+número de éxitos obtenidos (el número de veces que el sistema
+clasifica correctamente la mayoría) en un número prefijado de
+realizaciones, dejando evolucionar el sistema $2N$ pasos, siendo $N$
+el tamaño de la población. Se considera un éxito si la configuración
+final es que todos los individuos opinan lo mismo y su opinión es la
+que se presentaba como mayoritaria al principio del experimento, y
+un fracaso en caso contrario.
+
+En función de lo anterior se propone lo siguiente:
+
+1. Estudia la regla de la mayoría cuando los agentes están
+   dispuestos en las celdas del retículo cuadrado o en el hexagonal.
+2. Estudia la regla de la mayoría cuando los agentes están
+   dispuestos en los nodos de un grafo libre de escala ^[Como los de enlace preferencial que hemos visto anteriormente.].
+3. Estudia la regla de la mayoría para poblaciones distribuidas
+   en distintos tipos de mundos pequeños, controlando el número de
+   reconexiones.
+4. Para ser más realistas, añadimos una probabilidad de que cada
+   individuo cometa un error al leer el estado de opinión de cada uno
+   de sus vecinos, representando, por ejemplo, la presencia de ruido en
+   los canales de transmisión de la información: así, con probabilidad
+   $1-\varepsilon$ el individuo leerá correctamente la información y
+   con probabilidad $\varepsilon$ cometerá un
+   error ^[Obviamente, en este caso, la medida de eficiencia depende también de $\varepsilon$.]. Vuelve a estudiar la regla de la
+   mayoría en las diferentes topologías introduciendo este error.
+5. ¿Qué efecto tiene si los individuos no actualizan su opinión
+   de forma sincronizada?
+6. En el caso de un retículo unidimensional, es decir, todos
+   los individuos ordenados linealmente, es conocido que el llamado
+   modelo GKL ^[Su nombre proviene de Gacs, Kurdyumov y Levin, que lo presentaron en 1978.] es más eficiente que
+   la regla de la mayoría. Busca información sobre este modelo e
+   impleméntalo en NetLogo.
+7. ¿Se te ocurren otras reglas diferentes?
+8. Crea un modelo en el que haya más de dos opciones
+   posibles.
+
+## Problemas de tráfico
+
+Los  problemas relativos al tráfico han sido estudiados de forma
+extensiva durante los últimos años con la intención de diseñar
+infraestructuras de transporte de la manera más adecuada posible y
+de optimizar la localización de diferentes puntos importantes para
+la población.  Las simulaciones de tráfico,  en los casos más
+simples como autopistas, túneles o cruces concretos, pueden
+proporcionar datos interesantes mediante modelos relativamente
+simples; sin embargo, la simulación del tráfico en una ciudad
+completa es una tarea demasiado  compleja, con demasiados grados de
+libertad, que se resiste a un modelado directo. Por ello, es muy
+interesante disponer de modelos relativamente simples que sean
+capaces de simular al menos algunos de los aspectos de los problemas
+del tráfico.
+
+El modelo  introducido por Biham, Middleton y
+Levine en 1992 ^[El modelo se conoce por las siglas de sus autores, BML.] es uno de los más simples que podemos imaginar, capaz
+de mostrar varias de las propiedades y patrones fundamentales que
+aparecen en los  procesos de congestiones y atascos  de tráfico.
+
+En este modelo existen dos tipos de coches o partículas: las rojas,
+que se mueven hacia el norte, y las azules, que se mueven hacia el
+este, en un mundo rectangular cerrado en ambas direcciones (un
+toro). Inicialmente, los coches se disponen al azar sobre los
+patches con igual probabilidad para ambos colores. Para ello, se
+fija un  parámetro, $p$, entre $0$ y $1$, y cada patch genera un
+coche con dicha probabilidad. De este modo, $p$ mide la densidad de
+coches en el sistema (figura [[##fig-BML]]).
+
+![Figura [fig-BML]: Modelo BML.](img/image14.png width=188px)
+
+En cada paso discreto de tiempo se realiza un proceso en dos pasos:
+
+- Paso 1: los coches rojos tratan de moverse un patch al norte
+  de forma sincronizada, todos a la vez. Para ello, cada coche rojo
+  observa si el patch situado al norte está vacío u ocupado por otro
+  coche. Si está ocupado, el coche permanecerá en el patch actual; si
+  no lo está, el coche avanzará un paso en esa dirección.
+- Paso 2: una vez que los coches rojos se han movido (los que
+  hayan podido hacerlo) es el turno de los azules, que siguen para
+  ello el mismo proceso pero intentando moverse un patch hacia el este
+  y no hacia el norte.
+
+En cada paso de tiempo, $t$, se monitoriza la velocidad del sistema,
+$v(t)$, que se calcula como el cociente entre el número de coches
+que se han movido en el paso $t$ y el número total de coches en el
+sistema ^[En esta versión, el número de coches permanece constante a lo largo de toda la ejecución, pero también puede ser interesante estudiar cómo evoluciona el sistema cuando se van añadiendo o quitando coches de forma continua, dejando que el sistema se vaya estabilizando entre la adición/eliminación de cada uno de ellos.]. Eventualmente, el sistema se estabiliza y alcanza
+una sucesión de estados con velocidad constante, $v$. La pregunta
+interesante en este contexto es, ¿cómo depende $v$ de la densidad?
+Es claro que si elegimos un valor de $p$ cercano a $0$ entonces casi
+todos los coches se mueven y $v$ es muy próxima a $1$, y si elegimos
+un valor de $p$ muy cercano a $1$ el sistema se colapsa y $v$ es
+$0$.
+
+![](img/image10.png width=113px) ![](img/image11.png width=113px)
+
+![](img/image12.png width=113px) ![](img/image13.png width=113px)
+
+Se proponen las siguientes tareas para practicar con el modelo de
+tráfico:
+
+1. Haz un modelo en NetLogo para el modelo BML.
+2. Usa **Behavior Space** para realizar el siguiente experimento:
+   consideremos un mundo de tamaño $64\times 64$ patches. Mover $p$
+   desde 0 hasta 1, a incrementos de $0.01$.  Para cada valor de $p$ se
+   realizará el experimento 10 veces. Se ejecutarán 10.000 pasos y
+   guardaremos el valor de $v$ por experimento como el valor promedio
+   de la velocidad $v(t)$, entre $t=9.900$ y $t=10.000$.
+3. Halla la media de $v$ en los diez experimentos por valor de $p$
+   y representa la gráfica. La brusca caída alrededor del valor $0.31$
+   es un  ejemplo de transición de fase: la variación de $v$ en función
+   de $p$ es muy brusca alrededor del valor indicado, dividiendo el
+   espacio de fases en dos zonas claramente diferenciadas. La velocidad
+   es o bien muy próxima a $0$, o bien muy próxima a $1$: casi no
+   existen estados intermedios.
+4. El modelo BML se ejecuta en un toro al identificar los bordes del
+   mundo de cierta forma. Considera ahora otras topologías,
+   identificando los bordes del mundo para conseguir la
+   **Botella de Klein**, o el
+   **plano proyectivo** (figura
+   [[##fig-Klein]]).
+
+   ![Figura [fig-Klein]: Ejemplos de topologías: flechas opuestas representan
+   identificaciones opuestas.](img/topologias.svg width=188px)
+5. Intenta idear un experimento similar al anterior en el que los coches se
+   desplacen sobre un grafo. Utiliza como soportes grafos con
+   estructuras conocidas e intenta comparar, para igual densidad de
+   coches, el comportamiento de la velocidad que se obtiene en cada uno
+   de ellos, así como la densidad crítica para la que se produce una
+   transición de fase (de movimiento libre a atasco global) en caso de
+   que la hubiera.
+
+## El dilema del prisionero
+
+Uno de los fenómenos más estudiados en teoría de juegos es el que se
+conoce como **dilema del
+prisionero** ^[Que fue formulado por Melvin Drescher y Merrill Flood en 1950, aunque no sería llamado así hasta 1995, por Albert W. Tucker.], que forma parte de los llamados *juegos de suma no
+nula*. En los *juegos de suma nula*, el beneficio total de
+todos los jugadores suma $0$, es decir, cada jugador únicamente
+puede ganar a expensas de que otros jugadores han
+perdido ^[Ejemplos de este tipo de juegos pueden ser: el ajedrez, el fútbol, póquer, etc.]. Sin embargo, en los
+*juegos de suma no nula* el beneficio de cada persona no se
+produce necesariamente a expensas de alguien más. En muchas
+situaciones de suma no nula, una persona puede beneficiarse sólo
+cuando otros se benefician también. Estas situaciones se presentan
+cuando el suministro de recursos no está prefijado o viene limitado
+de alguna forma ^[Podríamos poner como ejemplos: el conocimiento, el arte, el comercio, etc.]. El dilema del prisionero,
+como juego de suma no nula, demuestra la existencia de un conflicto
+entre el comportamiento racional del individuo y los beneficios de
+la cooperación en ciertas circunstancias ^[En ciencias políticas, dentro del campo de las relaciones internacionales, el escenario del dilema del prisionero se usa a menudo para ilustrar el problema de dos estados involucrados en una carrera armamentística. Ambos razonarán que tienen dos opciones: o incrementar el gasto militar, o llegar a un acuerdo para reducir su armamento. Ninguno de los dos estados puede estar seguro de que el otro acatará el acuerdo; de este modo, ambos se inclinarán hacia la expansión militar. La ironía está en que ambos estados parecen actuar racionalmente, pero el resultado es completamente irracional.].
+
+El dilema del prisionero (**DP**) clásico se enuncia como
+sigue:
+
+> Tenemos dos sospechosos detenidos por la policía, que no tiene
+> suficientes pruebas para culparlos. Como resultado, los separa en
+> distintas celdas y les propone el siguiente trato a cada uno: Si
+> confiesas y tu cómplice permanece callado, él irá a la cárcel $10$
+> años y tú sales libre. Si ambos permanecéis callados, solo podremos
+> culparos de cargos menores y ambos iréis a la cárcel $6$ meses. Si
+> ambos confesáis, a cada uno os tocará $6$ años de cárcel.
+
+![](img/image18.png width=302px)
+
+Cada sospechoso puede razonar como sigue:
+
+> O mi compañero confiesa o no. Si lo hace y yo me quedo callado, me
+> caerán $10$ años, mientras que si confieso, serán $6$ años. Por
+> tanto, si mi compañero confiesa, es mejor que yo también lo haga y
+> conseguir únicamente $6$ años en vez de $10$. Si él no confiesa y yo
+> sí, quedaré en libertad, mientras que si permanezco en silencio,
+> estaré $6$ meses en la cárcel. Por tanto, si él no confiesa, es
+> mejor que yo sí lo haga y así estaré en libertad. En consecuencia,
+> confiese o no mi compañero, es mejor que yo lo haga.
+
+En la versión simple, los sospechosos no tienen que volver a
+trabajar juntos, y por tanto ambos razonarán de la forma anterior y
+decidirán confesar. Consecuentemente, ambos recibirán $6$ años de
+prisión, mientras que si no hubieran confesado, se hubieran llevado
+sólo $6$ meses. El comportamiento racional lleva, paradójicamente, a
+un resultado socialmente no beneficioso.
+
+En la versión del dilema del
+prisionero iterado ^[Esta versión la presenta por primera vez Robert Axelrod en su libro *La evolución de la cooperación: el dilema del prisionero y la teoría de juegos*, en 1984.] se tienen
+más de dos jugadores y múltiples rondas, la puntuación suele ser
+diferente, ya que suponemos que un incremento en el número de
+personas que cooperan incrementará proporcionalmente el beneficio de
+cada cooperante. Para los que no cooperan, supondremos que su
+beneficio es un factor ($\alpha$) multiplicado por el número de
+personas que cooperan; la dinámica de la cooperación en este proceso
+va a depender de este factor. Consecuentemente, en la versión
+iterada con múltiples jugadores puede resultar interesante observar
+la dinámica de la cooperación.
+
+En este caso, la que se conoce como matriz de beneficios con la que
+jugaría cada agente tendría la forma:
+
+|  | Oponente coopera | Oponente no coopera |
+|—|—|—|
+| Yo coopero | $(1,1)$ | $(0,\alpha)$ |
+| Yo no coopero | $(\alpha,0)$ | $(0,0)$ |
+
+donde $(x, y)$ representa que $x$ es tu beneficio e $y$ el
+de tu oponente.
+
+Cuando se juega a la versión iterada tiene sentido plantearse
+estrategias de juego que intenten asegurar la mayor ganancia a largo
+plazo. Las estrategias más simples son las que no hacen uso de
+memoria y no depende de con quién se esté jugando, por ejemplo:
+
+- **Aleatoria**: en cada iteración el jugador decide al azar si va a
+  cooperar o no; se le puede dar una probabilidad distinta a cada una
+  de las opciones.
+- **Constante**: siempre cooperante o siempre no cooperante.
+- **Ojo por ojo**: comenzando por una jugada cualquiera, repite siempre la
+  última jugada que han hecho con él ^[En realidad, esta estrategia requiere de un uso de memoria de un paso.].
+- **Desconfiado**: se comienza cooperando y se sigue cooperando
+  mientras el oponente coopere. Si se enfrenta con alguien que no
+  coopera, deja de cooperar para siempre.
+
+En este proyecto se propone crear un modelo que permita realizar el
+juego del dilema del prisionero iterado suponiendo que los
+individuos ocupan las posiciones de los patches y cada uno puede
+jugar con sus vecinos naturales. Diseña estrategias de juego
+distintas y enfrenta familias de jugadores por familias para
+intentar dilucidar alguna prioridad en la eficacia de unas
+estrategias frente a otras. Representa la estrategia jugada en cada
+paso por medio de un color, para que puedas ver el comportamiento
+global del sistema (figura [[##fig-DP]]). Como ampliación, podrías
+hacer que el soporte de los individuos fuera un grafo y analizar la
+dependencia de la evolución del juego en función de las
+características del grafo soporte.
+
+![Figura [fig-DP]: Un momento de la evolución del DP iterado.](img/image19.png width=188px)

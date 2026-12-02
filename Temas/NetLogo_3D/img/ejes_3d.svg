@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="235.0pt" height="172.0pt" viewBox="0 0 235.0 172.0">
+<defs>
+<marker id="pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgb(200,30,30)"/></marker>
+<marker id="pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgb(30,140,40)"/></marker>
+<marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgb(30,70,200)"/></marker>
+</defs>
+<line x1="100.0" y1="112.0" x2="66.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="113.0" y1="112.0" x2="79.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="126.0" y1="112.0" x2="92.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="139.0" y1="112.0" x2="105.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="152.0" y1="112.0" x2="118.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="165.0" y1="112.0" x2="131.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="178.0" y1="112.0" x2="144.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="191.0" y1="112.0" x2="157.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="204.0" y1="112.0" x2="170.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="100.0" y1="112.0" x2="204.0" y2="112.0" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="96.27" y1="114.61" x2="200.27" y2="114.61" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="92.55" y1="117.22" x2="196.55" y2="117.22" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="88.82" y1="119.83" x2="192.82" y2="119.83" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="85.09" y1="122.44" x2="189.09" y2="122.44" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="81.36" y1="125.05" x2="185.36" y2="125.05" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="77.64" y1="127.66" x2="181.64" y2="127.66" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="73.91" y1="130.27" x2="177.91" y2="130.27" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="70.18" y1="132.88" x2="174.18" y2="132.88" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="66.46" y1="135.49" x2="170.46" y2="135.49" stroke="rgb(225,225,225)" stroke-width="0.5" />
+<line x1="100.0" y1="112.0" x2="211.8" y2="112.0" stroke="rgb(200,30,30)" stroke-width="1.4" marker-end="url(#pr)"/>
+<line x1="100.0" y1="112.0" x2="100.0" y2="15.8" stroke="rgb(30,140,40)" stroke-width="1.4" marker-end="url(#pv)"/>
+<line x1="100.0" y1="112.0" x2="59.0" y2="140.71" stroke="rgb(30,70,200)" stroke-width="1.4" marker-end="url(#pa)"/>
+<text x="222.3" y="116.0" font-size="13" fill="rgb(200,30,30)" text-anchor="middle" font-style="italic" font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">x</text>
+<text x="100.0" y="7.3" font-size="13" fill="rgb(30,140,40)" text-anchor="middle" font-style="italic" font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">y</text>
+<text x="52.77" y="150.27" font-size="13" fill="rgb(30,70,200)" text-anchor="middle" font-style="italic" font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">z</text>
+<line x1="165.0" y1="112.0" x2="138.91" y2="130.27" stroke="rgb(110,110,110)" stroke-width="0.9" stroke-dasharray="3,2"/>
+<line x1="73.91" y1="130.27" x2="138.91" y2="130.27" stroke="rgb(110,110,110)" stroke-width="0.9" stroke-dasharray="3,2"/>
+<line x1="138.91" y1="130.27" x2="138.91" y2="91.27" stroke="rgb(110,110,110)" stroke-width="0.9" stroke-dasharray="3,2"/>
+<line x1="165.0" y1="109.0" x2="165.0" y2="115.0" stroke="rgb(110,110,110)" stroke-width="0.9" />
+<text x="168.0" y="109.0" font-size="9" fill="rgb(110,110,110)" text-anchor="start"  font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">5</text>
+<text x="159.96" y="128.13" font-size="9" fill="rgb(110,110,110)" text-anchor="middle"  font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">7</text>
+<text x="142.91" y="103.37" font-size="9" fill="rgb(110,110,110)" text-anchor="start"  font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">3</text>
+<circle cx="100.0" cy="112.0" r="2" fill="white" stroke="black" stroke-width="0.8"/>
+<circle cx="138.91" cy="91.27" r="3.2" fill="black"/>
+<text x="96.0" y="107.0" font-size="10" fill="black" text-anchor="end"  font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">(<tspan fill="rgb(200,30,30)">0</tspan>, <tspan fill="rgb(30,140,40)">0</tspan>, <tspan fill="rgb(30,70,200)">0</tspan>)</text>
+<text x="138.91" y="84.27" font-size="10" fill="black" text-anchor="middle"  font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">(<tspan fill="rgb(200,30,30)">5</tspan>, <tspan fill="rgb(30,140,40)">3</tspan>, <tspan fill="rgb(30,70,200)">7</tspan>)</text>
+
+</svg>

@@ -1,0 +1,432 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Entrada y salida. Grabando el mundo, imágenes, videos y ficheros
+
+En el proceso de modelado de fenómenos es esencial que el usuario
+(ya sea un experimentador independiente que usa el modelo, un alumno
+que debe practicar con él, o el propio programador que debe
+verificarlo) reciba la información necesaria para saber cómo se
+comporta en cada una de las posibles situaciones. Con este fin,
+hemos presentado en capítulos anteriores diversas formas de mostrar
+información por medio del uso de gráficas, de la propia
+representación del mundo o de comandos como `show` o
+`user-message`.
+
+En este capítulo hacemos una revisión de las formas más habituales
+para establecer una comunicación más rica con, o desde, el modelo,
+que van desde la simple impresión de mensajes haciendo uso del
+**Centro de Comandos** o del control
+**Output**, hasta la grabación de
+ficheros externos, pasando por la
+*exportación*/*importación* de estados globales del
+mundo o de las gráficas existentes.
+
+## Salida impresa
+
+Desde el **Centro de Comandos** podemos hacer uso de primitivas
+similares a `show` para mostrar información en
+él. Los matices que los diferencian determinan cuándo conviene
+emplear unos comandos frente a otros:
+
+- **`show valor`**: muestra `valor` en el Centro de Comandos precedido por el agente (incluido el observador) que ha ejecutado esta instrucción. Si estamos imprimiendo cadenas de texto, mantiene las comillas dobles que las rodean y acaba con un retorno de carro ^[Un *retorno de carro* implica que lo siguiente que se imprima comenzará en una línea nueva.].
+
+  ~~~~ netlogo
+  turtles> show "Mensaje"
+  (turtle 1): "Mensaje"
+  (turtle 0): "Mensaje"
+  observer> show "M1" show "M2"
+  observer: "M1"
+  observer: "M2"
+  ~~~~
+- **`write valor`**: se comporta igual que `show`, pero ni muestra el agente que ejecuta la acción, ni acaba con un retorno de carro, aunque sí deja las comillas alrededor de las cadenas de texto. Precede la impresión con un espacio.
+
+  ~~~~ netlogo
+  observer> write "M1" write "M2"
+   "M1" "M2"
+  ~~~~
+- **`type valor`**: Análogo a las anteriores, pero no muestra el agente, no muestra las comillas, no deja espacios alrededor y tampoco realiza el retorno de carro.
+
+  ~~~~ netlogo
+  observer> type "M1" type "M2"
+  M1M2
+  ~~~~
+- **`print valor`**: Análogo a las anteriores, no muestra el agente, no muestra las comillas, no deja espacios, pero sí realiza el retorno de carro.
+
+  ~~~~ netlogo
+  observer> print "M1" print "M2"
+  M1
+  M2
+  ~~~~
+
+Obviamente, se pueden combinar los comandos anteriores para obtener
+los efectos de unos y otros simultáneamente sobre un conjunto de datos:
+
+~~~~ netlogo
+observer> type "M1" type " " type 3 print "" print "M2"
+M1 3
+M2
+~~~~
+
+Las primitivas
+**`output-show`**,
+**`output-write`**,
+**`output-type`** y
+**`output-print`** tienen el
+mismo comportamiento que las anteriores, pero realizan la impresión
+en el control **Output** que tenga el
+modelo ^[Si el modelo no tuviera ningún control de este tipo, la impresión se hace en el Centro de Comandos, como con las instrucciones anteriores.].
+
+La siguiente tabla muestra un resumen de las opciones de cada una de
+las primitivas vistas:
+
+| Primitiva | Agente | Comillas | Retorno de carro | Espacio |
+|—|—|—|—|—|
+| `show` | $\checkmark$ | $\checkmark$ | $\checkmark$ |  |
+| `write` |  | $\checkmark$ |  | $\checkmark$ |
+| `type` |  |  |  |  |
+| `print` |  |  | $\checkmark$ |  |
+
+!!!actividad:#
+    Añade en alguno de los modelos vistos hasta el momento
+    instrucciones de impresión para controlar por dónde, y en qué
+    condiciones, va la ejecución del modelo (en el mundo de la programación es lo que se conoce como un
+    sistema de debug).
+
+## Importación y exportación
+
+En el menú de **Ficheros**
+(**File**), NetLogo proporciona dos submenús que se
+encargan, respectivamente, de la
+*exportación* e
+*importación* de diversos datos del modelo
+actual. Hagamos un repaso por las distintas opciones que ofrecen.
+
+Respecto a las opciones de exportación (figura
+[[##fig-exportacion]]):
+
+![Figura [fig-exportacion]: Menú de exportación.](img/image02.png width=188px)
+
+- **Export World** (**Exporta Mundo**): graba en un fichero toda la información del mundo: las variables con sus valores actuales, el estado actual de todas las tortugas y patches, la capa de dibujo, las gráficas, el área de salida y el estado de las semillas aleatorias (las que determinan la generación de números aleatorios). Dependiendo del tamaño del mundo y del número de agentes, el tamaño del fichero resultante puede ser bastante grande. Puede ejecutarse desde código por medio de la instrucción `export-world
+  fichero`.
+- **Export Plot** (**Exporta Gráfica**): graba en un fichero los valores de una gráfica. Se consigue el mismo resultado por medio del menú emergente del gráfico que se obtiene haciendo clic sobre él con el botón derecho. Puede ejecutarse desde código por medio de la instrucción `export-plot nombre-plot fichero`.
+- **Export All Plots** (**Exporta todas las Gráficas**): graba en un fichero los valores de todas las gráficas. Puede ejecutarse desde código por medio de la instrucción `export-all-plots fichero`.
+- **Export View** (**Exporta Vista**): graba en un fichero en formato PNG la vista actual del mundo (2D o 3D). Puede ejecutarse desde código por medio de la instrucción `export-view fichero`.
+- **Export Interface** (**Exporta Interfaz**): graba en un fichero en formato PNG una imagen del interfaz. Se obtiene el mismo resultado por medio del menú emergente del interfaz haciendo clic sobre él (en una zona vacía) con el botón derecho. Puede ejecutarse desde código por medio de la instrucción `export-interface fichero`.
+- **Export Output** (**Exporta Salida**): graba en un fichero en formato TXT el contenido del control **Output** (si no lo hubiera, el contenido del Centro de Comandos). Puede ejecutarse desde código por medio de la instrucción `export-output fichero`.
+
+Respecto a las opciones de importación (figura [[##fig-importacion]]):
+
+![Figura [fig-importacion]: Menú de importación.](img/image07.png width=188px)
+
+- **Import World**
+  (**Importa Mundo**): carga de un fichero
+  los valores de todas las variables, agentes, plots, capa de dibujo y
+  área de salida que han sido previamente exportados a un fichero por
+  el mismo procedimiento. Puede ejecutarse desde código por medio de
+  la instrucción `import-world fichero`.
+- **Import Patch Colors**
+  (**Importa
+  Colores de Patch**): carga una imagen sobre los patches, y utilizando
+  para almacenar los colores el sistema de colores de NetLogo. La
+  imagen se escala a las mismas dimensiones del mundo, pero
+  manteniendo la relación de aspecto original ^[La imagen resultante puede quedar distorsionada por dos razones: por la pérdida de detalle resultante de los patches (ya que todos los pixels del patch tendrán el mismo color), y por la adaptación del color original al formato de colores de NetLogo, que no incluye toda la posible gama RGB.]. Se aceptan los formatos BMP, JPG, GIF y PNG.
+  Si la imagen cargada soporta transparencias por medio del canal alfa
+  (un sistema estándar para permitir transparencias en las imágenes),
+  los pixels que sean completamente transparentes serán ignorados,
+  mientras que los que tengan transparencia parcial serán tratados
+  como opacos. Puede ejecutarse desde código por medio de la
+  instrucción `import-pcolors
+  fichero`.
+- **Import Patch Colors RGB**
+  (**Importa Colores de Patch en RGB**): es equivalente
+  al anterior, pero hace uso del sistema RGB para la codificación de
+  los colores, por lo que es más fiel a la imagen original. Puede
+  ejecutarse desde código por medio de la instrucción
+  `import-pcolors-rgb
+  fichero`.
+- **Import Drawing**
+  (**Importa Dibujo**): carga una imagen
+  en la capa de dibujo ^[La imagen que se carga se centra en el mundo y se escala para que quepa en él, pero mantiene las relaciones de aspecto originales. Recuerda que la capa de dibujo sólo sirve de representación y la única interacción con las tortugas es que éstas pueden modificarla por medio del lápiz, pero no pueden *sentirla*.]. Puede ejecutarse desde código por medio de la
+  instrucción `import-drawing
+  fichero`.
+- **Import HubNet Client Interface**
+  (**Importa Interfaz
+  de Cliente HubNet**): carga el interfaz de otro modelo en el cliente
+  de Hubnet actual.
+
+Existen diferencias entre importar una imagen a los patches e
+importarla a la capa de dibujo. La principal es que, debido a que la
+capa de dibujo no es accesible por los agentes de ninguna forma, la
+imagen almacenada en ella tampoco lo será, mientras que la imagen
+almacenada en los patches modifica el color de éstos y por tanto
+puede ser percibido por los agentes e influir en el desarrollo del
+modelo. La siguiente figura muestra la diferencia visual que
+representa la importación al usar los tres métodos
+(`import-pcolors`, `import-pcolors-rgb` y
+`import-drawing`) sobre una malla de 33x33 patches.
+
+![](img/image01.png width=113px) ![](img/image06.png width=113px) ![](img/image00.png width=113px)
+
+Aprovechando la capacidad de importación de imágenes y la interacción de las tortuga con la información almacenada en los patches, vamos a hacer un pequeño programa que simule distintos estilos pictóricos a partir de una imagen que carga el usuario. Para ello, tras cargar la imagen en los patches, hacemos que las tortugas se muevan por el mundo y dejen impresa su propia figura con el color del patch sobre el que se sitúan:
+
+~~~~ netlogo
+to setup
+  ca
+  let f user-file
+  import-pcolors-rgb  f
+  import-drawing f
+  crt 4 [set shape one-of ["square" "default" "circle"]]
+end
+to go
+  ask turtles [
+    set heading random 360
+    set size random-float 3
+    move-to one-of patches
+    set color lput (random 255) pcolor
+    stamp ]
+end
+~~~~
+
+El procedimiento `go` va asociado a un botón
+**forever**. Con tan pocas líneas, el efecto es
+relativamente parecido al obtenido por algunos programas de dibujo
+(figura [[##fig-efecto]]).
+
+![Figura [fig-efecto]: Resultado del programa anterior sobre una imagen de muestra.](img/image04.png width=188px)
+
+Como muestran las imágenes siguientes, si se modifica la forma de las tortugas para generar formas de pinceles y se añaden comportamientos dependiendo del pincel, se pueden obtener resultados muy variados.
+
+![](img/image03.png width=180px) ![](img/image05.png width=227px)
+
+!!!actividad:#
+    En algún modelo que hayamos construido anteriormente, prueba la
+    exportación/importación del estado del mundo para comprobar que se
+    almacenan todos los datos y se recuperan correctamente.
+
+## Grabación de películas
+
+Al igual que se pueden grabar imágenes de la situación del mundo en
+un momento determinado, NetLogo permite grabar la evolución del
+mundo en formato de película. Para ello dispone de
+un conjunto de primitivas (que comienzan por `movie-`) que se
+encargan de ir almacenando los diversos fotogramas en una película
+en formato MOV ^[MOV es un formato multimedia habitual que usa un algoritmo propietario desarrollado por Apple. El formato en que graba NetLogo es una versión de Quicktime no comprimida, por lo que si las películas son largas pueden producir archivos muy grandes. Existen diversos programas (algunos gratuitos) que permiten comprimir las películas, algunos de ellos usan compresión con pérdida (lo que significa que cuanto más se reduzca, más calidad se pierde), y otros sin pérdida (que mantienen la calidad del pixel como en el original). La elección de uno u otro dependerá del objetivo que persigas con la película y de la necesidad de promediar calidad y tamaño.]. Una vez grabada,
+podremos reproducirla con cualquier reproductor que admita dicho
+formato.
+
+Para comenzar la grabación de una película hemos de ejecutar el
+comando **`movie-start`**:
+
+`movie-start nombre-pelicula`
+
+que preparará el sistema para ir almacenando los
+fotogramas a medida que se lo vayamos ordenando. Para añadir un
+fotograma basta ejecutar
+**`movie-grab-view`** o
+**`movie-grab-interface`**,
+dependiendo de si queremos almacenar solo la vista del mundo o el
+interfaz completo. Debido a que los tamaños del mundo y del interfaz
+son distintos, en la grabación de una película no puedes mezclar
+ambos tipos de fotogramas, ya que el resultado no tendría un tamaño
+uniforme.
+
+Para terminar la grabación de la película usa
+**`movie-close`**.
+
+Con estas primitivas ya estamos en condiciones de hacer nuestra
+primera película. Por ejemplo, el siguiente código hace una pequeña
+película de 100 fotogramas de la ejecución de un modelo que
+evoluciona con el procedimiento `go`:
+
+~~~~ netlogo
+setup
+movie-start "evolucion.mov"
+movie-grab-view
+repeat 30 [
+  go
+  movie-grab-view ]
+movie-close
+~~~~
+
+Otras primitivas nos facilitan la tarea y el control del proceso de
+producción. Por ejemplo,
+**`movie-set-frame-rate`**,
+que establece el número de fotogramas por segundo con el que se
+reproducirá la película grabada ^[Es información almacenada en la propia película, que permite al reproductor conocer a qué velocidad debe reproducirla. Por defecto, si no usas esta primitiva, se reproducirá a 15 fotogramas por segundo.]. Recuerda que esta
+instrucción debe ejecutarse después de ejecutar
+**`movie-start`**, pero antes
+de grabar ningún fotograma.
+
+Si queremos saber cuántos fotogramas han sido grabados desde el
+comienzo de la grabación, podemos usar la primitiva
+**`movie-status`**; y si
+queremos cancelar ^[Cancelar no es solo detener la grabación, sino eliminar el fichero que se está grabando.] la grabación
+usaremos **`movie-cancel`**.
+
+!!!actividad:#
+    En la carpeta de **Code Examples** puedes encontrar un modelo que te muestra cómo generar películas de una forma más completa. Cárgalo y practica con las ideas que propone sobre otros modelos.
+
+## Lectura y escritura de ficheros
+
+Sin duda, a medida que hagamos modelos más complejos con NetLogo,
+necesitaremos leer y almacenar datos desde ficheros de una forma
+distinta a la que nos ofrecen las instrucciones de importación y
+exportación anteriores.
+
+En NetLogo, las primitivas que permiten trabajar con ficheros
+comienzan con el prefijo **`file-`**. Los
+dos modos en los que se puede operar con un fichero desde NetLogo
+son *lectura* y
+*escritura*; una vez establecido el modo, la
+única forma de cambiar es comenzando de nuevo con el fichero y
+abriéndolo en el otro modo ^[Cuando se ejecuta el modelo embebido dentro de una página web (por medio del applet asociado) no se permite la escritura de ficheros, sólo la lectura, y con la restricción de que los ficheros a los que se acceda estén localizados en el mismo directorio del servidor en el que se encuentra el modelo.].
+
+### Abrir, cerrar y eliminar un fichero
+
+Para abrir un fichero se usa la instrucción
+**`file-open`**:
+
+`file-open nombre-fichero`
+
+donde `nombre-fichero` es una cadena que se
+interpreta  como el path relativo (es decir, la
+dirección respecto de la localización del modelo) del fichero que se
+desea abrir ^[Por defecto, si no se proporciona una ruta completa, el fichero se busca en el directorio donde está el código del modelo. Este comportamiento se puede cambiar con la primitiva **`set-current-directory`**. Por supuesto, para que se pueda acceder a un fichero en modo lectura, es necesario que dicho fichero exista.]. Una vez abierto,
+se deberán usar las instrucciones adecuadas de lectura o escritura
+para acceder a su contenido.
+
+Hemos dicho que un fichero sólo se puede abrir en uno de los modos
+(*lectura* o *escritura*), pero la instrucción que se
+encarga de abrir el fichero no especifica cuál de los dos se va a
+usar. Será la primera instrucción que se ejecute sobre el fichero
+una vez abierto quien determinará el modo. Para cerrar el fichero
+que estemos usando se empleará
+**`file-close`**, que no necesita
+parámetros adicionales.
+
+Cuando se abre un fichero en modo escritura, todos los datos nuevos
+que se añadan se colocarán al final del fichero original. Si no hay
+fichero original, se creará uno en blanco. Si no se desea añadir
+información nueva, sino reemplazar el contenido del fichero antiguo
+con los nuevos datos, deberá eliminarse el fichero previamente con
+**`file-delete`**, para lo cual
+el fichero tendrá que estar cerrado ^[Si quieres crear el fichero desde el principio y no estás seguro de que el fichero pueda existir, puedes combinar estas instrucciones con el uso de `carefully` que vimos anteriormente.]:
+
+`file-delete nombre-fichero`
+
+### Leyendo y escribiendo datos de un fichero
+
+Tras abrir el fichero ^[Recordemos que, según vimos en el capítulo anterior, hay tres primitivas que permitían usar ventanas de diálogo para facilitar el trabajo con ficheros: `user-directory`, `user-file` y `user-new-file`.], tenemos varias opciones para leer su
+contenido:
+
+- **`file-read`**: este reporte,
+  que no necesita parámetros, lee la siguiente constante almacenada en
+  el fichero y la interpreta (tal y como haría si fuese introducida
+  desde el Centro de Comandos) devolviendo su valor, por lo que puede
+  reconocer números, listas, cadenas, booleanos y el valor especial
+  `nobody`. Las constantes se separan por
+  espacios en blanco y cada llamada a esta función moverá la cabeza
+  lectora del fichero a la siguiente constante que reconozca (saltando
+  el espacio). Para que `file-read` reconozca las cadenas,
+  éstas deben ir entre comillas dobles.
+- **`file-read-line`**: lee la
+  siguiente línea completa en el fichero y la devuelve como una
+  cadena ^[Una línea se reconoce por un carácter especial de retorno de carro (también puede aparecer el carácter de fin de fichero, o ambos caracteres juntos) situado al final. Este carácter no es devuelto por el reporte.]. Si el contenido de la línea leída
+  es complejo suele combinarse esta instrucción con la que ya vimos,
+  `read-from-string`, para poder
+  interpretar el contenido de la línea.
+- **`file-read-characters n`**: devuelve los `n` próximos caracteres del fichero abierto en forma de cadena. Si quedan menos de `n` caracteres para llegar al final del fichero, devolverá todos los que quedan. Si entre los caracteres se encuentran símbolos de nueva línea, espacios, etc., también los devuelve.
+- **`file-at-end¿**: no es una instrucción que devuelve datos leídos del fichero; su función es leer si el siguiente carácter en el fichero es el de fin de fichero, devolviendo un valor booleano indicando si es así o no ^[Al usar esta instrucción en una estructura repetitiva podremos controlar la lectura del fichero completo si desconocemos su tamaño exacto.].
+
+Las primitivas que nos permiten escribir datos en los ficheros son
+adaptaciones (y con el mismo comportamiento) de las primitivas que
+vimos para salida en el apartado anterior:
+**`file-print`**, **`file-show`**,
+**`file-type`** y `**file-write**`.
+
+Como ejemplo, el siguiente código graba las coordenadas de cada
+tortuga en un fichero y, después de situarlas aleatoriamente en el
+mundo, vuelve a leer del fichero donde estaba cada una y la sitúa en
+su posición original.
+
+~~~~ netlogo
+file-open "datos-tortugas.txt"
+ask turtles [
+  file-write who
+  file-write xcor
+  file-write ycor ]
+file-close
+ask turtles [setxy random-xcor random-ycor]
+file-open "datos-tortugas.txt"
+while [not file-at-end?] [
+  ask turtle file-read [setxy file-read file-read]]
+file-close
+~~~~
+
+!!!actividad:#
+    Recordemos las primitivas vistas en el capítulo anterior para manejar ventanas de diálogo: algunas de ellas estaban directamente relacionadas con ficheros, por lo que pueden facilitar la tarea al usuario de seleccionar archivos de escritura y lectura. Añade al ejemplo anterior un diálogo adecuado para que el usuario decida cuál es el fichero de escritura y cuál el de lectura; de esta forma puede almacenar y recuperar la información acerca del estado de
+    las tortugas cuando lo desee.
+
+### Lectura simultánea de varios ficheros
+
+Los epígrafes anteriores han mostrado cómo abrir, leer/grabar y cerrar ficheros para poder transferir datos desde los modelos de NetLogo, pero ¿de qué forma podríamos ir leyendo (o grabando) de varios ficheros simultáneamente? Para conseguir trabajas con varios ficheros hemos de mirar más detenidamente cómo funciona `file-open`.
+
+Cuando se ejecuta la instrucción `file-open` sobre un fichero, NetLogo realiza dos acciones:
+
+1. sitúa una marca global que indica que las operaciones de lectura/escritura que se ejecuten a continuación actuarán sobre dicho fichero,
+2. sitúa una marca específica para ese fichero, que se mueve sobre él indicando el punto en el que está la cabeza que lee/escribe datos suyos. Esta segunda marca desaparece cuando cerramos el fichero, de forma que la siguiente vez que abramos el fichero esta segunda marca se colocará al inicio del mismo
+
+Por eso, si usamos la instrucción `file-open` cuando el fichero ya está abierto, lo que se hace es activar la conexión con él.
+
+Si usamos varias instrucciones `file-open` para *activar* distintos ficheros, podremos ir leyendo alternativamente de varios ficheros sin necesidad de abrir y cerrar cada uno de ellos. El siguiente ejemplo puede dar una idea de cómo hacerlo ^[En este código trabajamos sobre dos ficheros, de nombres `prueba1.txt` y `prueba2.txt`, que deben existir en el directorio y que vamos leyendo alternativamente hasta que uno de ellos acaba. Para comprobar esta acción hemos creado un reporte, `file-eof?`, que recibe como dato de entrada un fichero y devuelve si hemos llegado a su final o no.]:
+
+~~~~ netlogo
+to lee-varios
+  file-close-all
+  ; Leemos el primer fichero
+  show "Contenido fichero: prueba1.txt"
+  while [not file-eof? "prueba1.txt"] [
+    show file-read-line ]
+  file-close
+  ; Leemos el segundo fichero
+  show "Contenido fichero: prueba2.txt"
+  while [not file-eof? "prueba2.txt"] [
+    show file-read-line ]
+  file-close
+  ; Leemos los dos ficheros simultáneamente
+  show "Contenido ambos ficheros"
+  while [(not file-eof? "prueba1.txt") and
+         (not file-eof? "prueba2.txt")]
+  [ file-open "prueba1.txt"
+    show file-read-line
+    file-open "prueba2.txt"
+    show file-read-line]
+  file-close-all
+end
+
+to-report file-eof? [f]
+  file-open f
+  report file-at-end?
+end
+~~~~
+
+## Ejercicios
+
+1. Realiza extensiones al ejemplo de las tortugas pintoras. Por ejemplo, añadiendo comportamientos a los pinceles, tipos de pinceles, cambios cromáticos, etc. Intenta crear comportamientos que simulen diversos estilos (puntillismo, Van Gogh, abstracto, etc.). Añade una opción para grabar una película de cómo se puede ir formando el dibujo final.
+2. Escribe un procedimiento que lea un fichero de texto y lo muestre completo en el centro de comandos o en el control **output** (en caso de que exista).
+3. Escribe un procedimiento que reciba como dato de entrada un fichero y realice una copia de seguridad del mismo, copiando su contenido en otro que tendrá el mismo nombre que el original, pero con extensión .bak.
+4. **Grabación/lectura de gráficas**:
+
+   1. Genera un modelo que tenga un reporte para calcular una función matemática (por ejemplo, $y= x^2$).
+   2. Genera un procedimiento que vaya grabando en un fichero ^[El nombre del fichero será seleccionado por el usuario.] los pares de puntos $(x,f(x))$.
+   3. Genera otro procedimiento que permita leer los puntos almacenados en el fichero anterior y representarlos en un **plot**.
+   4. Repite el procedimiento con distintas funciones matemáticas.
+5. Escribe un programa que lea un fichero de texto y vuelque su contenido en una lista, de forma que sus elementos sean las palabras ^[Puedes hacer también variantes en la que los elementos sean los caracteres o las líneas.].
+6. Escribe procedimientos que reciban el nombre de un fichero y realicen las siguientes operaciones:
+
+   1. `Caracteres f`: devuelva el número de caracteres que tiene el fichero `f`.
+   2. `Palabras f`: devuelva el número de palabras que tiene el fichero `f`.
+   3. `Cabecera f N`: devuelva las `N` primeras líneas del fichero `f`.
+   4. `Pie f N`: devuelva las `N` últimas líneas del fichero `f`.
+   5. `Contraccion f N`: devuelva los `N` primeros caracteres de cada línea de `f`, seguidos de puntos suspensivos en caso de que la línea haya sido cortada.
+   6. `Resumen f`: devuelva un resumen del fichero haciendo uso de los procedimientos anteriores.
+7. Para algunos de los modelos que hemos visto y que usan variables globales por medio de controles en el interfaz, escribe procedimientos que permitan cargar y grabar configuraciones del modelo en el que se almacenen los valores de estas variables.

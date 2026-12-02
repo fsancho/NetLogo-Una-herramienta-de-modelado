@@ -1,0 +1,532 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Los protagonistas de NetLogo. Trabajando con múltiples agentes
+
+!!!note: Modelo del capítulo
+    [Descarga el modelo](modelos/Multiples_Agentes.nlogo) con los procedimientos que crean las figuras y los patrones de este capítulo. Está hecho con NetLogo 5.0; las versiones actuales lo convierten al abrirlo (*File → Open*).
+
+Ya hemos visto en los capítulos anteriores que NetLogo permite
+trabajar con tres tipos de agentes: **patches**,
+**tortugas** y **links** ^[Aunque estos últimos serán formalmente presentados más adelante.]. Hemos aprendido cómo
+modificar propiedades de las tortugas y los patches haciendo uso de sus ventanas de
+inspección y cómo mandarles órdenes utilizando el Centro de Comandos
+y por medio de procedimientos sencillos definidos en la pestaña de
+código.
+
+En este capítulo nos adentraremos un poco más en la ejecución de
+órdenes para dirigir el comportamiento de un grupo de agentes, no de
+uno sólo, e incluso aprenderemos a hacer que uno de los agentes les
+pida a otros que realicen algunas acciones. Es precisamente aquí, en
+la ejecución *simultánea* de acciones, en donde reside una
+de las potencialidades que diferencia NetLogo de otros Logos y de otros muchos
+lenguajes de programación.
+
+Y no sólo veremos que es potente, sino que además es sencillo.
+
+## Actuando nada más nacer
+
+Ya sabemos que para crear una tortuga disponemos de la instrucción
+`create-turtles 1` (`crt
+1`). Es fácil suponer que si en vez de escribir 1, escribimos
+`crt 10` se crearán 10 tortugas (cada una con su
+identificador `who` distinto), y podemos comprobar
+que todas ellas nacerán en el origen de coordenadas, pero con una
+orientación y color distintos (aleatorios) (figura [[##fig-crt10]]).
+
+![Figura [fig-crt10]: Efecto de la creación de 10 tortugas en el mundo.](img/image17.png width=113px)
+
+El comando `create-turtles` tiene una estructura un poco más
+compleja y potente (hasta ahora hemos usado una versión
+simplificada):
+
+`create-turtles n [acciones]`
+
+que permite que cada tortuga, al nacer, realice por
+separado el conjunto de acciones que se le indican ^[Estas acciones pueden servir para crear tortugas que verifiquen ciertas propiedades iniciales que pueden ser necesarias en nuestro modelo.].
+
+Por ejemplo, el siguiente código crea 10 tortugas y, tras la
+creación de cada una, las cambia a color azul, las sitúa
+aleatoriamente en el mundo y las orienta hacia el norte ^[Las instrucciones **`random-pxcor`** y **`random-pycor`** devuelven un valor aleatorio entero que puede ser usado como coordenadas `x` e `y` válidas en el mundo; la combinación de ellas coincide con la posición de un patch, por lo que dependen de las dimensiones que se le haya dado al mundo. También existen las versiones **`random-xcor`** y **`random-ycor`** para devolver valores no enteros.]
+(figura [[##fig-azules]]).
+
+~~~~ netlogo
+to setup
+  ca
+  crt 10 [
+    set color blue
+    set xcor random-pxcor
+    set ycor random-pycor
+    set heading 0 ]
+end
+~~~~
+
+![Figura [fig-azules]: Resultado de la ejecución de `setup`.](img/image02.png width=151px)
+
+El proceso parece ser paralelo, es decir, que lo realizan todas las tortugas
+simultáneamente, pero se trata de un efecto óptico debido a la velocidad de
+NetLogo. Vamos a realizar un pequeño experimento para ver cómo lo
+ejecuta el sistema:
+
+1. Copia el procedimiento anterior en la pestaña de código.
+2. En la pestaña de interfaz, baja la velocidad de reproducción
+   del sistema, que por defecto está en **normal**, por medio del
+   deslizador de velocidad que hay en la barra de botones.
+
+   ![](img/image00.png width=151px)
+3. Desde el Centro de Comandos, en el contexto `observer`, ejecuta `setup`.
+
+Puedes observar que el sistema genera en un primer paso todas las
+tortugas en el origen y, posteriormente, va ejecutando las acciones
+anteriores una a una en cada una de ellas.
+
+!!!actividad:#
+    Supongamos que tenemos definido el procedimiento
+    `poligono` del capítulo anterior, ¿qué resultado tendría el
+    código siguiente?
+
+~~~~ netlogo
+to setup+poligono
+  ca
+  crt 10 [ poligono 5 2 ]
+end
+~~~~
+
+## Pidiendo a los agentes que realicen una acción
+
+Sin lugar a dudas, la instrucción más potente de NetLogo y, por
+ello, la que más vamos a utilizar, es
+**`ask`**, con la que podemos pedir a los
+agentes que realicen acciones en cualquier momento, no
+necesariamente en el momento de su creación ni por medio del Centro
+de Comandos. Su formato es:
+
+`ask Conjunto-Agentes [ acciones ]`
+
+Podemos comprender mejor su funcionamiento si vemos un ejemplo de
+uso que sea ejecutable:
+
+~~~~ netlogo
+to setup
+  ca
+  ask patches [ set pcolor random 145  ]
+  crt 10  [ setxy random-pxcor random-pycor  ]
+end
+to avanza
+  ask turtles [ fd 1 ]
+end
+~~~~
+
+El procedimiento `setup` tiene una acción similar al
+anterior, aunque hemos introducido algunas variantes para ir
+conociendo poco a poco más instrucciones de lenguaje (figura
+[[##fig-setup1]]):
+
+![Figura [fig-setup1]: Resultado de la ejecución de `setup`.](img/image16.png width=188px)
+
+- Tras limpiar el mundo, les pedimos a los patches que
+  elijan un color aleatorio. Cada patch realiza la acción de
+  manera independiente, por lo que cada uno genera su propio número
+  al azar y el resultado es que cada uno tiene un color distinto
+  (salvo que al azar hayan salido colores repetidos).
+- Creamos 10 tortugas y las situamos al azar en el mundo.
+  En este caso hemos usado **`setxy`** en vez
+  de `setx` y `sety`, que
+  realiza las dos acciones simultáneamente, por lo que recibe dos
+  datos de entrada.
+
+Además, hemos creado un nuevo comando, `avanza`, que le pide
+a las tortugas que avancen una unidad, lo que cada una hará en la
+dirección que marque su orientación
+original ^[Aunque las tortugas están inicialmente situadas sobre los centros de los patches, al tener orientaciones aleatorias, con mucha probabilidad, tras varias ejecuciones de `avanza`, algunas de ellas acabarán ocupando zonas intermedias, porque se mueven en un mundo continuo (hasta la precisión que  permite el ordenador); pero no confundamos la zona que ocupa la tortuga con su posición: su tamaño puede hacer que quede sobre varios patches distintos pero, en cada momento, su posición es un punto del plano que se sitúa dentro de un solo patch.] (figura [[##fig-setupavanza]]).
+
+![Figura [fig-setupavanza]: Resultado de la ejecución de `avanza`.](img/image03.png width=188px)
+
+!!!actividad:#
+    Modifica el procedimiento anterior para hacer que las tortugas
+    al nacer tengan orientación horizontal o vertical, y comprueba que
+    en este caso al hacerlas avanzar 1 unidad todas se sitúan sobre el
+    centro de otro patch.
+
+Es importante tener en cuenta que, cuando en una acción pedida a un
+conjunto de agentes se utiliza una de las propiedades de los
+agentes, cada agente accede al valor que tiene él en esa propiedad,
+pero no a la de los demás. Más adelante veremos de qué forma podemos hacer
+que, en algunos casos, un agente acceda a la propiedad de otro.
+
+En el capítulo mencionamos que el hecho de que algunas instrucciones
+solamente puedan sere ejecutadas por un grupo de agentes, pero no
+por todos ^[Por ejemplo, `fd` no puede ser ejecutado por los patches.], obliga a tener presente el contexto
+necesario para ejecutar cada procedimiento en el Centro de Comandos.
+Ahora, por medio de la instrucción `ask`, al menos el
+observador puede ejecutar procedimientos que mezclan instrucciones
+para distintos tipos de agentes, siempre y cuando haga uso de
+bloques de tipo `ask` independientes para cada tipo de
+agente.
+
+Una característica más de `ask` es que puede
+pedirle a un solo agente que haga algo, no necesariamente al
+conjunto entero del tipo al que pertenece. Para ello hemos de
+recordar algo señalamos en el capítulo 2, cuando presentamos los
+agentes; y es que todos tienen identificadores que los
+individualizan: los patches, su posición en el plano; las tortugas,
+un identificador numérico que se les asigna en el momento de nacer y
+que almacenan en la propiedad `who`; y los links, los
+identificadores de los dos extremos que unen.
+
+Las figuras [[##fig-unpatch]] y [[##fig-unatortuga]] muestran el
+resultado de los siguientes procedimientos,que combinan el uso de
+los identificadores de patches y tortugas con la instrucción
+`ask`:
+
+![Figura [fig-unpatch]: Acción
+de `ask` sobre un patch.](img/image07.png)
+
+![Figura [fig-unatortuga]: Acción
+de `ask` sobre una tortuga.](img/image13.png)
+
+~~~~ netlogo
+ask patch 2 2 [ set pcolor blue ]
+~~~~
+
+~~~~ netlogo
+to UnaTortuga
+  ca
+  crt 3 [ setxy random-pxcor random-pycor ]
+  ask turtle 1 [ set size 3 ]
+end
+~~~~
+
+## Eligiendo con precisión los agentes
+
+Hasta ahora sabemos diferenciar los conjuntos de agentes por su tipo
+(patches, turtles, links), pero a menudo nos encontraremos con la
+necesidad de lanzar un bloque de acciones sobre un grupo determinado
+de agentes que no necesariamente es la totalidad de su tipo. Por
+ejemplo, podemos crear cierto número de tortugas, pero pedirles solo a
+algunas de ellas que realicen una acción concreta. Para esta selección
+adicional de agentes según determinadas características adicionales que
+puedan cumplir, NetLogo introduce una instrucción que
+permite aplicar filtros sobre las familias de agentes:
+
+`agentes with [ condición ]`
+
+que devuelve aquellos agentes que verifiquen la
+`condición` requerida.
+
+Por ejemplo:
+
+~~~~ netlogo
+turtles with [ heading < 180 ]
+~~~~
+
+Vamos a aprovechar esta instrucción para generar un
+damero ^[En este procedimiento aprovechamos que por defecto los patches tienen el color negro. La función `n mod m` devuelve el resto de la división de `n` por `m`.]
+(figura [[##fig-damero]]:
+
+![Figura [fig-damero]: Resultado de la ejecución de `damero`.](img/image09.png width=151px)
+
+~~~~ netlogo
+to crea-damero
+  ask patches with [(pxcor + pycor) mod 2 = 0] [
+    set pcolor white ]
+end
+~~~~
+
+Obsérvese que siempre podemos conseguir los mismos resultados por
+medio de un condicional dentro del `ask`:
+
+~~~~ netlogo
+ask agentes [ if (condicion) [acciones] ]
+~~~~
+
+Sin embargo, la instrucción `with` hace más comprensible el código y puede resultar más eficiente.
+
+Las figuras [[##fig-damero2]], [[##fig-patron1]], [[##fig-patron2]] y [[##fig-patron3]] son una pequeña muestra de lo que podemos conseguir jugando con las propiedades básicas de los patches:
+
+![Figura [fig-damero2]: Resultado de la ejecución de `crea-damero2`.](img/image14.png width=151px)
+
+![Figura [fig-patron1]: Resultado de la ejecución de `patron1`.](img/image11.png width=151px)
+
+![Figura [fig-patron2]: Resultado de la ejecución de `patron2`.](img/image06.png width=151px)
+
+![Figura [fig-patron3]: Resultado de la ejecución de `patron3`.](img/image12.png width=151px)
+
+~~~~ netlogo
+to crea-damero2
+  ask patches with [(pxcor * pycor) >= 0] [
+    set pcolor red ]
+end
+
+to patron1
+  ask patches with [pxcor mod 2 = 0] [ set pcolor red ]
+end
+
+to patron2
+  ask patches with [pxcor > 0] [ set pcolor red ]
+  ask patches with [pxcor < 0] [ set pcolor blue ]
+end
+
+to patron3
+  ask patches with [pxcor > 0] [ set pcolor pxcor ]
+  ask patches with [pxcor < 0] [ set pcolor 10 + pxcor ]
+end
+~~~~
+
+!!!actividad:#
+    Haz un procedimiento que genere 10 tortugas de dos posibles
+    colores y después cambie sus tamaños de forma que las de un color
+    sean más grandes cuanto más lejos estén del origen de coordenadas, y
+    las del otro color al revés.
+
+### Algunas notas sobre `ask`
+
+Debido a que mucho del peso de una simulación cae en la ejecución de
+`ask`, es importante conocer exactamente cómo
+funciona este comando para no incurrir en errores.
+
+El primer detalle que se debe tener en cuenta es que `ask`
+no es una instrucción paralela, es decir, no hace que todos
+los agentes realicen sus acciones simultáneamente, sino que simula
+el paralelismo por un procedimiento muy simple:
+
+1. Toma el conjunto de agentes que deben realizar el bloque de
+   acciones y los ordena aleatoriamente.
+2. Va tomando por el orden establecido en el paso anterior
+   los agentes, uno a uno y para cada uno de ellos ejecuta
+   secuencialmente todas las instrucciones del bloque de
+   acciones ^[Es decir, el primer agente ejecuta todo el bloque; cuando acaba, el segundo agente de ese orden ejecuta todo el bloque, y así sucesivamente hasta llegar al último agente. Cada agente debe acabar su ejecución para que el siguiente pueda comenzar la suya.].
+
+Eso implica que el comportamiento será distinto si ejecutamos los
+dos siguientes casos, que podrían parecer similares:
+
+~~~~ netlogo
+ask turtles
+ [ fd 1
+   set color red ]
+~~~~
+
+~~~~ netlogo
+ask turtles [ fd 1 ]
+ask turtles [ set color red ]
+~~~~
+
+En el segundo caso, todas las tortugas avanzarán un
+paso y, solo después de que todas hayan avanzado, empezarán a
+cambiar su color al rojo. En el primero, sin embargo, cada tortuga,
+siguiendo el orden aleatorio que establezca `ask`,
+avanzará un paso y a continuación cambiará su color a
+rojo
+
+!!!actividad:#
+    Para asegurarte de que comprendes la diferencia, escribe los dos códigos en un modelo y ejecútalos a
+    velocidad reducida.
+
+Además, cada vez que se ejecuta un bloque `ask`, el orden
+dado a los agentes será distinto, para que no haya
+preferencias de un agente sobre otro.
+
+La decisión de no aplicar paralelamente las acciones de los agentes
+no es una decisión menor:
+
+1. Aunque parezca que el concepto de paralelismo es intuitivamente claro,
+   hasta el momento no hay consenso acerca de qué significa
+   ejecución paralela y cómo implementarlo, ya que se pueden
+   dar casos (y con mucha frecuencia cuando hablamos de modelos con
+   multiagentes) en los que aparezcan conflictos sin una
+   solución claramente objetiva que los resuelva ^[Por ejemplo, imagina que dos agentes buscan comida y ambos llegan a la misma fuente en el mismo instante. ¿Encuentras alguna solución objetiva para decidir cuál de los dos debe quedársela? Si la decisión es aleatoria, es exactamente la solución que propone NetLogo; y si depende de otros factores, habría que programarlos a priori, no pueden depender del protocolo de ejecución, y por tanto también lo puedes expresar en el modelo.].
+2. En muchísimos casos el comportamiento
+   asintótico es el mismo; es decir, si un proceso depende de una
+   repetición en paralelo de acciones por parte de un grupo de agentes,
+   el resultado después de muchos pasos es equivalente a la repetición
+   del paralelismo simulado (como el que se ha explicado antes) por el
+   mismo grupo de agentes.
+3. Además, en muchísimos casos habituales de simulaciones por medio
+   de sistemas multiagente, en el modelado y ejecución intervienen
+   tantos parámetros que no se conocen y se dejan aleatorios que,
+   posiblemente, la ordenación aleatoria y cambiante de los agentes
+   para la ejecución secuencial es un factor más que afecta poco al
+   resultado final.
+
+!!!actividad:#
+    Utiliza el modelo **Ask Ordering Example** que puedes
+    encontrar en la carpeta **Code Samples** para entender mejor el
+    comportamiento de la instrucción `ask`.
+
+## El tiempo
+
+A diferencia de otros lenguajes de programación, en NetLogo el
+**tiempo** es importante. Si queremos realizar un
+cálculo por medio de un procedimiento o para generar una situación
+estática (por ejemplo, determinada ordenación de objetos, como un
+grafo) generalmente no nos importará cómo se han
+distribuido los hechos en el tiempo. Pero habitualmente usaremos
+NetLogo para generar un sistema que evoluciona; es más, en muchas
+ocasiones no nos importará tanto la situación final como el proceso,
+la evolución, del sistema ^[De hecho, muchas veces haremos modelos que no tienen una situación final, sino exclusivamente una evolución.]. En estos casos, poder controlar el tiempo, y decidir
+cuándo y cómo pasa será una prioridad.
+
+Hasta ahora, en los modelos que hemos hecho el tiempo ha corrido
+como ha querido, o mejor dicho, como ha podido. En realidad, hemos
+usado una de las dos modalidades de tiempo que el sistema
+proporciona: la del **tiempo continuo**,
+que significa, simplemente, que cada vez que se produce un cambio en
+el mundo, el sistema lo representa.
+
+Observemos que es el modo por defecto que se muestra en la
+pestaña de interfaz:
+
+![](img/image10.png width=76px)
+
+¿Qué implicaciones tiene esta *continuidad*? Depende del
+modelo que estemos buscando o del problema que queramos resolver
+pero; por ejemplo, si estamos intentando modelar un comportamiento
+paralelo (y sabemos que NetLogo solo simula el paralelismo,
+porque la ejecución real es secuencial), las actualizaciones del
+mundo mostrarán que realmente se está produciendo un orden en la
+ejecución de las acciones ^[De nuevo basta que disminuyas la velocidad de cualquiera de los ejemplos anteriores para ver que ha sido así.] y la simulación sería fallida.
+
+En otros muchos modelos de NetLogo, sin embargo, el tiempo pasa en
+**pasos discretos**, llamados
+`**ticks**`. NetLogo incluye un contador de
+`ticks` interno, con las instrucciones necesarias para poder
+manejar su paso.
+
+![](img/image01.png width=189px)
+
+Podemos cambiar el modo temporal por medio del desplegable de la
+pestaña de interfaz, pero además habrá que usar las instrucciones
+adecuadas para hacer avanzar el reloj y reiniciarlo cuando sea
+necesario ^[Esto último, normalmente, en el procedimiento de inicio del modelo.]. Si está activo el modo de tiempo **por
+ticks** (**on ticks**) se mostrará en la parte superior del
+mundo.
+
+Las instrucciones relacionadas con el control del tiempo son:
+
+- **`ticks`**: reporte que devuelve el tiempo actual.
+- **`tick`**: comando que incrementa el contador de `ticks` en 1 unidad.
+- **`reset-ticks`**: reinicia el contador de `ticks` ^[Es obligatorio usarlo al principio de una simulación para que el sistema haga uso del contador. Si no se usa y se intenta incrementar o leer el contador de `ticks`, el sistema devuelve un error. El comando `clear-all` también limpia el contador de `ticks` junto con los demás estados del mundo.].
+
+Si un modelo hace uso del modo temporal por pasos, no actualizará la
+representación del mundo cada vez que se produzca un cambio en él,
+sino cada vez que se produzca un cambio en el contador de
+ticks ^[Existen dos comandos, **`display`** y **`no-display`**, que permiten forzar que se actualice el mundo o no.].
+
+Un ejemplo sencillo de uso del tiempo por pasos sería el siguiente:
+
+~~~~ netlogo
+to setup
+ clear-all
+ create-turtles 10
+ reset-ticks
+end
+
+to go
+ ask turtles [ fd 1 ]
+ tick
+end
+~~~~
+
+De esta forma, el comportamiento del paralelismo simulado sería
+equivalente al del paralelismo real, ya que el sistema actualizaría
+su representación únicamente cuando todos los agentes hubieran
+realizado la acción que se les ha pedido ^[Aunque habrá que tener precaución con las interacciones entre ellos para simular correctamente el paralelismo.].
+
+En la mayoría de los modelos, el contador de `ticks`
+comenzará en `0` y avanzará de una en una unidad. Sin
+embargo, también es posible hacer avanzar los modelos en una
+cantidad de tiempo distinta (incluso fraccionaria). Para ello, se
+usa el comando **`tick-advance`**,
+que recibe como dato la cantidad de tiempo que se quiere avanzar. Un
+uso habitual de pasos de tiempo no enteros ni homogéneos se tiene en
+la simulación de procesos físicos y químicos como los que vienen en
+la biblioteca de modelos del sistema.
+
+!!!actividad:#
+    Investiga por medio de los modelos que están bajo la
+    clasificación **GasLab** la utilidad de poder manipular el
+    tiempo para la simulación de procesos naturales.
+
+## Ejercicios
+
+1. **Usando multiagentes**:
+
+   1. Haz un procedimiento que dibuje las circunferencias giradas del capítulo anterior (procedimiento `rosquilla`) utilizando varias tortugas que realicen el procedimiento circunferencia simultáneamente.
+   2. Haz un procedimiento que dibuje circunferencias concéntricas como en el capítulo anterior usando para ello varias tortugas que dibujen simultáneamente. Lo mismo con polígonos concéntricos.
+2. **Coordenadas polares**:
+
+   1. Haz un procedimiento que cree $N$ tortugas (haz que $N$ sea suficientemente grande) y oriéntalas con una
+      distribución uniforme entre 0 y 360 grados (con ángulos $360k/N)$,
+      con $k=0,\dots, N-1)$. Asígnales la forma `dot`.
+   2. Haz que se dispongan sobre una circunferencia de radio $R$.
+   3. Haz que la tortuga orientada con ángulo  $360k/N$ se coloque a distancia $k$ del origen. ¿Qué figura puntean?
+   4. Haz que la tortuga orientada con ángulo  $360k/N$ se disponga a distancia $5(1-\cos(360k/N))$. Esta figura se llama *cardioide* (figura [[##fig-cardio]]).
+
+      ![Figura [fig-cardio]: Cardioide.](img/image18.png width=113px)
+   5. Haz que la tortuga orientada con ángulo  $360k/N$ se disponga a
+      distancia $5(|\sin(4 \times 360k/N|)$. Esta figura se llama
+      *rosa de 8 pétalos* (figura [[##fig-rosa]]). Haz las
+      modificaciones necesarias para conseguir distinto tamaño y número de pétalos.
+
+      ![Figura [fig-rosa]: Rosa de 8 pétalos.](img/image19.png width=151px)
+   6. Prueba con otras dependencias de la distancia al centro en función del ángulo de cada tortuga.
+3. Genera distintos patrones en la composición de los patches del
+   mundo cambiando sus colores ^[Intenta, por ejemplo, crear patrones que te permitan generar con facilidad distribuciones parecidas a banderas.].
+4. Genera dos grupos de tortugas diferenciadas, por ejemplo, por
+   su color. Asigna a cada grupo una forma distinta y haz que cada
+   grupo se desplace con una regla de movimiento distinta por el mundo ^[Haz que la evolución del mundo sea en un tiempo por pasos, no continuo.].
+5. **Cambios de colores por regiones**:
+
+   1. Haz un procedimiento que asigne un color diferente a cada cuadrante del plano (los que se obtienen teniendo en cuenta las posibles combinaciones de los signos de las coordenadas de los patches).
+   2. Crea unas cuantas tortugas y haz que se muevan avanzando una cierta cantidad fija y orientándose al azar.  Hazlo de forma que el tiempo sea por pasos discretos.
+   3. Haz que las tortugas adquieran un color similar al color del cuadrante en el que están ^[Un poco más oscuro, para que se distingan sobre el fondo.].
+6. **Enumerando patches**:
+
+   ![](img/image05.png width=170px) ![](img/image08.png width=170px)
+
+   1. A partir de las coordenadas de los patches genera un procedimiento que los etiquete de la forma que aparece en la figura de la izquierda.
+   2. Hazlo ahora de manera que el orden sea de arriba a abajo y de izquierda a derecha.
+   3. Haz un procedimiento que enumere los patches de forma aleatoria ^[Ayuda: Ten en cuenta que `ask patches` ordenará aleatoriamente el conjunto de patches para llevar a cabo la acción. Añade un contador que, partiendo de 0, se incremente cada vez que un patch sea etiquetado.].
+7. **Persecuciones**:
+
+   ![Figura [fig-pursuit]: Perseguidoras en acción.](img/image04.png width=151px)
+
+   1. Lanza una tortuga, la presa, cuyo movimiento, sin dejar rastro,
+      puede venir definido por una curva concreta (una recta, una
+      parábola, una circunferencia, etc.) o por un movimiento aleatorio; y
+      lanza también una o varias tortugas perseguidoras, situadas y
+      orientadas  inicialmente al azar, que tratan de seguir a la presa, y
+      de las que sí podemos ver el rastro ^[Utiliza para ello la instrucción **`face agente1`**, que ejecutada por una tortuga hace que se oriente hacia donde está el `agente1`.].
+   2. Cambia la velocidad  de las perseguidoras haciendo que dependa
+      de alguna forma de la distancia a la presa ^[Utiliza para ello el reporte **`distance agente1`**, que ejecutado por una tortuga obtiene la distancia que le separa del `agente1`.].
+   3. ¿Y si hay dos presas? Haz que cada perseguidora calcule cuál de las dos presas está más cerca en cada paso y la persiga a ella.
+   4. Tiempo de reacción: introduce un tiempo de respuesta en las perseguidoras ante los cambios de dirección de la presa.
+   5. Carga el modelo **Pursuit** de la Biblioteca de Modelos y  ejecuta experimentos con diferentes opciones (figura [[##fig-pursuit]]).
+   6. Visita la página `http://www.mi.sanu.ac.rs/vismath/liao/`, lee el texto *Geometric patterns design with recursive pursuit relative motion*, que puedes encontrar en esa dirección,  e intenta repetir algunos de los comportamientos que aparecen en él.
+8. **Representación decimal** ^[Este ejercicio es una modificación del modelo **Color Fractions** de la Biblioteca de Modelos. Echarle un vistazo te puede ayudar.]:
+
+   1. Cambia la configuración inicial del mundo para que tenga dimensiones $10\times 10$.
+   2. Enumera los patches de arriba a abajo y de izquierda a derecha como hicimos en un ejercicio anterior.
+   3. Genera un procedimiento que reciba como dato de entrada dos números naturales, $m$ y $n$, y represente los decimales de la división $m/n$ por medio de los colores de los patches de forma ordenada (figura [[##fig-decimal]]).
+   4. Puedes mostrar también el decimal asociado por medio de la etiqueta del patch.
+
+      ![Figura [fig-decimal]: Representación decimal.](img/image15.png width=151px)
+   5. Cambia las dimensiones del mundo para observar diferentes patrones.
+9. Genera un procedimiento que haga que una tortuga se mueva por todos los patches sin repetir y que vaya dejando el rastro para ver el recorrido que ha formado. Hazlo para diferentes tolopogías.
+10. Haz un procedimiento que trabaje con dos grupos de tortugas diferenciadas por su color de modo que hagan sus movimientos de forma simétrica: a) respecto del origen; b) respecto del eje $x$; c) respecto del eje $y$.
+11. **La hormiga de Langton** ^[La hormiga fue bautizada con el apellido de su primer descubridor, Chris Langton (uno de los padres del área de Vida Artificial), quien estaba buscando modelos simples con comportamientos complejos, y la presentó (junto a otros sistemas) en un artículo en 1986. Estaba interesado en las propiedades fundamentales de los sistemas biológicos. Posteriormente, procesos similares aparecerían también en campos como la computación o la dinámica de fluidos.]:
+
+    1. Crea un procedimiento (`setup`) según los siguientes pasos: limpiar todo; pedirle a los patches que adquieran el color blanco;  crear una tortuga, orientarla aleatoriamente al norte, sur, este u oeste, establecer su color en rojo y su tamaño en 0.6.
+    2. Crea un procedimiento (`go`) que repita un cierto número de veces (o sin fin) el siguiente proceso:  primero hace que la tortuga avance una unidad, luego  ejecuta el siguiente procedimiento llamado turn y por último  avanza el reloj una unidad.
+
+       ~~~~ netlogo
+       to turn
+         ifelse pcolor = white
+           [set pcolor black
+            rt 90]
+           [set pcolor white
+            lt 90]
+       end
+       ~~~~
+    3. Ejecuta el modelo para un mundo de  tamaño $100\times 100$ y observa los patrones generados: son una especie de ciudades y carreteras por las que desplazarse con rapidez (figura [[##fig-ant]]).
+
+       ![Figura [fig-ant]: Hormiga de Langton.](img/image20.png width=151px)
+    4. Observa cómo en el procedimiento `turn`  la tortuga  ejecuta una acción sobre el patch sobre el que está situada.

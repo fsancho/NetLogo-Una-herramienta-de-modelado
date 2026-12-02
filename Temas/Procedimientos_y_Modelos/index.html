@@ -1,0 +1,646 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Agentes, procedimientos y modelos
+
+En los capítulos anteriores se han introducido algunas características básicas de NetLogo, que reflejan partes de su metodología y que lo diferencian de otros lenguajes de programación, que muestran el entorno de trabajo, o acerca de los modos que proporciona para comunicarse con los elementos que conformarán el mundo virtual que estamos modelando.
+
+En este capítulo mostramos una visión más específica del lenguaje de programación, no desde el punto de vista de las instrucciones que nos proporcionan para expresar los algoritmos, sino desde un punto de vista más estructural, centrándonos en las formas que tenemos para adaptar los agentes al problema específico que queremos modelar, afinando la definición y uso de los procedimientos y, finalmente, dando una estructura coherente al código para que sea más fácil modificarlo en aproximacones sucesivas al modelo deseado.
+
+## Enriqueciendo las familias de agentes
+
+Sin duda, uno de los puntos fuertes de NetLogo está en sus agentes y lo fácil y natural que resulta ordenales tareas. Algo que no sólo lo diferencia de los lenguajes de programación habituales, sino incluso de aquellos que también están orientados al trabajo con sistemas de agentes, donde suele ser engorroso definirlos y manipularlos.
+
+Pero incluso en estas condiciones favorables nos encontraremos ante situaciones en las que será deseable poder personalizar aún más los agentes.
+
+En este epígrafe vamos a presentar dos formas de personalización que acercan, desde un punto de vista de teoría de la programación, NetLogo a los lenguajes de programación orientada a objetos: la ampliación de propiedades de los agentes, y la definición de nuevas subclases de agentes.
+
+### Añadiendo propiedades a los agentes
+
+Como hemos comentado, hay tres tipos de agentes que pueden
+interactuar en el mundo: **patches** (suelo),
+**tortugas** (móviles) y
+**links** (enlaces que conectan pares de tortugas
+entre sí). Pero hemos visto que desde el punto de vista de
+programación hay un protagonista más al que hay que considerar: el
+**observador**, que tiene la capacidad de
+pedirles a los demás agentes que realicen acciones que de otra forma
+sería imposible ^[Puede considerarse como el papel que juega el creador del modelo, que durante la ejecución supervisa la actuación del mundo.].
+
+Cada uno de estos tipos de agentes (salvo el observador), dispone de
+unas propiedades básicas que definen sus características en el
+mundo, tales como sus *coordenadas*,
+*color*, *etiqueta*,
+etc. ^[Veremos que en el caso de NetLogo3D el observador también tiene propiedades de localización y orientación, con el fin de fijar la proyección del mundo 3D.] Dependiendo del tipo de
+agente, algunas de estas propiedades serán modificables por el
+observador (*de lectura y
+escritura*) y otras no (*sólo de lectura*).
+Además, algunas de ellas podrán ser accesibles (en lectura y/o
+escritura) por otros agentes.
+
+Una de las ventajas que tenemos al trabajar con NetLogo por
+medio de programación consiste precisamente en la capacidad de
+extender el conjunto de propiedades que tiene cada tipo de agente.
+Por ejemplo, podemos añadir una variable `altura` a
+cada patch, de manera que nos indique la altura del terreno que
+representa. Para ello, basta escribir la siguiente línea:
+
+`patches-own [altura]`
+
+en la cabecera ^[La **cabecera** del código es la sección que se encuentra antes de la definición del primer procedimiento.] del
+código (figura [[##fig-altura]]).
+
+![Figura [fig-altura]: Definición de propiedades para los patches.](img/image05.png width=151px)
+
+!!!actividad:#
+    Para verificar que realmente se ha añadido esta propiedad, ve a
+    la pestaña de interfaz e inspecciona alguno de los patches;
+    observarás que entre las propiedades del patch (de todos los
+    patches, no sólo del que estás inspeccionando) aparece una nueva
+     llamada `altura` (figura [[##fig-altura2]]).
+
+![Figura [fig-altura2]: Definición de propiedades para los patches.](img/image04.png width=151px)
+
+Debe tenerse en cuenta que, por defecto, cada propiedad nueva se
+añade con el valor `0` en todos los agentes,
+independientemente de que después vaya a almacenar un valor numérico
+o no.
+
+En general, la forma de añadir propiedades nuevas a algún tipo de
+agente es por medio del sufijo **`-own`** y
+la lista de nuevas propiedades entre corchetes:
+
+`tipo-de-agente-own [ prop1 prop2 prop3 ...]`
+
+Por ejemplo, la manera de añadir a las tortugas una propiedad llamada
+`edad`, y otra llamada `sexo` sería:
+
+~~~~ netlogo
+turtles-own [ edad sexo ]
+~~~~
+
+y cada tortuga podrá acceder a ellas para almacenar un
+valor individualizado tal y como hace con el resto de sus
+propiedades.
+
+El siguiente código muestra cómo se definen y usan las propiedades
+adicionales en un modelo. Además, se hace uso de estructuras de
+programación vistas en los capítulos anteriores (`while` o
+`if`), de variables locales y de algunas otras funciones
+(como `**min-pxcor**`,
+`**max-pxcor**`) cuyo significado se
+puede deducir fácilmente ^[Para ver cómo funciona, cópialo en la pestaña de código, y ejecuta sucesivamente `setup` y `carrera`. Analiza el papel que juega la variable temporal `deben-seguir?` que se ha usado en el último procedimiento.]:
+
+~~~~ netlogo
+turtles-own [ velocidad ]
+to setup
+  clear-all
+  ask patches [set pcolor green]
+  ask patches with [pycor >= 0 and pycor < 10]
+    [set pcolor grey - 2]
+  create-turtles 10 [
+    setxy min-pxcor who
+    set heading 90
+    set shape "car"
+    set velocidad (random-float 1) / 10 ^ 4 ]
+end
+to carrera
+  let deben-seguir? true
+  while [deben-seguir?] [
+    ask turtles [
+      fd velocidad
+      if xcor >= max-pxcor [set deben-seguir? false]]]
+end
+~~~~
+
+## Definiendo nuevas familias de agentes
+
+NetLogo permite definir diferentes tipos de tortugas y
+enlaces ^[Pero no de patches, los cuales tampoco pueden crearse ni destruirse durante la ejecución del modelo.] por medio de
+lo que se llaman **razas** (**breeds**). Por
+ahora nos ocuparemos de la definición de razas de tortugas, más
+adelante veremos las de los enlaces.
+
+Gracias a las razas se puede diversificar el comportamiento de un mismo tipo de agente: actuarán de determinada forma según la raza a la que pertenezcan. Por
+ejemplo, en el modelo anterior podríamos haber definido una raza
+para los coches y otra para introducir peatones que se moviesen por
+el mundo, de forma que los coches solo pudiesen moverse en línea
+recta por la pista de carreras y los peatones  por todas las áreas verdes.
+
+Para definir estas razas se usa el comando
+`**breed**`  ^[Como en el caso de las propiedades añadidas, debe situarse en la cabecera del código, antes de ningún procedimiento.]. Su formato
+es ^[Para que después la lectura de las instrucciones sea más sencilla y resulte más cercana al lenguaje natural (sobre todo en inglés), NetLogo permite asignar nombres distintos para referirnos al conjunto total de agentes de la nueva raza o a uno de sus individuos.]:
+
+`breed [Grupo-nueva-raza Individuo-nueva-raza]`
+
+Por ejemplo:
+
+~~~~ netlogo
+breed [ coches coche]
+breed [ peatones peaton]
+~~~~
+
+Es aconsejable que el código se estructure de la siguiente forma:
+
+![](img/image00.png width=265px)
+
+Una vez definida, una raza nueva se comporta como un nuevo tipo de
+agente desde todos los puntos de vista: se pueden crear nuevos
+agentes de dicha raza (`**create-coches**`), pedir a un
+grupo que haga algo (`ask coches [ ... ]`), añadir
+propiedades específicas en la cabecera (`coches-own`),
+etc ^[Es importante el orden en que se definen las nuevas razas, porque aquellas definidas primero ocuparán las capas más bajas de representación, y podrán quedar ocultas por otras. Es decir, según el ejemplo anterior, si en un mismo patch hay agentes de tipo `coche` y `peaton`, los de raza `peaton` se situarán sobre los de raza `coche`.]. En
+general, todas las instrucciones que hacen uso de `turtles`
+tienen su equivalente para las razas definidas por el usuario, por
+lo que, al igual que existe una función booleana (un
+predicado) que indica si un objeto es una tortuga,
+`is-turtle?`, al definir una raza
+cualquiera se crea automáticamente un predicado similar :
+**`is-raza?`**. Cuando se crea un agente de una raza
+concreta, en su propiedad `breed` se almacena la raza a la
+que pertenece ^[Por lo que si creamos un coche con `create-coches`, éste tendrá `breed = coches`. Observa que `coches` va sin comillas dobles porque no es una cadena de texto.].
+
+Esto hace que podamos hacer preguntas del tipo ^[Podemos modificar el valor de esta propiedad para cambiar la raza de un agente.]:
+
+`if breed = coches [...]`
+
+Debemos tener en cuenta que: el identificador
+(`who`) de cada agente se asigna
+independientemente de la raza a la que pertenezca, por lo que son
+todos números consecutivos; los agentes móviles, con independencia
+de su raza, siguen siendo `turtles`: responderán
+afirmativamente a la pregunta `is-turtle?`; y si se ejecuta
+`ask turtles [...]`, realizarán las
+acciones ^[En este sentido, las razas funcionan como las clases con herencia de los lenguajes orientados a objetos.].
+
+En el siguiente ejemplo (que es una modificación ampliada del
+anterior) se puede ver una demostración del uso de razas ^[La función **`set-default-shape`** puede ayudarnos a dar formas distintas a cada raza, para que podamos diferenciarlas visualmente.]:
+
+~~~~ netlogo
+breed [coches coche]
+breed [peatones peaton]
+
+coches-own [ velocidad]
+
+to setup
+  clear-all
+  ask patches [set pcolor green]
+  ask patches with [pycor >= 0 and pycor < 10]
+    [set pcolor grey - 2]
+  set-default-shape coches "car"
+  set-default-shape peatones "person"
+  create-coches 10 [
+    setxy min-pxcor who
+    set heading 90
+    set velocidad (random-float 1) / 10 ^ 4 ]
+  create-peatones 50 [
+    move-to one-of patches with [pcolor = green]]
+end
+
+to carrera
+  let deben-seguir? true
+  let color-ganador 0
+  while [deben-seguir?] [
+    ask coches [
+      fd velocidad
+      if xcor >= max-pxcor [
+        set deben-seguir? false
+        set color-ganador color ] ]
+    ask peatones with [color = color-ganador][set size 2]]
+end
+~~~~
+
+![Figura [fig-peaton]: Propiedades del tipo `peaton`.](img/image031.png width=132px)
+
+![Figura [fig-coche]: Propiedades del tipo `coche`.](img/image032.png width=132px)
+
+En las figuras [[##fig-peaton]] y [[##fig-coche]] se muestran
+ventanas de inspección de dos de los representantes de las razas que
+se han definido en el modelo. Se pueden observar los valores que
+tienen estos representantes en la propiedad
+`breed` y la presencia de la propiedad
+`velocidad` en el coche, pero no en el peatón.
+
+## Variables globales
+
+Anteriormente vimos cómo definir *variables locales*, que se pueden usar dentro de cada
+procedimiento y que se destruyen cuando el procedimiento ha
+terminado su ejecución. Pero también podemos definir
+**variables globales**, que pueden ser
+conocidas y modificadas por todos los procedimientos, y que no se
+destruyen en ningún momento ^[Pero sí pueden ser *limpiadas* por medio de la instrucción clear-all.].
+
+La forma en que se definen variables globales en NetLogo es
+sencilla: basta declararlas en la cabecera del código por medio de
+la palabra clave
+**`globals`** ^[Debemos precisar que éstas no son las únicas variables globales que admite NetLogo: algunos de los controles que veremos en el capítulo siguiente llevan asociados una variable global por defecto.].
+
+![](img/image02.png width=227px)
+
+Las variables globales deben cumplir las mismas restricciones en
+cuanto a su nombre que las variables locales: no existir como
+primitivas, no coincidir con nombres de otras variables, no comenzar
+por ciertos caracteres, etc.
+
+## Más sobre procedimientos
+
+Sabemos que los procedimientos permiten diseñar acciones
+personalizadas que pasan a funcionar como las
+primitivas. Aprendimos que para definir un
+procedimiento, el bloque de instrucciones debe
+ir precedido de la palabra clave `to` y cerrarse
+con la palabra clave, que sirven de
+delimitadores de la definición. Si queremos permitir el uso de datos
+de entrada para un procedimiento basta indicarlos entre corchetes en
+su definición tras el nombre del procedimiento en cuestión:
+
+~~~~ netlogo
+to nuevo-procedimiento [entrada1 entrada2 ... ]
+   bloque de acciones / instrucciones
+end
+~~~~
+
+Recordemos algunas cosas importantes sobre procedimientos:
+
+- No puede existir más de un procedimiento con el mismo nombre, ya sea una
+  primitiva de NetLogo, u otro definido por el usuario ^[Es decir, a diferencia de otros Logos, NetLogo no admite la redefinición de procedimientos.].
+- Pueden trabajar con variables locales, que se definen
+  por medio de la instrucción `let` dentro del código. Las
+  variables locales se crean en el momento de definirse y se
+  destruyen automáticamente cuando el bloque al que pertenecen
+  termina de ejecutarse.
+- Los datos de entrada se comportan como variables locales, por lo que se
+  crean cuando se ejecuta el procedimiento y se destruyen
+  automáticamente cuando el procedimiento acaba ^[Esto permite tener muchos procedimientos que usan  los mismos nombres para sus datos de entrada.].
+- El orden de los datos de entrada importa, porque al llamar a la función se
+  asignarán según el orden que les hayamos dado.
+
+Por ahora únicamente hemos definido procedimientos que realizan
+acciones, pero mencionamos que también podemos definir
+procedimientos que calculan valores y los devuelven al estilo de las
+funciones: los reportes ^[Los reportes pueden realizar también acciones, pero siempre deben terminar su ejecución devolviendo un resultado.].
+
+La definición de este tipo de procedimientos presenta algunas
+diferencias:
+
+1. Se definen por medio de la palabra clave **`to-report`**.
+2. Hacen uso de la instrucción `**report**` para devolver el valor final
+   de su ejecución. Independientemente de dónde esté situada, la
+   ejecución de dicha instrucción provocará la detención del
+   procedimiento.
+
+Veamos un primer ejemplo que permite calcular el valor de una
+parábola en un punto:
+
+~~~~ netlogo
+to-report parabola [a b c x]
+  report (a * x ^ 2 + b * x + c)
+end
+~~~~
+
+Pueden emplearse conceptos como el de recursión para calcular
+funciones de una forma más natural. Por ejemplo, un reporte que
+calcula el *factorial* de un número ^[Observa que, en este caso, necesitamos dos usos de `report`: uno para el caso base y otro para el caso en que se aplica la recursión.]:
+
+~~~~ netlogo
+to-report fact [n]
+  ifelse n = 0 [report 1] [report (n * fact (n - 1))]
+end
+~~~~
+
+Y la traza de la ejecución:
+
+| `fact 3` | `= 3 * fact 2 = 3 * (2 * fact 1) =` |
+|—|—|
+|  | `= 3 * (2 * (1 * fact 0)) = 3 * ((2 * (1 * 1)) =` |
+|  | `= 3 *( 2 * 1) = 3 * 2 = 6` |
+
+Los datos de entrada pueden ser objetos más complejos que
+los utilizados hasta ahora. El siguiente reporte recibe como entrada dos
+agentes móviles y devuelve, escrito como una lista, el punto medio de las posiciones que
+ocupan:
+
+~~~~ netlogo
+to-report punto-medio [ag1 ag2]
+  let x1 0
+  let x2 0
+  let y1 0
+  let y2 0
+  ask ag1 [set x1 xcor set y1 ycor]
+  ask ag2 [set x2 xcor set y2 ycor]
+  report list ((x1 + x2) / 2) ((y1 + y2) / 2)
+end
+~~~~
+
+El funcionamiento del procedimiento anterior es:
+
+- Se crean variables locales
+  para almacenar las posiciones de cada agente ^[La posición del agente `ag1` se almacenará en `(x1,y1)` y la del agente `ag2` en `(x2,y2)`.].
+- Se rellenan los valores de `(x1,y1)` y `(x2,y2)` ^[Realmente, se hacen llamadas a cada agente y se le pide que sea él quién rellene ese valor.].
+- Por último, se calcula el punto medio y se construye la lista con
+  él, que es la que se devuelve por medio de `report`.
+
+!!!actividad:#
+    Genera un reporte de tortuga (es decir, que sólo lo pueden
+    ejecutar las tortugas) que devuelva la lista de sus coordenadas como
+    un par `[x y]`.
+
+### Condicionales que devuelven valores
+
+Existe una variación de la estructura
+`if-else` que puede utilizarse para devolver
+valores que dependen de un condicional. Por ejemplo, supongamos que
+queremos calcular el *valor absoluto* de un
+número ^[$|x|$ es el propio número si es positivo, y su opuesto si el número de negativo.].
+
+Con lo aprendido hasta ahora, podemos escribirlo en NetLogo como:
+
+~~~~ netlogo
+to-report valor-absoluto [n]
+  ifelse n >= 0 [report n] [report (-1 * n)]
+end
+~~~~
+
+Pero con la nueva variante de `ifelse` podemos hacer algo
+como:
+
+~~~~ netlogo
+to-report valor-absoluto [n]
+  report ifelse-value (n >= 0) [n] [-1 * n]
+end
+~~~~
+
+Es la propia función
+**`ifelse-value`** la que está
+funcionando como reporte. Su estructura general es:
+
+`ifelse-value condicion [reporte afirmativo][reporte negativo]`
+
+Por ejemplo, el factorial se podría escribir como:
+
+~~~~ netlogo
+to-report fact [n]
+  report ifelse-value (n = 0) [1] [n * fact (n - 1)]
+end
+~~~~
+
+En principio, esta estructura no añade una funcionalidad nueva, pero en algunos
+casos puede ahorrarnos
+el tener que definir procedimientos auxiliares, evitando las respectivas
+llamadas. Por ejemplo, recordemos que la instrucción
+`n-values` genera listas del tamaño que le pidamos ejecutando
+una cierta función (*reporte*) para ir calculando los valores
+de la lista. Por tanto, para obtener este resultado:
+
+~~~~ netlogo
+n-values 10 [ifelse-value (? < 5) [0] [1]]
+~~~~
+
+si no hubiéramos hecho uso de `ifelse-value`,
+tendríamos que haber definido un reporte auxiliar para pasárselo a
+la función `n-values` ^[Esta característica de poder trabajar con funciones anónimas definidas en el momento de usarlas es lo que se conoce como *lambda-cálculo*. NetLogo da un soporte bastante completo de ellas por medio de las **`tasks`**, que veremos más adelante.].
+
+### Ejecuciones cuidadosas
+
+Cuando NetLogo encuentra un resultado inesperado en una ejecución,
+algo que no puede manejar, detiene todos los procedimientos e
+informa al usuario del error que se ha
+producido ^[Normalmente da un mensaje indicando las condiciones que había cuando se produjo el error, la cadena de procesos que estaban en ejecución y el tipo de error que ha encontrado.]. Si no queremos que esto suceda podemos controlar la
+ejecución del comando *peligroso* por medio de la instrucción
+**`carefully`**. Su formato es el
+siguiente:
+
+`carefully [ acciones1 ] [ acciones2 ]`
+
+Este comando ejecuta las acciones del bloque `acciones1` y,
+si se produce un error durante la ejecución de sus
+comandos, en vez de parar e informar del error, se ejecuta el bloque
+`acciones2` ^[Un uso habitual de `carefully` se da cuando se está realizando una división y no se ha controlado si el divisor puede ser 0.]. Como internamente se ha registrado el
+error (aunque la ejecución no haya parado), podemos hacer uso de
+dicha información por medio del report
+`**error-message**`. Por ejemplo,
+si tenemos definido el siguiente procedimiento:
+
+~~~~ netlogo
+to con-cuidado [lista]
+  carefully
+    [ show one-of lista]
+    [ show error-message ]
+end
+~~~~
+
+al ejecutar `con-cuidado [1 2 3]` produciría la
+impresión en el Centro de Comandos de uno de los valores de la lista
+`[1 2 3]`, en este caso sin producirse ningún
+error. Pero si intentamos ejecutar el mismo procedimiento sobre la
+lista vacía, se registraría un error al intentar ejecutar el primer
+bloque de instrucciones, porque `one-of` necesita una lista
+no vacía de la que poder extraer algo. Sin embargo, el uso de
+`carefully` impide que dicho error detenga la ejecución en marcha y el procedimiento
+muestra el mensaje `ONE-OF got an empty list as input` en el Centro de
+Comandos antes de continuar con el resto de la ejecución.
+
+!!!actividad:#
+    Crea un reporte que realice la división entre 2 números de
+    forma cuidadosa, considerando la opción de que el divisor pueda ser
+    $0$. Haz un reporte similar para poder tratar la raíz cuadrada de un
+    número, considerando la opción de que éste pueda ser negativo.
+
+### Jugando con el tiempo de ejecución
+
+Ya sea para retardar la ejecución del procedimiento, o para
+asegurarse de que ciertas acciones se llevan a cabo de forma
+periódica, NetLogo dispone de comandos capaces de
+controlar de alguna forma el tiempo en la ejecución de los
+procedimientos.
+
+Para el primer caso, *retardar una ejecución*, tenemos el
+comando **`wait`**, que recibe como entrada
+el número de segundos (puede ser una cantidad decimal), y hace que
+la ejecución se detenga durante el tiempo
+señalado ^[Puede usarse para hacer que la ejecución de un modelo sea más lenta. Nosotros lo usaremos más adelante para controlar eventos del ratón.]:
+
+`wait n`
+
+Para *repetir un conjunto de acciones de forma
+periódica* ^[O incluso para controlar que ciertas acciones no se repiten con demasiada frecuencia.], disponemos de
+**`every`**, que tiene la forma:
+
+`every n [ acciones ]`
+
+Este comando ejecuta el bloque de acciones sólo si han pasado, al
+menos, `n` segundos desde la última vez que el mismo agente ejecutó esas
+mismas acciones. Si han pasado menos segundos, el bloque es ignorado. Su
+utilidad real queda de manifiesto cuando se inserta dentro de alguna
+estructura de repetición, ya que por sí solo no provoca la
+repetición del comando ^[Por tanto, permite controlar la periodicidad de la ejecución en una estructura de repetición.].
+
+Por ejemplo, una instrucción del
+tipo: `ask turtles [every 1 [...]]`, no tiene ningún efecto,
+ya que cada tortuga va a ejecutar una sola vez su bloque de
+instrucciones y, por tanto, no hay estructura repetitiva que podamos
+controlar con `every`. Sin embargo, la ejecución de:
+`loop [every 1 [ask turtles [...]]]`, hace que cada segundo
+todas las tortugas ejecuten su bloque de
+acciones ^[Importante: y, cada tortuga, no antes de un segundo desde que ella ejecutó el mismo bloque.].
+
+## La estructura habitual de un modelo
+
+Aunque cada programador tiene su forma de plantear un problema y sus
+trucos para resolverlo, es aconsejable estructurar los
+modelos siguiendo algunas normas básicas, tanto en la sintaxis ^[Entendemos por sintaxis al nombre que se le da a los procedimientos, variables, razas, etc.], como en el orden en que se
+distribuyen los distintos procedimientos y reportes que harán que el modelo funcione correctamente.
+
+NetLogo es un lenguaje y entorno que facilita la evolución continua
+de los modelos, lo que significa que éstos no suelen programarse de
+una vez y quedar estáticos, sino que están sometidos a un proceso de
+aproximación en el que se van añadiendo detalles que poco a poco
+acercan el modelo al **fenómeno real** que se quiere modelar, y
+del que, dependiendo de su complejidad, puede resultar imposible
+obtener un modelo completamente satisfactorio.
+
+Por todo esto, es esencial mantener algunas reglas a la hora de
+programar con NetLogo ^[Ésta es una regla general que se debe aplicar a cualquier lenguaje de programación.], ya que así se
+aceleran tanto los procesos de evolución del modelo actual como la
+generación de los próximos modelos a los que nos enfrentemos.
+Siguiendo unas pocas normas no resultará difícil tener una idea en
+la cabeza y poco tiempo después ^[A veces unos minutos, otras veces algo más, pero verás que NetLogo es una herramienta de desarrollo rápido.] estar jugando con un modelo que se ha diseñado
+para ese fin, reaprovechando trozos de otros modelos propios o
+ajenos. NetLogo se convierte entonces en una herramienta de
+prototipado que atrapa por su tremenda
+versatilidad y agilidad de desarrollo.
+
+Un patrón que se ajusta a muchos de los modelos que vamos a encontrar en este libro, y que probablemente desarrollarás en el futuro, es el siguiente ^[Casi todo lo que aparece en este patrón lo hemos visto de una forma u otra, y poco a poco iremos acercándonos a aquellas partes que no conocemos. Puedes comprobar que los modelos básicos que hemos visto hasta ahora siguen estas directrices.]:
+
+~~~~ none
+----------------------- Cabecera ------------------------
+
+Carga de extensiones
+Definición de razas
+Propiedades específicas de las razas
+Variables globales
+
+--------------------- Procedimientos --------------------
+
+Procedimientos de carga e inicio (startup,...)
+Procedimientos de ejecución (un paso de evolución)
+Comportamientos agentes (movimiento, decisiones,...)
+Actualización de medidores y gráficas
+Procedimientos auxiliares (habitualmente reportes)
+~~~~
+
+Es momento de indicar que existe un nombre reservado de
+procedimiento que NetLogo, en caso de que lo hayamos definido, usa
+de forma especial. Si creamos un procedimiento de nombre
+`**startup**`, NetLogo lo ejecutará automáticamente cada
+vez que carguemos el modelo, lo que nos permite ejecutar una serie
+de comandos y acciones ^[Como leer información de ciertos ficheros, preparar de partida un conjunto de agentes que se sitúen en ciertas zonas, dibujar algunas figuras en el mundo que puedan servir de guía, proporcionar valores iniciales a variables globales, etc.] que no necesitan de la intervención del usuario para
+su funcionamiento.
+
+Cuando hablamos de *usuarios*, realmente en NetLogo nos
+podemos referir a dos tipos de usuarios bien diferenciados. Uno de
+ellos es el **programador** (o programadores) que se encargan
+de preparar los procedimientos y facilitar el uso del modelo para
+explorar un fenómeno; el otro es el **usuario final** (que
+puede ser el mismo programador) que ejecuta el modelo por medio del
+interfaz y no modifica el código de programación ^[Un claro ejemplo de esta división de usuarios la podemos tener en los modelos que se generan con fines educativos: normalmente, el profesor preparará un modelo con el que los alumnos pueden experimentar para comprender mejor el funcionamiento, causas y efectos de ciertos fenómenos, o quizás sólo para motivar preguntas acerca de ciertos comportamientos.].
+
+Por ello, será importante proporcionar una interfaz lo más potente
+posible, flexible y adaptada a las necesidades del modelo al que
+pertenece, y que permita manipular las características fundamentales
+de éste sin necesidad de modificar el código que lo
+controla ^[Sobre la generación del interfaz de interacción con el usuario centraremos el capítulo siguiente.].
+
+A pesar de ello, y debido a la facilidad que NetLogo proporciona
+para crear modelos a aprendices de programadores, no debe eliminarse
+la posibilidad de que parte del trabajo para los usuarios finales
+consista en la modificación (por leve que sea) del código del modelo
+con el que se enfrentan, ya que ser capaces de modificar los
+procedimientos que lo componen es una prueba fehaciente de
+comprensión del mismo.
+
+### Trabajando con múltiples ficheros
+
+Al trabajar con modelos grandes que comparten procedimientos y
+definiciones con otros modelos lo más fácil es separar los
+procedimientos por áreas de aplicación en ficheros de código
+independiente. En NetLogo se puede hacer por medio de la instrucción
+**`__includes`** ^[El doble guion bajo por el que comienza la instrucción indica que es una propiedad experimental que podría cambiar en futuras versiones, aunque debido a su uso lo más probable es que cambie sólo para estabilizarse.].
+
+`__includes [“fichero1.nls” “fichero2.nls”]`
+
+Se pueden usar tantos ficheros externos como se quiera (se
+almacenarán con extensión .nls) y contienen todo
+aquello que normalmente iría en la pestaña de código
+(procedimientos, propiedades extendidas de agentes, definición de
+razas, variables globales, etc.). Ha de tenerse en cuenta que todos los
+ficheros se cargan en el mismo espacio de memoria, por lo que, por
+ejemplo, cada variable global ha de definirse únicamente en uno de
+los ficheros, y será accesible por todos los procedimientos,
+independientemente de en qué fichero haya sido definida.
+
+Cuando un modelo hace uso de múltiples ficheros aparecerá junto al
+desplegable de procedimientos de la pestaña de código un nuevo menú
+que permite moverse entre los distintos ficheros que componen su
+código, crear uno nuevo o cargar uno existente ^[Para crear un fichero nuevo añade la instrucción `\_\_includes` con el nombre del fichero y pulsa sobre el botón Check; aprovecha entonces para crear un fichero nuevo por medio del menú desplegable y grábalo con el nombre que has escrito en la instrucción anterior (ten la precaución de grabarlo en el mismo directorio en el que está el fichero principal y con el nombre usado en la instrucción `\_\_includes`).]. Los ficheros abiertos se mostrarán como
+pestañas adicionales con su nombre.
+
+![](img/image06.png width=151px)
+
+## Ejercicios
+
+1. **Alturas en los patches**:
+
+   1. Define una función:
+
+      `gama-color color-base numero rango1 rango2`
+
+      que devuelva la gama de `color-base` proporcional
+      al valor de `numero` en el rango `[rango1,rango2]`.
+      Cuanto más cerca esté este valor de `rango1`, más oscuro será;
+      y cuanto más cerca de `rango2`, más claro.
+
+      ![Figura [fig-gama]: Aplicación de gama-color.](img/image08.png width=189px)
+   2. Utiliza el reporte anterior para generar un procedimiento que, dada una propiedad `altura` en los patches, asigne a cada patch un valor aleatorio (entre `0` y `100`) para esta propiedad y calcule adecuadamente un color asociado para representar el mapa de alturas según la tonalidad del patch.
+   3. Repite el ejercicio asignando una `altura` a cada patch por medio de una función que haga uso de las coordenadas del patch (producto de coordenadas, suma de coordenadas, máximo de las coordenadas, etc.)  (figura [[##fig-gama]]).
+2. **Sombreado**:
+
+   1. Crea dos grupos de tortugas con posiciones al azar y orientadas
+      al oeste unas y al norte otras.
+   2. Haz un procedimiento que las mueva en la dirección de su orientación,
+      de forma que cambien el tono de su color a medida que se acercan al
+      borde izquierdo o al borde superior ^[Puedes utilizar el procedimiento definido en el ejercicio anterior para graduar el cambio de color.].
+3. Haz un modelo que sitúe unas cuantas tortugas en el mundo y que se muevan con el comportamiento que quieras, de forma que tanto la velocidad como el color de la tortuga dependan de su posición en el mundo (es decir, dependan de `xcor` e `ycor`).
+4. Crea un procedimiento que reciba como dato de entrada una cadena
+   de texto y devuelva por consola las palabras que la forman; se
+   reconocen por los espacios que hay entre ellas.
+5. Crea un procedimiento que, usando una variable global, haga que
+   las tortugas puedan numerarse a sí mismas y que muestren esa
+   numeración en su etiqueta. No hagas uso de la propiedad
+   `who`.
+6. Haz un modelo en el que se comience por 3 tortugas situadas al azar y después, en cada ejecución de un procedimiento que se definirá a tal fin, se cree una tortuga que se sitúe en el punto medio de dos de las tortugas existentes (figura [[##fig-medio]]). ¿Puedes decir algo acerca del punto del triángulo en el que se concentran las tortugas?
+
+   ![Figura [fig-medio]: Resultado esperado para el ejercicio 6.](img/image01.png width=189px)
+7. **Movimiento con obstáculos**:
+
+   En este ejercicio vamos a hacer
+   uso de la instrucción `patch-ahead`.
+
+   1. Colorea  de azul los patches con coordenadas `pxcor` y `pycor`
+      múltiplos de tres (los obstáculos).
+   2. Crea grupos de  tortugas y disponlas sobre patches no azules.
+   3. Haz un procedimiento de movimiento de las tortugas de modo que
+      avancen una unidad si no chocan con un obstáculo (patches azules) y
+      en caso contrario se orienten al azar ^[Usa para ello la expresión `[pcolor] of patch-ahead 1`.].
+   4. Usa una variable global de las tortugas para que a los 10 choques mueran.
+8. **Movimiento con rebotes**:
+
+   ![Figura [fig-rebote]: Tortugas rebotando con las paredes.](img/image07.png width=189px)
+
+   1. Colorea los patches del borde del mundo de color rojo.
+   2. Genera tortugas con posición y orientación aleatorias dentro de la
+      caja roja, y que tengan forma circular.
+   3. Haz un procedimiento para que las tortugas se muevan en línea
+      recta hasta que choquen con el borde y programa su comportamiento
+      para que reboten en él ^[Ten en cuenta que el ángulo de salida debe ser igual al ángulo de entrada.] (figura
+      [[##fig-rebote]]).
+   4. Genera dos tipos de tortugas, cada uno de ellos con velocidad
+      distinta y con diferentes rebotes.

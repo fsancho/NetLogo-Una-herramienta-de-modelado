@@ -1,0 +1,572 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Creando el interfaz de uso. Controles, gráficas y documentación
+
+El objetivo de todo buen modelo es proporcionar un conocimiento más
+profundo del problema que se está modelando y, sin duda, la repetida
+experimentación sobre el modelo y la visualización de su
+comportamiento son necesarias para que este objetivo tenga más
+garantías de ser alcanzado. Por ello, junto a la exigencia de una
+capacidad expresiva y de cálculo suficientes, debemos pedir que el
+sistema de modelado que usemos nos proporcione las herramientas
+necesarias para que la experimentación sea cómoda y los resultados
+obtenidos sean fácilmente visualizables.
+
+NetLogo cumple estos requisitos, junto a un lenguaje de programación
+natural y sencillo, ofrece un sistema muy intuitivo para generar
+interfaces que permiten interactuar con los modelos, propiciando su
+exploración y, en consecuencia, facilitando la comprensión del
+problema.
+
+En este capítulo centraremos el esfuerzo en mostrar cómo, a partir
+de un modelo, podemos añadir los controles necesarios para que, no
+solo el usuario final del que hablábamos en el capítulo anterior,
+sino el propio programador, explore el funcionamiento del modelo y
+su proximidad al objetivo final. Veremos que no sólo es una forma de
+proporcionar una *piel gráfica* a los procedimientos, sino
+que en muchos casos complementa la parte de programación haciendo
+que nos preocupemos sólo de lo imprescindible cuando estamos
+programando.
+
+## Añadiendo elementos a la interfaz
+
+Si observamos la pestaña de la interfaz nos damos cuenta de que hay más opciones
+además del mundo y la consola del Centro de
+Comandos. Entre otras cosas, disponemos de una barra de herramientas
+que (junto a partes que ya conocemos y hemos usado) ofrece un
+conjunto de controles con los que potenciar la interfaz (figura
+[[##fig-barrainterfaz]]).
+
+![Figura [fig-barrainterfaz]: Barra de herramientas de controles.](img/image23.png width=151px)
+
+Primero vamos a ver cómo añadir estos controles a la
+interfaz, después haremos un recorrido por las
+funcionalidades que ofrece cada uno y veremos cómo relacionarlos con
+los procedimientos que se definen en la pestaña de código.
+
+### Añadir controles
+
+Esencialmente, hay dos formas de manipular (añadir, modificar o
+eliminar) los controles para el interfaz:
+
+1. Para añadir un control basta seleccionar el tipo de control
+   en el menú desplegable (figura
+   [[##fig-barracontroles]]) y, a continuación, pulsar en la parte del
+   interfaz en donde queremos situarlo; su posición será aproximada,
+   después puede ajustarse con más precisión. Si se desea añadir otro
+   control del mismo tipo, basta pulsar en el botón **Add** y
+   después en la parte donde se quiera situar .
+
+   ![Figura [fig-barracontroles]: Menú desplegable de controles.](img/image01.png width=76px)
+
+   ![](img/image14.png width=265px)
+
+   También existe la opción de pulsar con el botón derecho sobre alguna
+   parte del interfaz en la que no haya controles y seleccionar el
+   control que se desea añadir de la lista emergente (figura
+   [[##fig-listaemergente]]).
+
+   ![Figura [fig-listaemergente]: Lista emergente de controles.](img/image13.png width=113px)
+
+   Tras añadirlo, sea por el método que sea, aparece una ventana de diálogo para rellenar los
+   parámetros correspondientes al control. Cuando analicemos los
+   controles de forma individualizada, detallaremos cómo funcionan las ventanas de
+   diálogo, que dependen de cada tipo de control.
+2. Para modificar un control previamente hay que seleccionarlo, bien por medio del arrastre del ratón (como se haría para seleccionar una sección de texto en un editor tradicional), bien con el botón derecho sobre el control y pulsando en **Select** del menú emergente (figura [[##fig-select]]).
+
+   ![Figura [fig-select]: **Select** en menú emergente.](img/image15.png width=113px)
+
+   Una vez seleccionado podremos modificar sus dimensiones por medio de
+   los puntos de control que lo rodean y cambiar su posición
+   arrastrándolo (figura [[##fig-puntosdecontrol]]).
+
+   ![Figura [fig-puntosdecontrol]: Puntos de control.](img/image09.png width=113px)
+
+   Por el método del arrastre se pueden seleccionar varios controles
+   simultáneamente con el fin de moverlos juntos.
+3. Para *de-seleccionar* un control, basta pulsar sobre cualquier área vacía
+   de la interfaz.
+4. Para editar las características del control (los mismos
+   parámetros que nos piden en su creación), se puede o bien
+   seleccionarlo y después pulsar sobre el botón **Edit** de la
+   barra de herramientas, o bien pulsar con el botón derecho sobre el
+   control y seleccionar **Edit...** del menú emergente.
+5. Para eliminar un control basta seleccionarlo y pulsar en el
+   botón **Delete** de la barra de herramientas, o bien pulsar con
+   el botón derecho sobre el control y seleccionar **Delete** del
+   menú emergente.
+6. El propio mundo reacciona de forma similar a como se
+   ha indicado en los puntos anteriores, con la salvedad de que no se
+   puede crear ni eliminar, y que dispone de algunas opciones más en su
+   menú emergente. Proporciona unas flechas en su esquina
+   superior izquierda (figura
+   [[##fig-flechas]]) para cambiar el tamaño de forma
+   directa ^[El funcionamiento de estas flechas no es el mismo que el que se obtiene por medio del arrastre de los puntos de control cuando está seleccionado, sino que modifican el número de patches directamente (las flechas diagonales reducen o amplían ambas direcciones simultáneamente, las flechas horizontales reducen o amplían el número de patches en el eje `X`, y las flechas verticales lo hacen en el eje `Y`), mientras que por el método del arrastre lo que se cambia es el tamaño en pixels de cada patch, pero manteniendo el número de patches en cada dirección del mundo. Es decir, las flechas cambian el tamaño del mundo en el que viven los agentes y los puntos de control solo cambian la representación del mundo en pantalla.].
+
+   ![Figura [fig-flechas]: Flechas para control del mundo.](img/image18.png width=57px)
+
+### Finalidad y parámetros de cada control
+
+Expliquemos con detalle cómo funciona y qué objetivo tiene cada uno
+de los controles que podemos usar en el interfaz.
+
+Los controles disponibles son:
+
+![](img/image07.png width=302px)
+
+1. **Button / Botón**: Su funcionalidad es sencilla, al pulsarlo
+   se ejecuta el código que se le asocia por medio de su ventana de
+   diálogo ^[Es uno de los más usados en los modelos, ya que es el único que permite ejecutar código directamente y, por tanto, evita el uso del Centro de Comandos.].
+
+   ![](img/image22.png width=302px)
+
+   Tiene funcionalidades añadidas que lo hacen aún más
+   interesante:
+
+   - Permite seleccionar el contexto en el que se debe ejecutar el código ^[Según el contexto, mostrará un pequeño icono en el propio botón para que el usuario sepa en cuál se ejecuta.].
+   - Si está marcada la opción **Forever**, al pulsar el botón una vez, éste se quedará pulsado y ejecutará el código asociado en un bucle sin fin; para detener su ejecución hay que volver a pulsar el botón ^[No se detendrá inmediatamente, sino cuando se haya completado el ciclo de ejecución en marcha.].
+   - Permite asignar una **tecla de acción** de manera que su pulsación puede ser controlada con el teclado ^[El teclado sólo está activo si el interfaz es el que tiene el foco de atención; para que sea así pulsa con el ratón sobre un área vacía del interfaz.]. La letra asignada se mostrará en la esquina superior derecha del botón.
+   - Si **Disable until ticks start** está seleccionado, el botón no estará disponible hasta que comience la ejecución de `ticks` ^[Esta opción sólo tiene sentido si tu modelo funciona por ticks y, si es el caso, permite diferenciar acciones *previas* a la ejecución de otras que puedan accionarse *durante* la ejecución del modelo. Un botón que no está disponible se reconoce porque, además de no reaccionar cuando lo pulsas, presenta su etiqueta de color gris.].
+   - En la caja de **commands** es donde se escribe el código que ejecuta el botón. Muchas veces será simplemente el nombre de un procedimiento definido en la pestaña de código, pero también se puede programar directamente en el control la acción que se desea ejecutar.
+   - Por defecto, el botón muestra en la interfaz el código que se ha añadido en **commands**; si se desea que aparezca un mensaje más descriptivo y corto, deberá escribirse en **Display name**.
+
+!!!actividad:#
+    Añade botones a los modelos que hemos creado hasta el momento para facilitar
+    la ejecución de aquellos procedimientos para los que tenga sentido.
+
+2. **Slider / Barra de deslizamiento**: define una variable global
+   numérica y permite de forma sencilla asignarle un valor.
+
+   ![](img/image02.png width=302px)
+
+   Los parámetros de los que depende son:
+
+   - **Global variable**: especifica el nombre de la variable global asociada ^[Importante: la variable que se asocia aquí no debe declararse con el comando `globals` en la cabecera de la pestaña de código.].
+   - Los posibles valores que tomará la variable asociada a este control irán desde **Minimum** hasta **Maximum**, considerando un incremento de **Increment** ^[Por ejemplo, si $Minimum=1$, $Maximum=5$ e $Increment=2$, los posibles valores que puede tomar serían 1,3 y 5.]; pueden ser reportes, de manera que se adapten automáticamente a otras condiciones del modelo.
+   - **Value**: es el valor actual de la variable asociada; para usar este valor en cualquier parte del modelo basta hacer uso del nombre de la variable global asociada.
+   - **Units**: permite añadir un texto que indique (solo a título informativo) las unidades en que se mide esta variable.
+   - Si la opción **vertical?** está marcada, el `slider` tendrá dirección vertical y no horizontal, que es la representación por defecto.
+
+!!!actividad:#
+    En las siguientes actividades iremos creando por pasos los controles necesarios para generar familias de tortugas. Haz un modelo que cree el número de tortugas que indique el usuario por medio de un control de tipo **slider**.
+
+3. **Switch**: define una variable global booleana y proporciona una forma sencilla y
+   visual de asignarle su valor ^[Al igual que en el caso anterior, no debe ser definida con el comando `globals` en el código.]. Su único parámetro es el nombre de la variable global que
+   se le asigna.
+
+   ![](img/image14.png width=227px)
+4. **Chooser / Selector desplegable**: define también una variable
+   global, pero la selección de su valor (de tipo cadena, números,
+   booleanos o listas) se hace aquí por medio de una lista desplegable.
+
+   ![](img/image06.png width=302px)
+
+   Los parámetros de los que depende este control son:
+
+   - El **nombre** de la variable global que tiene asignada.
+   - El conjunto de **opciones** que se le ofrece al usuario ^[Debe ir una opción en cada línea, y han de ser valores estáticos: no se admiten reportes ni variables del modelo.].
+
+!!!actividad:#
+    Añade al modelo de la actividad anterior dos razas de tortugas y permite al usuario crear tortugas de una de las razas seleccionando su tipo por medio de un selector desplegable.
+
+5. **Input / Caja de entrada**: define una variable global como en los casos anteriores, pero proporciona interfaces adecuadas para poder contener números, cadenas y colores ^[Como vimos, NetLogo maneja los colores como números, pero por medio de esta caja se pueden seleccionar de forma visual.]. Además del nombre, permite seleccionar qué tipo de dato contendrá la caja. Una vez en funcionamiento, esta caja proporciona un menú emergente con las opciones de copiar, cortar y pegar.
+
+   ![](img/image16.png width=265px)
+
+   - Si es de **tipo numérico**, no tiene las restricciones del control `slider`: puede introducirse cualquier número válido en NetLogo, y también constantes numéricas como `pi`, `blue`, etc.
+   - Si es de **tipo cadena** (`String`) se puede decidir si se quiere una caja de texto multilínea ^[En este caso añade un botón, **Change**, al control que se muestra en el interfaz para cambiar su contenido por medio de un mini editor de texto muy básico, pero que admite el retorno de carro.].
+
+     ![](img/image20.png width=302px)
+   - Si es de **tipo Color**, el control muestra el valor del color seleccionado de forma visual y usa la herramienta **Color Swatches** para proporcionar al usuario el entorno de selección de colores (figura [[##fig-inputcolor]]).
+
+     ![Figura [fig-inputcolor]: Aspecto de un control selector de color.](img/image08.png width=76px)
+   - Debido a su bajo uso, las opciones de **string (reporter)** y **string (commands)** no las veremos aquí.
+
+!!!actividad:#
+    Añade al modelo la opción de seleccionar el color de las tortugas creadas
+    por medio de un **input** de tipo **color**.
+
+6. **Monitor**: los monitores permiten mostrar el valor de un reporte en tiempo real. En la caja **Reporter** se puede poner directamente el nombre de una variable, una *fórmula* que devuelva un valor, o el nombre de cualquier reporte existente. Se puede establecer el **nombre** con el que se mostrará, seleccionar la **precisión** en caso de que el resultado sea numérico y definir el **tamaño de fuente** que se usará para su representación.
+
+   ![](img/image19.png width=302px)
+
+!!!actividad:#
+    Añade al modelo un monitor que indique el número de tortugas presentes en el mundo.
+
+7. **Plot / Gráfica**: permite mostrar gráficas de diversos tipos ^[Debido a su importancia y mayor complejidad de uso, dedicaremos una sección especial a el control Plot más adelante en este mismo capítulo.].
+8. **Output / Salida**: este control proporciona una área (con barras deslizantes) para la salida de texto ^[Se admite únicamente un control de este tipo en el interfaz, de hecho, cuando se ha añadido uno, no se puede volver a seleccionar del conjunto de controles disponibles.]. Su función es mostrar, por ejemplo, información mientras se va ejecutando el modelo ^[Una vez en ejecución, por medio del menú emergente podemos seleccionar texto, copiar el texto seleccionado, borrar su contenido y exportar el contenido a un fichero de texto.]. El único parámetro personalizable es el **tamaño de fuente** que se usará para mostrar la salida. NetLogo proporciona funciones específicas para mostrar información (imprimir) en este control, que veremos en el capítulo en el que tratemos la entrada/salida de datos.
+9. **Note / Nota**: permite añadir etiquetas de texto al interfaz. Su contenido no puede ser modificado por medio de código, sino únicamente accediendo a su diálogo de edición (figura [[##fig-note]]).
+
+   ![Figura [fig-note]: Ventana de diálogo del control **Note**.](img/image25.png width=188px)
+
+Obsérvese que NetLogo colorea los controles según su funcionalidad: gris los de **ejecución** (solo los botones), verde los de **introducción de datos** y beis los de **muestra de información**.
+
+## Representando gráficas con el control Plot
+
+Sin lugar a dudas, las gráficas son útiles aliadas
+para comprender cómo está sucediendo un fenómeno, y poder visualizar medidas que cuantifican algunas de las variables que nos interesan de él. El control **Plot**
+que proporciona NetLogo permite representar valores numéricos de una forma más visual e intuitiva con distintos tipos de gráficas ^[La forma en que funcionan las gráficas en NetLogo es ligeramente distinta desde la versión 5.0, ya que el código que maneja las acciones de iniciación y actualización de las gráficas se añaden en el propio control, lo que quiere decir que en los casos más habituales no es necesario escribir procedimientos para ellos en la pestaña de código (aunque se puede hacer y a veces es deseable, porque puede dar más flexibilidad), sino que cada elemento de la gráfica (incluídos los lápices) puede tener sus propios trozos de código que le dicen cuándo y cómo han de dibujar en la gráfica.].
+
+![](img/image04.png width=132px) ![](img/image10.png width=132px) ![](img/image17.png width=132px)
+
+Al crear un plot aparece la siguiente  la ventana de diálogo :
+
+![](img/image24.png width=378px)
+
+Depende de los siguientes parámetros:
+
+- **Name**: Es el nombre que se mostrará en la cabecera de la gráfica y
+  también el que se usará en muchas de las instrucciones del
+  lenguaje relacionadas con el proceso de dibujado de
+  gráficas que necesiten explicitar sobre qué gráfica actuar, ya que podemos añadir
+  tantas gráficas como queramos.
+- Por medio de **X axis label**, **X min** y **X max** controlamos el nombre del eje
+  `X`, y sus valores mínimo y máximo. Lo mismo con el eje `Y`.
+- Si **Show
+  legend?** está activado, se mostrarán junto a la gráfica los nombres de los diversos
+  lápices que intervienen en ella.
+- Si **Auto Scale?** está activado,
+  entonces los ejes `X` e `Y` se adaptarán automáticamente para mostrar
+  los nuevos puntos que se vayan dibujando y caigan fuera del tamaño
+  actual de la gráfica ^[El tamaño inicial será el que marquen los valores de **X min**, **X max**, **Y min**, **Y max**.].
+- Por medio de **Plot setup commands** y
+  **Plot update commands** podemos definir comandos que se ejecutarán al
+  crearse la gráfica (en el primer caso) o en los procesos de
+  actualización (en el segundo caso) ^[Pulsando sobre los pequeños triángulos que aparecen junto a ellos, se despliega una caja donde se pueden introducir las acciones que se deseen realizar.]; los
+  explicaremos un poco más adelante.
+- En la sección de **Plot Pens** se
+  pueden crear y personalizar los lápices que se usarán para las
+  diversas partes que componen la gráfica. Cada una de las filas de la
+  tabla que aparece debajo representa un lápiz (por
+  defecto se proporciona uno llamado **default**). Para cambiar
+  el color con el que escribe, basta pulsar sobre el rectángulo
+  coloreado que aparece junto al nombre del lápiz ^[Se mostrará la herramienta de Color Swatches para la selección.]. Para cambiar
+  el nombre del lápiz, basta hacer doble clic sobre él. Y por medio de
+  la columna **Pen Update Commands** se pueden introducir
+  comandos que se ejecutarán cada vez que se deba realizar una
+  actualización de la gráfica ^[Esta actualización se llevará a cabo por medio de la ejecución de `reset-ticks`, de `tick`, o de la instrucción `update-plots`, que veremos más adelante.]. La última columna permite eliminar el lápiz
+  o personalizar parámetros adicionales:
+
+  ![](img/image26.png width=302px)
+
+  - **Mode** permite cambiar el tipo de lápiz que se usará para representar el trozo de gráfica que dibujará este lápiz ^[Las posibles opciones son: línea (**line**, que genera una gráfica continua de puntos unidos por líneas), de barras (**bar**) o de puntos (**point**, que genera una gráfica de puntos individuales).].
+  - **Interval** es el número de unidades que se desplaza el lápiz en el eje X cada vez que se realiza una impresión de un dato.
+  - Si **Show in legend** está activado, el lápiz se muestra en la leyenda de la gráfica.
+  - Las cajas **Setup commands** y **Update commands** son equivalentes a las que vimos antes, pero específicas para este lápiz.
+
+### Cómo se manipulan las gráficas desde código
+
+Desde código, hay dos comandos básicos para representar información
+en las gráficas: **`plot`** y
+`**plotxy**`.
+
+1. Con `**plot**` sólo se necesita especificar el valor de `Y`; se supone que el valor de `X` se actualiza automáticamente según el valor de `interval` en la definición del lápiz (comenzando por `0`). Por ejemplo, si quisiéramos representar el número de patches de color rojo  que hay a medida que va evolucionando el modelo, lo escribiríamos como sigue:
+
+   `plot count patches with [ pcolor = red ]`
+2. Si queremos explicitar el valor del par `(x,y)` para la representación del punto, simplemente se hará uso de la instrucción `plotxy`. Por ejemplo:
+
+   `plotxy ticks ( count patches with [ pcolor = red ] )`
+
+Como hemos visto por la forma en que se definen los parámetros del
+control **Plot**, tanto el propio control como los lápices que
+intervienen tienen comandos de `setup` (inicio) y `update`
+(actualización) ^[Usualmente, en alguno de ellos (si no en los dos) aparecerá la instrucción `plot` o `plotxy`.]. Estos comandos serán disparados
+automáticamente por otros comandos de NetLogo:
+
+- **`setup-plots`** ejecuta los comandos para cada control **Plot** (uno cada vez). Para cada uno de ellos se ejecutan los comandos que aparezcan en su campo **Setup Commands**; tras esta operación, se ejecutan los comandos que aparezcan en el campo **Setup Commands** de cada uno de sus lápices ^[Si no se quiere ejecutar los comandos de cada lápiz, debe ponerse una instrucción `Stop` al final del **Setup Commands** del control.].
+- `**update-plots**` funciona de forma similar a `setup-plots`, pero ejecutando los comandos de **Update Commands** del control y los lápices.
+- La instrucción **`tick`**, tras incrementar el contador de `ticks`, realiza una llamada a `update-plots`.
+- La instrucción **`reset-ticks`**, tras poner el contador de `ticks` a `0`, realiza una llamada a `setup-plots` seguida de otra a `update-plots`.
+
+Si necesitamos manipular las gráficas directamente desde código o modificar el valor de alguno de los parámetros de una gráfica durante la ejecución del modelo, disponemos de un amplio conjunto de instrucciones que nos permiten hacerlo. A continuación mostramos algunas de las más comunes ^[En el manual de referencia de NetLogo se puede encontrar una explicación detallada de todas ellas.]:
+
+- **`clear-plot`**, **`clear-all-plot`** borra la gráfica plot actual, o todas las gráficas del interfaz. La instrucción `clear-all` también borra todos las gráficas.
+- **`set-current-plot`**: permite indicar cuál es la gráfica actual sobre la que actuarán los comandos relacionados con gráficas que se ejecuten a continuación.
+- **`set-plot-x-range`**, **`set-plot-y-range`** establecen los valores mínimo y máximo de los ejes `X` e `Y`.
+- **`plot-x-min`**, **`plot-x-max`**, **`plot-y-min`**, **`plot-y-max`** devuelven los valores mínimos/máximos representados en el eje correspondiente.
+- **`set-current-pen`**, teniendo establecido una gráfica actual, permite indicar el lápiz sobre el que actuarán los comandos relacionados con lápices que se ejecuten a continuación.
+- **`plot-pen-up`**, **`plot-pen-down`** sube/baja el lápiz de forma que, a pesar de que se mueva por la gráfica, no deje rastro ^[Funciona de forma similar al lápiz de las tortugas.].
+- **`set-plot-pen-interval`** establece el valor de intervalo del lápiz actual.
+- **`set-plot-pen-color`** establece el color del lápiz actual.
+- **`set-plot-pen-mode`** permite modificar el modo del lápiz ^[Funciona de forma similar a la de los diálogos avanzados del lápiz (0: `line`, 1: `bar`, 2: `point`).].
+- **`plot-pen-reset`** permite borrar las secciones de las gráficas dibujadas por un lápiz en particular, y lleva este lápiz al `(0,0)` de la gráfica tras restaurar sus características originales (color, modo, intervalo, etc).
+
+Al final de este capítulo puedes encontrar ejemplos de uso de las instrucciones anteriores para manipular adecuadamente controles **Plot**.
+
+### Ejemplos
+
+Como demostración del uso de los controles plot vamos a realizar un modelo sencillo que mueva aleatoriamente
+dos tortugas por el mundo y muestre en una gráfica la distancia entre ellas y la distancia entre cada una y el
+origen de coordenadas, haciendo uso de tres lápices distintos (figura [[##fig-demo-plot]]).
+
+![Figura [fig-demo-plot]: Interfaz del modelo.](img/image27.png width=188px)
+
+El código asociado sólo tiene dos procedimientos definidos:
+
+~~~~ netlogo
+to setup
+  ca
+  crt 2 [ setxy random-xcor random-pxcor]
+  ask turtle 0 [ set color red]
+  ask turtle 1 [ set color blue]
+  reset-ticks
+end
+
+to go
+  ask turtles [
+    rt (random-float  1 - .5)
+    fd .0001]
+  tick
+end
+~~~~
+
+Y la definición de los procedimientos de dibujo en la ventana de diálogo del control es:
+
+![](img/image28.png width=416px)
+
+Obsérvese el uso de tres lápices distintos con las instrucciones que cada uno de ellos ha de usar para la actualización del plot en cada tick.
+
+## Documentando el modelo
+
+Cuando se crea un modelo es muy importante proporcionar una correcta documentación para que, bien nosotros en un futuro, bien otros posibles usuarios e interesados en el mismo, podamos entender cada detalle del mismo. No es habitual que un sistema de programación que no está pensado para proyectos grandes ofrezca un sistema tan completo de documentación como ofrece NetLogo.
+
+Una técnica habitual cuando se documenta un programa es introducir
+**comentarios** en el código para que quede claro qué papel
+juega cada elemento del código e incluso se explique cuál ha sido el
+*algoritmo* (método) seguido en alguno de los pasos.
+
+Los comentarios en el código se consiguen en NetLogo gracias al
+símbolo `;`. Cuando NetLogo se encuentra con este símbolo (no
+dentro de una cadena de texto entre comillas) supone que todo lo que
+viene a continuación en esa misma línea es un comentario y lo
+ignora. El editor de código lo colorea de gris para destacarlo del
+resto del código.
+
+![](img/image00.png width=378px)
+
+![](img/image11.png width=265px)
+
+NetLogo, además de la opción anterior (que comparte con todos los
+lenguajes de programación), ofrece un sistema de
+documentación más flexible y potente capaz de
+crear documentos de texto enriquecido para añadir información al
+modelo ^[La documentación se almacena en el mismo fichero del modelo.]  con imágenes, enlaces a URLs, listas enumeradas y de
+items, etc.
+
+Se accede a este editor de documentación por medio de la
+**pestaña Info**. Normalmente, los modelos
+de muestra que trae el sistema incluyen en ella una introducción al
+modelo, la explicación del fenómeno real que se intenta modelar,
+información acerca de cómo se ha creado y de cómo usarlo, ideas para
+extenderlo, puntos clave de su simulación y detalles de las
+característica propias de NetLogo que facilitan su funcionamiento
+(usos específicos de ciertas primitivas, trucos sobre tipos de
+agentes, etc).
+
+Hagamos un breve repaso de cómo se pueden crear documentos ricos en contenido y en formato usando el editor.
+
+Por defecto, la vista que se ofrece es no editable. Para pasar al
+modo de edición ha de pulsarse sobre el botón **Edit** que se
+encuentra en la barra de herramientas de la misma pestaña. El
+sistema que se usa para la edición del texto se basa en un sistema
+de marcas llamado Markdown ^[Es prácticamente el mismo que usan sistemas de edición de wikis tan famosos como el de la Wikipedia.]. Como características principales para el formateo
+del texto destacamos:
+
+- **Cabeceras de título**: Comienzan con la marca #:
+
+  - # Primer nivel
+  - ## Segundo nivel
+  - ### Tercer nivel
+  - #### Cuarto nivel
+- **Párrafos**: No hacen uso de sangrías y se separan entre sí por medio de líneas en blanco. Si no se pone la línea en blanco, se considera continuación de la línea anterior.
+- **Itálicas y negritas**: Para las itálicas, rodea el texto con guiones bajos (`_texto_`) y para las negritas, con doble asterisco (`**texto**`). Se puede combinar (`_**texto**_`).
+
+!!!actividad:#
+    Puedes encontrar multitud de ejemplos viendo cómo están hechas las documentaciones de los modelos que NetLogo trae como ejemplo. En especial, deberías mirar el que viene en los ejemplos de código de nombre **Info Tab Example**.
+
+Cuando se crea un nuevo modelo, NetLogo automáticamente sugiere la siguiente estructura inicial en la documentación ^[Por supuesto puedes modificarla completamente o ignorarla, pero es aconsejable tenerla en cuenta porque proporciona una guía bastante completa de la información que puede ser importante para futuros  usuarios de tu modelo.]:
+
+- **WHAT IS IT?**: una sección en la que explicitar una idea general de qué está intentando mostrar o explicar el modelo.
+- **HOW IT WORKS**: donde se exponen qué reglas usan los agentes para crear el comportamiento global del modelo o, en general, cuál ha sido la estrategia elegida para la solución.
+- **HOW TO USE IT**: explica cómo usar el modelo, incluyendo una descripción de cada uno de los elementos del interfaz.
+- **THINGS TO NOTICE**: donde se hace énfasis en aquello que debe tener en cuenta el usuario cuando ejecuta el modelo, o qué detalles deben ser relevantes durante su ejecución.
+- **THINGS TO TRY**: en esta sección se presentan algunas consideraciones que debe tener el usuario para obtener resultados interesantes.
+- **EXTENDING THE MODEL**: muestra sugerencias acerca de cambios en el código para modificar algunos comportamientos, completar el modelo, hacerlo más preciso, etc.
+- **NETLOGO FEATURES**: destaca características interesantes, o poco habituales, respecto al uso de NetLogo, en especial respecto al código.
+- **RELATED MODELS**: referencia a otros modelos que puedan tener alguna relación con el modelo actual.
+- **CREDITS AND REFERENCES**: presenta una lista de referencias relacionadas con el modelo: una dirección web en la que se amplía información, artículos, libros, etc.
+
+## Ejemplos completos
+
+### Pequeño programa de multidibujo
+
+Nuestro primer ejemplo sólo tiene la finalidad de jugar con el interfaz y añadir algunos controles para interactuar con el modelo mientras está en ejecución. La idea es montar un sistema sencillo en el que, con varias tortugas en movimiento en la pantalla, podamos controlar algunas características de su movimiento y de su dibujo.
+
+Se propone una interfaz como la que puedes ver en la figura [[##fig-multidibujo]].
+
+![Figura [fig-multidibujo]: Interfaz del programa de Multidibujo.](img/image05.png width=227px)
+
+Y el código asociado, que solo consta de dos procedimientos, uno de creación del mundo y otro de ejecución, es el siguiente:
+
+~~~~ netlogo
+to setup
+  ca
+  crt num-tortugas [ pd ]
+end
+
+to go
+  ask turtles [
+    ifelse lapiz-arriba? [pu][pd]
+    rt angulo
+    fd velocidad
+    set pen-size grosor ]
+  wait .1
+end
+~~~~
+
+Se debe tener en cuenta que:
+
+- La única variable útil para la creación es `num-tortugas` ^[Slider con los valores comprendidos entre 0 y 10.].
+- El botón `go` está definido como `forever`, de forma que es el propio botón el que se encarga de la ejecución sin fin del procedimiento de dibujo ^[En el código de `go` sólo indicamos, pues, lo que debe hacer en cada paso.].
+- La variable `angulo` permite controlar el ángulo de rotación de las tortugas en cada paso ^[Slider con valores comprendidos entre -5 y 5, y un incremento de .01.].
+- La variable `velocidad` permite controlar la velocidad de avance de las tortugas en cada paso ^[Slider con valores comprendidos entre 0 y 1, y un incremento de .01.].
+- La variable `grosor` permite controlar el grosor del lápiz de las tortugas ^[Slider con valores comprendidos entre 0 y 10, y un incremento de .01.].
+- La variable `lapiz-arriba¿ controla por medio de un switch si las tortugas dejan rastro o no al moverse.
+- Se ha añadido un botón extra que permite limpiar la pantalla ^[Para ello, no se ha definido ningún procedimiento asociado en la pestaña de código, sino que directamente en los parámetros del botón se le ha asignado como códido: `cd` (`clear-drawing`).].
+
+### Reconocimiento de grupos
+
+Al segundo ejemplo consiste en realizar un modelo que, dada una distribución de colores en los patches, sea capaz de reconocer los grupos que se han formado ^[La definición de grupo es intuitivamente sencilla, pero no tanto en su formalización; así que nos quedamos con la intuición de que un grupo es un conjunto de patches que comparten el mismo color y que están conectados vertical u horizontalmente unos con otros.].
+
+La idea es dar un procedimiento  que, aprovechando una propiedad adicional de los patches (que llamaremos `grupo`), sea capaz de ir numerando los diversos grupos que encuentra y asignando a cada patch el grupo al  que pertenece.
+
+Con lo aprendido en este capítulo podemos montar un interfaz (no precisará mucha elaboración) que disponga de dos botones: uno para crear un mundo y otro para calcular los grupos que existen; y un monitor para mostrar el número de grupos encontrados:
+
+![](img/image12.png width=208px) ![](img/image03.png width=208px)
+
+Proponemos el siguiente código como posible solución al problema ^[Como es habitual, no hay solución única; y la decisión de hacerlo de esta forma se debe a dos razones: utiliza únicamente conceptos vistos hasta el momento e introduce algunas ideas interesantes, como un proceso de recursión sobre patches. Observa que el código es realmente corto y el problema no es tan sencillo.]. Comenzamos mostrando la cabecera y el procedimiento que genera el mundo al azar (en la columna al margen se da una explicación del código).
+
+!!!side:
+    La variable `grupo` de cada patch indicará el grupo al que pertenece; inicialmente se le asignará el valor -1. La variable global `num-grupos` almacenará el número de grupos encontrados.
+
+!!!side:
+    A los patches se les asigna un color oscuro, usando el reporte `base-colors`, para que sea más visible la etiqueta que mostrará el grupo al que pertenece. Para que se formen grupos grandes, vamos propagando los mismos colores por medio de una repetición; así, áreas dispersas del mismo color acaban agrupándose.
+
+~~~~ netlogo
+patches-own [ grupo ]
+
+globals [ num-grupos ]
+
+to setup
+  clear-all
+  ask patches [
+    set pcolor (one-of base-colors) - 3
+    set grupo -1]
+  repeat 20 [
+    ask patches [
+      set pcolor [pcolor] of one-of neighbors4]]
+end
+~~~~
+
+!!!actividad:#
+    ¿Qué ocurre si en `setup` en vez de hacer 20 repeticiones hacemos 50? ¿Y si hacemos 2?
+
+Los procedimientos que se encargan de encontrar los grupos,
+numerarlos, etiquetar los patches que los forman y mostrar los
+resultados son los siguientes:
+
+!!!side:
+    Todo el proceso de cálculo está dentro de un loop infinito del que salimos cuando hayamos marcado ya todos los patches.
+
+~~~~ netlogo
+to encuentra-grupos
+  let num-grupo 1
+  loop [
+    let inicial one-of patches with [grupo = -1]
+    if inicial = nobody [
+      muestra-grupos
+      set num-grupos num-grupo - 1
+      stop]
+    ask inicial [
+      set grupo num-grupo
+      extiende-grupo]
+    set num-grupo num-grupo + 1]
+end
+
+to extiende-grupo
+  let c pcolor
+  let g grupo
+  ask neighbors4 with [(grupo = -1) and (pcolor = c)]
+   [set grupo g
+    extiende-grupo]
+end
+
+to muestra-grupos
+  ask patches [set plabel grupo]
+end
+~~~~
+
+¿Qué detalles de este modelo conviene tener en mente?
+
+!!!side:
+    Los grupos se van a identificar por un valor numérico, el índice del grupo, que se va actualizando a medida que los vamos encontrando.
+
+!!!actividad:#
+    Observa el uso recursivo del procedimiento `extiende-grupo`.
+    ¿Por qué estamos seguros de que el procedimiento recursivo es correcto y se detiene?
+
+1. Para formar un grupo nuevo, se comienza con un patch que no pertenezca a ningún grupo (se reconocen porque en ellos el valor de `grupo` es -1) y a partir de él se va propagando el valor del grupo nuevo en construcción de vecino a vecino ^[Con la restricción de que sean del mismo color y que no haya sido ya marcado, para que no se produzca el proceso infinito de *tú me marcas a mí, yo te marco ti, tú me marcas a mí*.].
+2. Se ha usado el reporte **`base-colors`**, que devuelve una lista con los 14 colores básicos.
+
+## Ejercicios
+
+1. Crea un modelo en el que tengas que poner un control de cada tipo (incluso del tipo note) y en el que cada control tenga una utilidad real ^[Si no se te ocurre, puedes hacer varios modelos que reúnan entre todos los distintos tipos de controles.].
+2. Haciendo uso de **sliders** crea un conversor de temperaturas entre grados centígrados y farenheit.
+3. Con ayuda de los controles que consideres adecuados, crea una calculadora funcional con las operaciones básicas habituales (suma, resta, producto y división) ^[Ayuda: Utiliza, al menos, dos variables globales para ir almacenando los sucesivos valores numéricos y utilizarlos como operandos cuando se pulse un botón de tipo operación. Recuerda que los números mayores que 9 se introducen por la pulsación sucesiva de botones numéricos.].
+4. Crea un modelo en el que puedas definir el color de los patches (el mismo para todos ellos) por medio de 3 sliders para la proporción de Rojo, Verde y Azul (RGB), y un botón de tipo **forever** que se use para que, mientras esté pulsado, se actualice el color del mundo automáticamente.
+5. Crea un modelo que permita asignar valores a los coeficientes de un polinomio de grado 3 por medio de controles adecuados ^[Recuerda que la diferencia entre los **sliders** y las **cajas de input** es que estas últimas admiten mucha más precisión numérica y no tienen límites pre-establecidos, pero son más incómodas de usar.], así como el rango de valores de `x`, y represente su gráfica por medio de un control **plot**.
+6. Amplía el programa de multidibujo que se ha mostrado en este mismo capítulo para que el usuario pueda ir añadiendo cada tortuga, una a una, definiendo sus características de forma personalizada (es decir, que los valores sean individuales para cada tortuga, y no necesariamente iguales en todas ellas).
+7. Haz un modelo en el que se generen varias tortugas que se muevan por el mundo aleatoriamente, y que muestre la posición y rastro de las tortugas en un **plot** a la vez que se desplazan por el mundo.
+8. Usa alguno de los modelos simples que hemos hecho hasta el momento y rellena su pestaña de información con un contenido rico:
+
+   1. Que tenga secciones con cabeceras a distintos niveles.
+   2. Que tenga trozos de código de NetLogo para explicar el funcionamiento de algún procedimiento.
+   3. Que haga uso de listas y listas numeradas.
+   4. Que incluya alguna imagen.
+   5. Que incluya algún enlace a un recurso externo.
+9. **Caminos reticulares**:
+
+   1. Crea un procedimiento `setup` (con un botón asociado en el interface) que genere inicialmente una cantidad $N$ de tortugas, donde $N$ es una variable introducida mediante un **slider** en el interface. Las tortugas deben estar orientadas al azar formando un ángulo de $0,90,180$ 0 $360$ grados y pueden dejar rastro o no, según un **switch** introducido en el interface.
+   2. Crea un procedimiento que haga que las tortugas se muevan avanzando
+      una distancia y orientándose al azar al norte, sur, este u oeste, a
+      cada paso. Crea un botón para llamar continuamente a este
+      procedimiento desde el interface.
+   3. Crea monitores en el interface que nos den, a cada tick,
+      las coordenadas de la tortuga $0$, así como su orientación.
+10. **Suavizado de una serie aleatoria**:
+
+    1. Copia y ejecuta el siguiente código:
+
+       ~~~~ netlogo
+       globals [n smoothed]
+
+       to setup
+         clear-all
+         set n 0
+         set smoothed 0
+         reset-ticks
+       end
+
+       to go
+         set n n + one-of [-1 0 1]
+         tick
+         set smoothed smoothness * smoothed +
+                                  (1 - smoothness) * n
+       end
+       ~~~~
+
+       donde `smoothness` es introducida mediante un **slider** (con valores entre 0 y 1), y añadiendo un botón para `setup` y otro para llamar de forma continua a `go`.
+    2. Haz un **plot** para representar el valor de $n$ y el de `smoothed` a cada `tick`.
+    3. Ejecuta el experimento para diferentes valores de `smoothness`.
+    4. Explica lo que hace la línea de código:
+
+       `set smoothed smoothness * smoothed + (1 - smoothness) * n`

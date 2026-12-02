@@ -1,0 +1,1114 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes
+
+!!!note: Modelo del capítulo
+    [Descarga el modelo](modelos/Conjuntos_de_Agentes.nlogo) con los procedimientos que crean las figuras de este capítulo. Está hecho con NetLogo 5.0; las versiones actuales lo convierten al abrirlo (*File → Open*).
+
+Un **Agentset** para NetLogo es, como su nombre
+indica, un **conjunto de agentes**; pero no de cualquier tipo:
+han de ser todos del mismo tipo (todos tortugas, todos patches, o
+todos links), aunque no necesariamente de la misma raza.
+
+Hasta el momento hemos trabajado con las  familias completas de
+agentes y hemos sido capaces de pedirles que hicieran cosas a todos
+juntos ^[Por ejemplo, haciendo uso de `turles`, `patches`, etc.] o solo a aquellos que verificasen algún
+criterio ^[Gracias al uso de `with`; por ejemplo, `patches with [ pcolor = red]`.].
+
+NetLogo nos permite construir con total libertad conjuntos de
+agentes que contengan exclusivamente los que nos sirvan a nuestros
+propósitos. Una vez diferenciado el conjunto de agentes, podremos
+operar sobre ellos haciendo uso de `ask`.
+
+En este capítulo vamos a aprender a usar los reportes  de que
+dispone NetLogo para generar conjuntos de agentes y vamos a definir
+nuestros propios reportes para adaptar el lenguaje a las necesidades
+del problema concreto que queramos resolver.
+
+Antes de comenzar con las primitivas de NetLogo para  tratar
+conjuntos de agentes es importante señalar que, como hemos visto,
+las variables no tienen tipo ^[A diferencia de lo que ocurre en otros muchos lenguajes, que se llaman *tipados*, en los que cada variable se declara para que pueda almacenar un tipo específico de dato.] y en una misma variable podemos almacenar un
+número, una cadena, un agente, o incluso un conjunto de agentes. Por
+tanto, tiene sentido hacer algo como lo que sigue:
+
+~~~~ netlogo
+let rojos patches with [ pcolor = red ]
+let un-rojo one-of rojos
+ask rojos [set pcolor pcolor + 1 ]
+ask unrojo [set pcolor blue]
+~~~~
+
+Además de los reportes generales, que puede ejecutar el observador y
+sobre los que después podemos hacer filtrados, será
+interesante ver cómo funcionan ciertos reportes que pueden ejecutar
+los propios agentes y que devuelven conjuntos de agentes a los que
+ellos pueden acceder. Un ejemplo muy interesante es
+**`other`**, que funciona de la siguiente
+manera: supongamos que tenemos un conjunto de agentes, `C`, y
+un agente `c1` dentro de ese conjunto; entonces, si `c1`
+pregunta por `other C`, el sistema le devolverá el resto de
+agentes que están en `C` y que no son él mismo. Por ejemplo
+(figura [[##fig-other]]):
+
+![Figura [fig-other]: Resultado del código.](img/image16.png width=151px)
+
+~~~~ netlogo
+ask patch 0 0 [ask other patches [set pcolor blue]]
+~~~~
+
+## Inspeccionando conjuntos de agentes
+
+Una vez que disponemos de conjuntos de agentes, además de pedirles que
+realicen acciones por medio de `ask`, podemos inspeccionar
+algunas propiedades básicas del conjunto; por ejemplo:
+
+- **`any¿**: permite saber si un conjunto de agentes es vacío (devuelve `true` o `false`).
+- **`all¿**: permite saber si todos los agentes de un conjunto de agentes verifican una condición (devuelve `true` o `false`).
+- **`count`**: permite saber cuántos agentes hay en un conjunto de agentes.
+
+En el ejemplo anterior:
+
+~~~~ netlogo
+observer> any? patches with [pcolor = red]   => false
+observer> all? patches [pcolor = blue]       => false
+observer> count patches with [pcolor = blue] => 80
+~~~~
+
+Para saber si un agente pertenece a un conjunto o no, podemos usar
+**`member?`**, tal y como vimos con
+listas:
+
+`member? (turtle 0) (turtles with [ color = blue ]`
+
+y para comprobar si dos agentes o conjuntos de agentes son iguales o
+distintos podemos usar los comparadores habituales `=`,
+`!=`. En esencia, NetLogo trata los agentes y conjuntos de
+agentes como cualquier otro dato de los que manipula. De esta forma,
+si tenemos una variable, podemos saber si el dato que contiene es un
+conjunto de agentes por medio de
+**`is-agentset?`**.
+
+## Reportes que devuelven agentes al azar
+
+Ya hemos hecho  uso del reporte
+**`one-of`**, que en el contexto de los
+agentes recibe como dato de entrada un conjunto de agentes y
+devuelve al *azar* uno de ellos ^[Se debe tener precaución al ejecutar este reporte, ya que el conjunto de agentes no puede ser vacío, o se generará un error que detendrá la ejecución.].
+
+Existe un reporte similar, pero que en vez de devolver un solo
+agente, devuelve la cantidad que le indiquemos:
+`**n-of**`. Por ejemplo:
+
+`ask n-of 10 patches [set pcolor blue]`
+
+toma al azar 10 de los patches y los pone en
+azul ^[Al igual que ocurría con `one-of`, debe tenerse la precaución de que haya, al menos, tantos agentes como le pidamos con la función n-of o NetLogo devolverá un error de ejecución indicando que no hay agentes suficientes para realizar la operación.].
+
+Debe diferenciarse entre (`n-of 1`) y (`one-of`). El
+primero devuelve un conjunto de agentes formado por un sólo agente,
+mientras que el segundo devuelve un agente.
+
+Existen varios procedimientos que permiten extraer de un conjunto de
+agentes aquellos que obtienen los valores extremos ^[Los valores *extremos* de una función son los *máximos* y los *mínimos*.] para un determinado reporte:
+`**max-one-of**`,
+`**max-n-of**`,
+`**min-n-of**`,
+**min-one-of**. Veamos un ejemplo de uso para
+entender cómo funcionan (figura [[##fig-max]]):
+
+![Figura [fig-max]: Resultado del código.](img/image03.png width=113px)
+
+~~~~ netlogo
+crt 6 [setxy random-pxcor random-pycor]
+ask max-n-of 2 turtles [pxcor] [set size 2]
+ask min-one-of turtles [pxcor] [set shape "circle"]
+~~~~
+
+En general, estas instrucciones siguen el formato:
+
+`max-n-of conjunto-agentes [reporte] [acciones]`
+
+En este ejemplo se crean y distribuyen al  azar 6 tortugas, y se
+destacan las 2 con la coordenada `X` mayor (poniéndolas al
+doble de tamaño) y la que tiene la coordenada `X` menor
+(cambiando su forma a circular) ^[Estos reportes, en caso de que haya más agentes de los que se piden verificando la condición, realizan una selección al azar entre los candidatos, tal y como indica el siguiente apartado.]. Existen versiones similares
+que se combinan con `with` para extraer los agentes en los
+que se obtienen los valores extremos de un reporte:
+`**with-max**`,
+`**with-min**`.
+
+## Conjuntos de patches
+
+El principal conjunto de agentes de patches se obtiene por el
+reporte `patches`, del que ya hemos hecho uso a
+lo largo de los capítulos anteriores. A partir de él podemos
+conseguir subconjuntos de agentes por medio de restricciones
+haciendo uso del comando `with`.
+
+Pero además de este conjunto principal, existen reportes que nos
+devuelven interesantes conjuntos de patches por otros medios. Los
+más sencillos son los que se consiguen por medio de la
+*vecindad*. Al devolver relaciones de
+vecindad, no tiene sentido que estos reportes los
+ejecute el observador, sino que tienen que ser ejecutados por los
+propios patches ^[Veremos que, de forma *extendida*, también podrán ejecutarlos las tortugas.].
+
+Si un patch determinado ejecuta
+**`neighbors`** obtendrá los 8 vecinos
+que le rodean ^[4 en las direcciones principales y 4 en las diagonales.] (figura [[##fig-vecinos]]):
+
+![Figura [fig-vecinos]: `neighbors` de un patch.](img/image09.png width=113px)
+
+~~~~ netlogo
+ask patch 0 0 [ ask neighbors [set pcolor blue]]
+~~~~
+
+Si ejecuta `**neighbors4**` obtendrá
+los 4 vecinos que se encuentran en las direcciones principales
+(horizontal y vertical, como muestra la figura [[##fig-vecinos4]]):
+
+![Figura [fig-vecinos4]: `neighbors4` de un patch.](img/image17.png width=113px)
+
+~~~~ netlogo
+ask patch 0 0 [ask neighbors4 [set pcolor blue]]
+~~~~
+
+Si una tortuga ejecuta
+`**patch-here**`, obtiene el
+patch sobre el que se encuentra. Y si una tortuga pregunta por los
+procedimientos anteriores (`neighbors` y `neighbors4`)
+obtendrá los patches vecinos del patch en el que se encuentra en el
+momento de la ejecución ^[Se trata de una norma general: si una tortuga ejecuta un reporte de un patch, se considera que es como si lo ejecutase el patch sobre el que se encuentra. De esta manera, una tortuga puede acceder y modificar las propiedades del patch sobre el que se encuentra.].
+
+Si tenemos conjuntos de patches, podemos formar la unión de ellos
+por medio de la instrucción
+**`patch-set`** (figura
+[[##fig-patchset]]):
+
+![Figura [fig-patchset]: Ejemplo de `patchset`.](img/image10.png width=113px)
+
+~~~~ netlogo
+ca
+crt 1 [setxy random-pxcor random-pycor]
+let Cpatches (patch-set ([neighbors] of turtle 0)
+             ([neighbors4] of patch 3 3))
+ask Cpatches [ set pcolor blue ]
+~~~~
+
+Observa el uso de `**of**` unido al
+tratamiento entre corchetes de un reporte de un agente para obtener
+la respuesta que dicho agente tendría si ejecutara el reporte:
+`[reporte-agente] of agente`. Este uso también nos puede dar el
+valor de una de sus propiedades, por ejemplo:
+
+`[pcolor] of patch 0 0`
+
+Otro ejemplo de interacción entre tortugas y patches sobre los que se sitúan es el siguiente (figura [[##fig-comunicacion]]):
+
+![Figura [fig-comunicacion]: Comunicación tortuga-patch.](img/image01.png width=188px)
+
+~~~~ netlogo
+to comunicacionTP
+  ca
+  crt 2 [pd]
+  repeat 100  [
+    ask turtles [
+      move-to one-of neighbors
+      set pcolor color - 2 ] ]
+end
+~~~~
+
+donde se pone de manifiesto cómo las tortugas hacen uso de un reporte perteneciente al patch sobre el que están situadas (`neighbors`) y modifican directamente una propiedad de dicho patch (`pcolor`).
+
+Existe un reporte especial, llamado
+`**no-patches**`, que devuelve el
+*conjunto de patches vacío* (sin patches) y que podemos
+utilizar, por ejemplo, para dar un valor inicial a una variable en
+la que acumularemos patches por medio de
+`patch-set`, o para comparar si un
+conjunto de patches calculado por algún otro reporte es vacío
+(aunque para esto también tenemos el comando
+`any?`).
+
+!!!actividad:#
+    NetLogo incorpora una colección de reportes de patches que
+    permiten obtener otros patches que están en una determinada
+    dirección y distancia del que ejecuta el reporte, como son:
+    **`patch-at`**,
+    **`patch-at-heading-and-distance`**,
+    **`patch-left-and-ahead`** y
+    **`patch-right-and-ahead`**. Te invitamos a ver el
+    manual de referencia de NetLogo para conocer su comportamiento
+    exacto y explorar en los ejemplos de programación que vienen en la
+    librería para ver posibles casos de uso.
+
+Si queremos obtener el conjunto de patches que están por debajo de
+una determinada distancia de un patch dado, éste puede hacer uso del
+comando **`in-radius`** (figura
+[[##fig-inradius]]):
+
+![Figura [fig-inradius]: Ejemplo de `in-radius`.](img/image07.png width=113px)
+
+~~~~ netlogo
+ask patch 0 0 [
+  ask other patches in-radius 3 [set pcolor blue]]
+~~~~
+
+Además del reporte general `is-agenteset?`, para el caso
+particular de los patches podemos preguntar por
+**`is-patch-set?`**, que es más
+específico.
+
+!!!actividad:#
+    Para profundizar en el uso de las vecindades de patches es
+    recomendable ver el modelo **Neighborhoods Examples** de la
+    biblioteca que trae NetLogo.
+
+## Conjuntos de tortugas
+
+Veremos en esta sección las primitivas de NetLogo que permiten
+generar conjuntos de agentes formados por tortugas.
+Por supuesto, todo lo que se aplique a tortugas se puede aplicar a
+sus `razas` (`breeds`) sustituyendo la palabra clave
+`turtles` por el nombre en plural de la
+raza.
+
+Además del conjunto global de tortugas, que obtenemos por medio del
+reporte `turtles`, podemos trabajar con una versión local,
+**`turtles-here`**, que,
+ejecutada por un patch, devuelve el conjunto de agentes de tipo
+tortuga que se encuentran en dicho patch. Si lo ejecuta una tortuga,
+como ya va siendo habitual, devuelve el conjunto de agentes de tipo
+tortuga que comparten patch con ella ^[En esta devolución se incluye ella misma; si queremos excluirla podemos hacer uso de `other`.] (figura [[##fig-turtleshere]]):
+
+![Figura [fig-turtleshere]: Ejemplo de `turtles-here`.](img/image04.png width=113px)
+
+~~~~ netlogo
+crt 20 [setxy random-xcor random-ycor]
+ask patches with [pxcor >= 0] [
+  ask turtles-here [set size .5]]
+~~~~
+
+Un objetivo similar tiene la primitiva
+**`turtles-at`**, que recibe el
+vector relativo a la posición actual: `turtles-at 1 0`, y
+devuelve las tortugas que están en el patch especificado por la
+dirección `(1,0)`; o
+**`turtles-on`**, que funciona
+como `turtles-here`, pero puede recibir como dato todo un
+conjunto de patches, no uno sólo.
+
+El reporte **`no-turtles`**, análogo a
+`no-patches`, devuelve un conjunto de
+tortugas vacío.
+
+El comando equivalente a `patch-set` para formar uniones de
+conjuntos de tortugas es
+**`turtle-set`** (figura
+[[##fig-turtle-set]]):
+
+![Figura [fig-turtle-set]: Ejemplo de `turtle-set`.](img/image13.png width=113px)
+
+~~~~ netlogo
+crt 10 [
+ setxy random-xcor random-ycor
+ set label who
+ set color red]
+let A (turtle-set (turtles with [who > 5]) (turtle 0))
+ask A  [ set color blue  ]
+~~~~
+
+Según hemos comentado, si se define una raza nueva, por ejemplo:
+`breeds [coches coche]`, se pueden utilizar las
+versiones: `coches`, `coches-here`, `coches-at`
+y `coches-on` para las operaciones equivalentes, pero
+restringidas al conjunto de tortugas de esa raza.
+
+Como los agentes de tipo tortuga tienen una localización y
+orientación espacial, además del uso de
+`in-radius` ^[Tiene el mismo comportamiento que con los  patches, pero en este caso se considera como centro de distancias la localización real de la tortuga, no la del patch en el que está situada.], también es posible trabajar con
+el reporte **`in-cone`**, que devuelve
+los agentes que están dentro de un cierto cono de visión que se
+definer por la distancia máxima y el ángulo de apertura (figura
+[[##fig-in-cone]]):
+
+![Figura [fig-in-cone]: Ejemplo de `in-cone`.](img/image14.png width=113px)
+
+~~~~ netlogo
+crt 1000 [
+  set color blue
+  setxy random-xcor random-ycor
+  set size .2
+  set shape "circle"]
+ask turtle 0 [
+  set shape "default"
+  set size 1
+  set color green
+  ask other turtles in-cone 3 60 [set color red]]
+~~~~
+
+Además del reporte general `is-agentset?`, para el caso
+particular de las tortugas podemos preguntar por
+**`is-turtle-set?`**, que es más
+específico.
+
+!!!actividad:#
+    Realiza un modelo en el que una tortuga persiga a otra
+    si la encuentra dentro de su campo de visión (que será simulado por
+    el reporte `in-cone`); si no, que se mueva aleatoriamente
+    hasta que se vuelvan a cruzar.
+
+## Mutabilidad e inmutabilidad de conjuntos de agentes
+
+Debe tenerse en cuenta que un conjunto de agentes, una vez calculado
+por medio de una de las primitivas, no varía hasta que lo volvamos a
+calcular, a no ser que lo hayamos calculado directamente con los
+reportes de agentes más generales (`turtles`,
+`patches` o `links`). Veamos un ejemplo. Suponiendo
+que existe una variable global de nombre `CON`):
+
+~~~~ netlogo
+observer> clear-all
+observer> crt 10
+observer> set CON turtles
+observer> count CON                    => 10
+observer> crt 10
+observer> count CON                    => 20
+observer> set CON turtle-set turtles
+observer> count CON                    => 20
+observer> crt 10
+observer> count CON                    => 20
+observer> count turtles                => 30
+~~~~
+
+Es decir, cuando se crea un conjunto a partir del comando
+`turtle-set` lo que se realiza es una copia del conjunto de
+agentes que existe en ese momento, pero esta copia no se actualiza
+aunque el conjunto original cambie. Lo mismo sucede con las razas.
+
+Esta inmutabilidad también se observa con el comando `ask`:
+en el momento de ejecutarse un `ask` se calculan
+los agentes que han de realizar las acciones que se indiquen, pero
+si durante ese proceso aparecen nuevos agentes, éstos no ejecutarán
+las acciones originales.
+
+## La conciencia en los agentes
+
+Supongamos que tenemos un reporte que calcula el punto medio de la
+posición que ocupan dos agentes ^[Este reporte lo definimos ya en un capítulo anterior como ejemplo. Recordemos que el reporte `punto-medio` recibe como dato de entrada los dos agentes y devuelve una lista con el punto medio.]:
+
+~~~~ netlogo
+to-report punto-medio [ag1 ag2]
+ let x1 0
+ let x2 0
+ let y1 0
+ let y2 0
+ ask ag1 [set x1 xcor set y1 ycor]
+ ask ag2 [set x2 xcor set y2 ycor]
+ report list ((x1 + x2) / 2) ((y1 + y2) / 2)
+end
+~~~~
+
+Si queremos que `punto-medio` lo pueda usar un agente para
+calcular el punto medio entre él y otro agente del mundo es
+necesario que le pueda pasar como datos de entrada a este reporte
+quién es el otro agente y alguna referencia de él mismo. Para
+acciones como esta, NetLogo permite que los agentes se referencien a
+sí mismos por medio de la instrucción
+**`self`**. Los siguientes procedimientos
+muestran un uso de esta primitiva:
+
+~~~~ netlogo
+to mover-agente
+  let otro-agente (one-of other turtles)
+  let pm punto-medio self otro-agente
+  facexy (first pm) (last pm)
+  fd (distance otro-agente) / 2
+end
+to principal
+  ca
+  crt 2 [setxy random-pxcor random-pycor]
+  ask one-of turtles [
+    pd
+    stamp
+    mover-agente ]
+end
+~~~~
+
+Observa que `mover-agente` es un procedimiento de tortuga
+exclusivamente, porque necesita que lo realicen agentes móviles. Su
+funcionamiento es como sigue ^[Es aconsejable bajar mucho la velocidad de reproducción para ver el resultado.]:
+
+- Lo ejecuta por una tortuga (esta ejecución se lanza desde el
+  procedimiento `principal`), que llamaremos *tortuga
+  accionadora*, y que deja una marca en la zona en la que está
+  originalmente (por medio del comando `stamp`).
+- Durante la ejecución del procedimiento esta tortuga selecciona
+  al azar uno de las otras tortugas (que se almacena en la variable
+  local `otro-agente`).
+- Se calcula el punto medio entre el `otro-agente` y
+  la *tortuga accionadora* usando el reporte
+  `punto-medio`. Para ello se pasan como parámetros los dos
+  agentes involucrados. La tortuga que ejecuta la acción se
+  autodenomina `self`.
+- A partir de la devolución del punto medio se orienta a la
+  tortuga en esa dirección (**`facexy x
+  y`**) y avanza la distancia necesaria para situarse en el punto
+  medio ^[Que se calcula como la mitad de la distancia de la *tortuga accionadora* al `otro-agente`: `distance otro-agente`.].
+
+Con frecuencia necesitaremos referenciar al **agente que nos
+pide hacer algo**. Como ejemplo, vamos a hacer un procedimiento que
+pida a una tortuga seleccionada al azar que seleccione a otra y se
+orienten quedando enfrentadas (mirando una a la otra):
+
+~~~~ netlogo
+to enfrenta
+  ca
+  crt 5 [setxy random-pxcor random-pycor]
+  ask one-of other turtles [
+    set size 2
+    let otro-agente one-of other turtles
+    face otro-agente
+    ask otro-agente [
+      face myself
+      set size 2 ] ]
+end
+~~~~
+
+En esta solución encontramos una diferencia respecto al anterior: si
+somos la *tortuga accionadora*, hemos de pedirle al
+`otro-agente` que se oriente hacia nosotros. Para poder
+realizar esta tarea con comodidad, NetLogo proporciona la primitiva
+**`myself`** para que un agente pueda
+referenciar al agente que le ha encargado hacer una
+acción ^[Observa que tanto `self` como `myself` son realmente reportes, porque devuelven un resultado.].
+
+!!!actividad:#
+    Haz un modelo en el que haya tortugas desplazándose
+    aleatoriamente por el mundo y cuando dos de ellas se encuentren
+    sobre el mismo patch intercambien sus colores.
+
+## Creando y destruyendo agentes según necesidad
+
+Ya hemos visto que la creación agentes se puede conseguir por medio
+del comando `create-turtles`, o
+`create-razas` para familias de razas definidas. Pero no es
+la única forma de conseguir generar nuevos individuos. Muchas veces
+podemos estar interesados en que la creación de agentes vaya
+asociada a un agente previo, como si fuera un proceso reproductivo.
+
+NetLogo ofrece dos métodos distintos para obtener agentes móviles
+(derivados de las tortugas) ^[Los patches no se pueden crear y los enlaces no pueden nacer de otros agentes]:
+
+1. Que nazcan de otro agente móvil: en este caso se usa el comando
+   **`hatch`** (o
+   **`hatch-razas`**) y el resultado es la creación de
+   clones exactos al agente que ha ejecutado el comando.
+2. Que nazcan de un patch: en este caso se usa el comando
+   **`sprout`** (o
+   **`sprout-razas`**), y el resultado es la creación de
+   agentes con orientación y color aleatorios; situados en el centro
+   del patch que ha ejecutado el comando.
+
+Ambos tienen la misma estructura que el comando
+`create-turtles`, como puedes ver en los ejemplos que
+aparecen a continuación   (figuras [[##fig-hatch]] y
+[[##fig-sprout]]):
+
+![Figura [fig-hatch]: Ejemplo de `hatch`.](img/image15.png width=151px)
+
+![Figura [fig-sprout]: Ejemplo de `sprout`.](img/image06.png width=151px)
+
+~~~~ netlogo
+to crea-tortugas
+  ca
+  crt 3 [
+    set size 0.5
+    pd
+    fd 10
+    hatch 10 [
+      set heading heading * random-float 3
+      fd 3
+      hatch 10 [
+        set heading heading * random-float 3
+        fd 1]]]
+end
+
+to crea-por-patches
+  ca
+  ask n-of 15 patches [
+    set pcolor one-of base-colors
+    sprout 1 ]
+end
+~~~~
+
+La forma de destruir agentes (no patches ^[Obviamente, los patches no se pueden crear ni destruir durante la ejecución.]) es
+por medio del comando `**die**`, pero deben
+ejecutarlo ellos mismos. El siguiente ejemplo muestra cómo generar
+una población cambiante combinando los comandos que hemos visto en
+este apartado:
+
+~~~~ netlogo
+turtles-own [ edad ]
+to setup
+  ca
+  create-turtles 3 [
+    fd 3
+    set edad 0 ]
+  reset-ticks
+end
+to go
+  if not any? turtles [ stop ]
+  ask turtles [
+    rt random 360
+    fd 0.5
+    set edad edad + 1
+    if edad > 50 [ die ]
+    if random 50 = 0 [ hatch 1 [ set edad 0 ]]]
+  tick
+end
+~~~~
+
+!!!side:
+    Las tortugas se reproducen con una cierta probabilidad (2%) y mueren cuando superan los 50 ciclos de reloj.
+
+!!!actividad:#
+    Genera un modelo en el que las tortugas tengan un par de
+    propiedades llamadas `avanza` y `giro` que determinan
+    su movimiento y, cada cierto tiempo, cuando dos tortugas se
+    encuentren en el mismo patch, generen una hija que tenga como
+    propiedades una combinación (del tipo que quieras: lineal,
+    aleatoria, copia, etc.) de las propiedades de sus padres.
+
+## Ejemplos completos
+
+### Propagación de fuego por un terreno
+
+En este modelo haremos  uso únicamente de los patches. El objetivo
+es analizar cómo influye la densidad de madera seca en el terreno
+para la propagación de un fuego que comienza en un foco puntual. Los
+pasos que seguiremos son:
+
+- Cambiar las dimensiones del mundo para que tenga un tamaño de
+  `101x101` centrado en el origen y esté limitado en sus bordes.
+- Diseñar un procedimiento, `prepara-terreno`, que
+  reciba como dato de entrada la densidad de madera seca del terreno y
+  asigne a cada patch aleatoriamente la condición de ser madera seca o
+  no, de acuerdo con la densidad dada.
+- Situar un fuego en el patch central `(0,0)`.
+- Crear un procedimiento, `propaga`, que propague, mientras
+  queden patches con fuego, el fuego de un patch ardiendo a sus
+  vecinos con madera seca.
+
+Para diferenciar el estado de un patch usaremos su
+color ^[Usaremos `negro` para los patches quemados; `verde` para los patches con madera fresca; `marrón` para los patches con madera seca y `rojo` para los patches con fuego. Un patch pasa del `rojo` (fuego) al `negro` (quemado) tras haber propagado el fuego a sus vecinos.].
+
+Siguiendo las indicaciones anteriores, vamos a crear un control de
+tipo **slider** (con valores entre 1 y 100) para introducir la
+*densidad de madera seca* en el terreno, y dos
+**botones**, uno para cada uno de los procedimientos. Además,
+añadiremos un **monitor** que mida el *porcentaje de
+madera seca quemada* con respecto al tamaño total del terreno, de
+manera similar a como se muestra en la siguiente figura.
+
+![](img/image05.png width=302px)
+
+El código asociado es:  ^[Observa que el código se ha preparado para que el bucle de la ejecución se realice en la propia función `propaga`.]
+
+~~~~ netlogo
+to prepara-terreno
+  ca
+  ask patches [
+    set pcolor ifelse-value (%-seco < random 100)
+                                  [green] [brown] ]
+  ask patch 0 0 [ set pcolor red ]
+end
+
+to propaga
+  while [any? patches with [pcolor = red]] [
+      ask patches with [pcolor = red] [
+        ask neighbors4 with [pcolor = brown] [
+          set pcolor red ]
+        set pcolor black ] ]
+end
+~~~~
+
+Y el código del monitor:
+
+~~~~ netlogo
+(count patches with [pcolor = black])/(count patches)*100
+~~~~
+
+!!!actividad:#
+    Añade un control **plot** que muestre la evolución del
+    porcentaje de madera seca quemada en tiempo real.
+
+### Propagación de mensajes entre individuos
+
+En este modelo haremos uso únicamente de las tortugas. El objetivo
+es analizar la rapidez con la que se difunde un mensaje entre una
+población móvil ^[Para simplificar, comenzaremos asignando un movimiento aleatorio a los agentes.]. Seguiremos los pasos que se
+enumeran a continuación:
+
+- Se define un procedimiento, `prepara-mundo`, que reciba
+  como dato de entrada el número de individuos en el mundo y los
+  distribuya aleatoriamente.
+- Se selecciona un individuo al azar que será el portador original
+  del *mensaje*.
+- Se crea un procedimiento, `propaga`, que propague, mientras
+  queden individuos que no tengan el mensaje, los mensajes desde los
+  individuos que los tienen a los individuos que se encuentran en sus
+  mismos patches y que no los tienen.
+
+De nuevo, usaremos el color del agente para distinguir los
+individuos que llevan mensajes de los que no; por ejemplo, rojo para
+los que llevan mensaje y azul para los que no.
+
+Siguiendo las indicaciones anteriores, vamos a crear un control de
+tipo **slider** (con valores entre 1 y 100) para introducir la
+población de individuos y dos **botones**, uno para cada uno de
+los procedimientos. Además, añadimos un **plot** que muestre la
+evolución del proceso de propagación del mensaje ^[En este caso, y de manera distinta al ejemplo anterior, el botón de propagación es de tipo **forever**, con lo que la función `propaga` solo se preocupa de dar las condiciones para detenerlo. Ten en cuenta también que hemos decidido en este caso hacer una simulación que evoluciona con pasos sincronizados, por lo que hay que cambiar el modo de ejecución en el interfaz.].
+
+El interfaz presenta un aspecto como el que se muestra a
+continuación ^[Observa la forma que sale en la gráfica, porque es muy característica de este tipo de procesos.]:
+
+![](img/image00.png width=378px)
+
+En la figura siguiente se muestran los datos necesarios para el
+control **plot**:
+
+![](img/image11.png width=416px)
+
+Y el código responsable de que todo funcione es:
+
+~~~~ netlogo
+to prepara-mundo
+  ca
+  crt Poblacion [
+    set shape "person"
+    set color blue
+    setxy random-pxcor random-pycor ]
+  ask one-of turtles [ set color red ]
+  reset-ticks
+end
+
+to propaga
+  if not any? turtles with [color = blue] [stop]
+  ask turtles [move-to one-of neighbors]
+  ask turtles with [color = red][
+    ask other turtles-here with [color = blue][
+      set color red]]
+  tick
+end
+~~~~
+
+!!!actividad:#
+    Introduce modificaciones en el modelo anterior para cambiar el
+    radio de acción de los mensajeros y el tipo de movimiento de los
+    agentes, y compara el efecto que se produce en la velocidad de
+    propagación del mensaje.
+
+### El juego de la vida
+
+El juego de la vida es un *juego de
+cero jugadores sin aleatoriedad*, lo que quiere decir que su
+evolución está determinada por el estado inicial y no necesita
+ninguna interacción posterior.
+
+El *tablero de juego* es una malla formada por cuadrados
+(*células*) que se extiende por el infinito en todas las
+direcciones ^[Nosotros consideraremos una variante con un mundo finito, pero no limitado.]. Las células tienen dos posibles
+estados: *vivas* o *muertas* (o
+*encendidas*/*apagadas*). El estado de la malla
+evoluciona a lo largo de unidades de tiempo discretas (se podría
+decir que *por turnos*). El estado de todas las células se
+tiene en cuenta para calcular el que tendrán en el turno
+siguiente ^[Es decir, es un procedimiento paralelo real: todas las células se actualizan simultáneamente.].
+
+Las transiciones dependen del número de células vecinas vivas (se
+considerarán las 8 células vecinas de cada célula):
+
+- Una célula muerta con exactamente 3 células vecinas vivas
+  nace (al turno siguiente estará viva).
+- Una célula viva con 2 ó 3 células vecinas vivas sigue viva,
+  en otro caso muere o permanece muerta (por *soledad* o
+  *superpoblación*).
+
+Para modelar este comportamiento en NetLogo nos encontramos con un
+problema: cada célula cambia en función de la situación de sus
+vecinas (y de ella misma) de forma simultánea, todas a la vez, pero
+sabemos que NetLogo no es capaz de realizar un proceso paralelo
+real, sino que la ejecución de las acciones de cada célula se hace
+siguiendo un orden secuencial, una cada vez. Si no tuviéramos en
+cuenta este hecho podría ocurrir que el orden en el que se
+actualizan las células determinase el resultado final del proceso,
+ya que las primeras células que cambien su estado aparecerán
+*distintas* a los ojos de sus vecinas que se ejecutan más
+tarde. Para poder simular el paralelismo de la ejecución de todas
+las células tendremos que idear algún método siguiendo un proceso
+secuencial.
+
+Lo que haremos será introducir una propiedad para cada
+célula ^[Como no hay movimiento de agentes y queremos la representación más simple posible, trabajaremos únicamente con los patches.] que indique si en el siguiente paso debe estar viva o
+no:
+
+1. Cada célula almacena su estado en el color. `Blanco` si
+   está viva y `negro` si no.
+2. Cada célula decide si debe vivir o no en el siguiente paso,
+   mirando para ello el estado actual del resto de células (pero
+   ninguna modifica su estado actual), y almacena el estado futuro en
+   una variable que llamaremos `sc`.
+3. Cuando todas las células hayan acabado el paso anterior,
+   cada célula actualiza su estado actual (color) usando la información
+   que hayan almacenado en `sc`.
+
+Aunque puede hacerse más eficiente y conciso, el algoritmo de
+decisión que escribiremos para las células es exactamente el que
+determina el juego. Partimos de un procedimiento de inicio que sitúa
+al azar células vivas en el mundo, siguiendo una densidad inicial
+determinada por el usuario. El interfaz se muestra en la figura
+[[##fig-vida]].
+
+![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png width=188px)
+
+Los procedimientos que tenemos son:
+
+~~~~ netlogo
+patches-own [ sc ]
+to setup
+  clear-all
+  ask patches [
+    if random 100 < densidad-inicial [ set pcolor white ]
+    set sc black ]
+  reset-ticks
+end
+to go
+  ask patches [
+    let vec-vivos count neighbors with [pcolor = white]
+    ifelse pcolor = black
+    [ if vec-vivos = 3 [set sc white]]
+    [ if vec-vivos = 2 or vec-vivos = 3 [set sc white]]]
+  ask patches [
+    set pcolor sc
+    set sc black ]
+  tick
+end
+~~~~
+
+!!!actividad:#
+    Intenta encontrar patrones que tengan comportamientos
+    interesantes en la evolución del juego e investiga un poco acerca de
+    la importancia de este modelo en áreas como la de *Vida
+    artificial*.
+
+### Juego del más fuerte
+
+Como ejemplo de uso de los métodos de referencia que hemos visto en
+este capítulo vamos a plantear un juego de enfrentamientos similar a
+los que encontramos en algunos juegos de rol.
+
+Supongamos que tenemos una familia de agentes que tienen una
+variable que indica su *fuerza*. Aleatoriamente, los agentes
+se mueven por el mundo y, cuando dos de ellos se
+encuentran ^[Entenderemos que se encuentran si están a distancia menor que 1.], se enfrentan de forma que cada uno genere
+un número aleatorio proporcional a su fuerza. En el enfrentamiento,
+el que obtenga el menor número muere. Gana el último que quede.
+
+!!!side:
+    Vamos a hacer una serie de suposiciones que no afectan al juego, pero que ayudarán a definirlo: la fuerza de cada agente será un valor entero aleatorio entre 0 y 100; asignaremos a cada agente un tamaño proporcional a su fuerza; y en cada turno, un agente sólo podrá jugar una vez.
+
+Primero mostraremos la solución y después explicaremos las
+características principales que la hacen interesante:
+
+~~~~ netlogo
+turtles-own  [ fuerza ha-jugado? muerta? ]
+to setup
+  ca
+  crt num-jugadores [
+    setxy random-pxcor random-pycor
+    set fuerza random 100
+    set ha-jugado? false
+    set muerta? false
+    set label fuerza
+    set size 1 + 2 * fuerza / 100
+    set shape "person"  ]
+  reset-ticks
+end
+to juego
+  if (count turtles = 1) [stop]
+  ask turtles [
+    move-to one-of neighbors
+    set ha-jugado? false ]
+  ask turtles with [any? other turtles in-radius 1][
+    set ha-jugado? true
+    let en other turtles in-radius 1 with [not ha-jugado?]
+    if any? en [
+      ask one-of en [
+        set ha-jugado? true
+        ifelse (random fuerza < random [fuerza] of myself)
+        [ set muerta? true ]
+        [ ask myself [set muerta? true ]]]]]
+  ask turtles with [muerta?] [die]
+  tick
+end
+~~~~
+
+Primero aclaremos el significado y utilidad de cada propiedad
+añadida a las tortugas:
+
+- `fuerza`: almacena la fuerza que tiene cada tortuga;
+  se asigna en el momento de nacer.
+- `ha-jugado¿: como hemos impuesto que cada tortuga solo
+  juegue con un contrincante en cada turno, esta propiedad indica si
+  la tortuga ya ha jugado en este turno o no.
+- `muerta¿: indica si tras un combate la tortuga ha
+  muerto ^[Debido a que no podemos eliminar la tortuga directamente tras haber perdido un combate (porque está dentro de un bucle de ejecución que podría llamarla más adelante y entonces se provocaría un error), marcamos las que han ido muriendo en los enfrentamientos y, solo cuando todos los enfrentamientos han terminado, las eliminamos del mundo.].
+
+El procedimiento `setup` no presenta diferencias interesantes
+respecto a otros que hemos visto anteriormente, así que solo
+indicamos aquí la necesidad de iniciar los valores de las
+propiedades booleanas de forma adecuada para que el juego comience
+correctamente. La variable `num-jugadores` es una variable
+global definida por un control **slider** en el interfaz
+(figura [[##fig-fuerte]]).
+
+![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png width=188px)
+
+El procedimiento `juego` es el que contiene toda la lógica
+del modelo:
+
+- Como será ejecutado por un botón **forever** solo nos
+  preocupamos de un paso de ejecución; y ponemos como condición de
+  parada que lleguemos a la situación de tener un solo jugador (que
+  será el ganador del torneo).
+- Separamos por una parte el bloque de movimiento y
+  por otra el bloque de enfrentamientos.
+- Para los enfrentamientos sólo se consideran las
+  tortugas que tengan posibles contrincantes (que calculamos en la
+  variable `en`).
+- Se debe tener en cuenta la restricción de que cada tortuga
+  sólo hace un combate (como mucho) en un turno ^[Por tanto, hemos de controlar para cada tortuga qué contrincantes han jugado ya o no, y si hay algunos que no hayan jugado, se selecciona uno de ellos al azar y se realiza el enfrentamiento.].
+- Se ha elegido realizar el enfrentamiento por medio de una
+  petición de una tortuga sobre otra, de forma que en la ejecución de
+  la segunda tortuga hemos de hacer uso de `myself` para acudir
+  a las propiedades de la *tortuga accionadora*.
+- La tortuga que pierda en cada enfrentamiento se marca como muerta
+  por medio de la propiedad `muerta¿, y tras realizar todos
+  los combates del turno se eliminan las tortugas que estén marcadas.
+
+!!!actividad:#
+    Añade un gráfico mostrando el número de jugadores vivo en cada
+    momento y modifica el radio de acción de los jugadores para ver cómo
+    afecta a la evolución de la partida. Además, puedes introducir algo
+    parecido a estrategias entre los jugadores o aprendizaje de
+    habilidades que les permitan ganar en condiciones menos favorables;
+    por ejemplo, si un jugador gana a otro de fuerza superior, recibe
+    puntos extra en su fuerza.
+
+### Intersección de segmentos
+
+Vamos a analizar a continuación uno de los ejemplos que trae la
+biblioteca de NetLogo y que muestra cómo calcular intersecciones
+entre segmentos. El modelo muestra segmentos que se mueven y calcula
+en tiempo real los puntos de corte (figura [[##fig-segmentos]]).
+
+Además de las funciones asociadas al cálculo algebraico de los
+cortes ^[Como el reporte `intersection`, que no mostramos aquí porque usa métodos habituales.] resulta interesante
+el código que hace uso de propiedades de agentes para facilitar la
+tarea y que reproducimos a continuación:
+
+![Figura [fig-segmentos]: Interfaz del modelo de **Intersección de segmentos**.](img/image02.png width=189px)
+
+~~~~ netlogo
+breed [ segments segment ]
+breed [ markers marker ]
+
+to setup
+  clear-all
+  set-default-shape markers "circle"
+  set-default-shape segments "line"
+  create-segments 9 [
+    setxy (random-xcor / 2) (random-ycor / 2)
+    set size 10 + random 5  ]
+  place-markers
+  reset-ticks
+end
+
+to go
+  ask segments [ rt 0.1 + who / 30 ]
+  place-markers
+  tick
+end
+
+to place-markers
+  ask markers [ die ]
+  ask segments [
+    ask segments with [self > myself] [
+      let result intersection self myself
+      if not empty? result [
+        hatch-markers 1 [
+          set color gray
+          set size 1
+          setxy (first result) (last result) ]]]]
+end
+~~~~
+
+Analicemos con detenimiento el código para aprender de él:
+
+- Esencialmente, consta de: el procedimiento de creación
+  de objetos (`setup`), el que se encarga de animarlos
+  (`go`), y el que sitúa los puntos de corte para hacerlos
+  visibles (`place-markers`).
+- Se generan dos tipos de tortugas, una para los segmentos
+  (`segments`) y otra para los puntos de corte
+  (`markers`) ^[Los `markers` tendrán forma circular y se calculan en función de los `segmentos`, que son agentes situados puntualmente en el centro del segmento que representan, y se les da una forma lineal con la longitud adecuada. A partir del punto central, el tamaño y la orientación, tenemos perfectamente determinado el segmento completo. Estos tres datos vienen definidos entre las propiedades básicas de las tortugas.].
+- El procedimiento `place-markers` se encarga de calcular
+  los cortes entre todos los pares de segmentos (por medio del reporte
+  `intersection`) y crear los `markers` para indicar
+  dónde están ^[Realiza un `ask` principal sobre los segmentos para comparar cada uno de ellos con el resto; con el fin de evitar hacer estas comparaciones 2 veces restringe la segunda llamada a aquellos que tienen un identificador estrictamente mayor. Si se cortan (si el resultado de la intersección no es vacío) el segundo segmento se encarga de generar un `marker` y lo sitúa en el lugar del corte.].
+
+El interés de este ejemplo radica en:
+
+1. El uso de razas para identificar los objetos que intervienen
+   (segmentos y puntos de corte).
+2. El uso de dos `ask` encadenados, con restricciones en
+   el segundo, para asegurar que se recorren todas las combinaciones
+   pero una sola vez.
+3. El uso de `self` y `myself` para identificar
+   los segmentos que intervienen en la comprobación del corte.
+4. La creación de individuos nuevos (de tipo `marker`)
+   cuando es necesario representar un objeto nuevo del
+   mundo ^[Como el número de `markers` depende de la posición relativa de los segmentos, no siempre es el mismo, por lo tanto se decide eliminar los `markers` en cada iteración y crear uno nuevo cada vez que se encuentra un punto de corte entre segmentos.].
+
+## Ejercicios
+
+1. Haz un procedimiento que reciba como dato de entrada un
+   número, $N$ (que debe ser menor que el número de patches del mundo),
+   y haga que en $N$ patches distintos aparezcan
+   tortugas ^[Observa que puedes intentar hacer este procedimiento de varias formas, haz al menos una que haga uso de `sprout` y otra que no.].
+2. **Supervivencia**:
+
+   1. Crea 3 tortugas de color rosa (`fértiles`) dispuestas sobre
+      la circunferencia de centro el origen y radio 3 (botón
+      **setup**). Cada tortuga tiene un valor asignado al azar, entre
+      40 y 60, que será el número de años (pasos) que va a vivir.
+   2. Las tortugas deben moverse de forma aleatoria por el mundo
+      (procedimiento `deambula`). A cada paso con probabilidad
+      igual a $q=1/5$, cada tortuga generará un descendiente
+      (procedimiento `reproduce`). Las nuevas tortugas, con
+      probabilidad $p$ serán fértiles, y con probabilidad $1-p$ serán
+      estériles (color azul). Cada paso de tiempo equivale a un año de
+      vida (procedimiento `envejece`).
+   3. Añade botones al interfaz para llamar a los procedimientos
+      y **sliders** para introducir los parámetros globales $q$ y
+      $p$. Haz un **plot** que muestre el número de tortugas en cada
+      paso. Ejecuta el modelo para diferentes valores de $q$ y $p$.
+   4. Introduce controles para estabilizar la población: si el
+      número de habitantes sobrepasa una cierta cantidad, añade un factor
+      extra de mortalidad; si el número es muy pequeño, añade un factor
+      extra de natalidad.
+3. Haz un procedimiento muy simple de **alimentación de herbívoros**:
+
+   1. El mundo no tendrá limitaciones y su evolución será por pasos
+      discretos.
+   2. Por medio de un **slider** determinaremos el porcentaje de patches
+      que tendrán hierba, y otro **slider** indicará cuántas ovejas
+      hay inicialmente distribuidas por el mundo (puedes ponerles una de
+      las forma de oveja que encontrarás entre las formas predefinidas de
+      la biblioteca).
+   3. Cada oveja tendrá una propiedad que indique su `energía` y otra
+      que indique su `edad` (ambas pueden ir entre 0 y 100). En el
+      momento de nacer, cada oveja tiene valores aleatorios para estas
+      propiedades.
+   4. En cada paso las ovejas envejecen una cierta cantidad de tiempo y se
+      mueven aleatoriamente por el mundo buscando comida; además, un
+      porcentaje nuevo de patches se vuelven comestibles. Cada oveja
+      consume la hierba que hay en su patch y la acaba.
+   5. Una oveja puede reproducirse si `energía > 70` y `edad >
+      20` ^[Consideraremos reproducción asexual.].
+   6. En el movimiento en busca de comida las ovejas gastan una
+      cierta cantidad de energía, llamada
+      **metabolismo** ^[Puedes decidirla de antemano o poner un **slider** para que el usuario decida qué cantidad de energía gasta.], y si come energía recupera otra cierta cantidad.
+   7. Una oveja que se queda sin energía muere; y también cuando
+      supera las 100 unidades de edad.
+   8. Cuando tengas todo definido, intenta encontrar parámetros para
+      los que se mantenga un equilibrio; es decir, que el número de ovejas
+      en el mundo permanezca entre márgenes aceptables.
+   9. Añade un **plot** en el que se muestre, por medio de dos lápices,
+      la cantidad de patches con hierba y el número de ovejas en cada
+      unidad de tiempo.
+4. Por medio de instrucciones de la familia patch-at, escribe de nuevo el
+   procedimiento que permite a una tortuga dibujar una espiral
+   cuadrada ^[Observa que para dibujar una espiral cuadrada, la tortuga puede seguir un procedimiento muy simple: si no ha estado en el patch que hay a su izquierda que gire en esa dirección y se sitúe sobre él; en caso contrario, debe avanzar recto.]. Recuerda que la tortuga debe *marcar* de alguna
+   forma los patches por los que va pasando y tener el lápiz bajado
+   para que su rastro dibuje la espiral.
+5. Ahora estás en condiciones de comprender completamente el
+   código del modelo **Flocking** que
+   puedes encontrar en la Biblioteca de Modelos:
+
+   1. Ábrelo e intenta diferenciar los 3 comportamientos básicos que
+      rigen el comportamiento global del grupo de aves.
+   2. Introduce una raza de halcones, de forma que se vayan moviendo
+      de forma libre por el mundo ^[Puedes hacer que dependa de los parámetros que quieras: velocidad, capacidad de giro, etc.].
+   3. Añade un comportamiento simple de alejamiento en las aves.
+   4. Añade la capacidad de caza para los halcones, de forma que
+      persigan a las piezas más cercanas; si las alcanzan, éstas
+      desaparecen.
+   5. Añade un **plot** que muestre el número de aves en todo momento, y
+      analiza la evolución de la curva resultante en función de los
+      parámetros del modelo. ¿Puedes extraer alguna conclusión?
+6. Crea un `report` que reciba como dato de entrada un conjunto de
+   agentes y devuelva una tortuga situada en el centro de masa del
+   conjunto original.
+7. En este ejercicio vamos a generar **tortugas escaladoras** (figura [[##fig-escaladoras]]). Para
+   ello:
+
+   ![Figura [fig-escaladoras]: Tortugas escaladoras.](img/image18.png width=151px)
+
+   1. Añade una propiedad `altura` en los patches y asigna a cada uno
+      de ellos un valor aleatorio entre 0 y 200.
+   2. Ejecuta la instrucción `(diffuse altura 0.3)` 5
+      veces ^[La instrucción **`(diffuse prop porc)`** actúa sobre todos los patches y su resultado es: cada patch toma la proporción `proc` de su propiedad `prop` y la distribuye uniformemente entre sus vecinos. De esta forma, cada uno se queda con `(1-porc)*prop` más la cantidad que haya recibido de sus vecinos, porque todos han hecho la misma operación.]. ¿Qué resultado tiene esta operación en el mundo?, ¿qué
+      efecto produce repetirla más o menos veces?
+   3. Asocia a cada patch una gama de gris proporcional a su valor
+      de `altura`, de forma que podamos reconocer como en un mapa
+      las alturas de los patches (este procedimiento lo hemos hecho en
+      ejercicios anteriores).
+   4. Genera la cantidad que desees de tortugas ^[Puedes hacer que dependa de un control para el usuario.] y distribúyelas
+      aleatoriamente en el mundo.
+   5. Haz un procedimiento que, en cada paso, permita que cada tortuga
+      se desplace al patch de su alrededor que tiene más `altura`.
+      Si está en el más alto de su vecindad, no se moverá. Repite el
+      procedimiento hasta que no haya tortugas moviéndose.
+   6. Si has puesto los colores de los patches adecuadamente, podrás
+      observar cómo las tortugas escalan el mundo ^[Baja el lápiz de las tortugas para que marquen el camino que han seguido en su desplazamiento.].
+8. Crea un procedimiento, llamado `mueve-sin-chocar`, que,
+   suponiendo que una tortuga se encuentra sobre un patch de un color,
+   le permita moverse por el mundo, pero solo pasando sobre patches del
+   mismo color. El movimiento ha de producirse de la siguiente forma:
+
+   1. En cada paso, la tortuga avanza un unidad (pequeña, por
+      ejemplo, `.01`) si a esa distancia no hay un patch de otro
+      color.
+   2. Si en esa distancia hubiera un cambio de color, la tortuga
+      gira una cantidad aleatoria de grados e intenta moverse.
+9. Haciendo uso de reportes como `in-radius` o `in-cone`, genera un
+   procedimiento que permita a las tortugas desplazarse por el mundo
+   sin chocarse entre sí ^[Si no lo has hecho, intenta hacer primero el ejercicio anterior.].
+10. **Modelo de segregación racial de Schelling**:
+
+    ![Figura [fig-seg]: Modelo de Schelling, inspirado en
+    un trabajo de Thomas Schelling de 1971, *Dynamic Models of
+    Segregation*.](img/image19.png width=151px)
+
+    1. Abre el modelo **Segregation** de la Biblioteca de Modelos y mira
+       cómo funciona, intentando entender cada uno de los parámetros que
+       intervienen y la forma en que están definidos sus procedimientos.
+       Lee también la pestaña de información para conocer un poco del
+       origen de este modelo (figura [[##fig-seg]]).
+    2. Modifica el modelo para que el salto que pueden dar los
+       agentes en la búsqueda de una nueva localización venga determinado
+       por el usuario por medio de un control. ¿Puedes observar alguna
+       correlación entre el comportamiento del modelo y dicho salto?
+    3. Modifica el modelo para que puedan intervenir más de dos razas
+       de agentes.

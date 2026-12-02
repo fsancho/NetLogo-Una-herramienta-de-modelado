@@ -1,0 +1,19 @@
+/* libro.css — los estilos PROPIOS de este códice (libro.toml, [web] estilos), tras los del sistema (md/newsmag2.css).
+
+   Las ACTIVIDADES (!!!actividad:#, «Actividad 3»): el recuadro del libro en LaTeX (\act, un \todo de todonotes en
+   amarillo pálido, RGB 247 247 173), con la forma de los demás bloques !!! del sistema: franja de color a la
+   izquierda y el fondo del recuadro. */
+
+.md .actividad {
+    --color-bloque: rgb(196, 170, 40);
+    position: relative;
+    margin: 1rem 0;
+    padding: .4rem 0.8rem;
+    border-radius: .2rem;
+    border-left: 0.5rem solid var(--color-bloque);
+    background-color: rgba(247, 247, 173, .6);
+    break-inside: avoid;
+}
+.md .actividad > .admonition-title {
+    border-color: var(--color-bloque);
+}

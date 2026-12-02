@@ -1,0 +1,854 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Familiarizándonos con NetLogo
+
+!!!note: Modelo del capítulo
+    [Descarga el modelo](modelos/Familiarizandonos.nlogo) con el procedimiento que dibuja las orientaciones de las tortugas. Está hecho con NetLogo 5.0; las versiones actuales lo convierten al abrirlo (*File → Open*).
+
+## El mundo de NetLogo
+
+Si en Logo el elemento principal con el que se podía trabajar era la
+**tortuga**, en NetLogo esta interacción se
+extiende para poder operar con lo que se denominan genéricamente
+agentes ^[Llamamos **agente** a un individuo artificial, autónomo y dotado de reglas o características que gobiernan su comportamiento y su capacidad de tomar decisiones. Los agentes interaccionan entre sí y con el medio ambiente obedeciendo un conjunto de reglas. Son flexibles y tienen capacidad de aprender y adaptar su comportamiento basándose en la experiencia. Esta capacidad requiere alguna forma de memoria. Los agentes incluso pueden tener reglas para modificar sus reglas de comportamiento.].
+
+NetLogo proporciona tres tipos de agentes:
+
+1. Los **patches** (**parcelas**) forman el terreno
+   que define el mundo. Se distribuyen como una cuadrícula rellenando
+   el mundo y son inmóviles.
+
+   ![](img/image14.png width=151px)
+2. Las **turtles** (o **tortugas**) son una extensión
+   de la tortuga de Logo y pueden desplazarse por el mundo e
+   interactuar con los patches del terreno y entre sí.
+
+   ![](img/image01.png width=38px)
+3. Los **links** (**enlaces**) definen relaciones entre
+   agentes móviles (tortugas) a modo de aristas de un grafo. No son
+   móviles, en el sentido de que no podemos desplazarlos
+   individualmente por el mundo, ya que su posición depende
+   exclusivamente de la posición de los agentes que relacionan.
+
+   ![](img/image15.png width=113px)
+
+Por el momento nos centraremos en los patches y las tortugas, en un
+capítulo posterior profundizaremos en el uso de los links.
+
+### El mundo de los patches
+
+Aunque hay instrucciones del lenguaje que permiten modificar las
+características del mundo (su tamaño y forma, en número de patches),
+por ahora vamos a acceder a sus propiedades por medio de la
+herramienta visual que proporciona el entorno.
+
+Para ello basta pulsar sobre el botón **Settings...**, que se
+encuentra en la barra de herramientas de la pestaña
+**Interface**, o bien pulsar en el mundo con el botón derecho y
+seleccionar **Edit...**. Aquí podemos definir las dimensiones
+del mundo, la posición del origen de coordenadas, el tamaño visual
+del mundo (indicando cuántos pixels ocupará cada patch en la
+pantalla), la topología del mundo, el tamaño de letra de las
+etiquetas que usarán los agentes y algunas otras opciones en las que
+no entraremos por ahora (figura [[##fig-mundosetting]]).
+
+![Figura [fig-mundosetting]: Ventana de edición de las características del mundo.](img/image08.png width=188px)
+
+Respecto a la **topología** del mundo hemos de
+tener en cuenta lo siguiente: *los mundos que se pueden
+definir en NetLogo son siempre finitos, es decir, tienen un tamaño
+finito y un número finito de patches en su composición, pero no por
+ello tienen por qué ser limitados*. Es decir, podemos dar una
+configuración topológica al mundo de forma que no haya fronteras.
+Esto se consigue por medio de la identificación de sus extremos
+laterales: si identificamos los extremos izquierdo y derecho,
+obtenemos un cilindro vertical; si identificamos los extremos
+superior e inferior, obtenemos un cilindro horizontal; y si
+identificamos simultáneamente izquierdo con derecho y superior con
+inferior, obtenemos una figura que matemáticamente se conoce como un
+**toro**.
+
+![](img/plano_a_toro.png width=100%)
+
+Una vez establecida alguna de estas identificaciones en los
+extremos, los agentes móviles que se desplacen más allá de alguno de
+ellos, aparecerán por el lado opuesto, y los patches de cualquiera
+de los extremos tendrán como vecinos los patches del otro extremo
+identificado.
+
+En las figuras siguientes se muestra una representación 3D de un
+toro, así como la conexión entre sus extremos en el mundo 2D. Se
+puede observar cómo la tortuga roja atraviesa el lado derecho y
+aparece por el izquierdo (identificación en el eje horizontal),
+mientras que la azul atraviesa el extremo superior y aparece por el
+inferior (identificación en el eje vertical).
+
+![](img/toro.svg width=189px) ![](img/image10.png width=151px)
+
+Cada patch del mundo (como cualquier otro agente) tiene un conjunto
+de propiedades básicas. Para acceder a ellas por medio del interfaz,
+basta hacer click con el botón derecho sobre el patch que se desea
+inspeccionar, y seleccionar **Inspect
+patch...** (figura [[##fig-inspectpatch]]).
+
+![Figura [fig-inspectpatch]: Ventana de inspección de patches.](img/image03.png width=188px)
+
+La ventana emergente nos muestra una visión local y ampliada del
+patch seleccionado y sus propiedades básicas: coordenadas en el
+mundo (**`pxcor`**,
+**`pycor`**), color
+(**`pcolor`**), etiqueta que muestra
+(**`plabel`**) y el color que utiliza esta
+etiqueta
+(**`plabel-color`**) ^[Más adelante veremos cómo definir nuevas propiedades, por ahora tenemos suficientes con las que el sistema trae por defecto.]. Usando esta
+misma ventana podemos modificar algunas de las propiedades de los
+patches, aunque al ser agentes estáticos, no nos permitirá modificar
+sus coordenadas. De hecho, debido a que las coordenadas del patch
+son únicas (no hay otro patch en el mundo con las mismas coordenadas
+que él), éstas sirven para identificarlo y hacer referencia a él.
+
+Cuando se crea el mundo, los patches son de color negro (aunque en
+algunas de las representaciones que usaremos en este libro serán de
+color blanco); si queremos modificar su color basta asignarle un
+valor adecuado a la propiedad `pcolor` del patch.
+
+Aunque NetLogo es capaz de trabajar con la representación
+RGB de los colores ^[**RGB** es una representación habitual para colores cuando se trabaja con sistemas digitales, e indica la proporción de cada color primario por medio de tres números: <b>R</b>ed-Rojo, <b>G</b>reen-Verde y <b>B</b>lue-Azul, normalmente con valores entre 0 y 255. Así, una tonalidad de amarillo es $(255,255,0)$, el blanco es $(255,255,255)$ y el negro $(0,0,0)$.], por defecto usa un sistema que es más simple
+y solo precisa de un número para identificarlos. Este sistema,
+aunque más limitado que RGB, ofrece algunas ventajas porque agrupa,
+cada 10 unidades, gamas del mismo color. La tabla siguiente muestra
+los valores de cada uno de los colores asociados (se muestran solo
+los valores enteros, pero admite decimales para colores
+intermedios). Además, para los 14 colores básicos, NetLogo tiene
+constantes definidas para poder nombrarlos. Por ejemplo, a todos los
+efectos decir `orange` y `25` es lo mismo ^[Si queremos obtener un color de la gama del verde más clara, basta escribir algo del tipo `(green + 2)`, un rojo oscuro puede ser `(red - 2)`. Se trata de un método directo para trabajar con colores al que le sacaremos mucho provecho.]:
+
+![](img/image12.png width=321px)
+
+### Presentando a las tortugas
+
+Pasemos ahora a conocer un poco mejor a las tortugas. A diferencia
+de los patches, que son automáticamente creados al iniciarse el
+mundo, las tortugas hay que crearlas manualmente para que aparezcan
+en el mundo, y se pueden crear en cualquier momento. Antes de ver
+cómo se crean y se manipulan, vamos a suponer que tenemos una
+tortuga en el mundo y analicemos sus características por defecto
+(figura [[##fig-tortuganueva]]).
+
+![Figura [fig-tortuganueva]: Tortuga recién creada en el centro del mundo.](img/image17.png width=113px)
+
+Al hacer click con el botón derecho sobre la tortuga accedemos al
+menú contextual que nos muestra las tortugas que hay bajo el ratón
+(también aparecerá el patch sobre el que está la tortuga) para que
+seleccionemos la tortuga que corresponda.
+
+![](img/image13.png width=227px)
+
+Como queremos acceder a las propiedades de la tortuga, pulsamos
+sobre “**inspect
+turtle x**”(más adelante veremos para qué sirven
+las demás opciones), que abre una ventana similar a la que vimos
+para mostrar las propiedades del patch (figura
+[[##fig-inspectturtle]]).
+
+![Figura [fig-inspectturtle]: Ventana de inspección de tortugas.](img/image19.png width=151px)
+
+Las propiedades que por defecto tiene una tortuga (algunas más que
+las que tienen los patches) son:
+
+- **`who`**: a diferencia de los patches, que se identifican por
+  su posición, las tortugas no tienen ninguna propiedad que las
+  diferencie a priori de las demás. Por tanto, NetLogo proporciona
+  para cada tortuga del mundo un identificador único por medio de este
+  número, que se incrementa secuencialmente y sin repetición. Por
+  tanto, la primera tortuga tendrá como identificador `0`, la
+  siguiente que se cree tendrá `1`, y así sucesivamente.
+- **`color`**: el color de la tortuga según el código de colores
+  que sigue NetLogo. Similar al color visto para los patches.
+- **`heading`**: la orientación de la tortuga en el plano. Se mide
+  en grados, y se debe tener en cuenta que no sigue los mismos
+  criterios que la trigonometría habitual, sino que comienza a contar
+  desde el eje positivo de la Y y crece en sentido horario (figura
+  [[##fig-heading]]).
+
+  ![Figura [fig-heading]: Sistema de orientación de NetLogo.](img/image18.png width=132px)
+- **`xcor`**, **`ycor`**: coordenadas de la posición que ocupa
+  en el espacio. Se mide en unidades de patches pero, a diferencia de
+  estos, puede tomar valores decimales, que representan todos los
+  valores intermedios entre las coordenadas de dos patches
+  consecutivos (figura [[##fig-coor]]).
+
+  ![Figura [fig-coor]: Coordenadas de la tortuga.](img/image11.png width=113px)
+- **`shape`**: forma de la tortuga. Por defecto es la que se muestra
+  en las imágenes, pero los modelos vienen con diversas formas que
+  pueden utilizarse y con un editor de formas para crearlas.
+
+  ![](img/image02a.png width=227px)
+- **`label`**: etiqueta que la tortuga mostrará en pantalla (si no es
+  vacía) ^[En la figura [[##fig-coor]] se muestran las coordenadas de la tortuga por medio de su etiqueta.].
+- **`label-color`**: color de la etiqueta.
+- **`breed`**: familia de tortugas a la que pertenece.
+  Esta característica de NetLogo es uno de sus puntos fuertes, pues
+  nos permite definir familias de agentes que pueden tener distintos
+  conjuntos de propiedades y comportamientos. Lo veremos en un
+  capítulo posterior.
+- **`hidden¿**: indica si la tortuga está oculta o visible. Por
+  defecto las tortugas son visibles, pero pueden ocultarse
+  individualmente en la representación del mundo.
+- **`size`**: determina el tamaño de la tortuga (en patches). Su
+  valor por defecto es 1.
+- **`pen-mode`**: como en otras versiones de Logo, las tortugas pueden dejar
+  un rastro en el suelo mientras se mueven. Los posibles valores de
+  este parámetro controlan esta opción: `up` (valor
+  por defecto), el lápiz de dibujo de la tortuga está en
+  alto y no deja rastro; `down`, el lápiz de dibujo
+  de la tortuga está bajado y sí deja rastro;
+  `erase`, la tortuga baja la goma de borrar y
+  elimina, en su camino, los posibles rastros que pueda cruzarse.
+- **`pen-size`**: Este parámetro determina la anchura,
+  en pixels, del lápiz que se usa para dibujar el rastro. Su valor por
+  defecto es 1 (figura [[##fig-pensize]]).
+
+  ![Figura [fig-pensize]: Una figura realizada con variaciones de tamaño de lápiz.](img/image06.png width=188px)
+
+Al igual que en el caso de los patches, podemos cambiar los valores
+de sus propiedades por medio de esta ventana, aunque lo normal será
+que lo hagamos por medio de instrucciones del lenguaje de
+programación. Como una tortuga es un agente móvil, podremos cambiar
+sus coordenadas espaciales (lo que provocará que la tortuga aparezca
+instantáneamente en la nueva posición), pero la propiedad
+`who` no admite modificación ya que es su identificador.
+
+## Centro de Comandos
+
+En esta sección vamos a interactuar con NetLogo por medio del
+**Centro de Comandos**, lo que nos
+permitirá ir adentrándonos en el lenguaje de programación de una
+forma interactiva, sin necesidad de escribir procedimientos
+completos ni conocer demasiados secretos del lenguaje (figura
+[[##fig-commandcenter]]).
+
+![Figura [fig-commandcenter]: El centro de comandos ocupa, por defecto, la zona
+horizontal inferior de la pestaña de Interfaz, aunque podemos
+cambiarla a la zona vertical derecha. Su tamaño se puede cambiar
+arrastrando la barra que lo separa del interfaz, y su contenido se
+puede borrar por medio del botón **Clear** que
+proporciona.](img/image16.png width=188px)
+
+Por medio de este centro podemos comunicarnos con NetLogo escribiendo
+instrucciones que se ejecutarán al pulsar la tecla de retorno de carro.
+Comenzaremos con unos ejemplos sencillos, usándolos para mostrar el
+tipo de datos que es capaz de manejar NetLogo, es decir, a modo de
+calculadora extendida:
+
+![](img/image05.png width=416px)
+
+El Centro de Comandos se compone de una barra inferior, donde se
+introducen los comandos, y un área donde se muestran los resultados
+de aquellas instrucciones que producen alguna devolución. A todos
+los efectos se comporta como una consola de texto similar a las de
+otros sistemas.
+
+Como muestra la linea inferior, el sistema colorea automáticamente
+las instrucciones en función de si reconoce el texto como una
+instrucción válida, como una constante, etc. Además, aunque no es
+necesario añadir el comando **`show`**, que
+hace que se muestre el resultado, el  intérprete lo añade
+automáticamente a nuestra petición en caso de que de la instrucción
+devuelva un resultado y no sea una acción ^[Veremos que las instrucciones de NetLogo se dividen en dos grandes grupos: las **acciones**, que no devuelven nada pero producen cambios en el mundo, y las funciones, (**reportes**) que devuelven valores.].
+
+### Trabajando con números. Números aleatorios
+
+Aprovecharemos algunas funciones matemáticas de NetLogo que serán
+útiles más adelante para practicar la sintaxis del lenguaje en el
+intérprete.
+
+!!!side:
+    Importante: **Todos los operadores en NetLogo deben ir separados con espacios. Lo que quiere decir que `sin(x+1)` debe escribirse: `sin (x + 1)`.**
+
+NetLogo no diferencia internamente entre números enteros y
+decimales, sino que todos ellos se almacenan internamente como
+números de coma flotante de doble precisión ^[En consecuencia, un número entero para NetLogo es, simplemente, un número que no tiene parte decimal, de forma que `1` y `1.0` se consideran iguales, algo que no es así en otros muchos lenguajes. Lo que sí ocurre es que NetLogo oculta las terminaciones `.0` para facilitar la identificación de los enteros.]. Muchas
+veces, si una función espera como dato de entrada un entero y le
+damos un número con parte decimal, simplemente ignorará la parte
+decimal.
+
+El rango de números con los que puede trabajar es, aproximadamente,
+de $-2^{53}$ a $2^{53}$, es decir, `+/-9007199254740992`. Si
+un cálculo excede esta cantidad no devuelve un error, pero el
+resultado puede no ser preciso. Por ejemplo:
+
+~~~~ netlogo
+observer> 2 ^ 52 + 1 = 2 ^ 52
+observer: false
+observer> 2 ^ 53 + 1 = 2 ^ 53
+observer: true
+~~~~
+
+También puede haber problemas de precisión con cantidades
+fraccionarias ^[Este es un problema general en todas las herramientas basadas en Java.]. Por ejemplo:
+
+~~~~ netlogo
+observer> 1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6
+observer: 0.9999999999999999
+~~~~
+
+Y, como es habitual en casi todos los lenguajes de programación, una
+división por `0` devuelve un error de ejecución.
+
+Respecto a los números aleatorios, y al
+igual que el resto de lenguajes de programación, NetLogo trabaja con
+números **pseudo-aleatorios** ^[Los números pseudo-aleatorios, aunque parecen aleatorios, se generan por medio de una función determinista que devuelve números dentro de un rango con probabilidad uniforme.].
+La forma de conseguir que no siempre se obtengan los mismos valores
+es hacer depender esta función generadora de un valor inicial
+(*semilla*, *seed*), lo que
+significa que si se empieza siempre con la misma semilla, se obtiene
+siempre el mismo número ^[Aunque esta característica pueda parecer contraproducente, cuando estamos realizando modelado científico se convierte en una cualidad que podemos aprovechar, ya que hace que todos los experimentos sean reproducibles almacenando las semillas con las que se han realizado.]. Para resolver este
+problema normalmente se oculta al usuario la necesidad de dar una
+semilla haciendo uso, por ejemplo, de la hora del ordenador (que es
+una cantidad que cambia continuamente). La secuencia de
+instrucciones siguiente puede servir para entender este fenómeno:
+
+~~~~ netlogo
+observer> random 100            => 9
+observer> random 100            => 1
+observer> random 100            => 44
+observer> random-seed 1
+observer> random 100            => 81
+observer> random-seed 1
+observer> random 100            => 81
+~~~~
+
+!!!side:
+    En lo que sigue, y con el fin de dar una representación más compacta de las interacciones, usaremos la notación `=>` para mostrar las salidas del Centro de Comandos.
+
+Como se puede deducir de las líneas anteriores, la función
+**`random`** recibe como dato de entrada
+un número, `n`, y devuelve un número entero pseudo-aleatorio
+en `[0,n)` ^[Es decir, uno de: `0,1,2,...,n-1`.] (o en `(n,0]` si `n < 0`)
+siguiendo una probabilidad uniformemente distribuida. Existe una
+versión no entera (de coma flotante), llamada
+**`random-float`**, que opera sobre
+números decimales. La función
+**`random-seed`** permite fijar la
+semilla del generador de números pseudo-aleatorios.
+
+Debido a que el último valor no se devuelve nunca, la instrucción
+que devuelve un número entero al azar entre `1` y `10`
+sería `(1 + random 10)`. La fórmula general para obtener un
+número entero al azar entre `a` y `b` sería:
+
+`a + random (b - a + 1)`
+
+Por ejemplo, para generar un número entero entre -5 y 5 la
+instrucción sería: `(random 11) - 5`
+
+¿Y qué ocurre si queremos que el número devuelto sea decimal? Por
+ejemplo, si queremos obtener al azar un número decimal entre
+`1` y `10`, la instrucción sería: `1 +
+random-float 9`. Y la fórmula general para devolver un número
+decimal al azar entre `a` y `b` sería ^[¿Puedes explicar la razón por la que las expresiones son distintas dependiendo de si quieres decimales o no?]:
+
+`a + random-float (b - a)`
+
+Por lo que la generación de un número decimal al azar entre -5 y 5
+quedaría: `(random-float 10) - 5`.
+
+Además de la distribución uniforme que proporcionan las funciones
+anteriores, NetLogo ofrece generadores de números pseudo-aleatorios
+que siguen otras distribuciones habituales ^[Algunas de estas funciones son: **`random-poisson`**, **`random-exponential`**, **`random-normal`**  y **`random-gamma`**.]. Pero no son
+las únicas que hacen uso de números pseudo-aleatorios, ya veremos a
+lo largo de este libro funciones que realizan una selección
+*al azar* de entre un conjunto de objetos, y todas ellas usan
+internamente el mismo generador de números aleatorios a partir de
+una semilla, por lo que su efecto también puede ser reproducible.
+
+!!!actividad:#
+    Utiliza el Centro de Comandos como calculadora para realizar
+    algunas  operaciones numéricas y acostumbrarte a las peculiaridades
+    de la sintaxis de NetLogo.
+
+### Trabajando con cadenas de texto
+
+El segundo gran tipo de dato con el que puede trabajar NetLogo son
+las *cadenas de texto*. Una
+**cadena** (**string**) es simplemente un
+conjunto de caracteres encerrados entre
+comillas ^[Desde la versión 5.0, NetLogo puede trabajar con caracteres *Unicode*.]. Por
+ejemplo `“esto es una
+cadena”` ^[NetLogo no diferencia entre cadenas, palabras o caracteres. Únicamente la longitud de la cadena y la existencia o no de espacios hace que nosotros lo interpretemos de una forma u otra.]. Para representar la cadena vacía se usa
+`“”` ^[La cadena vacía ya la hemos encontrado en las etiquetas de patches y tortugas para generar etiquetas vacías (o lo que sería equivalente, no usarlas.].
+
+A continuación mostramos algunas de las funciones más habituales para
+trabajar con cadenas:
+
+~~~~ netlogo
+observer> length "Perro chino"            => 11
+observer> first "Perro chino"             => "P"
+observer> but-first "Perro chino"         => "erro chino"
+observer> last "Perro chino"              => "o"
+observer> but-last "Perro chino"          => "Perro chin"
+observer> item 4 "Perro chino"            => "o"
+observer> item 0 "Perro chino"            => "P"
+observer> substring "Perro chino" 3 5     => "ro"
+observer> member? "i" "Perro chino"       => true
+observer> member? "mi" "Perro chino"      => false
+observer> position "e" "Perro chino"      => 1
+observer> remove " " "Perro chino"        => "Perrochino"
+observer> remove "s" "Perro chino"        => "Perro chino"
+observer> replace-item 5 "Perro chino" "-"=> "Perro-chino"
+observer> reverse "Perro chino"           => "onihc orreP"
+observer> word "Perro" "chino"            => "Perrochino"
+~~~~
+
+Algunas cosas que conviene resaltar:
+
+1. La primera posición de los caracteres en las cadenas es `0`.
+2. Cuando se trabaja con cadenas y caracteres, se diferencia entre
+   mayúsculas y minúsculas.
+3. La forma de concatenar cadenas es por medio de la instrucción
+   **`word`**.
+
+!!!side:
+    Si necesitas insertar algún carácter especial (tabulación, salto de línea, etc.) en una cadena haz uso de una **secuencia de escape**: 1. `\n` = salto de línea 2. `\t` = tabulación 3. `\"` = comillas dobles 4. `\\` = backslash
+
+!!!actividad:#
+    Toma una frase cualquiera, exprésala como una cadena de texto, y ejecuta las instrucciones necesarias para poder separarla por palabras.
+
+### Trabajando con listas. Datos compuestos
+
+Cuando trabajemos con bloques de datos sencillos puede ser
+suficiente el uso de números y cadenas, pero muchas veces será
+necesario almacenar o manipular muchos valores simples de una vez.
+En este caso la mejor solución es trabajar con listas.
+
+Una **lista** es una estructura ordenada que almacena muchas
+unidades de información. Por ejemplo, `[0 2 4 6
+8]` ^[En otros lenguajes de programación se usan los paréntesis para delimitar las listas. NetLogo usa corchetes.] es la lista de los pares
+menores que `10`. Una característica interesante de las
+listas es que no tienen que ser homogéneas, sino que pueden contener
+distintos tipos de datos dentro, incluso otras listas. Por ejemplo:
+
+`[0 2 “cara” 6 [1 3 5] “col”]`
+
+Veremos que las listas se convierten en aliados muy eficientes para
+trabajar de manera muy cómoda con información estructurada
+ ^[También veremos que son el formato natural para manipular la información proveniente de agentes o grupos de agentes.].
+
+Las listas constantes (aquellas que no varían) se consiguen
+escribiéndolas directamente entre corchetes ^[Observa que la última de ellas es la lista que no tiene elementos, que se llama **lista vacía**.]:
+
+~~~~ netlogo
+observer> [0 2 4 6 8]
+observer> [0 2 "cara" 6 [1 3 5] "col"]
+observer> []
+~~~~
+
+Pero si quieres formar una lista usando en alguno de sus términos el
+resultado de una función, o un valor no constante, necesitamos un
+constructor para poder formarla. En NetLogo este constructor es
+**`list`** ^[Observa que si quieres formar una lista con más de dos datos (o solo con uno) debes incluir la instrucción completa entre paréntesis. Veremos que hay algunas otras instrucciones de NetLogo que admiten una cantidad indeterminada de entradas, en todas ellas será necesario incluir la instrucción completa entre paréntesis en caso de que el número de entradas sea distinto de 2.]:
+
+~~~~ netlogo
+observer> list (random 10) (random-float 10)
+observer: [2 2.04452253035499]
+observer> (list (random 10) (random-float 10) 5)
+observer: [8 0.27387597179620027 5]
+observer> (list (random 10))
+observer: [4]
+~~~~
+
+Una forma muy útil de construir listas es por medio de la función
+**`n-values`**, que permite generar una lista de una
+determinada longitud por medio de una función. Por ejemplo:
+
+~~~~ netlogo
+observer> n-values 10 [2 * ?]
+observer: [0 2 4 6 8 10 12 14 16 18]
+~~~~
+
+construye una lista de tamaño `10` y para rellenarla usa la
+función $2x$ ^[Observa el uso de la variable especial, `?`, como variable de la función que se usa.]. El formato
+general es:
+
+`n-values k [ f(?) ]`
+
+que genera la lista `[f(0) f(1) …
+f(k-1)]`.
+
+Algunos ejemplos de su uso son:
+
+~~~~ netlogo
+observer> n-values 5 [0]
+observer: [0 0 0 0 0]
+observer> n-values 5 [?]
+observer: [0 1 2 3 4]
+observer> n-values 3 [sin (? * 360 / 3)]
+observer: [0 0.8660254037844387 -0.8660254037844385]
+~~~~
+
+La mayoría de las instrucciones que vimos para manipular cadenas
+funcionan con listas:
+
+~~~~ netlogo
+observer> length [0 1 2 3 4 5]           => 6
+observer> first [0 1 2 3 4 5]            => 0
+observer> but-first [0 1 2 3 4 5]        => [1 2 3 4 5]
+observer> last [0 1 2 3 4 5]             => 5
+observer> but-last [0 1 2 3 4 5]         => [0 1 2 3 4]
+observer> item 4 [0 1 2 3 4 5]           => 4
+observer> sublist [0 1 2 3 4] 2 4        => [2 3]
+observer> member? 1 [0 1 2 3 4 5]        => true
+observer> position 1 [0 1 2 3 4 5]       => 1
+observer> remove 1 [0 1 2 3 4 5]         => [0 2 3 4 5]
+observer> replace-item 1 [0 1 2 3 4] "a" => [0 "a" 2 3 4]
+observer> reverse [0 1 2 3 4 5]          => [5 4 3 2 1 0]
+~~~~
+
+ ^[Las posiciones de las listas también comienzan con `0`.] Pero, además, tenemos un conjunto de funciones más
+amplio que se pueden aplicar, por ejemplo, a listas numéricas:
+
+~~~~ netlogo
+observer> max [1 2 3 4 5 4 3 2 1]      => 5
+observer> min [1 2 3 4 5 4 3 2 1]      => 1
+observer> sum [1 2 3 4 5 4 3 2 1]      => 25
+observer> variance [1 2 3 4 5 4 3 2 1] => 1.94444444444446
+observer> mean [1 2 3 4 5 4 3 2 1]     => 2.77777777777777
+observer> modes [1 2 3 4 5 4 3 2 1]    => [1 2 3 4]
+observer> sum [1 2 3 4 5 4 3 2 1 "a"]  => 25
+~~~~
+
+Según el último ejemplo, las funciones que esperan
+listas numéricas ignoran los elementos que no sean números.
+
+!!!actividad:#
+    Prueba los siguientes ejemplos y razona por qué cada uno
+    funciona de forma distinta.
+
+~~~~ netlogo
+observer> sum ["a" "b"]
+observer> max ["a" "b"]
+~~~~
+
+Además, podemos ampliar las listas añadiendo elementos a cualquiera
+de sus dos extremos ^[Estas primitivas serán muy importantes, pues junto con `first`, `but-first`, `last` y `but-last` nos permiten construir y deconstruir listas de forma sistemática.]:
+
+~~~~ netlogo
+observer> lput "a" [1 2 3]                 => [1 2 3 "a"]
+observer> fput "a" [1 2 3]                 => ["a" 1 2 3]
+~~~~
+
+La forma de concatenar listas es haciendo uso de la instrucción
+**`sentence`**.
+
+!!!actividad:#
+    Deduce a partir de los siguientes ejemplos cómo funciona y en
+    qué se diferencia de `list`.
+
+~~~~ netlogo
+observer> list [1 2 3] [4 5]           => [[1 2 3] [4 5]]
+observer> sentence [1 2 3] [4 5 6]     => [1 2 3 4 5 6]
+observer> list 1 [4 5 6]               => [1 [4 5 6]]
+observer> sentence 1 [4 5 6]           => [1 4 5 6]
+observer> (sentence 1 [4 5 6] 7)       => [1 4 5 6 7]
+observer> (sentence [1 2 3] [4 5 6] 7) => [1 2 3 4 5 6 7]
+observer> (sentence [1 2] [4 [5] 6] 7) => [1 2 4 [5] 6 7]
+~~~~
+
+Veremos en un capítulo posterior cómo sacarle potencia a las listas
+por medio de programación, viendo cómo podemos diseñar procedimientos
+recursivos para resolver problemas complejos ^[Algunos de los cuales podrán ser escritos de forma muy concisa gracias a algunas instrucciones adicionales que NetLogo proporciona.].
+
+### Trabajando con lógica. Tipo Booleano
+
+Al igual que el resto de lenguajes de programación, NetLogo también
+está preparado para trabajar con los valores booleanos
+**`true`**/**`false`** que se obtienen por
+operaciones condicionales, como son las
+comparaciones ^[También se pueden realizar comparaciones entre cadenas, donde automáticamente se aplica el orden lexicográfico carácter a carácter.]:
+
+~~~~ netlogo
+observer> 3 > 2              => true
+observer> "a" > "b"          => false
+observer> "a" < "b"          => true
+observer> n-values 4 [? < 3] => [true true true false]
+~~~~
+
+!!!actividad:#
+    Escribe la instrucción que sea capaz de decidir qué términos de
+    la lista `[0 1 2 3 4 5 6]` son pares y cuáles no.
+
+### Reconociendo el tipo de dato
+
+Para poder saber si un dato es de un tipo u otro de forma
+automática, NetLogo proporciona algunas funciones booleanas que
+reconocen el tipo ^[Veremos que este tipo de reconocedores existirán incluso para poder saber si un objeto es un agente de tipo tortuga, un patch, un link, etc.]:
+
+~~~~ netlogo
+observer> is-number? 3     => true
+observer> is-number? "a"   => false
+observer> is-string? "a"   => true
+observer> is-string? 3     => false
+observer> is-list? 3       => false
+observer> is-list? [3]     => true
+observer> is-boolean? 3    => false
+observer> is-boolean? 0    => false
+observer> is-boolean? true => true
+~~~~
+
+!!!actividad:#
+    Comprueba de qué tipo son los siguientes datos: `[true
+    false]`, `[[1]]`, `1 < 2`.
+
+## Contextos de ejecución
+
+!!!actividad:#
+    Si hasta ahora no te lo has preguntado, es hora de hacerlo, ¿qué
+    función tiene la aparición de `observer>` junto a la barra de
+    introducción de comandos? Si pulsamos sobre él nos resultará más
+    fácil entender su significado (figura [[##fig-contextos]]).
+
+![Figura [fig-contextos]: Contextos del Centro de Comandos.](img/image09.png width=113px)
+
+Fijémonos que de las cuatro opciones que aparecen, tres de ellas son
+los diversos tipos de agentes que tiene NetLogo, mientras que el
+cuarto es **`observer`**.
+
+En NetLogo la ejecución está orientada a los agentes, es decir, las
+diferentes instrucciones del lenguaje, así como los procedimientos
+que nosotros vayamos definiendo, las pueden ejecutar cualquiera de
+los agentes... o podemos ejecutarlas nosotros. El papel del
+*observador*, que solo hay uno, es el que jugamos nosotros,
+externos al mundo artificial que se ejecuta pero con la capacidad de
+controlarlos a todos.
+
+Lógicamente, no todos los tipos de agentes pueden ejecutar todas las
+instrucciones del lenguaje ya que puede depender, por ejemplo, de si
+la ejecución afecta a propiedades que no le corresponden. Por
+ejemplo, si ejecutamos `set color blue`, que establece el
+color a azul, esta instrucción sólo tiene sentido en el contexto de
+los agentes móviles, puesto que son ellos los que tienen esta
+propiedad, pero ni los patches ni el observador podrán
+ejecutarla ^[Aunque ya mostraremos las formas que existen de que un agente/observador le pida a otros agentes realicen operaciones.].
+
+La figura [[##fig-contextos-patches]] puede aclarar la diferencia.
+¿Qué ha ocurrido al ejecutar “`1 +
+1`”en el contexto de los `patches`? Si lo
+hubiéramos hecho en el contexto `observer` el sistema hubiera
+respondido simplemente `observer: 2`, pero al haberlo
+ejecutado en el contexto de los patches lo que realmente se ha hecho
+es que cada patch ha ejecutado la operación y ha devuelto el
+resultado.
+
+![Figura [fig-contextos-patches]: Ejecución de un comando por los patches. En la ventana se
+muestran los últimos patches en su devolución, por ejemplo, el patch
+que está situado en las coordenadas `(4, 2)` devuelve:
+`(patch 4 2): 2`, al igual que el patch de  coordenadas
+`(1,2)`. No te preocupes si al ejecutarlo has obtenido otro
+orden en la lista de patches, más adelante sabremos porqué.](img/image00.png width=113px)
+
+!!!actividad:#
+    Vamos a aprovechar esta característica para hacer algunas
+    pruebas sobre patches. Para ello, ejecuta las siguientes
+    instrucciones y justifica los resultados obtenidos (aunque todavía
+    no hayamos visto algunas de las instrucciones usadas, es fácil
+    suponer qué hacen por su significado en inglés).
+
+~~~~ netlogo
+patches> set pcolor blue
+patches> set pcolor one-of base-colors
+patches> set plabel (word "(" pxcor "," pycor ")")
+patches> set pcolor [pcolor] of one-of neighbors
+patches> set plabel pxcor + world-width * pycor
+~~~~
+
+A continuación vamos a crear una tortuga para jugar un poco con ella
+en el mundo ^[Ten la precaución de cambiar el contexto del intérprete a `observer`, ya que las instrucciones siguientes no las pueden ejecutar los agentes]:
+
+- `observer> clear-all`: Comenzamos borrando todo para partir de un
+  mundo limpio ^[Aprovechamos este momento para explicar que muchas de las instrucciones de NetLogo (sobre todo las más habituales) admiten una versión resumida, por ejemplo, **clear-all** y **ca** tienen el mismo efecto.].
+- `observer> crt 1`: Después creamos una tortuga (**`create-turtles`**)
+  donde le indicamos el número de tortugas a crear. El efecto de esta
+  instrucción es la creación de una tortuga que, por defecto, se sitúa
+  en el origen de coordenadas pero con orientación (**`heading`**)
+  inicial y color aleatorios.
+
+Como ya existe una tortuga en el mundo, podemos pasar al contexto
+`turtles` para manejar la tortuga por medio de las
+instrucciones básicas de movimiento (que son similares a las
+existentes en otros lenguajes Logo). La figura siguiente muestra una
+ejecución interactiva en la que cada línea se ha introducido en
+orden (cambiando adecuadamente entre contextos tal y como se ha
+indicado).
+
+El significado de las instrucciones desconocidas es:
+
+1. **`fd n`** : (**`forward`**) hace  que la
+   tortuga avance `n` unidades (en patches).
+2. **`rt n`** : (**`right`**) hace que la
+   tortuga gire a la derecha (*su* derecha) `n` grados.
+3. **`pd`** : (**`pen-down`**) baja el lápiz
+   de la tortuga para que deje rastro en su movimiento.
+4. **`pu`** : (**`pen-up`**) sube el lápiz
+   de la tortuga para que no deje rastro en su movimiento.
+
+![](img/image04.png width=378px)
+
+Observa que al ejecutar `heading` la tortuga ejecuta
+realmente la instrucción `show heading` que da como resultado
+que muestre en la ventana el valor de su propiedad heading.
+
+Es importante hacer notar que los dibujos que puedan realizar las
+tortugas cuando tienen el lápiz bajado se almacenan en una capa
+distinta, la capa de dibujo, con la que no pueden interactuar los
+agentes ^[Esta capa puede borrarse por medio de **`clear-drawing`**, o **`cd`** en su versión abreviada.].
+
+![](img/capas.png width=416px)
+
+A diferencia de otros Logos, en NetLogo no existen instrucciones de
+rellenado (fill) de áreas, y la forma de fijar un color de fondo es
+por medio del coloreado de los patches.
+
+Otras instrucciones que pueden ser útiles para el manejo de la
+tortuga son:
+
+1. **`bk n`** : (**`back`**) hace que la tortuga
+   retroceda (camine hacia atrás) `n` patches.
+2. **`ht`** : (**`hide-turtle`**) oculta la tortuga
+   (pero si se mueve y tiene el lápiz bajado, sigue dejando un rastro).
+3. **`home`** : lleva la tortuga al origen de coordenadas,
+   manteniendo su orientación y dejando rastro en caso de que tuviera
+   el lápiz bajado.
+4. **`lt n`** : (**`left`**) gira `n`
+   grados hacia *su* izquierda.
+5. **`pe`** : (**`pen-erase`**) baja la goma de
+   borrar de la tortuga, por lo que su movimiento borrará los rastros
+   dejados con los que se cruce.
+6. **`st`** : (**`show-turtle`**) muestra la
+   tortuga (útil si antes ha sido ocultada).
+7. **`stamp`** : hace que la tortuga deje una marca en el
+   mundo con su forma. Esa marca es únicamente un dibujo en el suelo,
+   no una tortuga real.
+8. **`move-to patch x y`** : hace que la tortuga se desplace
+   al patch con coordenadas `(x,y)` ^[Hay usos más generales del comando `move-to` para situar a la tortuga en la posición que ocupa cualquier otro agente, por ejemplo: `move-to one-of patches`.].
+9. **`die`** : elimina a la tortuga del mundo.
+10. **`hatch n`** : hace `n` copias exactas de la
+    tortuga (todas ellas con exactamente los mismos valores en todas las
+    propiedades).
+
+## Ejercicios
+
+A pesar de que hasta ahora solo hemos acariciado la superficie de
+las capacidades de NetLogo ya podemos hacer algunas cosas
+interesantes ^[Si nunca has trabajado con tortugas, la mejor forma de familiarizarte con su forma de trabajo es interactuando con ellas y viendo cómo responden a las distintas órdenes en tiempo real.]:
+
+1. **Diferentes topologías** ^[La *Topología* es la rama de las matemáticas dedicada al estudio de las propiedades de los cuerpos geométricos que permanecen inalteradas por transformaciones continuas. Es decir, aquellas que siguen siendo ciertas aunque el mundo lo estires y deformes, siempre y cuando no lo rompas ni pegues dos partes separadas, por eso a veces se le conoce como *Geometría de la lámina elástica*.]:
+
+   1. Crea una tortuga y deselecciona en la configuración del mundo
+      la opciones **mundo sin límite horizontal** y **mundo sin
+      límite vertical**.
+   2. Establece los valores `max-pxcor` y `max-pycor`
+      para que el mundo tenga tamaño $21\times 21$.
+   3. Orienta la tortuga hacia al norte, y desplázala en esa dirección.
+      ¿Qué ocurre con la tortuga cuando la desplazamos una cantidad mayor
+      que el tamaño del mundo?
+   4. Devuelve la tortuga al origen de coordenadas, oriéntala hacia el
+      este y comprueba que ocurre lo mismo que en el caso anterior.
+   5. Haz lo mismo pero marcando esta vez las opciones **mundo sin
+      límite horizontal** y/o **mundo sin límite
+      vertical** ^[Hazlo con todas las posibles combinaciones.].
+   6. Teniendo en cuenta las tres topologías que proporciona NetLogo
+      (*plano euclídeo*, *cilindro* y *toro*),
+      intenta prever cuál sería el camino más corto entre dos puntos en
+      cualquiera de las topologías.
+   7. Para dimensiones fijas del mundo, si supones un toro, ¿eres
+      capaz de deducir alguna regla que te permita que una tortuga que se
+      mueve en línea recta vuelva alguna vez al punto de origen?
+   8. Después de haber dibujado algunas figuras sobre el cilindro o
+      el toro, ¿puedes imaginar el aspecto que tendrían sobre la
+      representación 3D de la superficie?
+2. **Dibujo de un polígono** ^[La **geometría intrínseca** de la tortuga, algo en lo que profundizaremos más adelante, hace que su manipulación permita entender las figuras geométricas independientemente de un sistema de referencia rígido, por lo que su uso, decidiendo el mejor sistema de referencia para cada figura que queramos hacer, puede simplificar el proceso de generación de las mismas.]:
+
+   1. Crea un tortuga desde el centro de comandos.
+   2. Usa el inspector de tortugas para cambiar el color, tamaño  y forma
+      de la tortuga ^[Recuerda que si quieres saber las formas disponibles en tu modelo, puedes abrir la herramienta que NetLogo trae para trabajar con formas. Intenta importar una nueva forma de la biblioteca.].
+   3. Dibuja con la tortuga un pentágono de lado 4, de color azul, y
+      anchura de trazo igual a 2 pixels. Es posible que tengas que ampliar
+      el tamaño del mundo.
+   4. Calcula el ángulo de giro para dibujar un polígono regular de
+      $n$ lados cualquiera.
+3. **Caminos aleatorios** ^[Matemáticamente, los caminos aleatorios son cualquier proceso aleatorio donde la posición del objeto en cierto instante depende sólo de su posición en el instante anterior y de una variable aleatoria que determina su dirección y longitud de avance en cada momento.]:
+
+   1. Crea una tortuga, activa el rastro  y elige un color y un
+      ancho de trazo.
+   2. Utiliza el comando `random` para orientar a la tortuga
+      con un ángulo aleatorio entre $-90$ y $90$ grados, y desplázala un
+      paso hacia delante.
+   3. Repite la acción varias veces y observa el camino aleatorio
+      descrito.
+   4. Haz lo mismo pero restringiendo el ángulo de giro de otro modo
+      y avanzando una longitud aleatoria, pongamos entre $0$ y $10$
+      unidades.
+4. **Contexto patches**:
+
+   1. Selecciona el contexto `patches` en el centro de
+      comandos.
+   2. Consigue diferentes patrones de colores en los patches
+      usando las coordenadas de los mismos y la instrucción `set`.
+      Prueba con diferentes fórmulas ^[Por ejemplo: `set pcolor pxcor`,  `set pcolor pxcor + pycor`, `set pcolor pxcor - pycor`,  `set pcolor pxcor * pycor`, etc.].
+   3. Utiliza `random` para asignar colores aleatorios a
+      los patches en la gama de los verdes.
+   4. Utiliza la operación `x  mod 2`, que devuelve el
+      resto de $x$ entre 2, para dibujar un damero de dos colores
+      asignando a cada patch un color según el valor de `(pxcor +
+      pycor) mod 2`. Investiga los efectos si cambiamos 2 por otro número
+      natural.
+5. **Creando listas**: escribe instrucciones para crear las
+   siguientes listas:
+
+   1. La lista de los 100 primeros números naturales.
+   2. La lista de los 100 primeros números pares.
+   3. La lista de los 100 primeros números impares.
+   4. La lista de las potencias de 2 hasta donde permita Netlogo.
+   5. A partir de una palabra fija, genera una lista de letras
+      elegidas al azar de entre las que forman esa palabra.
+   6. Genera una lista de listas con todas las posibles
+      permutaciones de la lista `[0 1 2]`.
+6. **Números aleatorios**:
+
+   1. Genera un boleto al azar de la Lotería Primitiva
+       ^[Recuerda que, en su versión simple, la Lotería Primitiva consta de seis números elegidos entre el $1$ y el $49$.].
+   2. Genera una lista de 1000 números naturales aleatorios
+      elegidos entre 0 y 1000. Calcula la media, la varianza y la
+      desviación estandard de la lista, así como el máximo y el mínimo
+      valor de la lista.
+   3. Genera una lista de 10.000 números binarios al azar (0's y 1's).
+      Calcula la media, la varianza y la desviación estandard de la lista.
+7. **Ángulos y polígonos regulares**:
+
+   1. Calcula la lista de los ángulos acumulados al recorrer un
+      polígono regular en función del número de lados del
+      polígono ^[En el caso de un cuadrado la lista resultante debería ser `[0 90 180 270]`.].
+   2. Genera la misma lista del apartado anterior, pero esta vez
+      midiendo el ángulo en radianes ^[NetLogo tiene la constante `pi`  para representar el número $\pi$.].
+   3. Genera la lista de los cosenos y senos de los ángulos de la
+      lista del primer apartado.
+8. **Números cuadrados**:
+
+   1. Calcula la lista de los cuadrados de los primeros 1000
+      números naturales.
+   2. ¿Es $516$ un cuadrado perfecto? ¿y $2025$? ^[Puedes hacer uso del comando `member¿ para responder a esta pregunta.]
+   3. Comprueba que la fórmula
+
+      $$ 1^2+2^2+\cdots +n^2=\frac{n(n+1)(2n+1)}{6} $$
+
+      es válida para  $n=10,100$ y $1000$.
+9. **Logaritmos** ^[En matemáticas, el logaritmo de un número, en una base determinada, es el exponente al cual hay que elevar la base para obtener dicho número. Por ejemplo, el logaritmo de 1000 en base 10 es 3, porque $1000= 10^3 = 10×10×10$.]:
+
+   1. Genera la lista de los logaritmos en base 10 de los primeros 100
+      números naturales.
+   2. ¿Cuál es el primer número natural cuyo logaritmo en base 10 es
+      mayor que $0.5$?
+   3. Genera la lista de los logaritmos de $100$ en base $k$, con $k=2,\dots 100$.
+   4. Calcula la suma de los logaritmos en base 2 de los primeros 10
+      números naturales no nulos y comprueba que es igual al logaritmo en
+      base $2$ del producto de todos ellos.

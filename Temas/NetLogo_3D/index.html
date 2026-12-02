@@ -1,0 +1,383 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Saltando a la 3ª dimensión: NetLogo 3D
+
+Hasta ahora hemos trabajado con NetLogo en dos dimensiones, pero es
+factible introducir una 3ª dimensión de manera que el espacio en el
+que se muevan los agentes gane un grado de libertad.
+
+Aunque la versión que hemos utilizado hasta el momento no lo admite,
+los creadores de NetLogo distribuyen junto a ella una versión
+adicional del sistema, NetLogo 3D, prácticamente igual salvo las
+instrucciones que se encargan de gestionar la 3ª dimensión del
+mundo ^[Está planeado que, eventualmente, ambas versiones acaben unidas en un solo programa en el que podremos decidir si trabajamos en un entorno 2D o 3D.] (figura [[##fig-vista3D]]).
+
+![Figura [fig-vista3D]: Mundo en NetLogo 3D.](img/image07.png width=188px)
+
+Antes de empezar a detallar los comandos adicionales de la versión
+3D, hagamos un breve inciso para señalar las diferencias que nos
+encontraremos al abrirla.
+
+## El entorno de trabajo de NetLogo 3D
+
+Lo primero que llama la atención es que en la versión 3D (y por
+motivos puramente técnicos), la ventana que muestra el mundo no está
+integrada en la pestaña de interfaz, sino que es una ventana
+independiente:
+
+![](img/image10.png width=378px)
+
+Obviamente, una diferencia que encontraremos en la configuración del
+mundo es que ahora podemos decidir su tamaño en la coordenada z, así
+como algunas opciones relacionadas con la gestión de la
+representación 3D. Ahora, los tres extremos del mundo se identifican
+y no pueden crearse mundos limitados (las opciones para ello están
+deshabilitadas, porque se espera para una versión futura), de forma
+que cada vez que salgamos por un extremo, apareceremos por el otro
+(`Xmin` con `Xmax`, `Ymin` con `Ymax` y
+`Zmin` con `Zmax`) (figura [[##fig-settings3D]]). Si
+queremos que esto no ocurra así, tendremos que controlarlo por medio
+de programación.
+
+![Figura [fig-settings3D]: Propiedades del mundo en NetLogo 3D.](img/image00.png width=188px)
+
+## El observador
+
+En la ventana que muestra el modelo 3D aparecen una serie de
+controles en su parte inferior que permiten cambiar el punto de
+vista de observación por medio del ratón.
+
+![](img/image13.png width=378px)
+
+Ha de tenerse en cuenta que para establecer una observación en 3D se
+necesitan dos puntos: la localización del observador, y la
+localización del foco.
+
+Con el botón **Orbit** se mueve el
+observador en órbita alrededor del foco de observación (que queda
+fijo) ^[Mientras se desplaza el ratón sobre la ventana 3D con el botón izquierdo pulsado.]. Con el botón
+**Move** se mueve el foco de observación en
+relación al observador (que queda fijo). El botón
+**Zoom** hace que el movimiento vertical del
+ratón se interprete como zoom de
+acercamiento/alejamiento ^[El movimiento horizontal no tiene efecto en este modo.]. El botón **Reset Perspective** recupera el sistema de referencia por
+defecto: el observador en las coordenadas `[0 0 49.5]` y
+mirando al origen de coordenadas. Como veremos, este movimiento
+también se puede controlar por medio de comandos.
+
+La primera diferencia, por tanto, es que el observador tiene las
+mismas propiedades que una tortuga en cuanto a su posición en el
+espacio y su orientación. De esta manera, ejecutar instrucciones
+como **`setxyz`** ^[Que tiene el comportamiento análogo a `setxy`.] desde el
+contexto del observador provocará un cambio en el punto de vista de
+la representación 3D, así como
+`**facexyz**` o `face` para
+modificar el foco de observación. Por tanto, el sistema de
+navegación de las tortugas, que veremos a continuación, se aplica
+también al observador ^[La única diferencia es que, obviamente, el observador no tiene su localización limitada al tamaño del mundo, sino que puede salirse de él para ofrecer un punto de vista exterior.].
+
+Los reportes **`oxcor`**,
+**`oycor`** y
+**`ozcor`** devuelven las coordenadas del
+observador. Para rotar el observador alrededor del foco contamos con
+las funciones **`orbit-down`**,
+**`orbit-up`**,
+**`orbit-right`** y
+**`orbit-left`**; imagina que el
+observador estuviera en la superficie de una esfera cuyo centro es
+el foco, `orbit-up` y `orbit-down` moverían al
+observador subiendo y bajando su latitud, mientras que
+`orbit-right` y `orbit-left` modificarían su longitud.
+Los reportes **`__oheading`**,
+**`__opitch`** y **`__oroll`** devuelven
+los valores respectivos del observador teniendo en cuenta su
+orientación respecto del foco y si va montado sobre alguna tortuga.
+
+## Localización, orientación y navegación de las tortugas
+
+La posición de los agentes (patches, tortugas y enlaces) viene ahora
+determinada por tres coordenadas en el espacio, por lo que a las
+propiedades habituales de `xcor` e
+`ycor`, tenemos que añadir
+**`zcor`** (`pxcor`,
+`pycor`, **`pzcor`**
+para los patches), que indica su coordenada `z` en el mundo
+(figura [[##fig-ejes3D]]).
+
+![Figura [fig-ejes3D]: Sistema de coordenadas 3D.](img/ejes_3d.svg width=188px)
+
+Al introducir una tercera dimensión, la orientación de los agentes
+móviles es bastante más compleja, ya que tiene más opciones de giro
+en el espacio. Los nombres que se le asignan a los tres posibles
+movimientos del agente provienen de los usados en la navegación
+aérea. En la siguiente figura puedes ver los tres giros, con sus nombres
+en español:
+
+![Los tres giros de un avión: alabeo (en rojo), cabeceo (en amarillo) y guiñada (en magenta).](img/giros_avion.png width=302px)
+
+Las propiedades que miden cada una de estas posiciones son:
+
+- `Cabeceo`: **`pitch`**.
+- `Guiñada`: NetLogo usa `heading` por
+  equivalencia con el caso 2D, donde es el único giro que se puede
+  dar, aunque su traducción real sería *yaw*.
+- `Alabeo`: **`roll`**.
+
+Relacionado con este sistema de navegación se implementan nuevos
+comandos que permiten manipular la orientación de la
+tortuga ^[Debe tenerse en cuenta que los siguientes comandos modifican la orientación de la tortuga de manera relativa, y cualquiera de ellos puede modificar, dependiendo de la orientación previa de la tortuga, varias de las propiedades anteriores simultáneamente.]:
+
+- **`roll-left n`**, `**roll-right n**`: modifica `n` grados el alabeo relativo de
+  la tortuga.
+- **`tilt-up n`**, **`tilt-down n`**: modifica `n` grados el cabeceo
+  relativo de la tortuga.
+- **`left n`**, **`right n`**: modifica `n` grados la
+  guiñada relativa de la tortuga.
+
+De forma similar al caso 2D, este sistema de orientación permite
+trabajar de forma intrínseca a la tortuga, no necesitamos para
+dirigirla indicarle cuáles deben ser sus coordenadas u orientación
+absolutas.
+
+!!!actividad:#
+    Es interesante jugar con el modelo **Turtle and Observer
+    Motion Example 3D** que trae el sistema para hacerse con el sistema
+    de navegación.
+
+## Comandos 3D
+
+No vamos a hacer una descripción detallada de los comandos propios
+de NetLogo 3D, puesto que la única novedad que presentan respecto a
+los que emplea la versión 2D es que se han modificado con el fin de
+admitir una tercera componente para la coordenada `z` o se ha
+añadido un reporte para recibir la coordenada extra ^[Como, por ejemplo, `turtles-at x y z`, `setxyz x y z` o **`max-pzcor`**.].
+
+Respecto a la vecindad de los patches, se incluye un nuevo reporte,
+**`neighbors6`**, que devuelve los 6
+patches vecinos en las direcciones principales. En la siguiente
+figura se muestran los reportes: neighbors4
+(amarillo), neighbors6 (verde),
+neighbors (rojo) y patches
+in-radius 3 (azul).
+
+![](img/image04.png width=265px)
+
+Para los enlaces, además del reporte
+`link-heading` que ya existía en 2D,
+se añade ahora **`link-pitch`**,
+que devuelve el cabeceo del segmento que va de
+`end1` a
+`end2` ^[Observa que no tiene sentido considerar link-roll, ya que un objeto unidimensional no puede girar sobre sí mismo en alabeo.].
+
+En el entorno 3D no funcionan los comandos para interactuar con el
+ratón sobre el mundo, ya que éste tiene asignado el trabajo de
+manipular el punto de vista.
+
+## Las formas de las tortugas
+
+NetLogo interpreta automáticamente las formas 2D de las tortugas
+para que en la representación 3D siempre aparezcan orientadas hacia
+el observador. Algunas de las formas básicas disponen de una
+representación real en 3D, como muestra la figura
+[[##fig-formas3D]]; las formas en 3D tienen la restricción de poder
+usar únicamente un color, pero admiten transparencias.
+
+![Figura [fig-formas3D]: Formas básicas de las tortugas 3D.](img/image06.png width=188px)
+
+Además, permite importar formas 3D por medio del comando
+load-shapes-3d, que lee un fichero en un formato propio (que puedes
+encontrar en el manual de NetLogo)(figura [[##fig-importar3D]]).
+
+![Figura [fig-importar3D]: Ejemplo de importación de forma 3D compleja.](img/image08.png width=188px)
+
+## Geometría esférica
+
+Para asomarnos tímidamente al rico mundo de posibilidades que nos
+ofrece la tercera dimensión, vamos a crear los procedimientos que
+nos permitan mover las tortugas en una geometría esférica plana o,
+lo que es lo mismo, sobre la superficie de una esfera. El primer
+paso consiste en crear una raza de tortugas con capacidad para
+moverse como las tortugas 2D por medio de los giros a izquierda y
+derecha y del avance, pero cuyo movimiento se producirá sobre una
+esfera del radio que prefijemos (figura [[##fig-geoesf]]). El caso
+de la esfera es especialmente sencillo gracias al uso del
+cabeceo de la tortuga y a que la esfera tiene
+curvatura constante, por lo que el proceso resulta
+similar al de dibujar la circunferencia en el plano, tal y como
+vimos en uno de los primeros capítulos.
+
+![Figura [fig-geoesf]: Geometría esférica en NetLogo3D.](img/image11.png width=188px)
+
+~~~~ netlogo
+breed [tortugas-esfericas tortuga-esferica]
+tortugas-esfericas-own [Radio]
+
+to crea-mundo [r]
+  ca
+  setxyz 20 -20 0
+  crt 1  [
+    set color [250 250 250 200]
+    set size (2 * r - .2)
+    set shape "circle" ]
+end
+
+to crea-tortugas-esfericas [n r]
+  create-tortugas-esfericas n  [
+    set pitch random 360
+    right random 360
+    set Radio r
+    fd Radio
+    tilt-down 90
+    pd
+    set pen-size 1  ]
+end
+
+to avanza [d]
+  let inc (Radio-Mundo / 300)
+  let ang-inc (inc * 360 / (2 * pi * Radio))
+  let rep d / inc
+  repeat rep [
+    fd inc
+    tilt-down ang-inc ]
+end
+~~~~
+
+El mundo es, simplemente, un agente de forma esférica
+semitransparente, que nos servirá de pizarra para poder dibujar
+sobre su superficie ^[Realmente, la forma semitransparente se añade para dar contraste y que las trazas que dejen las tortugas esféricas se vean con más facilidad.]. Las
+`tortugas-esfericas` son tortugas a las que se ha restringido
+su movimiento para que no puedan salir de la esfera de radio
+`Radio`, que es una propiedad adicional de cada una de
+ellas ^[Aunque lo normal será que todas ellas vivan en un mismo mundo, y tengan por tanto el mismo `Radio`, no es necesario, y podemos jugar con movimientos esféricos junto con unas funciones sube/baja que permitan a la tortuga desplazarse entre mundos concéntricos y que no están definidos en el código.]. Al
+crear una tortuga esférica, ésta se sitúa aleatoriamente en un punto
+de la esfera de radio `Radio`, con una orientación aleatoria,
+aunque siempre tangente a la superficie de la esfera. El
+procedimiento `avanza` permite hacer avanzar a las
+`tortugas-esfericas` por la superficie de la esfera, de la
+misma forma que el procedimiento `fd` lo hace en el plano 2D.
+
+Vamos a hacer alguna figura sobre la esfera usando tortugas. Para
+repasar conceptos vistos en el libro, haremos una curva al estilo
+del *copo de nieve* (o *curva de
+Koch*) de forma recursiva (figura [[##fig-koch3D]]):
+
+![Figura [fig-koch3D]: Curva de Koch sobre la esfera.](img/image09.png width=188px)
+
+~~~~ netlogo
+to koch [nivel lado]
+  ifelse nivel = 0
+    [ avanza lado  ]
+    [ koch (nivel - 1) (lado / 3)
+      lt 75
+      koch (nivel - 1) (lado / 3)
+      rt 150
+      koch (nivel - 1) (lado / 3)
+      lt 75
+      koch (nivel - 1) (lado / 3) ]
+end
+~~~~
+
+!!!actividad:#
+    Añade los comandos de
+    `**sube**`/`**baja**` (por ejemplo una
+    unidad) que permiten a las tortugas esféricas aumentar/disminuir su
+    `Radio`.
+
+## Geometría fractal 3D
+
+Como segundo ejemplo, vamos a presentar un pequeño modelo que
+permite generar fractales 3D por un proceso de iteración muy simple.
+Algunas figuras que se pueden conseguir son:
+
+![](img/image05.png width=189px) ![](img/image12.png width=208px)
+
+La interfaz de uso se muestra en la figura [[##fig-interfaz3D]]; en
+ella, el único código que debemos tener en cuenta es el asociado al
+botón **Dibuja Figura**, que es:
+
+![Figura [fig-interfaz3D]: Interfaz del modelo Fractales 3D.](img/image02.png width=188px)
+
+~~~~ netlogo
+setup Figura Num-iteraciones
+~~~~
+
+El código del modelo es el que sigue:
+
+~~~~ netlogo
+turtles-own [desarrollada?]
+
+to setup
+  ca
+  crt 1 [
+    set shape forma-basica
+    set size Tam-inicial
+    set color lput transparencia extract-rgb color-inicial
+    set desarrollada? false ]
+end
+
+to Figura [nivel]
+  if nivel > 0 [
+    ask turtles with [not desarrollada?] [
+      foreach [-1 1] [
+        hatch 1 [
+          rt ? * guiñada
+          roll-left ? * alabeo
+          tilt-up ? * cabeceo
+          fd size * (Proporcion-Reduccion + 1) / 2
+          set size size * Proporcion-Reduccion
+          set color lput Transparencia
+               extract-rgb scale-color color-inicial nivel
+                                 (Num-iteraciones + 5) 0]]
+      set desarrollada? true  ]
+    Figura (nivel - 1) ]
+end
+~~~~
+
+Atención al uso de las llamadas recursivas en `Figura` y al
+uso de la propiedad `desarrollada?` para controlar que las
+tortugas generen hijas una sola vez.
+
+!!!actividad:#
+    Puede haber procedimientos o reportes de NetLogo 3D que no
+    hayamos visto en este capítulo, pero con lo que debes haber
+    aprendido al llegar a este punto es seguro que entenderás cómo
+    funcionan. De cualquier modo, es aconsejable, como siempre, que
+    acudas a la documentación de referencia de NetLogo para comprender
+    su uso y conocer qué otras opciones tienes.
+
+## Ejercicios
+
+1. Crea un modelo en el que haya una escena fija (puedes hacerla
+   a partir de un conjunto de agentes de diferentes formas) y controles
+   el **movimiento del observador** por medio de
+   botones para observar la escena desde cualquier punto de vista.
+2. Haz un modelo para ejecutar el **juego de la vida en 3D**, en el
+   que permitas que el usuario decida los límites de vecindad que deben
+   cumplir las células para vivir o morir.
+3. Experimentando con la **geometría esférica**:
+
+   1. Escribe un procedimiento para dibujar triángulos. Sabemos que
+      la suma de los ángulos de un triángulo en el plano es 180 grados:
+      ¿qué podemos afirmar de la suma de sus ángulos en el caso de la
+      geometría esférica?
+   2. Experimenta con otros polígonos regulares.
+4. Busca información sobre **curvas paramétricas** ^[Las curvas paramétricas hacen uso de la geometría coordenada en 3D, ya que nos proporcionan cada coordenada de la curva en función de un parámetro.] en 3D:
+
+   1. Haz procedimientos que permitan representarlas por medio del lápiz
+      de la tortuga.
+   2. Intenta escribir procedimientos para ella que hagan uso de
+      la geometría local de la tortuga; es decir, decidiendo en cada
+      momento la cantidad que debe avanzar la tortuga y el giro que debe
+      hacer.
+5. En la geometría euclídea 3D, intenta escribir procedimientos
+   para dibujar ^[Mediante mallas o, como también se conocen, *estructuras de alambre*, representadas por los lápices de las tortugas.] cubos, esferas, superficies de funciones, algún
+   poliedro regular, etc.
+6. Amplía el modelo de fractales 3D que hemos visto en la última
+   sección, añadiendo modificaciones que permitan obtener otro tipo de
+   figuras ^[Este modelo genera el equivalente 3D de los árboles fractales que vimos en uno de los primeros capítulos.].
+7. Crea procedimientos para crear figuras fractales como las que
+   vimos en el capítulo 3 (triángulo de Sierpinski,
+   curva de Koch, etc.), pero a partir de
+   estructuras tridimensionales.
+8. Modifica el modelo de enlace preferencial en grafos que vimos
+   en el ejercicio 9 del capítulo 11 para que pueda trabajar en
+   3D ^[Observa que casi todos los modelos que hemos hecho pueden ser reescritos para NetLogo 3D, e incluso en muchos de ellos no es necesario cambiar más que un par de instrucciones, porque al haber trabajado con geometrías locales y abstracción de procedimientos, el comportamiento de los agentes sigue siendo el mismo.].

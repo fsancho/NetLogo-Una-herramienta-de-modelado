@@ -1,0 +1,146 @@
+{
+ "descripcion": "El ÍNDICE del códice: partes y capítulos, en orden. La sección «Contenido» de la portada se genera desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
+ "partes": [
+  {
+   "titulo": "Prólogo",
+   "banda": true,
+   "capitulos": [
+    {
+     "carpeta": "Agradecimientos",
+     "titulo": "Agradecimientos",
+     "descripcion": "El apoyo del Laboratorio CulturePlex y la dedicatoria a los agentes del libro",
+     "numerado": false
+    },
+    {
+     "carpeta": "Prologo",
+     "titulo": "Prólogo",
+     "descripcion": "Por qué NetLogo, nuestra experiencia al usarlo en la docencia y la investigación, y cómo está organizado el libro",
+     "numerado": false
+    }
+   ]
+  },
+  {
+   "titulo": "Uso Básico",
+   "capitulos": [
+    {
+     "carpeta": "Un_Paseo_por_NetLogo",
+     "titulo": "Un paseo por NetLogo. Antecedentes y entorno",
+     "descripcion": "Modelar para resolver problemas, de Logo a NetLogo, la instalación, el entorno de trabajo y la biblioteca de modelos",
+     "numerado": true
+    },
+    {
+     "carpeta": "Familiarizandonos",
+     "titulo": "Familiarizándonos con NetLogo",
+     "descripcion": "El mundo de NetLogo (patches, tortugas y coordenadas), el Centro de Comandos y los contextos de ejecución",
+     "numerado": true
+    },
+    {
+     "carpeta": "Una_Sola_Tortuga",
+     "titulo": "Usando NetLogo como un Logo clásico. El caso de una sola tortuga",
+     "descripcion": "La geometría de la tortuga: procedimientos, condicionales, repeticiones y recursión con una sola tortuga",
+     "numerado": true
+    },
+    {
+     "carpeta": "Multiples_Agentes",
+     "titulo": "Los protagonistas de NetLogo. Trabajando con múltiples agentes",
+     "descripcion": "Crear muchos agentes, pedirles acciones con ask, elegirlos con precisión y hacer pasar el tiempo",
+     "numerado": true
+    },
+    {
+     "carpeta": "Procedimientos_y_Modelos",
+     "titulo": "Agentes, procedimientos y modelos",
+     "descripcion": "Propiedades de los agentes, nuevas familias (breeds), variables globales y la estructura habitual de un modelo",
+     "numerado": true
+    },
+    {
+     "carpeta": "Interfaz_de_Uso",
+     "titulo": "Creando el interfaz de uso. Controles, gráficas y documentación",
+     "descripcion": "Botones, deslizadores y demás controles, gráficas con Plot y la documentación del modelo",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Uso Avanzado",
+   "capitulos": [
+    {
+     "carpeta": "Conjuntos_de_Agentes",
+     "titulo": "Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes",
+     "descripcion": "Seleccionar, combinar y recorrer conjuntos de patches y de tortugas, y crear y destruir agentes según haga falta",
+     "numerado": true
+    },
+    {
+     "carpeta": "Listas",
+     "titulo": "Uso avanzado de listas",
+     "descripcion": "Recursión, filtrado, ordenación e iteración sobre listas, y listas para guardar información de los agentes",
+     "numerado": true
+    },
+    {
+     "carpeta": "Interaccion_con_el_Usuario",
+     "titulo": "Interacción con el usuario. Manejo del ratón y sistemas de mensajes",
+     "descripcion": "Ventanas de diálogo, conversión y evaluación de textos, y el uso del ratón sobre el mundo",
+     "numerado": true
+    },
+    {
+     "carpeta": "Entrada_y_Salida",
+     "titulo": "Entrada y salida. Grabando el mundo, imágenes, videos y ficheros",
+     "descripcion": "Mensajes impresos, importar y exportar el mundo y las imágenes, grabar películas y leer y escribir ficheros",
+     "numerado": true
+    },
+    {
+     "carpeta": "Grafos_y_Redes",
+     "titulo": "Grafos/redes en NetLogo",
+     "descripcion": "Qué es un grafo, los enlaces (links) entre agentes y cómo dibujar y recorrer las redes",
+     "numerado": true
+    },
+    {
+     "carpeta": "Agentes_Moviles_y_Redes",
+     "titulo": "Mezclando agentes móviles y redes",
+     "descripcion": "Teselaciones hexagonales, redes como soporte del movimiento de los agentes y ejecución concurrente",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Más allá",
+   "capitulos": [
+    {
+     "carpeta": "NetLogo_3D",
+     "titulo": "Saltando a la 3ª dimensión: NetLogo 3D",
+     "descripcion": "El mundo en tres dimensiones: el observador, la orientación de las tortugas, sus formas y geometría esférica y fractal",
+     "numerado": true
+    },
+    {
+     "carpeta": "Herramientas_Adicionales",
+     "titulo": "Herramientas adicionales: Applets, BehaviorSpace y HubNet",
+     "descripcion": "Modelos en la web (applets), experimentos con BehaviorSpace, ejecución sin interfaz y simulaciones participativas con HubNet",
+     "numerado": true
+    },
+    {
+     "carpeta": "Extensiones",
+     "titulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+     "descripcion": "Ampliar el lenguaje: el profiler, arrays, tablas y matrices, sonido, imágenes, SIG, redes, la conexión con R y otras extensiones",
+     "numerado": true
+    },
+    {
+     "carpeta": "Proyectos",
+     "titulo": "Propuesta de proyectos",
+     "descripcion": "Ocho proyectos para practicar: evolución en redes, sistemas-L, la serpiente, autómatas celulares, difusión cultural, reglas de decisión, tráfico y el dilema del prisionero",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Epílogo",
+   "banda": true,
+   "capitulos": [
+    {
+     "carpeta": "Epilogo",
+     "titulo": "Epílogo",
+     "descripcion": "Lo que NetLogo ofrece al modelado, y hacia dónde seguir",
+     "numerado": false
+    }
+   ]
+  }
+ ]
+}

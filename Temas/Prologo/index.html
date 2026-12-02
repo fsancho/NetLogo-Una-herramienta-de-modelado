@@ -1,0 +1,192 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Prólogo
+
+Cuando hace un tiempo nos planteamos usar NetLogo para completar el
+desarrollo académico de nuestros alumnos lo hicimos sin duda debido
+a los buenos resultados que a nosotros, en nuestra faceta de
+investigadores, nos estaba proporcionando.
+
+Nuestra experiencia de uso de este software ha sido tan diversa como
+el propio NetLogo permite: lo estamos usando desde hace años en el
+proyecto ESTALMAT ^[Este proyecto, que recibe el nombre del acrónimo de EStimulación del TALento MATemático, trata de detectar niños con capacidades para las matemáticas (que se corresponden normalmente con capacidades científicas en general) y estimularlos para que vayan aprendiendo los métodos, técnicas y estrategias matemáticas. Se puede encontrar más información en *http://thales.cica.es/estalmat/*] para fomentar en los niños
+una forma de afrontar problemas fundamentada en las soluciones
+algorítmicas que un lenguaje de programación flexible puede ofrecer;
+en distintos cursos universitarios para introducir conceptos que
+cubren áreas tan aparentemente dispares como son los sistemas
+complejos, inteligencia artificial, modelado biológico, modelado
+cultural, experimentación matemática y física, etc. y tanto en
+niveles de pregrado como de máster; en el proceso de modelar
+comportamientos complejos en un ambiente de producción científica;
+para desarrollar herramientas de análisis y representación de
+información compleja en proyectos de humanidades
+digitales ^[Todas estas aplicaciones se han dado dentro del proyecto Hispanic Baroque (*http://www.hispanicbaroque.ca/*), financiado por el SSHRC de Canadá, y dirigido por Juan Luis Suárez, profesor de la Universidad de Western Ontario y director del laboratorio CulturePlex, un centro de estudios sobre complejidad cultural que hace uso de un enfoque que se encuadra dentro de las Humanidades Digitales (*http://cultureplex.ca/*).]; como
+prototipado de algoritmos para analizar y predecir comportamientos
+socioeconómicos, etc. Y en todas estas experiencias, los resultados
+han sido absolutamente satisfactorios.
+
+El público que hemos tenido como alumnos en los diferentes cursos y
+como colaboradores en los trabajos de investigación cubre áreas de
+conocimiento supuestamente dispersas e incompatibles: desde
+humanistas que están interesados en el análisis de textos
+literarios, o matemáticos absortos en sus modelos abstractos, hasta
+ecólogos y biólogos que se interesan por la evolución de una
+determinada población de especies u organismos, o informáticos
+interesados en implementar un algoritmo distribuido para comprobar
+su validez. Y en todos ellos hemos podido constatar que, tras un
+momento inicial de excepticismo por el aspecto de "herramienta de
+juguete" que presenta, NetLogo les permitía entablar una
+conversación directa con su problema, mitigando en gran medida la
+dura realidad de que entre sus ideas y la proyección de éstas en el
+ordenador debe haber un aparato artificial que les obliga a
+formalizar su conocimiento de una forma completamente nueva y ajena
+a ellos.
+
+Es quizás lo mejor que se puede decir de una herramienta de este
+tipo: NetLogo se convierte en una fina capa, casi transparente,
+entre el individuo y su materia de trabajo, y en poco tiempo puede
+pasar a formar parte de sus herramientas habituales de forma
+natural.
+
+Nuestro punto de vista queda confirmado por la gran variedad de
+experiencias similares que encontramos en otros docentes e
+investigadores. Netlogo es una de las pocas plataformas de
+desarrollo con un rango tan amplio de usuarios, tanto por los
+niveles académicos que cubren como por los fines que persiguen.
+
+A nivel educativo, gracias a su proximidad al lenguaje natural, se
+usó originalmente para enseñar conceptos básicos de programación a
+niños y jóvenes de edades muy variadas; aunque este uso se sigue
+dando en la actualidad podemos encontrar cada vez más cursos
+universitarios y módulos de formación de nivel superior en los que
+se hace uso de esta herramienta para introducir conceptos generales
+de modelado y resolución de problemas en diversas áreas del
+conocimiento.
+
+En el contexto de la investigación académica, lo encontramos en el
+proceso de generar y verificar resultados de proyectos científicos,
+siendo cada vez más habitual encontrar referencias a su uso en
+artículos académicos especializados.
+
+A un nivel más profesional, existen multitud de casos en los que
+NetLogo se ha usado como herramienta para validar experimentos sobre
+proyectos reales, muchos de ellos en el área del modelado ecológico
+y de dinámica de grupos.
+
+Sin duda, esta diversidad de usos nos da una idea de su versatilidad
+y potencia, a la vez que de su sencillez y adecuada curva de
+aprendizaje.
+
+A pesar de sus limitaciones frente a otros lenguajes más potentes y
+de más bajo nivel, el programador que use Netlogo como sistema de
+experimentación encontrará muchas ventajas durante el desarrollo y
+mantenimiento de las soluciones que prepare en la plataforma.
+Prechelt ^[Lutz Prechelt. **Two Comparisons of Programming Languages**. Andy Oram and Greg Wilson, editors, *Making Software: What Really Works, and Why We Believe It*. O'Reilly, 2010.] mostró que el número de líneas de código que un
+programador puede escribir por unidad de tiempo es independiente del
+lenguaje utilizado. En consecuencia, puesto que los lenguajes de
+bajo nivel, más rápidos y potentes, requieren mayor número de líneas
+para realizar la misma tarea, la programación científica y orientada
+al descubrimiento debería hacer uso de lenguajes del más alto nivel
+posible que sean capaces de cubrir sus necesidades, y trasladarse a
+lenguajes más eficientes, pero de desarrollo más costoso (como C++ o
+Fortran), únicamente cuando exista la seguridad de que es
+imprescindible una mejora en el rendimiento, traduciendo el modelo
+de un lenguaje a otro. Esta elección inicial permite escribir más
+código, y comprobarlo, en la misma cantidad de tiempo, e incluso
+sabiendo que será necesario un lenguaje de bajo nivel para la
+obtención de resultados finales, el prototipado rápido en un
+lenguaje de alto nivel como NetLogo puede ayudar a los modeladores a
+evaluar decisiones de diseño más rápidamente, reduciendo el tiempo
+total de desarrollo y mejorando el conocimiento del problema. Así
+pues, la elección de NetLogo como herramienta de trabajo y
+exploración para estudiantes e investigadores parece adecuada y
+sólidamente justificada.
+
+Sin embargo, cuando decidimos escribir nuestras experiencias con
+NetLogo en forma de libro para ayudar a otros a introducirse en su
+uso, nos dimos cuenta de que no bastaba con proyectarlas como una
+sucesión de problemas y soluciones haciendo uso del lenguaje;
+apoyándonos en la experiencia que habíamos tenido en los años
+anteriores, decidimos que era necesario comenzar dando un paso atrás
+y endrentarnos a la creación de una guía de programación para
+usuarios que, en muchos casos, no tenían experiencia en otros
+lenguajes de programación ^[A pesar de que el tutorial que ofrecen los creadores de NetLogo en su web es muy completo y una ayuda imprescindible para todo usuario, nuestros alumnos y colaboradores demandaban un proceso más estructurado de aprendizaje.].
+
+De esta forma, hemos intentado escribir un ambicioso libro que
+pretende cubrir las necesidades del que se aproxima por primera vez
+a NetLogo, quizás sin ningún conocimiento previo de programación,
+quizás sin ningún conocimiento previo de modelado, y que a la vez
+sea capaz de profundizar en detalles menos evidentes para aquellos
+que ya han tenido contacto con esta herramienta. Esperamos haber
+cumplido con nuestro propósito y no defraudar a ninguno de ellos.
+
+## Cómo está distribuido el libro
+
+El libro dedica los primeros capítulos, aproximadamente del capítulo
+1 al 6, a una presentación introductoria de la herramienta, de los
+conceptos en los que se basa y de los fundamentos de programación
+necesarios para poder comenzar a desarrollar soluciones en ella.
+
+Posteriormente, entre los capítulos 7 y 12, se introducen usos cada
+vez más elaborados de sus capacidades, cubriendo todo el espectro de
+funcionalidades que pueda requerir un proyecto de modelado habitual.
+
+La tercera parte del libro, entre los capítulos 13 y 15, se dedica a
+detallar algunas características avanzadas de la herramienta,
+algunas de ellas que serán de utilidad únicamente en casos
+concretos, pero que es aconsejable conocer para expandir los límites
+de nuestra experiencia con la herramienta.
+
+Por último, cerramos el libro con un capítulo en el que se proponen
+8 proyectos completos que pueden ser desarrollados con NetLogo,
+similares a los que podemos encontrar en proyectos profesionales y
+académicos, y que pueden ser ampliados por distintas vías.
+
+A lo largo de cada capítulo el lector encontrará insertadas una
+serie de actividades que tienen como objetivo ayudar a afianzar los
+conceptos y métodos explicados hasta el momento y facilitar la
+comprensión de los siguientes pasos del libro. Junto a estas
+actividades, en cada capítulo se propone un conjunto de ejercicios
+que pueden ser resueltos haciendo uso de los recursos explicados en
+él (hasta un total de más de 120 ejercicios).
+
+## Agradecimientos
+
+Debemos iniciar los agradecimientos nombrando a Elena Varela, si hay
+algo en este libro que merezca la pena ser leído se debe a su
+meticuloso trabajo de revisar nuestra redacción. Todos los errores
+que se puedan encontrar se deben sin duda a nuestra incapacidad para
+expresar las ideas siguiendo sus consejos; su labor ha mejorado sin
+duda el libro que tienes entre las manos, pero también nos ha
+enseñado lo difícil y hermoso que puede llegar a ser escribir un
+texto en el que la claridad de las ideas se fundamente en el buen
+uso del lenguaje. Sin duda, este libro tendría una forma
+completamente distinta sin su inestimable ayuda.
+
+Por supuesto, queremos agradecer a Juan Luis Suárez (y los proyectos
+que él dirige) por varias razones complementarias, porque es un
+amigo que siempre nos apoya y motiva con problemas que merece la
+pena abordar, y porque desde hace tiempo nos animaba a escribir algo
+parecido a lo que finalmente ha sido este libro. No olvidamos que
+quedamos en deuda con él (una deuda antigua que ahora crece) y le
+recordamos desde estas páginas que tenemos pendiente el proyecto,
+quizás continuación de éste, de mostrar las aplicaciones del
+modelado con NetLogo al análisis de la cultura.
+
+Queremos agradecer la participación de Judy Kerry en la traducción
+inglesa del libro y las erratas (muchas) que ha ido encontrando en
+la versión española en el proceso de traducción. Su paciencia a la
+hora de enfrentarse al código fuente del libro (en LaTeX), a los
+textos en español y a nuestra forma de trabajar parece no tener
+límites.
+
+No podemos olvidar a los distintos lectores que han ido revisando el
+libro en sus versiones preliminares, incluso cuando no era más que
+unas páginas mal redactadas y sin un objetivo bien definido. De
+entre ellos, aunque no olvidamos ninguno, queremos destacar los
+acertados comentarios y los apoyos de Antonio Pérez, de la
+Universidad de Sevilla, y de Marta Ginovart, de la Universidad
+Politécnica de Barcelona.
+
+1
+
+0

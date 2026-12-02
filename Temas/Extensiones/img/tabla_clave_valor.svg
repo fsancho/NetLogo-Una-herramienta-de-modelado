@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178.0pt" height="112.0pt" viewBox="0 0 178.0 112.0">
+<rect x="4" y="4" width="170.0" height="104.0" rx="6" fill="none" stroke="rgb(110,110,110)" stroke-width="1"/>
+<text x="40.0" y="19" font-size="10" font-style="italic" text-anchor="middle" fill="rgb(60,130,60)" font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">claves</text>
+<text x="138.0" y="19" font-size="10" font-style="italic" text-anchor="middle" fill="rgb(50,90,160)" font-family="'Latin Modern Roman','CMU Serif','Times New Roman',serif">valores</text>
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgb(60,60,60)"/></marker></defs>
+<rect x="14.0" y="26.0" width="52.0" height="20.0" rx="3" fill="rgb(214,238,214)" stroke="rgb(60,130,60)" stroke-width="0.8"/>
+<text x="40.0" y="39.8" font-size="11" text-anchor="middle" font-family="'Latin Modern Mono','CMU Typewriter Text','Courier New',monospace">gene1</text>
+<rect x="112.0" y="26.0" width="52.0" height="20.0" rx="3" fill="rgb(212,226,245)" stroke="rgb(50,90,160)" stroke-width="0.8"/>
+<text x="138.0" y="39.8" font-size="11" text-anchor="middle" font-family="'Latin Modern Mono','CMU Typewriter Text','Courier New',monospace">ACTGC</text>
+<line x1="71.0" y1="36.0" x2="107.0" y2="36.0" stroke="rgb(60,60,60)" stroke-width="1" marker-end="url(#punta)"/>
+<rect x="14.0" y="53.0" width="52.0" height="20.0" rx="3" fill="rgb(214,238,214)" stroke="rgb(60,130,60)" stroke-width="0.8"/>
+<text x="40.0" y="66.8" font-size="11" text-anchor="middle" font-family="'Latin Modern Mono','CMU Typewriter Text','Courier New',monospace">gene2</text>
+<rect x="112.0" y="53.0" width="52.0" height="20.0" rx="3" fill="rgb(212,226,245)" stroke="rgb(50,90,160)" stroke-width="0.8"/>
+<text x="138.0" y="66.8" font-size="11" text-anchor="middle" font-family="'Latin Modern Mono','CMU Typewriter Text','Courier New',monospace">CATGA</text>
+<line x1="71.0" y1="63.0" x2="107.0" y2="63.0" stroke="rgb(60,60,60)" stroke-width="1" marker-end="url(#punta)"/>
+<rect x="14.0" y="80.0" width="52.0" height="20.0" rx="3" fill="rgb(214,238,214)" stroke="rgb(60,130,60)" stroke-width="0.8"/>
+<text x="40.0" y="93.8" font-size="11" text-anchor="middle" font-family="'Latin Modern Mono','CMU Typewriter Text','Courier New',monospace">gene3</text>
+<rect x="112.0" y="80.0" width="52.0" height="20.0" rx="3" fill="rgb(212,226,245)" stroke="rgb(50,90,160)" stroke-width="0.8"/>
+<text x="138.0" y="93.8" font-size="11" text-anchor="middle" font-family="'Latin Modern Mono','CMU Typewriter Text','Courier New',monospace">GCTAC</text>
+<line x1="71.0" y1="90.0" x2="107.0" y2="90.0" stroke="rgb(60,60,60)" stroke-width="1" marker-end="url(#punta)"/>
+
+</svg>

@@ -1,0 +1,460 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Mezclando agentes móviles y redes
+
+Como hemos visto en el capítulo [Grafos/redes en NetLogo](../Grafos_y_Redes/index.html), una red en NetLogo es una
+combinación de agentes móviles y enlaces. Los segundos sólo tienen
+sentido si existen los primeros, porque un enlace, forzosamente, ha
+de conectar dos tortugas y no puede existir sin sus extremos.
+
+Por otra parte, ya desde el capítulo [Familiarizándonos con NetLogo](../Familiarizandonos/index.html), hemos estado
+trabajando con los patches como soporte del mundo geométrico en el
+que se mueven las tortugas y vimos que NetLogo ofrece la posibilidad
+de modificar la topología de dicho mundo para que,
+a pesar de ser finito, pueda ser ilimitado en una dirección o en las
+dos, caso este último en que queda convertido en algo similar a un
+cilindro o a un toro matemático.
+
+Veremos ahora cómo utilizar las redes para generar un soporte que
+ofrezca topologías alternativas. Vamos a aprender a crear una red
+que sirva de soporte para los agentes, de forma que las relaciones
+de vecindad existentes en la red determinen los movimientos que
+pueden realizar los agentes y las vecindades existentes entre ellos.
+Antes de entrar en el uso de redes generales, analizaremos una forma
+más directa de conseguir otra geometría local para las tortugas
+haciendo uso de una distribución de *patches falsos* que
+proporcionan una teselación hexagonal del plano.
+
+## Teselaciones hexagonales
+
+Si hasta ahora el plano sobre el que están las tortugas aparecía
+teselado por patches cuadrados, figura caracterizada por su fácil
+manipulación geométrica, lo cierto es que polígonos como los
+hexágonos pueden realizar una función similar (figura
+[[##fig-teshexagonal]]).
+
+![Figura [fig-teshexagonal]: Teselación hexagonal del plano.](img/image00.png width=188px)
+
+Si nos fijamos en la figura anterior, podemos observar que
+verticalmente las columnas de los hexágonos de una
+teselación se comportan como patches, en el
+sentido de que están homogéneamente distribuidos y sin traslaciones
+horizontales; sin embargo, de una columna a la siguiente se produce
+un desplazamiento vertical de medio hexágono. Tal
+distribución nos puede dar una idea de cómo conseguir formar esta
+teselación considerando únicamente los patches:
+
+1. Como primer paso, vamos a colocar en cada patch una tortuga con
+    forma hexagonal, sin preocuparnos de que logren la teselación
+   requerida (figura [[##fig-teshexagonal1]]).
+
+   ![Figura [fig-teshexagonal1]: Primer paso para conseguir la teselación hexagonal del
+   plano.](img/image01.png width=151px)
+2. Y ahora vamos a desplazar las columnas alternas media unidad
+   para que el aspecto sea el que queremos  (figura
+   [[##fig-teshexagonal2]]).
+
+   ![Figura [fig-teshexagonal2]: Segundo paso para conseguir la teselación hexagonal del
+   plano.](img/image04.png width=151px)
+
+Aún no es suficiente: es verdad que hemos conseguido darle el
+aspecto visual de una teselación
+hexagonal, pero no hemos proyectado la geometría local al no haber
+indicado que los vecinos de cada hexágono sean los 6 vecinos que le
+corresponden. Para ello, debemos calcular para cada hexágono la
+posición relativa de los otros hexágonos que serán sus vecinos y
+almacenarlos en una propiedad que crearemos en ellos con dicho
+fin ^[Realmente, desde el punto de vista relativo, sólo dependerá de si es uno de los hexágonos colocados en una columna que ha sido desplazada o no, debido a que las tortugas que han sido desplazadas 0.5 unidades hacia abajo siguen perteneciendo al patch que las creó.] (`hex-vecinos`). Para los hexágonos
+que han sido desplazados los vecinos serán:
+
+~~~~ netlogo
+hexagonos-on patches at-points
+   [[0 1] [1 0] [1 -1] [0 -1] [-1 -1] [-1 0]]
+~~~~
+
+Y para los hexágonos que no han sido desplazados:
+
+~~~~ netlogo
+hexagonos-on patches at-points
+   [[0 1] [1 1] [1 0] [0 -1] [-1 0] [-1 1]]
+~~~~
+
+El siguiente código da una idea de cómo se puede conseguir una raza
+de tortugas que funcione como una teselación hexagonal del plano que
+proporciona la adecuada vecindad:
+
+~~~~ netlogo
+breed [ hexceldas hexcelda ]
+
+hexceldas-own [
+  hex-vecinos  ;; Contiene las 6 hexceldas vecinas
+]
+
+to setup-teselacion
+  set-default-shape hexceldas "hex"
+  ; Distribución de las tortugas en donde les corresponde
+  ask patches [
+    sprout-hexceldas 1 [
+      set color white
+      if pxcor mod 2 = 0 [ set ycor ycor - 0.5 ]]]
+  ; Asignación de los vecinos de cada celda
+  ask hexceldas [
+    ifelse pxcor mod 2 = 0
+      [ set hex-vecinos hexceldas-on patches at-points
+             [[0 1] [1 0] [1 -1] [0 -1] [-1 -1] [-1 0]]]
+      [ set hex-vecinos hexceldas-on patches at-points
+             [[0 1] [1 1] [1  0] [0 -1] [-1  0] [-1 1]]]]
+end
+~~~~
+
+Para que la utilidad sea completa, necesitamos añadir otra raza de
+tortugas que sea móvil y que pueda desplazarse por esta nueva
+teselación basándose únicamente en la información local que le
+proporciona cada celda. Para ello, podemos añadir el
+siguiente código:
+
+~~~~ netlogo
+breed [ moviles movil]
+moviles-own [ posicion ]
+to setup-moviles
+  create-moviles 1 [
+    set color blue
+    set posicion one-of hexceldas
+    move-to posicion ]
+end
+to mover-movil
+  let vecinas [hex-vecinos] of posicion
+  set posicion one-of vecinas
+  move-to posicion
+end
+~~~~
+
+Observemos que cada agente móvil tiene una propiedad,
+`posicion`, en la que almacenamos en qué celda se encuentra
+en cada momento ^[Cuando usamos los patches esta condición no es necesaria porque las coordenadas de la tortuga determinan con facilidad en qué patch se encuentra.]. Cada vez que creemos un
+móvil, hemos de asignarle una posición adecuada por medio de las
+`hexceldas`. Posteriormente, cuando queramos mover el agente
+móvil, podemos conocer sus opciones de movimiento por medio de los
+vecinos de su `posición` (información local).
+
+El siguiente código muestra un ejemplo muy sencillo de uso; observa
+que se debe bajar previamente el lápiz del agente para que deje
+rastro (figura [[##fig-movhex]]).
+
+![Figura [fig-movhex]: Movimiento de una tortuga por el plano con teselación
+hexagonal.](img/image02.png width=151px)
+
+~~~~ netlogo
+to go
+  ask moviles [ repeat 3 [mover-movil]]
+end
+~~~~
+
+Se debe tener una precaución: debido a que la capa de dibujo es
+inferior a la capa en la que se representan los agentes en NetLogo,
+y como los *patches hexagonales* son realmente tortugas, el
+rastro que dibujase una tortuga se ocultaría debajo de las celdas
+hexagonales. Si queremos que este rastro sea visible, podemos
+utilizar transparencias para la representación de las celdas. En el
+ejemplo anterior se ha usado la representación RGB para
+el color ( [100 100 100] , que corresponde con un color gris) y se
+ha añadido un cuarto elemento a la lista que determina su
+opacidad ^[La opacidad de un color es un número entre 0 y 255, donde 0 es totalmente transparente y 255 completamente opaco.]:
+
+~~~~ netlogo
+ask patches [
+  sprout-hexceldas 1 [
+    set color [100 100 100 100]
+    if pxcor mod 2 = 0 [ set ycor ycor - 0.5 ]]]
+~~~~
+
+!!!actividad:#
+    Aprovechando la teselación hexagonal, genera un conjunto de
+    tortugas que se muevan por ella, con la restricción de que dos
+    tortugas no pueden ocupar el mismo "patch hexagonal".
+
+## Usando grafos como soportes
+
+Siguiendo el mismo camino que hemos iniciado en la sección anterior,
+podemos utilizar grafos, con sus relaciones de vecindad establecidas
+por los enlaces, como soporte para el movimiento y localización de
+agentes móviles.
+
+El proceso con los móviles es equivalente. La única diferencia
+radica en que la vecindad de cada localización
+vendrá dada por los reportes
+`link-neighbors` o equivalentes.
+
+Como muestra, vamos a recuperar el de los transmisores de mensajes
+(diseñado en el capítulo [Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes](../Conjuntos_de_Agentes/index.html)), pero soportado ahora
+sobre un grafo geométrico tal y como se vio
+en el capítulo [Grafos/redes en NetLogo](../Grafos_y_Redes/index.html). En las notas al margen se ofrecen
+explicaciones de algunas secciones del código.
+
+!!!side:
+    Creamos los enlaces del grafo en función de la distancia entre los nodos para conseguir un grafo geométrico.
+
+!!!side:
+    Los móviles se sitúan aleatoriamente en el grafo, haciendo que su `localización` sea uno de los nodos del grafo.
+
+~~~~ netlogo
+breed [nodos nodo]
+breed [moviles movil]
+moviles-own [localizacion]
+to setup
+  ca
+  crear-soporte
+  crear-moviles
+  ask one-of moviles [set color red]
+  reset-ticks
+end
+
+to crear-soporte
+  create-nodos tam-mundo [
+      setxy random-xcor random-ycor
+      set shape "circle"
+      set color white ]
+  ask nodos [create-links-with other nodos in-radius radio]
+  repeat 50 [
+    layout-spring nodos links .7 radio .5
+    ask nodos [setxy xcor * .999 ycor * .999] ]
+end
+
+to crear-moviles
+  create-moviles poblacion [
+    set localizacion one-of nodos
+    move-to localizacion
+    set color blue ]
+end
+~~~~
+
+Para manejar el modelo desde el interfaz, se añaden los siguientes
+controles:
+
+![](img/image03.png width=378px)
+
+- **`radio`**: slider que controla el radio del
+  grafo geométrico  ^[Es decir, la condición de cercanía de los nodos para que queden conectados por un enlace.].
+- `**Tam-Mundo**`: slider para fijar el número de nodos que tendrá el grafo soporte.
+- `**Poblacion**`: slider para fijar el número de agentes móviles que se situarán en el mundo.
+- `**setup**`: botón que ejecuta el procedimiento `setup`, que genera el grafo soporte y sitúa en él los agentes.
+- `**go**`: botón de tipo forever que ejecuta el procedimiento `go`.
+- `**plot 1**`: gráfica que muestra la evolución temporal del número de individuos que conocen el mensaje.
+
+El único procedimiento que presenta algunas diferencias con respecto
+al caso de la teselación hexagonal es
+`mover`, en el que, debido a que el grafo es general, para
+asegurarnos de que no se producirá un error en tiempo de ejecución
+hemos de comprobar previamente si la `localizacion` del
+agente (que es un nodo del grafo) tiene algún vecino ^[Los vecinos se calculan por medio de `link-neighbors`.].
+
+~~~~ netlogo
+to mover
+  let vecinos [link-neighbors] of localizacion
+  if any? vecinos [
+    set localizacion one-of vecinos
+    move-to localizacion ]
+end
+~~~~
+
+En el procedimiento `go` se han incluido algunas
+instrucciones que se encargan de pedirles a los agentes que tengan
+el mensaje que lo distribuyan entre los demás agentes que haya en su
+misma localización:
+
+~~~~ netlogo
+to go
+  if not any? moviles with [color = blue] [stop]
+  ask moviles [mover]
+  ask moviles with [color = red] [
+    ask moviles-here with [color = blue]
+    [ set color red ]]
+  tick
+end
+~~~~
+
+En este caso aprovechamos que los agentes están efectivamente
+situados sobre el mismo nodo; pero puede ocurrir que en algunos
+casos el grafo sea una estructura abstracta que no queremos
+representar. Entonces, podemos usar la siguiente forma, más general:
+
+~~~~ netlogo
+ask moviles with [localizacion = [localizacion] of myself]
+   [...]
+~~~~
+
+## Ejecución concurrente
+
+Ya hemos visto que el principal motor de agentes
+en NetLogo:
+
+~~~~ netlogo
+     ask agentes [
+       acciones]
+~~~~
+
+funciona por medio de una simulación del
+paralelismo que, en cada ejecución, da una
+ordenación aleatoria de los `agentes` y después cada uno de
+ellos ejecuta completamente, siguiendo ese orden, el bloque de
+`acciones` completo. Esto quiere decir que, hasta que un
+agente no acaba el bloque completo, el siguiente no comienza con la
+ejecución del mismo bloque de acciones.
+
+Existe una variante de esta instrucción que permite que varios
+agentes ejecuten simultáneamente un bloque de acciones. De nuevo
+hemos de entender correctamente qué significa
+*simultáneamente* en este contexto, ya que no existe el
+paralelismo real en NetLogo.
+
+La instrucción es
+**`ask-concurrent`**, que tiene un
+formato similar al anterior:
+
+~~~~ netlogo
+     ask-concurrent agentes [
+       acciones]
+~~~~
+
+Supongamos un conjunto de agentes, `Ag=(ag1 ag2 ag3)`, sobre
+el que ejecutamos:
+
+~~~~ netlogo
+     ask-concurrent Ag [
+       accion1
+       accion2]
+~~~~
+
+El efecto es el siguiente: se ordena aleatoriamente el conjunto
+`Ag` (supongamos que el resultado de la ordenación es
+`(ag1 ag3 ag2)`) y cada agente ejecuta la `accion1`;
+cuando todos ellos hayan acabado, cada uno, siguiendo el orden,
+ejecuta la `accion2` ^[Para NetLogo una acción individual no es lo mismo que una instrucción, sino un bloque de instrucciones que provocan un cambio en el estado del mundo.].
+
+Para ver la diferencia, crea unas cuantas tortugas y ejecuta estas
+dos instrucciones por separado (baja la velocidad de reproducción
+del mundo):
+
+~~~~ netlogo
+ask turtles [ fd 5 ]
+ask-concurrent turtles [ fd 5 ]
+~~~~
+
+Vamos a ver ahora un ejemplo real aplicado al modelo que hicimos en
+la sección anterior. Supongamos que queremos que las tortugas que
+van moviéndose entre los nodos del grafo muestren el recorrido que
+realizan para llegar de uno a otro ^[Es decir, que se vea cómo se desplazan sobre el enlace]. Para conseguirlo, podemos
+modificar el procedimiento `mover` como se indica a
+continuación:
+
+~~~~ netlogo
+to mover
+  let vecinos [link-neighbors] of localizacion
+  if any? vecinos [
+    set localizacion one-of vecinos
+    let d distance localizacion / 1000
+    repeat 1000 [
+      face localizacion
+      fd d
+      display]
+    move-to localizacion ]
+end
+~~~~
+
+!!!side:
+    La instrucción **`display`** es importante porque, debido a que el modelo está basado en ticks, sólo se actualizará la representación gráfica cuando se ejecute la instrucción `tick`, y esto sólo se realiza cuando todas las tortugas se han desplazado; al utilizar `display`, forzamos a que se muestre el avance intermedio de cada agente.
+
+Obsérvese que hemos calculado la distancia entre el nodo en el que
+se encuentra actualmente el agente y el nodo destino
+(`localizacion`), y hacemos avanzar al agente esa distancia
+en fracciones de milésimas (orientándolo en cada paso hacia el nodo
+destino para evitar errores de cálculo).
+
+Si el único cambio que realizamos es el mostrado en el código
+anterior no conseguiremos el efecto deseado, ya que veríamos que
+cada agente, de manera secuencial, recorrería su trayecto, y
+perderíamos el paralelismo simulado inherente al
+modelo.
+
+!!!actividad:#
+    Prueba a hacerlo y comprueba que realmente es
+    así.
+
+Para conseguir el efecto deseado cambiamos la llamada `ask
+moviles [mover]` del procedimiento `go` original por esta
+otra ^[El resto del procedimiento queda igual.]:
+
+~~~~ netlogo
+ask-concurrent moviles [mover]
+~~~~
+
+Con lo que cada agente ejecutará cada sección del bloque mover con
+el tipo de concurrencia explicado anteriormente ^[Por las características de `ask-concurrent`, podemos prescindir de la instrucción `display`, lo que acelera la ejecución considerablemente.].
+
+## Ejercicios
+
+1. Aprovechando la teselación hexagonal que hemos visto en este
+   capítulo, genera tres tipos de tortugas que se desplacen en cada una
+   de las tres direcciones principales del mundo hexagonal y haz que se
+   muevan en su dirección de patch hexagonal en patch hexagonal, con la
+   restricción de que en cada hexágono sólo cabe una tortuga, por lo
+   que, si el hexágono está ocupado, la otra tortuga no avanza (figura
+   [[##fig-hex2]]).
+
+   ![Figura [fig-hex2]: Tres familias de móviles en la teselación hexagonal.](img/image05.png width=151px)
+2. Adapta, en aquellos que tenga sentido, los modelos que hayamos
+   visto en capítulos anteriores al caso en el que el soporte físico de
+   los agentes móviles sea un grafo. En donde tenga sentido, aplica
+   también los grafos dirigidos.
+3. Realiza un modelo en el que los agentes móviles vayan visitando
+   de forma aleatoria los nodos de un grafo y contabiliza el número de
+   veces que un nodo es visitado. ¿Qué información nos puede dar este
+   dato?, ¿en qué situaciones del mundo real puede ser aplicable esta
+   información?, ¿encuentras alguna similitud entre los resultados
+   obtenidos y el ejercicio de difusión en grafos visto en el tema
+   anterior?
+4. **Problemas de caminos mínimos en grafos** ^[El procedimiento que vamos a ver aquí se basa en lo que se conoce **recorrido en anchura de un grafo**.]:
+
+   En este ejercicio vamos a aplicar el siguiente método para calcular
+   los caminos más cortos entre dos nodos de un grafo, usando agentes
+   móviles: si queremos calcular el camino más corto (en cuanto a
+   número de pasos) que une los nodos `N1` y `N2`,
+   creamos agentes buscadores que irán explorando todas las opciones
+   desde `N1` moviéndose por el grafo hasta llegar a N2, el
+   primero que llegue habrá recorrido el camino más corto ^[El camino más corto no es necesariamente único, puede haber varios caminos del mismo tamaño que conecten esos dos nodos.].
+
+   1. Como ya hemos hecho en este capítulo, crea una raza de `nodos` y
+      otra de agentes móviles llamada `buscadores`. No necesitamos
+      crear una raza especial de enlaces, sino que usaremos los links no
+      dirigidos que por defecto crea NetLogo.
+   2. Añade la propiedad `camino` a los buscadores y la propiedad
+      `visitado¿ a los nodos ^[En `camino` los buscadores irán almacenando el camino que van construyendo. Como los buscadores van explorando los nodos, esta propiedad permite almacenar si el nodo ya ha sido visitado por algún buscador, en cuyo caso no se vuelve a considerar.]. Inicialmente, el valor de
+      `visitado¿ en todos los nodos es `false`.
+   3. Comenzamos por situar un buscador en el nodo inicial, `N1`, y
+      hacemos que, en ese buscador, `camino = [N1]`. Cambiamos el
+      valor de `visitado¿ en `N1` a `true`.
+   4. Ahora seguimos un procedimiento iterado similar al que hemos
+      realizado en ocasiones anteriores: mientras no hayamos encontrado el
+      nodo `N2` y siga habiendo nodos sin visitar, hacemos que
+      todos los buscadores generen copias suyas y las muevan a todos los
+      vecinos, que no hayan sido visitados, del nodo en el que están.
+      Debes actualizar el valor de `camino` de cada uno de ellos
+      para que añada el nuevo nodo en el que se sitúa al camino que tenía
+      almacenado hasta el momento, y también actualizar el valor de
+      `visitado¿ de los nuevos nodos que vamos
+      visitando ^[¿Cómo puedes controlar la posibilidad de que no haya un camino desde N1 a N2 (porque el grafo no sea conexo)?].
+   5. Cuando uno de los buscadores llegue al nodo `N2`, en su
+      propiedad `camino` tenemos almacenado el recorrido que le ha
+      llevado desde `N1` a `N2`.
+   6. Observa que los buscadores, una vez que han generado sus
+      clones, ya no son útiles, así que para ahorrar memoria podemos ir
+      eliminándolos.
+   7. Crea un procedimiento que, dado el grafo en las condiciones
+      anteriores, seleccione al azar dos de sus nodos y calcule (y
+      muestre) un camino mínimo entre ellos.
+5. **Problemas de búsqueda en grafos**:
+
+   Vamos a utilizar el procedimiento anterior para resolver un problema
+   de búsqueda en un grafo. Suponiendo que tenemos un agente móvil en
+   el grafo que debe llegar hasta cierto nodo, ayúdale a encontrar el
+   camino más corto que lo lleva hasta su objetivo y haz que lo
+   recorra.

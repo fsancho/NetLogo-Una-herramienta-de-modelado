@@ -1,0 +1,617 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Un paseo por NetLogo. Antecedentes y entorno
+
+![](img/image04.jpg width=416px)
+
+Debemos iniciar este libro con una breve revisión de qué significa
+modelar, del papel que juega en el proceso de experimentación y
+representación de fenómenos, y de la diferencia que puede suponer el
+disponer de una herramienta adecuada para facilitar la transición
+del mundo real en el que encontramos el problema al mundo formal en
+el que podemos comprenderlo y, en el mejor de los escenarios,
+resolverlo.
+
+## Modelado y resolución de problemas
+
+El conocimiento humano se basa principalmente en la observación y el
+análisis de fenómenos del mundo real en su sentido más amplio: desde
+las experiencias sensoriales del mundo natural, que abordan las
+áreas aplicadas, hasta las conceptualizaciones más abstractas,
+objeto de las áreas teóricas. Sorprende que aun cuando la distancia
+que separa algunos de los fenómenos es aparentemente insalvable, las
+metodologías empleadas para entender y predecir su comportamiento se
+asemejen. A raíz de tal constatación se formaliza durante el siglo
+XVII lo que conocemos como método científico; sus ventajas: asegura
+la robustez de las conclusiones obtenidas, puede ser aplicado a
+todas las áreas de conocimiento (sobre todo a las ciencias) y es
+independiente del tamaño del fenómeno observado. Aunque con
+variaciones según el momento histórico y los objetivos, el método
+científico se desarrolla en cuatro etapas:
+
+- observación: etapa en la que se examinan atentamente los hechos
+  y fenómenos que tienen lugar en el mundo real y que pueden ser
+  percibidos por los sentidos y medidos;
+- formulación de hipótesis: en la que se elabora una explicación provisional
+  de los fenómenos observados y de sus posibles causas;
+- experimentación: en la que se reproduce y observa repetidas
+  veces el fenómeno objeto de estudio, modificando las circunstancias
+  que se consideren necesarias y confirmar así cuáles son las que
+  provocan su aparición;
+- tesis o generación de una teoría
+  científica: en la que se interpretan los fenómenos observados de
+  acuerdo con los datos experimentales.
+
+Si la hipótesis se descubre falsa, deberá refutarse tras aportar los
+datos que la invalidan. Aumenta la probabilidad de éxito en buena
+medida cuanto mayor es el número de ejemplos o casos que permiten
+ilustrar el fenómeno estudiado. En muchas ocasiones, la experiencia
+se alimenta mediante la observación y manipulación del fenómeno
+real; en muchas otras, tal opción resulta físicamente imposible o
+desaconsejable, bien porque el fenómeno es inabarcable desde el
+punto de vista temporal o espacial, bien porque se basa en conceptos
+no manipulables, bien por razones éticas. Son precisamente los casos
+en que la manipulación de la realidad para reconstruir y probar
+hipótesis está vetada, los que han obligado al investigador a
+valerse de réplicas o modelos. Emplearemos en este libro la
+siguiente definición de modelo:
+
+> *Un modelo constituye una representación abstracta de cierto
+> aspecto de la realidad, formada esencialmente por los elementos que
+> caracterizan dicho aspecto de la realidad y por las relaciones que
+> mantienen esos elementos. *
+
+De entre todas las opciones para crear modelos, destaca una por su
+eficacia: el modelado matemático. Se presenta bajo formas tan
+dispares como las teorías matemáticas (basadas en sistemas de
+axiomas y demostraciones, etc.), los modelos numéricos (basados en
+ecuaciones lineales, ecuaciones diferenciales, cálculo estocástico,
+etc.) o los modelos computacionales (basados en sistemas de agentes
+y sus interacciones, sistemas de partículas, algoritmos evolutivos,
+etc.) que se han desarrollado espectacularmente en los últimos años
+debido a la capacidad tecnológica emergente.
+
+Bajo todas sus posibles formas, algunas de las ventajas que presenta
+la construcción de los modelos matemáticos son:
+
+1. el proceso de construcción de modelos revela con frecuencia
+   relaciones no evidentes a primera vista: el hecho de modelar suele
+   ir acompañado de una mejor comprensión del fenómeno que se está
+   representando;
+2. una vez construido, es posible extraer propiedades y
+   características de las relaciones entre los elementos del modelo que
+   de otra forma permanecerían ocultas;
+3. es posible simular situaciones complejas que no son
+   representables en otros tipos de modelos;
+4. a menudo proporcionan una resolución del problema, aunque no
+   sea una solución analítica sino numérica, realizada por ordenador.
+
+Los modelos se clasifican de muchas maneras en razón de la
+característica que se quiera destacar:
+
+- según la forma en que se representan los elementos del modelo,
+  podemos hablar de modelos icónicos, analógicos, simbólicos, etc.
+- según su función, de modelos predictivos, evaluativos, de
+  optimización ^[Los modelos predictivos informan del comportamiento de sus parámetros en un futuro. Los evaluativos intentan medir las diferentes alternativas, para poder comparar sus resultados. Y los modelos de optimización tratan de identificar un óptimo del problema, es decir, la mejor de las alternativas posibles.], etc.;
+- según el tipo de realidad que quieren modelar, podemos hablar
+  de modelos deterministas frente a modelos estocásticos ^[En los modelos deterministas la evolución futura del modelo está completamente determinada por el estado actual del mismo, mientras que en los estocásticos esta evolución puede depender de comportamientos aleatorios medibles por medios estadísticos.];
+- según el modo en que se representa el tiempo, distinguimos entre
+  modelos estáticos y modelos dinámicos ^[No hay evolución temporal en los modelos estáticos y sí en los dinámicos.].
+
+En general, un buen modelo es aquel que se ajusta al fenómeno real
+de forma que nos permite comprender mejor sus propiedades y ampliar
+el conocimiento que tenemos de él. A lo largo de la experiencia
+acumulada en diversas disciplinas que hacen uso del modelado como
+herramienta esencial, se han destacado las siguientes fases para
+construir un buen modelo:
+
+![](img/image22.png width=340px)
+
+1. A partir del fenómeno real, tras una fase de interpretación
+   de las observaciones pasamos a otra de formalización (haciendo uso
+   de algún lenguaje formal).
+2. Si el modelo que queremos conseguir tiene propiedades
+   dinámicas o admite un proceso de simulación que ayude a comprender
+   la realidad, procedemos a implementar dicha formalización en un
+   sistema que permita considerar este dinamismo.
+3. Por último, y tras haber ejecutado simulaciones en el
+   modelo, evaluamos los resultados obtenidos confrontándolos con los
+   que se pueden observar en el mundo real.
+
+Debe tenerse en cuenta que lo normal no es realizar estos pasos
+siguiendo un proceso lineal y directo, sino que se forma un ciclo de
+vida en el que, por aproximaciones sucesivas, obtenemos una
+colección de modelos cada vez más fieles (al menos, en las
+características que son el foco de nuestra hipótesis) al fenómeno
+real.
+
+Por su importancia como herramienta de investigación y teniendo en
+cuenta las fases necesarias para conseguir un modelo correcto, no
+cabe duda de que modelar es una actividad que se sitúa en el centro
+del proceso de generación y obtención de conocimiento, tanto a nivel
+educativo como a nivel de investigación ^[Algo que no debe sorprender, ya que el proceso de investigación no es más que una continuación de un proceso educativo, basado en el descubrimiento, y en el que muchas veces la figura de maestro y discípulo recaen en la misma persona.]: ser capaz de modelar un problema es una muestra de
+haberlo comprendido correctamente, a la vez que la demostración de
+que se poseen las herramientas técnicas necesarias para su
+representación en un sistema formal.
+
+El objetivo de este libro es proporcionar las bases necesarias para
+disfrutar de la autonomía que permite generar modelos que ayuden a
+plantear y verificar hipótesis plausibles. Veremos cómo Netlogo nos
+brinda la gran ventaja de ofrecer en un solo bloque una herramienta
+capaz de abordar prácticamente todo el proceso de modelado que hemos
+expuesto.
+
+![](img/image23.png width=378px)
+
+Al tratarse de un lenguaje de programación, el proceso de
+implementación es natural en NetLogo; aunque, gracias al tipo de
+elementos con los que trabaja, influirá también en el proceso de
+conceptualización y formalización del fenómeno real. Las
+características de la plataforma hacen que la primera parte del
+proceso se simplifique considerablemente; pero va más allá y nos
+permite evaluar los resultados de su ejecución para poder
+compararlos con el mundo real por medio de la generación automática
+de experimentos y su ejecución.
+
+## ¿Qué es NetLogo?
+
+La mejor definición de lo que puede ser esta herramienta la aportan
+sus propios creadores ^[Fue creado en 1999 por Uri Wilensky y ha estado en desarrollo ininterrumpido desde entonces en el *Center for Connected Learning and Computer-Based Modeling*, de la Universidad de Northwestern, Evanston, Illinois.] que, como
+dicen en el manual online de NetLogo:
+
+- es un entorno de programación para la simulación de fenómenos
+  naturales y sociales.
+- es suficientemente simple para estudiantes y profesores, y
+  suficientemente avanzado para que sirva de herramienta potente a
+  investigadores de muchas áreas.
+- permite a los usuarios cargar simulaciones y *jugar*
+  con ellas, explorando sus comportamientos bajo condiciones
+  cambiantes. Y también proporciona un entorno de desarrollo que
+  permite a estudiantes, profesores y creadores de currículos crear
+  sus propios modelos.
+- es especialmente adecuado para el modelado de sistemas
+  complejos que evolucionan en el tiempo. El programador puede dar
+  instrucciones a cientos o miles de *agentes* ^[Por ahora es suficiente con pensar en un *agente* como un individuo que es capaz de trabajar de forma autónoma y que interactúa con su entorno y otros agentes.] que actúan
+  independientemente, lo que hace posible explorar las conexiones
+  entre el comportamiento de los individuos a nivel local (nivel
+  **micro**) y los patrones que emergen de sus interacciones a
+  nivel global (nivel **macro**).
+- representa a la siguiente generación de lenguajes de modelado
+  *multiagente* ^[*Multiagente* significa que no trabaja con un solo individuo, sino con un grupo de ellos.], que
+  incluyen, entre otros, a **StarLogo** y **StarLogo TNG**.
+- tiene una extensa documentación y numerosos tutoriales. También
+  viene con la **Biblioteca de Modelos**, una gran colección de
+  simulaciones predefinidas que pueden ser usadas y modificadas. Estas
+  simulaciones abordan contenido de áreas de las ciencias naturales y
+  sociales, incluyendo biología, medicina, física, química,
+  matemáticas, computación, economía y psicología social. Muchos
+  currículos basados en modelos desarrollados con esta herramienta
+  están disponibles en la biblioteca, y hay más en desarrollo.
+- también puede ayudar a crear simulaciones participativas en
+  clase con una herramienta llamada **HubNet** ^[A través de una red de ordenadores o haciendo uso de dispositivos móviles. Actualmente únicamente soporta las calculadoras gráficas de Texas Instruments como ejemplo de dispositivo móvil, pero está en marcha su adaptación a tabletas y smartphones.] que trae
+  incorporada, de forma que cada estudiante puede controlar uno de los
+  agentes en una simulación.
+- se ejecuta en una máquina virtual Java (JVM), por tanto, funciona
+  en todas las plataformas principales (Mac, Windows, Linux, y otras).
+  Se puede ejecutar como una aplicación independiente, pero los
+  modelos diseñados en él también pueden ejecutarse como applets de
+  Java en un navegador web. También permite trabajar por medio de la
+  línea de comandos y por manipulación directa desde otros lenguajes
+  de programación y/o herramientas, ya que proporciona una interfaz de
+  comunicación para su manejo a bajo nivel.
+
+Además, se debe añadir que en la actualidad NetLogo es un proyecto
+de  software libre que está siendo mantenido por una comunidad
+creciente, liderada por *Seth Tisue*, con un proceso de
+evolución continuo y en el que hay un gran trabajo colaborativo a
+todos los niveles (desde la creación de modelos para el resto de la
+comunidad hasta la creación de extensiones o actualizaciones del
+núcleo de la aplicación). En el momento de la creación de este libro
+su código y planes de trabajo se pueden encontrar en un repositorio
+de Github ^[https://github.com/NetLogo].
+
+## Del Logo al NetLogo
+
+**Logo** es un lenguaje de programación de  alto nivel que
+nació en los años 60, basado en **Lisp**, y de muy fácil
+aprendizaje, por lo que ha sido usado durante mucho tiempo como
+primera aproximación para mostrar los principios de programación a
+niños y jóvenes (figura [[##fig-tortugareal]]).
+
+![Figura [fig-tortugareal]: Implementación hardware de una tortuga para dibujar.](img/tortuga_valiant.jpg width=188px)
+
+Sin embargo, a pesar de estas intenciones didácticas, no debemos
+creer  que es un lenguaje pobre, ya que dispone de todas las
+características necesarias para poder practicar e implementar todos
+los conceptos usuales de programación funcional
+avanzada ^[Como son: recursión, estructuras avanzadas de datos, funciones de orden superior (es decir, funciones que operan sobre funciones), etc.].
+
+Sin duda, una de las  características más reconocibles de Logo es su
+capacidad para manejar unos pequeños *objetos gráficos* que
+permiten la realización de figuras geométricas por medio de
+instrucciones básicas, y que, como podemos ver en la figura
+[[##fig-tortugareal]], incluso a veces han tomado forma física.
+
+![](img/tortuga_cuadrado.svg width=227px)
+
+Aunque realmente hablamos de Logo como *un lenguaje*, se
+corresponde  con una familia de lenguajes similares entre sí y no
+hay una definición estándar del mismo. NetLogo comparte suficientes
+características con esta familia de lenguajes como para ser
+considerado uno más de ellos, aunque con algunas diferencias
+importantes que detallamos en los siguientes puntos ^[Si no has sido usuario de Logo en alguna de sus versiones puedes saltar directamente a la sección siguiente, y esperar a más adelante, cuando sepas algo de NetLogo, para volver aquí.]:
+
+- La precedencia de los operadores matemáticos es diferente. Los
+  operadores infijos (aquellos que se escriben entre los operandos,
+  como `+`, `*`, etc.) tienen menor precedencia que las
+  funciones con nombre. Por ejemplo, `sin x + 1 = (sin x) + 1`.
+- Las funciones `and` y `or` son funciones especiales
+  que cortocircuitan el cálculo, lo que quiere decir que evalúan el
+  segundo argumento únicamente si es necesario ^[Con el operador `or`, en cuanto se encuentra un argumento cierto, no evalúa los demás porque el resultado global es cierto. Con el operador `and`, en cuanto se encuentra con un argumento falso, no evalúa los demás porque el resultado global es falso.].
+  Esta característica hace que la evaluación de cadenas de
+  condicionales sea más eficiente.
+- Solo se pueden definir procedimientos en la pestaña de
+  **Código**, y no de forma interactiva en el **Centro de
+  Comandos**. En los siguientes capítulos profundizaremos en estos dos
+  elementos.
+- Las funciones que devuelven valores deben ser definidas con
+  la palabra clave `**to-report**`, y en estos casos, el
+  comando para devolver un valor ha de ser **`report`**.
+- Al definir un procedimiento que admite parámetros de entrada,
+  éstos deben estar encerrados entre corchetes.
+- Los nombres de las variables siempre deben ser elegidos
+  comenzando sin signos de puntuación, por lo que no son válidos los
+  usos `:var` o `"var` tan comunes en otros Logos.
+- Las variables locales y las entradas de los procedimientos
+  se verifican léxicamente, no dinámicamente (es decir, si hay un
+  error, se marca antes de la ejecución).
+- NetLogo no tiene el tipo de dato `word` (también
+  llamados `símbolos`), pero tiene el tipo `string`
+  (cadena) ^[Por ejemplo, lo que en Logo sería `[una frase]` (una lista de palabras), debería ser en NetLogo `“una frase”` (una cadena) o bien `[“una” “frase”]` (una lista de cadenas).].
+- Las **`Tasks`** (o funciones
+  *lambda* ^[Una función *lambda* es una función anónima, a la que no se le pone nombre, y que puede ser tratada como cualquier otro dato del programa.]) proporcionan una característica
+  novedosa que ya es habitual en los lenguajes Lisp modernos, pero no
+  en los Logos clásicos.
+- Las estructuras de control, como `**if**` o
+  `**while**`, son formas especiales, y no funciones
+  ordinarias. Las formas especiales no se pueden definir, por lo que
+  no se pueden crear nuevas estructuras de
+  control ^[Parte de esta funcionalidad se puede conseguir por medio de las **tasks**, como veremos más adelante.].
+- El comando `**run**` de NetLogo actúa sobre
+  `**tasks**` y cadenas, pero no sobre listas, y no
+  permite la definición ni redefinición de procedimientos.
+
+Y, desde luego, NetLogo nos ofrece una capacidad fundamental que no
+se encuentra en la mayoría de los otros lenguajes de la familia
+Logo: trabaja directamente con agentes y es capaz de diferenciar
+*familias de agentes* para diseñar comportamientos
+individualizados para cada familia.
+
+## Instalación y ejecución de NetLogo
+
+Gracias a que NetLogo se ejecuta en la máquina virtual de Java,  y
+que admite la posibilidad de grabar los modelos como
+**applets** de Java (obsoleto), hay dos formas de ejecutarlos:
+
+1. Tener el programa instalado y abrir el modelo desde la
+   aplicación.
+
+   ![](img/image07.jpg width=265px)
+2. Por medio de un navegador web accediendo (en local o en un
+   servidor en internet) al fichero asociado al applet. Esta modalidad
+   presenta algunas limitaciones si se quiere hacer uso de
+   funcionalidades especiales ^[Además de las propias restricciones impuestas por medidas de seguridad en la ejecución de applets, algunas extensiones pueden no funcionar en modo applet.],
+   pero admite la casi totalidad de ejemplos habituales.
+
+   ![](img/image03.jpg width=246px)
+
+A pesar de que ambas son válidas para la ejecución interactiva de
+los modelos y su uso del interfaz, hay notables diferencias entre
+ellas. La más llamativa es que, mientras que en la ejecución del
+applet solo se puede acceder a la vista del interfaz del modelo (y,
+por tanto, no se pueden introducir modificaciones), en la ejecución
+desde el programa completo no sólo se accede a esta vista
+interactiva, sino que se puede acceder a la pestaña de código (que
+permite modificar el modelo) y a las herramientas adicionales que se
+proporcionan en la aplicación y que veremos brevemente en este mismo
+capítulo.
+
+En realidad, existe una tercera forma de ejecutar los modelos de
+NetLogo, o incluso de operar con él, que es lo que se conoce como
+ejecución **headless**, que no carga el interfaz gráfico de
+NetLogo pero sí permite una ejecución completa de toda su
+funcionalidad como lenguaje de programación y motor de ejecución.
+Incluso, teniendo en cuenta que se ejecuta completamente en Java, se
+puede utilizar como librería para el desarrollo de aplicaciones que,
+cuando sea necesario, hagan uso del motor de NetLogo por medio de su
+API ^[API (del inglés **Application Programming Interface**) o **Interfaz de Programación de Aplicaciones**, es el conjunto de funciones y procedimientos que ofrecen algunas librerías para poder ser utilizadas por otro software.] de
+programación.
+
+Para la mayor parte del contenido de este libro haremos uso de la
+aplicación completa, por lo que es aconsejable instalarla siguiendo
+los pasos que se especifican en la página oficial de NetLogo.
+
+## Una visión rápida del entorno de trabajo
+
+Tras el proceso de instalación, podremos encontrar varias
+aplicaciones  en su carpeta junto a **NetLogo
+x.x.x** ^[Los números dependen de la versión. La 5.3.1 es la versión estable en el momento de crear este documento.], que son
+**NetLogo 3D**, una versión que permite trabajar con modelos en
+mundos 3D, y **Hubnet**, que explicaremos brevemente al final de este
+capítulo y más extensamente en el capítulo 14.
+
+Al abrir la aplicación lo primero que debe llamar nuestra atención
+es  la existencia de 3 pestañas que contienen las secciones
+principales sobre las que definiremos nuestros modelos:
+
+![](img/image01.png width=265px)
+
+1. **Pestaña de interfaz** (**Interface**): en la que se
+   representa el mundo en el que se ejecutan las simulaciones, y donde
+   podemos definir el interfaz que permite al usuario interactuar con
+   el modelo.
+2. **Pestaña de Información** (**Info**): en la que
+   podemos añadir información relacionada con nuestro modelo para
+   aclarar conceptos de programación, explicar su funcionamiento, el
+   modelo real que simula, etc. ^[El editor que proporciona es muy sencillo pero, usando un formato parecido al de las wikis, podemos conseguir resultados similares a los de cualquier página HTML.]
+
+   ![](img/image15.png width=265px)
+3. **Pestaña de código** (**Code**): donde se escriben
+   los procedimientos y declaraciones que definen el comportamiento del
+   modelo ^[Proporciona las herramientas mínimas imprescindibles para una correcta edición del código.].
+
+   ![](img/image00.png width=265px)
+
+Como es habitual en todos los programas que trabajan con ventanas,
+en el menú superior encontraremos, además de las habituales opciones
+de **Ficheros**, **Edición** y **Ayuda**, el menú
+**Tools** (**Herramientas**) con el que accederemos a las
+herramientas adicionales que complementan la experiencia con
+NetLogo.
+
+Algunas de las más importantes son:
+
+- **Color Swatches**: Permite navegar por el sistema de
+  colores que usa NetLogo ^[Más adelante veremos las peculiaridades de este sistema.]. Además, cuando se accede a él
+  desde algunas secciones del programa, puede usarse para seleccionar
+  colores de forma interactiva.
+
+  ![](img/image11.png width=265px)
+
+!!!actividad:#
+    Abre esta herramienta y acostúmbrate al
+    sistema de colores de NetLogo. Cambia la resolución del muestreo por
+    medio del control `Increment` y observa el contraste del
+    color elegido sobre fondos negro y blanco.
+
+- **Turtle Shapes Editor**: Permite editar el
+  aspecto ^[Este aspecto se define por medio de formas vectoriales, de manera que puedan ser escalables sin perder resolución.] que muestran las tortugas en pantalla de forma que su
+  representación facilite el reconocimiento del tipo de tortuga que es
+  (y con él, su posible funcionamiento y comportamiento). Estas formas
+  se almacenan en cada modelo, y además el sistema permite importar
+  formas de otros modelos ya creados y de una librería que se precarga
+  con el programa.
+
+  ![](img/image08.png width=208px)
+
+!!!actividad:#
+    Carga algunas formas en el editor para ver
+    cómo  están hechas y crea las tuyas propias. Fíjate en las distintas
+    formas simples que se pueden utilizar y el uso de la paleta básica
+    de colores.
+
+- **Link Shapes Editor**: Permite editar el aspecto de los
+  enlaces que pueden conectar las tortugas entre sí, con parámetros
+  para controlar su curvatura y las características visuales de las
+  líneas e indicadores.
+
+  ![](img/image05.png width=113px)
+- **BehaviorSpace**: Permite definir y lanzar conjuntos
+  de experimentos sobre el modelo y grabar automáticamente todos sus
+  resultados para ser analizados posteriormente con herramientas
+  externas ^[Además, si disponemos de un ordenador con multiprocesador, permite hacer paralelismo real en su ejecución, lanzando experimentos independientes en cada uno de ellos.].
+
+  ![](img/image09.png width=265px)
+- **System Dynamics Modeler**: Abre una funcionalidad de
+  NetLogo que permite diseñar un modelo de NetLogo por medio de
+  técnicas habituales y estandarizadas de sistemas
+  dinámicos ^[En la actualidad tiene muy poco uso, aunque es una funcionalidad que para ciertos tipos de problemas puede resultar muy cómoda.].
+
+  ![](img/image10.png width=265px)
+- **HubNet Client Editor**: Abre el editor de interfaces de
+  clientes para los experimentos colaborativos que se pueden ejecutar
+  por medio de **HubNet**.
+
+  ![](img/image14.png width=265px)
+
+## La Biblioteca de modelos
+
+Como hemos comentado anteriormente, uno de las características más
+interesantes que tiene NetLogo es la cantidad de ejemplos completos
+que vienen por defecto en su instalación (todos ellos listos para
+ser ejecutados y modificados), y que recorren prácticamente
+cualquier área de conocimiento en el que el modelado de experimentos
+pueda tener sentido.
+
+![Figura [fig-menuficheros]: Menú de Ficheros.](img/image06.png width=188px)
+
+Por medio del menú de **Ficheros** (figura
+[[##fig-menuficheros]])  podemos acceder al navegador de modelos
+(**Models Library**), que nos muestra un árbol de carpetas con
+los modelos agrupados según un criterio muy claro:
+
+![](img/image12.png width=302px)
+
+- **Sample Models**: Contiene los modelos clasificados
+  según el área de conocimiento al que pertenecen (Arte, Biología,
+  Química y Física, Computación, etc.)
+- **Curricular Models**: Agrupa aquellos modelos que se pueden
+  encuadrar en un proyecto curricular determinado. Estos proyectos
+  curriculares no tienen por qué englobarse dentro de un área de
+  conocimiento concreta, sino que suelen ser transdisciplinares, y
+  normalmente atienden a proyectos concretos que se están
+  desarrollando en el *Center for Connected Learning and
+  Computer-Based Modeling* (el mismo centro en el que se mantiene
+  NetLogo) ^[Algunos de los modelos que aparecen bajo esta clasificación pueden aparecer también en la clasificación anterior bajo alguna de las áreas de conocimiento.].
+- **Code Samples**: presenta algunos modelos que tienen como
+  objetivo destacar, y practicar, algunas de las características del
+  lenguaje de programación, por lo que pueden ser usados como pequeñas
+  muestras para profundizar en algunos conceptos clave del lenguaje.
+- **HubNet Activities**: muestra algunos modelos que están
+  preparados para ser usados como actividades colaborativas por medio
+  de la herramienta HubNet de NetLogo.
+
+Recomendamos que se empiece directamente por una exploración
+extensiva  de los modelos que vienen en la carpeta **Sample
+Models**, tanto para ver la diversidad de posibles campos de
+aplicación como para hacerse una idea de la potencia que puede
+llegar a desarrollar este pequeño lenguaje de programación sin un
+esfuerzo excesivo.
+
+!!!actividad:#
+    Para ello, abre el modelo, lanza las simulaciones e interactúa
+    con los controles que se han dispuesto en su interfaz, acude después
+    a la pestaña de información para saber más acerca de cuál es el
+    objetivo del modelo, conocer un poco acerca de cómo se ha programado
+    y explorar las posibles extensiones que se proponen para
+    profundizar, tanto en el modelo real que intenta explicar, como en
+    las técnicas de programación que pueden ser útiles para abordarlo,
+    pasa después a la pestaña de código para ver cómo se ha programado.
+    Aunque todavía no sepas nada acerca del lenguaje de programación,
+    intenta leerlo y sorpréndete con lo comprensible que resulta el
+    código escrito en NetLogo.
+
+## Recursos en la web
+
+Como hemos comentado, una de las grandes cualidades de NetLogo es su
+comunidad de usuarios (lo que ha llevado, tras un esfuerzo
+considerable de trabajo, a reprogramar completamente la herramienta
+para convertirla en una aplicación de código abierto), y que se
+traduce en la existencia de una gran cantidad de recursos
+disponibles en la web.
+
+A continuación enumeramos solo aquellos que muestran más actividad,
+que se actualizan con más frecuencia, o que ofrecen un contenido más
+cuidado ^[Debe tenerse en cuenta que casi todo el material disponible en la actualidad se encuentra en inglés.]:
+
+- El primer recurso fundamental es la propia página oficial de
+  NetLogo ^[*http://ccl.northwestern.edu/netlogo/*], desde
+  donde se puede acceder a una gran colección de recursos externos
+  (algunos de los cuales enumeraremos aquí).
+- Dentro de la página oficial destaca el manual
+  web ^[*http://ccl.northwestern.edu/netlogo/docs/*] que
+  proporcionan (que también se instala localmente junto con la
+  aplicación y al que se puede acceder por el menú de **Ayuda**)
+  y que contiene un completo manual de referencia del lenguaje,
+  introducción a la aplicación y algunos tutoriales básicos para
+  adentrarse en su uso.
+- Existe también un Grupo de Usuarios de NetLogo (alojado en
+  Yahoo
+  Grupos ^[*http://groups.yahoo.com/group/netlogo-users/*])
+  donde se pueden compartir dudas e ideas con otros usuarios de la
+  comunidad, así como un Grupo de usuarios de NetLogo en el ámbito
+  educativo ^[*http://groups.yahoo.com/group/netlogo-educators/*].
+- La página oficial también sirve de repositorio de modelos
+  generados por la comunidad, de forma que se puedan descargar o
+  ejecutar como applets en la misma página (aquellos para los que sea
+  posible). Recientemente, se ha inaugurado un sitio en el que se
+  pueden compartir modelos de NetLogo de forma colaborativa, su nombre
+  es *NetLogo Modeling Commons*
+   ^[*http://modelingcommons.org*. Desde la versión 5.0.4, NetLogo añade una opción en el menú de Ficheros para facilitar la subida directa de modelos a este repositorio.]
+- En Yutzu ^[*http://www.yutzu.com/*] se puede encontrar un
+  paquete que contiene información variada sobre la herramienta, así
+  como un conjunto de videos (en inglés) que fueron diseñados a modo
+  de tutorial por Carl Boettiger ^[Fueron diseñados para la versión 4 de NetLogo, pero siguen siendo válidos en un prcentaje muy amplio para la versión actual.].
+- Como ya dijimos, en GitHub se encuentra el repositorio asociado
+  al código fuente de la
+  aplicación ^[*https://github.com/NetLogo*] (sólo para
+  usuarios avanzados con conocimientos en Java y/o Scala).
+- *James Steiner*, uno de los mejores programadores de
+  NetLogo, tiene una interesante biblioteca propia de modelos de
+  NetLogo llamada
+  TurtleZero ^[*http://www.turtlezero.com*], junto con una
+  wiki que profundiza en algunas características del lenguaje que no
+  se abordan en el manual oficial.
+- INSISOC (Centro de Ingeniería de Sistemas Sociales) ofrece un
+  pequeño manual/curso acerca de los fundamentos de
+  NetLogo ^[*http://www.insisoc.org*. Es uno de los pocos recursos en español que se pueden encontrar.].
+
+## Ejercicios
+
+1. Abre la herramienta de creación de formas de tortugas y crea
+   alguna que puedas usar posteriormente en los modelos que haremos a
+   lo largo del libro.
+2. Visita el repositorio de NetLogo en GitHub y busca información
+   acerca del proyecto y su comunidad de desarrolladores.
+3. Biblioteca de modelos:
+
+   1. **Diffusion Graphics** (figura [[##fig-d-g]]):
+
+      1. Localiza el modelo **Diffusion Graphics** que viene bajo
+         la clasificación **Art** y cárgalo en NetLogo.
+      2. Ejecuta varios experimentos cambiando el *número de tortugas*
+         iniciales, el *coeficiente de difusión* y la
+         *velocidad* de las tortugas.
+
+         ![Figura [fig-d-g]: Diffusion Graphics.](img/image16.png width=188px)
+      3. Abre la **pestaña de información** y lee las explicaciones y
+         comentarios del modelo.
+      4. Abre la **pestaña de Código** y échale un vistazo a los
+         procedimientos y las instrucciones que aparecen en ellos.
+   2. **Termites** (figura [[##fig-ter]]):
+
+      ![Figura [fig-ter]: Termites.](img/image17.png width=188px)
+
+      1. Localiza el modelo **Termites** en el apartado
+         **Biology** y cárgalo en NetLogo.
+      2. Lee el apartado de información para hacerte una idea de lo
+         que pretende el modelo y el papel que juegan los parámetros.
+      3. Cuando una termita recoge madera ¿de qué color se muestra?
+         Busca en la **pestaña de código** el lugar donde se asigna este
+         color y haz que cambie a verde (`green`).
+   3. **Flocking** (figura [[##fig-flock]]):
+
+      1. Localiza el modelo **Flocking** en el apartado
+         **Biology** y cárgalo en NetLogo.
+
+         ![Figura [fig-flock]: Flocking.](img/image18.png width=188px)
+      2. Lee el apartado de información para hacerte una idea de lo
+         que pretende el modelo.
+      3. ¿Cuál es el papel de cada uno de los seis parámetros?
+      4. Comprueba que  los valores de los parámetros cargados por defecto
+         producen un comportamiento de organización en las tortugas y en un
+         periodo de tiempo relativamente corto todas se orientan en la misma
+         dirección.
+      5. ¿Cómo varía el tiempo que tarda el grupo en ordenarse completamente
+         respecto de los parámetros *visión* (`vision`) y
+         *separación mínima* (`minimum-separation`)? ¿y
+         respecto del *número de tortugas*?
+      6. Una vez consensuada la orientación del vuelo, ¿qué ocurre si variamos
+         el valor de los parámetros anteriores?
+   4. **Traffic grid** (figura [[##fig-tg]]):
+
+      ![Figura [fig-tg]: Traffic grid.](img/image19.png width=188px)
+
+      1. Localiza el modelo **Traffic grid**  que viene bajo la
+         clasificación **Social Science** y cárgalo en NetLogo.
+      2. Inspecciona la **pestaña de información** para saber lo
+         que hace el modelo y el significado de sus parámetros, así como del
+         papel que juegan los diversos controles de su interfaz
+         (**botones**, **sliders** y **switches**).
+      3. Observa las diferencias en la simulación dependiendo de si
+         los semáforos están encendidos o no.
+   5. **Fire** (figura [[##fig-fire]]):
+
+      ![Figura [fig-fire]: Fire.](img/image20.png width=188px)
+
+      1. Localiza el modelo **Fire** en el apartado
+         **Earth Science** y cárgalo. Este modelo simula la propagación
+         de un fuego por un bosque.
+      2. Ejecuta el modelo para diferentes valores del **slider**
+         `density` y observa la proporción del bosque que es quemado en cada caso.
+      3. Comprueba que existe un valor de *densidad crítica* (alrededor
+         del 60%) de modo que para densidades superiores a éste el incendio
+         se propaga casi por todo el bosque, mientras que si la densidad
+         permanece por debajo de él la proporción de bosque quemado es
+         relativamente pequeña.
+4. Apúntate al grupo de usuarios de NetLogo y revisa las dudas y
+   soluciones que se han producido en las últimas fechas.

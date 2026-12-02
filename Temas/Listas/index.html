@@ -1,0 +1,625 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Uso avanzado de listas
+
+En este capítulo volvemos a centrarnos en algunas cuestiones de
+programación general que profundizan en conceptos tocados en
+capítulos anteriores. En concreto, veremos algunos usos de las
+listas como estructuras de datos válidas para la recursión, y su
+relación con los conjuntos de agentes y sus propiedades.
+
+## Recursión en listas
+
+Ya vimos el concepto de recursión aplicado a
+procedimientos en los que el parámetro que nos permite controlar las
+llamadas recursivas era numérico ^[Por ejemplo, para calcular la *función factorial*.]. Pero existe una forma más general
+de recursión en la que solo necesitamos una estructura de datos (no
+necesariamente numérica) construida a partir de unos elementos
+básicos (casos base) y operaciones para obtener estructuras más
+complejas a partir de estructuras ya construidas ^[Observa que los números naturales cumplen esta condición: tenemos una forma básica (el 0) y una forma de ir construyendo nuevos números a partir de números ya construidos (por ejemplo, la operación (x + 1), pero podrían servir otros constructores).]. En este apartado vamos a
+presentar la recursión utilizando las listas como estructura
+fundamental.
+
+Las listas nos proporcionan las condiciones adecuadas: disponemos de
+un caso base (la *lista vacía*,
+`[]`) y de formas de descomponer las listas en partes más
+sencillas, ya sea quedándonos con su primer elemento y el resto,
+`first` y `but-first`, o
+bien con su último elemento y el resto, `last` y
+`but-last`. Por supuesto, no siempre tiene
+que ser así; se trata de una primera aproximación a nuestro
+objetivo.
+
+Para entender cómo funciona el caso general comenzaremos por crear
+un caso sencillo de reporte que se puede definir haciendo uso de
+esta idea: *la longitud de una lista*.
+
+~~~~ netlogo
+to-report longitud [lista]
+  ifelse empty? lista
+  [ report 0 ]
+  [ report 1 + longitud (bf lista)]
+end
+~~~~
+
+Una vez definido el reporte anterior, podemos usarlo para calcular
+la longitud de una lista cualquiera ^[Sólo por motivos didácticos, puesto que NetLogo dispone de una primitiva, `length`, que calcula la misma función.]:
+
+~~~~ netlogo
+observer> longitud [1 2 3]
+observer: 3
+~~~~
+
+El proceso recursivo que sigue para obtener el resultado es:
+
+| `long [1 2 3]` | `= 1 + long [2 3] = 1 + (1 + long [3]) =` |
+|—|—|
+|  | `= 1 + (1 + (1 + long []))` |
+|  | `= 1 + (1 + (1 + 0)) = 3` |
+
+Esencialmente, se reduce a ir contando los elementos que tiene la
+lista, pero en vez de hacerlo directamente, lo hacemos utilizando la
+forma constructiva en que se puede definir una lista ^[La recursión sobre listas aprovecha esta definición constructiva para ir *descomponiéndolas* hasta el caso base.]:
+
+- La lista vacía, `[]`, es una **lista**.
+- Si algo es una **lista**, poniendo un elemento delante obtengo otra **lista**.
+
+Vamos a definir la suma de una lista de números siguiendo una idea similar:
+
+~~~~ netlogo
+to-report suma [lista]
+  ifelse empty? lista
+  [ report 0 ]
+  [report (first lista) + suma (bf lista)]
+end
+~~~~
+
+Y su uso sobre listas numéricas:
+
+~~~~ netlogo
+observer> suma [1 2 3 4]
+observer: 10
+~~~~
+
+A partir de ahora vamos a construir, sin emplear nada más que la
+recursión, procedimientos más complejos y generales.
+
+Empezaremos con un procedimiento que, dados un número y una lista de
+números, inserta el número delante del primer elemento de la lista
+que sea mayor o igual que él:
+
+~~~~ netlogo
+to-report inserta [elemento lista]
+  ifelse empty? lista
+  [ report (list elemento) ]
+  [ ifelse (elemento <= first lista)
+    [ report sentence elemento lista ]
+    [ report sentence (first lista)
+                      (inserta elemento (bf lista))]]
+end
+~~~~
+
+Una demostración de su uso sería:
+
+~~~~ netlogo
+observer> inserta 3 [1 2 4]
+observer: [1 2 3 4]
+~~~~
+
+Haciendo uso del procedimiento anterior en el caso particular en que
+el segundo elemento sea una lista ordenada, podemos dar un reporte
+de ordenación de listas:
+
+~~~~ netlogo
+to-report ordena [lista]
+  ifelse empty? lista
+  [ report lista ]
+  [ report inserta (first lista) (ordena (bf lista))]
+end
+~~~~
+
+~~~~ netlogo
+observer> ordena [7 3 6 5 2 1]
+observer: [1 2 3 5 6 7]
+~~~~
+
+!!!actividad:#
+    Aunque NetLogo tenga primitivas para ello, intenta definir por
+    recursión sobre listas procedimientos que inviertan una lista y
+    concatenen dos listas.
+
+Vamos a ir descubriendo otras posibilidades de las listas; pero
+antes, veamos un reporte que viene con NetLogo y que nos será muy
+útil.
+
+## Filtrado de listas
+
+Si cuando trabajamos con agentes disponemos del comando
+`with`, que nos permite filtrar los aquellos
+que verifican cierta condición, contamos al trabajar con listas con
+un sistema de filtrado que extrae de una lista los elementos que
+verifican la condición elegida.
+
+El comando en cuestión es **`filter`**:
+
+`filter [ reporte-filtro ] lista`
+
+Devuelve los elementos de lista que verifican el reporte;
+debe ser un reporte que devuelva `true`/`false`, es
+decir, una *condición* o
+*predicado*. El reporte que se proporciona
+como condición debe usar `?` como dato de
+entrada ^[Será la variable que se irá sustituyendo por cada valor de lista para saber si verifica el filtro. Su uso ya lo hemos visto en situaciones similares y nos volveremos a encontrar con él en repetidas ocasiones.]. Por ejemplo:
+
+~~~~ netlogo
+observer> filter [? > 0] [1 2 3 -1 -2 0 -3]
+observer: [1 2 3]
+~~~~
+
+Vamos a utilizar `filter` junto con la recursión para
+proporcionar un sistema de ordenación rápida ^[Este algoritmo de ordenación se conoce habitualmente como *quicksort*. Fue creado por C.A. Hoare basándose en la técnica de divide y vencerás.]. Funciona de la
+siguiente forma: se elige un elemento de la lista, al que llamaremos
+pivote; los demás elementos de la lista se sitúan a cada lado del
+pivote, de manera que a un lado queden todos los menores que él, y
+al otro los mayores; se repite este proceso para cada una de estas
+sublistas mientras se pueda. Observa la facilidad con que se escribe
+este procedimiento usando recursión:
+
+~~~~ netlogo
+to-report ordena-rapido [lista]
+  ifelse empty? lista
+  [ report lista ]
+  [ let x (first lista)
+    let menores filter [ ? < x] lista
+    let mayores filter [ ? > x] lista
+    report (sentence (ordena-rapido menores)
+                      x
+                     (ordena-rapido mayores))]
+end
+~~~~
+
+![](img/image02.png width=378px)
+
+## Sistemas de ordenación en listas
+
+Por supuesto, NetLogo tiene primitivas para ordenar
+listas de forma automática: **`sort`** y
+**`sort-by`**.
+
+Al usar `sort` se aplica el orden *natural* entre los
+elementos de la lista ^[Este reporte aplica el comparador `<` para saber qué orden aplicar a los elementos. Funciona sobre valores numéricos y sobre cadenas.]. Si se aplica a listas
+heterogéneas, es decir, que tienen valores de distinto tipo y que
+por lo tanto no se pueden ordenar bajo el mismo criterio comparador,
+el sistema automáticamente se queda con los valores numéricos y
+devuelve la ordenación de estos:
+
+~~~~ netlogo
+observer> sort n-values 10 [random 100]
+observer: [12 26 37 54 60 79 85 85 89 90]
+observer> sort ["b" "a"]
+observer: ["a" "b"]
+observer> sort [0 "a" 4 "b"]
+observer: [0 4]
+~~~~
+
+Si se desea obtener un orden siguiendo otro criterio, se puede usar
+el comando `sort-by` que, además de la lista sobre la que se
+aplica, debe recibir un reporte booleano que defina el orden entre
+los elementos ^[En consecuencia, este reporte debe estar preparado para recibir dos datos de entrada]. Por ejemplo:
+
+~~~~ netlogo
+observer> sort-by [ abs ?1 < abs ?2]
+                  [n-values 10 [random 20 - 10]
+observer: [-1 -2 3 -5 7 -8 8 -9 -10 -10]
+~~~~
+
+Es interesante saber cómo funcionan estos reportes, que hacen uso de
+las variables reservadas `?1` y `?2`. Lo que hace
+NetLogo para reordenar los elementos de la lista es aplicar un
+algoritmo similar al quicksort que vimos anteriormente y utilizar la
+expresión que pasamos a `sort-by` (`abs ?1 < abs ?2`,
+en el ejemplo) para decidir qué elementos son menores que
+otros ^[Teniendo en cuenta que si dos elementos, $a$ y $b$, verifican la condición cuando $?1 = a$ y $?2 = b$, entonces $a$ se pondrá antes que $b$. Si dos elementos tienen el mismo valor en el reporte, es posible que en distintas ejecuciones salgan con posiciones intercambiadas en la lista resultante.].
+
+También podemos desordenar aleatoriamente una lista:
+
+~~~~ netlogo
+observer> shuffle [0 1 2 3 4]
+observer: [3 2 4 1 0]
+~~~~
+
+## Iteraciones sobre listas
+
+Además de la recursión explícita que hemos visto, NetLogo
+proporciona algunas estructuras de iteración que permiten realizar
+operaciones comunes sin necesidad de programar estructuras
+recursivas para cada uno de los casos. Las dos estructuras que
+permiten iterar sobre listas son:
+**`foreach`** y
+**`map`**. La elección de una u otra
+dependerá de si queremos realizar acciones o aplicar reportes.
+
+- **`foreach`** se usa para ejecutar un bloque de
+  comandos sobre cada elemento de la lista. Su comportamiento es
+  similar a `ask`, pero con la diferencia de que se aplica
+  sobre elementos de listas genéricas y se respeta el orden que los
+  elementos siguen en la lista. Su formato básico es:
+
+  `foreach lista [ bloque acciones (?) ]`
+
+  Así, `foreach [1 2 3] [ show ? ]`, devolverá en el
+  Centro de Comandos los valores `1`, `2` y
+  `3` ^[Como hemos visto ya en otras ocasiones, el símbolo `¿ representa al elemento de la lista que está ejecutando el bloque.].
+
+  Además de esta versión básica, `foreach` admite una versión
+  ampliada que posibilita recorrer varias
+  listas simultáneamente  ^[Con la única restricción de que todas deben ser de igual longitud.] de forma que, en cada iteración, vaya tomando por
+  orden un elemento de cada lista y ejecutando el bloque de acciones
+  sobre él. Para diferenciar los elementos de las distintas listas, se representa por `?i` al elemento correspondiente de la lista `i`-ésima se. En este caso, debe
+  tenerse la precaución de incluir entre paréntess toda la expresión:
+
+  `(foreach lista1 ... listaN [ bloque acciones (?1 ... ?N)])`
+
+  Por ejemplo: `(foreach [1 2 3] [4 5 6] [ show ?1 + ?2])`,
+  mostrará los valores `5`, `7` y `9`.
+- La estructura **`map`** es similar a `foreach`,
+  pero funciona como un reporte que aplica una determinada función a
+  cada elemento de la lista, y devuelve la lista resultante:
+
+  `map [reporte] lista`
+
+  Formalmente: $map [f] [a_1 \cdots a_N] = [f(a_1) \cdots f(a_N)]$
+
+  Por ejemplo: `map [2 * ?] [1 2 3]` devuelve `[2 4 6]`.
+
+  Al igual que con `foreach`, `map` puede aplicarse
+  sobre varias listas simultáneamente, y en este caso:
+
+  `(map[f(?1...?N)][a11...a1M] ... [aN1...aNM])=`
+
+  `                       =[f(a11...aN1) ... f(a1M...aNM)]`
+
+  Por ejemplo: `(map [?1 + ?2] [1 2 3] [4 5 6]) = [5 7 9]`.
+
+  La  instrucción `n-values`, que ya vimos anteriormente se
+  puede conseguir por medio de `map`: `n-values N [f(?)]
+  = map [f(?)] [0 ... N-1]`.
+
+Existe otra estructura que trabaja de manera iterada sobre listas,
+aunque su comportamiento es ligeramente distinto. Se trata de
+**`reduce`**, que reduce una lista de
+izquierda a derecha usando el reporte/task de manera iterada hasta
+dejarla en un valor simple ^[Desde la versión 5 de NetLogo, en la que se introducen las `tasks` (y que veremos más adelante), se ha extendido la funcionalidad de algunos de los comandos que trabajan sobre reportes, entre ellos `map`, de forma que ahora se pueden poner tasks o reportes sin necesidad de hacer uso de la definición por medio de las variables `?`, por lo que se puede escribir: `(map + [1 2 3] [4 5 6])`.].
+Por ejemplo:
+
+~~~~ netlogo
+reduce + [1 2 3 4] = reduce + [ (1 + 2) 3 4] =
+       = reduce + [ 3 3 4] = reduce + [(3+3) 4] =
+       = reduce + [6 4] = reduce + [(6 + 4)] =
+       = reduce + [10] = 10
+~~~~
+
+En general, la definición recursiva  es ^[Si se intenta aplicar `reduce` sobre la lista vacía se obtiene un error.]:
+
+~~~~ netlogo
+reduce f [a] = a
+reduce f [a lista] = reduce f [f(a,first lista) (bf lista)]
+~~~~
+
+Por ejemplo, la forma de evaluar un polinomio en un punto a partir
+de sus coeficientes sería:
+
+~~~~ netlogo
+to-report evalua-poliniomio [coeficientes x]
+  report reduce [(x * ?1) + ?2] coeficientes
+end
+;; evaluar 3x^2 + 2x + 1 en x = 4
+show evalua-polinomio [3 2 1] 4 => 57
+~~~~
+
+!!!actividad:#
+    Haciendo uso de `map`, dar un procedimiento que reciba
+    dos listas del mismo tamaño y devuelva la lista de pares. Por
+    ejemplo: `zip [1 2 3] [4 5 6] = [[1 4] [2 5] [3 6]]`
+
+## Conjuntos de agentes y listas
+
+Como ya hemos indicado, los conjuntos de agentes no tienen ningún
+orden establecido, sino que son bolsas desordenadas de agentes y,
+cada vez que ejecutamos acciones sobre ellos, toman un orden
+distinto.
+
+Si necesitamos un orden específico en un conjunto de agentes podemos
+aplicar los comandos de ordenación de listas que vimos sobre él,
+obteniendo como resultado una lista de sus agentes en el orden
+pedido:
+
+Al aplicar la instrucción `sort` los agentes del
+conjunto se ordenan ascendentemente según su identificador (el que
+corresponda a cada tipo de agente). Observa su comportamiento cuando
+se aplica a tortugas o a patches ^[En el caso de los patches, el orden habitual es de izquierda a derecha y de arriba a abajo.]:
+
+~~~~ netlogo
+observer> crt 4
+observer> sort turtles
+observer: [(turtle 0) (turtle 1) (turtle 2) (turtle 3)]
+observer> show sort patches
+observer: [(patch -2 2) (patch -1 2) (patch 0 2)
+(patch 1 2) (patch 2 2) (patch -2 1) (patch -1 1)
+(patch 0 1) (patch 1 1) (patch 2 1) (patch -2 0)
+(patch -1 0) (patch 0 0) (patch 1 0) (patch 2 0)
+(patch -2 -1) (patch -1 -1) (patch 0 -1) (patch 1 -1)
+(patch 2 -1) (patch -2 -2) (patch -1 -2) (patch 0 -2)
+(patch 1 -2) (patch 2 -2)]
+~~~~
+
+Si se desea aplicar otro criterio de ordenación podemos hacer uso
+del comando `sort-by` que, al igual que en su
+aplicación sobre listas, recibe el conjunto de agentes sobre el que
+se aplica y un reporte booleano de dos entradas que indique el
+criterio para la ordenación de los agentes. El siguiente ejemplo
+ordena las tortugas según tu tamaño en orden creciente:
+
+~~~~ netlogo
+observer> crt 4 [set size random 5]
+observer> sort-by [[size] of ?1 < [size] of ?2] turtles
+observer: [(turtle 1) (turtle 0) (turtle 3) (turtle 2)]
+~~~~
+
+Conviene no olvidar que las listas de agentes no son conjuntos de agentes, por lo que no pueden
+filtrarse por los mismos métodos ni se pueden ejecutar sobre ellas
+instrucciones de tipo `ask`.
+
+¿Cómo hacer entonces que, tras haber ordenado los agentes, ejecuten una acción siguiendo ese orden? Una posibilidad consiste en recorrer de forma ordenada la lista de agentes y pedirles uno a uno que ejecuten el bloque de acciones que tenemos para ellos. A partir de las estructuras vistas en este capítulo podemos realizar esta tarea como sigue:
+
+~~~~ netlogo
+foreach (sort conjunto-de-agentes)
+ [
+  ask ? [acciones]
+ ]
+~~~~
+
+!!!actividad:#
+    Por medio de `foreach` y `shuffle`, escribe un
+    procedimiento que simule el comportamiento de `ask`.
+
+## Listas de propiedades de agentes
+
+Podemos obtener listas de valores asociados a las propiedades de los
+agentes. Ya habíamos visto que
+
+`[ propiedad-n ] of agente-k`
+
+devuelve el valor de `propiedad-n` del agente
+`agente-k`, lo que nos permite acceder a sus características
+sin necesidad de acceder a él por medio de
+`ask` ^[Salvo en el caso particular de los agentes móviles, que pueden acceder a las propiedades del patch sobre el que están directamente.].
+
+Si en vez de indicar un agente concreto (el `agente-k` en el caso anterior) especificamos un conjunto de agentes, el sistema nos devolverá una lista con todas las `propiedades-n` de todos los agentes del
+conjunto ^[Debe tenerse en cuenta que la lista devuelta no sigue ningún orden, sino que es absolutamente aleatorio, por lo que cada vez que ejecutemos este comando obtendremos listas que están formadas por los mismos elementos aunque formalmente sean listas distintas por tener distintas ordenaciones.].
+
+Por ejemplo, `[color] of turtles` devolverá una lista con
+todos los colores usados por las tortugas presentes en el mundo. En
+la lista se muestran las repeticiones en caso de que haya tortugas
+con el mismo color.
+
+El formato admite una expresión más general: podemos dar cualquier reporte (que puedan ejecutar los agentes) y obtendremos la lista de resultados del reporte aplicado a cada uno de los agentes del conjunto, de nuevo, sin un orden preestablecido ^[Una vez hemos obtenido el resultado en forma de lista podemos aplicarle cualquiera de los procedimientos permitidos sobre ellas.]. Así, `[patch-here] of turtles` devuelve una lista con todos los patches sobre los que están los agentes. La diferencia entre:
+
+~~~~ netlogo
+patches with [any? turtles-here]
+[patch-here] of turtles
+~~~~
+
+es que mientras el primero devuelve el conjunto de
+los patches en los que hay alguna tortuga, por lo que no
+puede haber repeticiones, el segundo devuelve la lista de patches que tienen alguna tortuga e ellos, pudiendo aparecer un mismo patch varias veces en la lista en caso de que haya más de una tortuga sobre él.
+
+!!!actividad:#
+    Suponiendo que tenemos una propiedad `peso` en los
+    patches, escribe un procedimiento, `seleccion-con-pesos`, que
+    seleccione al azar uno de ellos, pero con una probabilidad
+    proporcional al peso que tengan, de forma que tengan más
+    probabilidad de ser seleccionados los patches con mayor peso.
+
+## Obteniendo información de agentes
+
+Cuando se trabaja sobre un conjunto numeroso de agentes que
+evoluciona con el modelo, es habitual intentar conocer está
+distribuida cierta información entre la población, no solo desde el
+punto de vista geométrico (distribución *física*) sino
+también en cuanto a las propiedades que verifica.
+
+El método visto en el epígrafe anterior consistente en pasar una propiedad de un conjunto de agentes a una lista puede resultar interesante para conocer algo más acerca de la población, pero, ¿cómo analizar una lista como la que se obtiene por este procedimiento?
+
+Si la propiedad es numérica la forma más sencilla de analizar su
+distribución en la población de agentes es por medio de un
+**histograma**, un tipo especial de gráfica
+que mide cómo de frecuentes son los valores que contiene una lista.
+
+Supongamos  que tenemos unas tortugas que, naciendo en el origen, pueden moverse en cada paso en una dirección
+aleatoria ^[A este tipo de movimiento se le llama un **movimiento browniano** (en nuestro caso, al ser discreto, suele recibir el nombre de **camino aleatorio**).]; la pregunta es, ¿cuánto puede alejarse la tortuga con este tipo de movimiento en, por ejemplo, 100 pasos? Para responder podemos lanzar 1000 veces el experimento de crear una tortuga en el centro y moverla, o bien podemos crear 1000 tortugas simulatáneamente y hacer que cada una de ellas realice el experimento; a partir de la lista de distancias de las tortugas al origen podemos extraer el comportamiento estadístico de la tortuga. Si representamos el histograma de estas distancias quizás podamos sacar algunas conclusiones:
+
+![](img/image01.png width=265px)
+
+!!!actividad:#
+    ¿Qué conclusión puedes extraer? Observa que también hemos
+    calculado en dos monitores la media y la desviación estándar de la
+    lista de distancias.
+
+El código que permite ejecutar el experimento es el siguiente:
+
+~~~~ netlogo
+to experimento
+  ca
+  crt 1000
+  reset-ticks
+  repeat 1000 [
+    ask turtles [
+      rt random 360
+      fd .1
+      set color scale-color blue (distancexy 0 0)  0 10]
+    tick ]
+end
+~~~~
+
+Para representar el histograma lo único que necesitamos es indicarle
+al **plot** que lo aplique sobre la lista de
+propiedades en uno de sus
+lápices ^[Recuerda que si quieres que aparezcan las barras en el histograma necesitarás modificar las propiedades del lápiz asociado, así como el intervalo para que el número de barras utilizado sea mayor.]:
+
+![](img/image00.png width=416px)
+
+Por supuesto, unos cálculos equivalentes se pueden aplicar a
+cualquier tipo de lista numérica,  no necesariamente proveniente de
+las propiedades de agentes.
+
+!!!actividad:#
+    Realiza los histogramas de listas producidas aleatoriamente por
+    medio de las primitivas pseudo-aleatorias de NetLogo.
+
+## Creando nuevas estructuras de datos
+
+Desde  el punto de vista matemático una lista se parece mucho a un
+vector. ¿Cómo podríamos obtener a patrir de ellas algo similar a las
+matrices? ^[En el capítulo dedicado a extensiones veremos que NetLogo se puede ampliar de forma que sea capaz de trabajar con arrays (vectores) y matrices directamente.]
+
+Para construir y manipular matrices desde NetLogo usando listas
+basta recordar que una lista puede contener como elemento otra
+lista, ¿qué ocurriría si se construye una lista con listas del mismo
+tamaño?
+
+~~~~ netlogo
+[[1 2   3  4]
+ [5 6   7  8]
+ [9 10 11 12]]
+~~~~
+
+La estructura que se obtiene es muy similar a una matriz matemática.
+Vamos a dar ahora algunos procedimientos para crear y manipular
+matrices numéricas por este medio ^[Realmente, se pueden crear matrices de cualquier tipo de dato o de tipos mezclados.].
+
+Los procedimientos que se muestran como ejemplo a continuación
+permiten imprimir matrices de una forma más elegante, recuperar y
+escribir el valor de uno de sus elementos por medio de sus
+coordenadas, y crear la matriz identidad ^[Observa que, habitualmente, las matrices matemáticas tienen índices que comienzan en $1$, mientras que NetLogo, como muchos otros lenguajes de programación, usa el $0$ como primer índice.]. En la figura
+[[##fig-matriztest]] se muestra un ejemplo de uso:
+
+![Figura [fig-matriztest]: Ejecución de `test`.](img/image03.png width=188px)
+
+~~~~ netlogo
+to-report crea-matriz [ n m ]
+  report n-values n [n-values m [0]]
+end
+to muestra [m]
+  show "--------"
+  foreach m  [ show ? ]
+  show "--------"
+end
+to-report elemento [i j m]
+  let fila item (i - 1) m
+  report item (j - 1) fila
+end
+to-report pon-elemento [i j m val]
+  let fi item (i - 1) m
+  set fi replace-item (j - 1) fi val
+  report replace-item (i - 1) m fi
+end
+to-report identidad [n]
+  let A crea-matriz n n
+  foreach n-values n [? + 1] [set A pon-elemento ? ? A 1]
+  report A
+end
+to test
+  show "Nueva Matriz:"
+  let A crea-matriz 2 3
+  muestra A
+  show "Ponemos A(1,2)= 3:"
+  set A pon-elemento 1 2 A 3
+  muestra A
+  show "Identidad de 3x3:"
+  muestra identidad 3
+end
+~~~~
+
+## Ejercicios
+
+1. A partir de listas, vamos a crear una estructura nueva de datos para
+   poder manipular *tablas* (una tabla está formada
+   por pares de la forma `[clave valor]`, de modo que para cada
+   clave sólo existe un par en la lista). Las instrucciones necesarias
+   son ^[Más adelante veremos una extensión de NetLogo que permite incorporar este tipo de datos.]:
+
+   - `Crea-tabla`: devuelve una lista vacía que servirá para comenzar
+     a trabajar con tablas.
+   - `add-tabla T c v`: si `T` es una tabla que tiene algún
+     par con clave `c`, sustituye el valor que tenga esa clave por
+     `v`. En caso contrario, añade el par `[c v]` a la
+     tabla.
+   - `lee-tabla T c`: si `T` es una tabla que tiene algún
+     par con clave `c`, devuelve el valor que tenga asociado esa
+     clave en `T`. En caso contrario, devuelve `false`.
+   - `borra-tabla T c`: si `T` es una tabla que tiene algún
+     par con clave `c`, elimina ese par de `T` y devuelve
+     la tabla resultante. En caso contrario, devuelve la tabla `T`.
+
+   Usa los procedimientos que acabas de definir para construir, por
+   ejemplo, un diccionario básico ^[Observa que ahora cada agente podría tener una propiedad en la que almacenase su propio diccionario.].
+2. Haciendo uso de listas, genera un nuevo tipo de estructura que
+   permita trabajar con
+   **conjuntos** ^[Puedes ver un conjunto como una lista que no contiene elementos repetidos y en el que no importa el orden.]. Define un reporte que devuelva el
+   `conjunto-vacio` y las operaciones habituales entre
+   conjuntos: `union`, `interseccion`,
+   `pertenence¿, igualdad de conjuntos, etc.
+3. Genera un procedimiento, `aplana`, que dada una lista
+   (que puede contener otras listas como elementos) devuelva la lista
+   que se consigue aplanando todas las listas al mismo nivel. Por
+   ejemplo:
+
+   `aplana [1 2 [3 [4]] 5] = [1 2 3 4 5]`
+4. Genera un procedimiento, `profundidad`, que dada una lista,
+   devuelva el número de niveles de profundidad que tiene, contando un
+   nivel de profundidad como la existencia de una lista dentro de ella.
+   Por ejemplo: `profundidad [1 2] = 1`, `profundidad [1
+   2 [3]] = 2`, `profundidad [[[1]]] = 3`.
+5. Definir el reporte `rango` tal que `rango L` es la
+   lista formada por los elementos menor y mayor de
+   `L` ^[Suponemos que `L` es una lista numérica.]. Por ejemplo `rango [3,1,9,5] = [1,9]`.
+6. Definir la función `palindromo` de forma que
+   `palindromo L` devuelva true si `L` es
+   palíndroma ^[Una lista es un *palíndromo* si se lee igual de izquierda a derecha que de derecha a izquierda.] y
+   `false` en caso contrario. Por ejemplo: `palindromo
+   [3,2,5,2,3] = true`, `palindromo [3,2,5,6,2,3] = false`.
+7. Definir por recursión la función `take n L`, que
+   devuelve la lista de los `n` primeros elementos de
+   `L`. Por ejemplo, `take 2 [4 5 6 7 8] = [4,5]`.
+8. Haciendo uso de `foreach`, escribe un procedimiento que
+   reciba como dato de entrada un número y escriba como resultado su
+   tabla de multiplicar.
+9. Haciendo uso de `map` y `reduce`, escribe un
+   reporte para calcular el producto escalar de dos vectores (que
+   vendrán representados por medio de dos listas numéricas de igual
+   longitud) ^[El producto escalar de dos vectores, $\vec{a}$, $\vec{b}$, se calcula como: $$ (a_1,\dots,a_n)\cdot
+(b_1,\dots,b_n)=\sum_{i=1}^n a_ib_i $$].
+10. Amplía los procedimientos que hemos visto para trabajar con
+    matrices introduciendo reportes que permitan realizar operaciones
+    como: suma de matrices, producto de matrices, producto de un escalar
+    por una matriz, etc.
+11. Selecciona algunos de los modelos que hemos hecho hasta el
+    momento en los que tengamos propiedades numéricas asociadas a
+    conjuntos de agentes, y añade (si tiene sentido)
+    **plots** que muestren los histogramas relativos a la
+    distribución de esas propiedades en el conjunto.
+12. Crea un modelo en el que tengas tortugas moviéndose
+    aleatoriamente por el mundo, y en cada instante seleccione las
+    tortugas que estén más lejos del origen de coordenadas y haga que su
+    tamaño sea el doble que el resto.
+13. Crea un modelo en el que las tortugas se distribuyan
+    aleatoriamente por el mundo y después, ordenadamente según su
+    coordenada `X`, cada una se desplace aleatoriamente a un patch
+    vecino no ocupado por otra tortuga.
+14. Creando una lista adecuada con letras, genera un reporte que
+    reciba como dato de entrada una cadena y un valor numérico, $n$, y
+    devuelva la codificación de
+    César ^[La codificación de César mueve cada letra un determinado número de espacios en el alfabeto. En el siguiente ejemplo se usa un desplazamiento con $n=3$, por lo que una B en el texto original se convierte en una E en el texto codificado.] de esa
+    cadena usando como valor de traslación $n$.
+
+    ![](img/cesar.png width=188px)
