@@ -236,7 +236,7 @@ nodos, y no hay forma de enlazar un agente con él mismo; es decir,
 simples, no multigrafos**. sí está permitido que dos nodos se unan
 con diversos enlaces, siempre y cuando sean de familias distintas, o
 bien sean dirigidos y estén orientados en direcciones
-contrarias ^[Esto se aplica también al caso en que no haya razas de links definidas, por lo que la raza por defecto, `links` (al igual que existían `turtles` y `patches`) tendrá que estar formada o bien sólo por enlaces dirigidos, o bien sólo por enlaces no dirigidos. Qué tipo de enlaces contenga vendrá determinado por el primer link que se cree: si es dirigido, todos tendrán que ser dirigidos, si es no dirigido, todos tendrán que ser no dirigidos. Sin embargo, si se eliminan todos los links, el proceso puede empezar de cero y será el primer link nuevo el que determine el tipo de los siguientes.].
+contrarias ^[Además, en un mismo mundo no se pueden mezclar enlaces de la raza por defecto con enlaces de razas definidas por nosotros. Esto se aplica también al caso en que no haya razas de links definidas, por lo que la raza por defecto, `links` (al igual que existían `turtles` y `patches`) tendrá que estar formada o bien sólo por enlaces dirigidos, o bien sólo por enlaces no dirigidos. Qué tipo de enlaces contenga vendrá determinado por el primer link que se cree: si es dirigido, todos tendrán que ser dirigidos, si es no dirigido, todos tendrán que ser no dirigidos. Sin embargo, si se eliminan todos los links, el proceso puede empezar de cero y será el primer link nuevo el que determine el tipo de los siguientes.].
 
 ## Cómo crear enlaces entre agentes
 
@@ -353,8 +353,9 @@ de enlaces.
 
 El reporte más simple para obtener los vecinos de una tortuga es
 **`link-neighbors`**, que devuelve el conjunto de
-tortugas que están conectadas con ella por medio de enlaces no
-dirigidos. Por ejemplo (figura [[##fig-grafovecinos]]):
+tortugas que están conectadas con ella por medio de enlaces de
+cualquier tipo (no dirigidos, o dirigidos en cualquiera de los dos
+sentidos). Por ejemplo (figura [[##fig-grafovecinos]]):
 
 ![Figura [fig-grafovecinos]: Vecinos en el grafo.](img/image05.png)
 
@@ -365,7 +366,7 @@ ask one-of turtles [
 ~~~~
 
 De forma análoga, si quisiéramos calcular los vecinos respecto de
-una raza de enlaces no dirigidos tenemos:
+una raza de enlaces tenemos:
 **`raza-neighbors`**.
 
 Para el caso de enlaces dirigidos las tortugas disponen de dos
@@ -375,7 +376,10 @@ caso general son, respectivamente:
 **`in-link-neighbors`**,
 **`out-link-neighbors`** (figura
 [[##fig-vecinosdirigidos]]). O en sus versiones para razas:
-**in-raza-neighbors**, **out-raza-neighbors**.
+**`in-raza-neighbors`**, **`out-raza-neighbors`**. Los enlaces no
+dirigidos se pueden recorrer en los dos sentidos, así que también
+cuentan: sus vecinos aparecen tanto entre los de entrada como entre los
+de salida.
 
 ![Figura [fig-vecinosdirigidos]: Vecinos en el grafo dirigido.](img/image10.png)
 
@@ -391,27 +395,27 @@ está en su vecindad:
 
 - **`link-neighbor? tortuga2`** (o la versión
   **`raza-neighbor? tortuga2`**): devuelve `true`
-  si existe un enlace no dirigido (de tipo `raza`) entre la
-  tortuga que ejecuta el reporte y `tortuga2`.
+  si existe un enlace (de tipo `raza`) entre la
+  tortuga que ejecuta el reporte y `tortuga2`, en cualquier sentido.
 - **`in-link-neighbor? tortuga2`** (o
   **`in-raza-neighbor? tortuga2`**) : devuelve
   `true` si existe un enlace dirigido (de tipo `raza`)
-  que llega a  la tortuga que ejecuta el reporte desde
-  `tortuga2`.
+  que llega a la tortuga que ejecuta el reporte desde
+  `tortuga2`, o uno no dirigido entre ambas.
 - **`out-link-neighbor? tortuga2`** (o
   **`out-raza-neighbor? tortuga2`**): devuelve
   `true` si existe un enlace dirigido (de tipo `raza`)
   que va desde la tortuga que ejecuta el reporte hasta
-  `tortuga2`.
+  `tortuga2`, o uno no dirigido entre ambas.
 
 O, desde alguna de las tortugas, podemos encontrar el enlace que la
 une a otra, si existe; si no, los siguientes reportes devuelven
 `nobody`:
 
 - **`link-with tortuga2`** (o
-  **`raza-with tortuga2`**): devuelve el link no dirigido
+  **`raza-with tortuga2`**): devuelve el link
   (de tipo `raza`) entre la tortuga que ejecuta el reporte y
-  `tortuga2`.
+  `tortuga2`, en cualquier sentido.
 - **`in-link-from tortuga2`** (o
   **`in-raza-from tortuga2`**): devuelve el link dirigido
   (de tipo `raza`) que va desde `tortuga2` hasta la
@@ -425,24 +429,27 @@ De igual forma, si conocemos los dos agentes que están conectados,
 podemos acceder directamente al link que los une por medio del
 reporte:
 
-`link agente1 agente2`
+`link n1 n2`
 
-o sus equivalentes: **`directed-link`** y
-**`raza-link`**.
+donde `n1` y `n2` son los números (`who`) de los dos agentes, o su
+equivalente para una raza de enlaces, con el nombre de la raza en
+singular: `raza n1 n2` (por ejemplo, `flecha 0 2` para la raza
+`directed-link-breed [flechas flecha]`). En un enlace dirigido, el orden
+importa: `n1` es el origen y `n2` el destino.
 
 Por último, cada agente puede tener acceso directo al conjunto de
 enlaces a los que pertenece ejecutando los siguientes reportes:
 
 - **`my-links`** (**`my-raza`**):
-  devuelve el conjunto de todos los enlaces no dirigidos (de tipo
+  devuelve el conjunto de todos los enlaces (de tipo
   `raza`) que están conectados con el agente (figura
   [[##fig-grado]]).
 - **`my-in-links`** (**`my-in-raza`**):
   devuelve el conjunto de todos los enlaces dirigidos (de tipo
-  `raza`) que apuntan al agente.
+  `raza`) que apuntan al agente, más los no dirigidos.
 - **`my-out-links`** (**`my-out-raza`**):
   devuelve el conjunto de todos los enlaces dirigidos (de tipo
-  `raza`) que salen del agente.
+  `raza`) que salen del agente, más los no dirigidos.
 
 ![Figura [fig-grado]: Grado de los nodos de un grafo.](img/image09.png)
 
@@ -463,7 +470,7 @@ enlaces individuales, conjuntos de enlaces, nobody, o listas
 ejemplo:
 
 ~~~~ netlogo
-link-set [links] of turtles with [ color = blue ]
+link-set [my-links] of turtles with [ color = blue ]
 ~~~~
 
 O, por ejemplo (figura [[##fig-link-set]]):

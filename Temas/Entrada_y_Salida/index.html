@@ -93,8 +93,7 @@ las primitivas vistas:
 
 ## Importación y exportación
 
-En el menú de **Ficheros**
-(**File**), NetLogo proporciona dos submenús que se
+En el menú **File** (ficheros), NetLogo proporciona dos submenús que se
 encargan, respectivamente, de la
 *exportación* e
 *importación* de diversos datos del modelo
@@ -110,8 +109,9 @@ Respecto a las opciones de exportación (figura
 - **Export Plot** (**Exporta Gráfica**): graba en un fichero los valores de una gráfica. Se consigue el mismo resultado por medio del menú emergente del gráfico que se obtiene haciendo clic sobre él con el botón derecho. Puede ejecutarse desde código por medio de la instrucción `export-plot nombre-plot fichero`.
 - **Export All Plots** (**Exporta todas las Gráficas**): graba en un fichero los valores de todas las gráficas. Puede ejecutarse desde código por medio de la instrucción `export-all-plots fichero`.
 - **Export View** (**Exporta Vista**): graba en un fichero en formato PNG la vista actual del mundo (2D o 3D). Puede ejecutarse desde código por medio de la instrucción `export-view fichero`.
-- **Export Interface** (**Exporta Interfaz**): graba en un fichero en formato PNG una imagen del interfaz. Se obtiene el mismo resultado por medio del menú emergente del interfaz haciendo clic sobre él (en una zona vacía) con el botón derecho. Puede ejecutarse desde código por medio de la instrucción `export-interface fichero`.
+- **Export Interface** (**Exporta Interfaz**): graba en un fichero en formato PNG una imagen del interfaz. Puede ejecutarse desde código por medio de la instrucción `export-interface fichero`.
 - **Export Output** (**Exporta Salida**): graba en un fichero en formato TXT el contenido del control **Output** (si no lo hubiera, el contenido del Centro de Comandos). Puede ejecutarse desde código por medio de la instrucción `export-output fichero`.
+- **Export Code** (**Exporta Código**): graba el código del modelo en un fichero HTML, conservando los colores con los que lo muestra la pestaña de código.
 
 Respecto a las opciones de importación (figura [[##fig-importacion]]):
 
@@ -150,8 +150,8 @@ Respecto a las opciones de importación (figura [[##fig-importacion]]):
   fichero`.
 - **Import HubNet Client Interface**
   (**Importa Interfaz
-  de Cliente HubNet**): carga el interfaz de otro modelo en el cliente
-  de Hubnet actual.
+  de Cliente HubNet**): carga el interfaz de otro modelo en el editor
+  de clientes de HubNet.
 
 Existen diferencias entre importar una imagen a los patches e
 importarla a la capa de dibujo. La principal es que, debido a que la
@@ -206,64 +206,65 @@ Como muestran las imágenes siguientes, si se modifica la forma de las tortugas 
 
 Al igual que se pueden grabar imágenes de la situación del mundo en
 un momento determinado, NetLogo permite grabar la evolución del
-mundo en formato de película. Para ello dispone de
-un conjunto de primitivas (que comienzan por `movie-`) que se
-encargan de ir almacenando los diversos fotogramas en una película
-en formato MOV ^[MOV es un formato multimedia habitual que usa un algoritmo propietario desarrollado por Apple. El formato en que graba NetLogo es una versión de Quicktime no comprimida, por lo que si las películas son largas pueden producir archivos muy grandes. Existen diversos programas (algunos gratuitos) que permiten comprimir las películas, algunos de ellos usan compresión con pérdida (lo que significa que cuanto más se reduzca, más calidad se pierde), y otros sin pérdida (que mantienen la calidad del pixel como en el original). La elección de uno u otro dependerá del objetivo que persigas con la película y de la necesidad de promediar calidad y tamaño.]. Una vez grabada,
-podremos reproducirla con cualquier reproductor que admita dicho
-formato.
+mundo en formato de película. Para ello usa la extensión **`vid`**, que
+viene con NetLogo y se encarga de ir almacenando los diversos
+fotogramas en una película en formato MP4 ^[MP4 es un formato de vídeo comprimido muy extendido, que se reproduce en cualquier ordenador, móvil o navegador web. La película se graba a 25 fotogramas por segundo.]. Una vez grabada,
+podremos reproducirla con cualquier reproductor de vídeo.
+
+Para usar las primitivas de una extensión, el modelo tiene que
+declararla al principio de su código, antes de los procedimientos,
+con `extensions [ vid ]` ^[Veremos con detalle qué son las extensiones y cómo se usan en el capítulo de [Extensiones](../Extensiones/index.html).]. A partir de ahí, sus primitivas
+se escriben con el prefijo `vid:`.
 
 Para comenzar la grabación de una película hemos de ejecutar el
-comando **`movie-start`**:
-
-`movie-start nombre-pelicula`
-
-que preparará el sistema para ir almacenando los
-fotogramas a medida que se lo vayamos ordenando. Para añadir un
-fotograma basta ejecutar
-**`movie-grab-view`** o
-**`movie-grab-interface`**,
+comando **`vid:start-recorder`**, que preparará el sistema para ir
+almacenando los fotogramas a medida que se lo vayamos ordenando.
+Para añadir un fotograma basta ejecutar
+**`vid:record-view`** o
+**`vid:record-interface`**,
 dependiendo de si queremos almacenar solo la vista del mundo o el
-interfaz completo. Debido a que los tamaños del mundo y del interfaz
-son distintos, en la grabación de una película no puedes mezclar
-ambos tipos de fotogramas, ya que el resultado no tendría un tamaño
-uniforme.
+interfaz completo. El tamaño de la película lo fija el primer
+fotograma (o, si se indica, `(vid:start-recorder ancho alto)`), así que
+no conviene mezclar ambos tipos de fotogramas en una misma película,
+porque la vista y el interfaz tienen tamaños distintos.
 
-Para terminar la grabación de la película usa
-**`movie-close`**.
+Para terminar la grabación y guardar la película en un fichero usa
+**`vid:save-recording`**:
+
+`vid:save-recording nombre-pelicula`
 
 Con estas primitivas ya estamos en condiciones de hacer nuestra
-primera película. Por ejemplo, el siguiente código hace una pequeña
-película de 100 fotogramas de la ejecución de un modelo que
+primera película. Por ejemplo, si el modelo declara
+`extensions [ vid ]`, el siguiente código hace una pequeña
+película de 31 fotogramas de la ejecución de un modelo que
 evoluciona con el procedimiento `go`:
 
 ~~~~ netlogo
 setup
-movie-start "evolucion.mov"
-movie-grab-view
+vid:start-recorder
+vid:record-view
 repeat 30 [
   go
-  movie-grab-view ]
-movie-close
+  vid:record-view ]
+vid:save-recording "evolucion.mp4"
 ~~~~
 
-Otras primitivas nos facilitan la tarea y el control del proceso de
-producción. Por ejemplo,
-**`movie-set-frame-rate`**,
-que establece el número de fotogramas por segundo con el que se
-reproducirá la película grabada ^[Es información almacenada en la propia película, que permite al reproductor conocer a qué velocidad debe reproducirla. Por defecto, si no usas esta primitiva, se reproducirá a 15 fotogramas por segundo.]. Recuerda que esta
-instrucción debe ejecutarse después de ejecutar
-**`movie-start`**, pero antes
-de grabar ningún fotograma.
+La película se guarda en la carpeta del modelo (si no se da una ruta
+completa), sustituyendo a la que hubiera con el mismo nombre.
 
-Si queremos saber cuántos fotogramas han sido grabados desde el
-comienzo de la grabación, podemos usar la primitiva
-**`movie-status`**; y si
-queremos cancelar ^[Cancelar no es solo detener la grabación, sino eliminar el fichero que se está grabando.] la grabación
-usaremos **`movie-cancel`**.
+Otras primitivas nos facilitan el control del proceso de
+producción. Si queremos saber si se está grabando, podemos usar
+**`vid:recorder-status`**, que devuelve `"recording"` mientras se graba
+e `"inactive"` en otro caso; y si queremos cancelar la grabación, desechando los fotogramas ya grabados sin guardarlos,
+usaremos **`vid:reset-recorder`**.
+
+La extensión `vid` también sabe hacer el camino inverso: abrir una
+película o la cámara del ordenador como *fuente de vídeo* y capturar
+sus imágenes para usarlas en el modelo (`vid:movie-open`,
+`vid:camera-open`, `vid:capture-image`…).
 
 !!!actividad:#
-    En la carpeta de **Code Examples** puedes encontrar un modelo que te muestra cómo generar películas de una forma más completa. Cárgalo y practica con las ideas que propone sobre otros modelos.
+    En la carpeta de **Code Examples**, dentro de **Extensions Examples/vid**, puedes encontrar los modelos **Movie Recording Example**, que te muestra cómo generar películas de una forma más completa, y **Movie Playing Example** y **Video Camera Example**, que usan una película o la cámara como fuente de vídeo. Cárgalos y practica con las ideas que proponen sobre otros modelos.
 
 ## Lectura y escritura de ficheros
 
@@ -278,7 +279,7 @@ dos modos en los que se puede operar con un fichero desde NetLogo
 son *lectura* y
 *escritura*; una vez establecido el modo, la
 única forma de cambiar es comenzando de nuevo con el fichero y
-abriéndolo en el otro modo ^[Cuando se ejecuta el modelo embebido dentro de una página web (por medio del applet asociado) no se permite la escritura de ficheros, sólo la lectura, y con la restricción de que los ficheros a los que se acceda estén localizados en el mismo directorio del servidor en el que se encuentra el modelo.].
+abriéndolo en el otro modo ^[Las primitivas de ficheros solo funcionan en NetLogo de escritorio: cuando el modelo se ejecuta en un navegador, con NetLogo Web, no están disponibles (allí, para leer y escribir ficheros, se usan las extensiones propias de NetLogo Web, como `fetch` y `send-to`).].
 
 ### Abrir, cerrar y eliminar un fichero
 

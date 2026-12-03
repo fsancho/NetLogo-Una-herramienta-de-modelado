@@ -164,18 +164,16 @@ dicen en el manual online de NetLogo:
 - es especialmente adecuado para el modelado de sistemas complejos que evolucionan en el tiempo. El programador puede dar instrucciones a cientos o miles de *agentes* ^[Por ahora es suficiente con pensar en un *agente* como un individuo que es capaz de trabajar de forma autónoma y que interactúa con su entorno y otros agentes.] que actúan independientemente, lo que hace posible explorar las conexiones entre el comportamiento de los individuos a nivel local (nivel **micro**) y los patrones que emergen de sus interacciones a nivel global (nivel **macro**).
 - representa a la siguiente generación de lenguajes de modelado *multiagente* ^[*Multiagente* significa que no trabaja con un solo individuo, sino con un grupo de ellos.], que incluyen, entre otros, a **StarLogo** y **StarLogo TNG**.
 - tiene una extensa documentación y numerosos tutoriales. También viene con la **Biblioteca de Modelos**, una gran colección de simulaciones predefinidas que pueden ser usadas y modificadas. Estas simulaciones abordan contenido de áreas de las ciencias naturales y sociales, incluyendo biología, medicina, física, química, matemáticas, computación, economía y psicología social. Muchos   currículos basados en modelos desarrollados con esta herramienta están disponibles en la biblioteca, y hay más en desarrollo.
-- también puede ayudar a crear simulaciones participativas en clase con una herramienta llamada **HubNet** ^[A través de una red de ordenadores o haciendo uso de dispositivos móviles. Actualmente únicamente soporta las calculadoras gráficas de Texas Instruments como ejemplo de dispositivo móvil, pero está en marcha su adaptación a tabletas y smartphones.] que trae incorporada, de forma que cada estudiante puede controlar uno de los agentes en una simulación.
-- se ejecuta en una máquina virtual Java (JVM), por tanto, funciona en todas las plataformas principales (Mac, Windows, Linux, y otras). Se puede ejecutar como una aplicación independiente, pero los modelos diseñados en él también pueden ejecutarse como applets de Java en un navegador web. También permite trabajar por medio de la línea de comandos y por manipulación directa desde otros lenguajes de programación y/o herramientas, ya que proporciona una interfaz de comunicación para su manejo a bajo nivel.
+- también puede ayudar a crear simulaciones participativas en clase con una herramienta llamada **HubNet** ^[A través de una red local: cada participante usa el cliente de HubNet en su ordenador, conectado al modelo que se ejecuta en el del profesor.] que trae incorporada, de forma que cada estudiante puede controlar uno de los agentes en una simulación.
+- se ejecuta en una máquina virtual Java (JVM), por tanto, funciona en todas las plataformas principales (Mac, Windows, Linux, y otras). Se puede ejecutar como una aplicación independiente, pero los modelos diseñados en él también pueden ejecutarse en un navegador web, con NetLogo Web. También permite trabajar por medio de la línea de comandos y por manipulación directa desde otros lenguajes de programación y/o herramientas, ya que proporciona una interfaz de comunicación para su manejo a bajo nivel.
 
-Además, se debe añadir que en la actualidad NetLogo es un proyecto
-de  software libre que está siendo mantenido por una comunidad
-creciente, liderada por *Seth Tisue*, con un proceso de
-evolución continuo y en el que hay un gran trabajo colaborativo a
-todos los niveles (desde la creación de modelos para el resto de la
-comunidad hasta la creación de extensiones o actualizaciones del
-núcleo de la aplicación). En el momento de la creación de este libro
-su código y planes de trabajo se pueden encontrar en un repositorio
-de Github ^[https://github.com/NetLogo].
+Además, se debe añadir que NetLogo es software libre (con licencia
+GPL), que sigue desarrollándose en el mismo centro en el que nació,
+con un proceso de evolución continuo, y alrededor del cual hay una
+comunidad que colabora a todos los niveles (desde la creación de
+modelos para el resto de la comunidad hasta la creación de extensiones
+o mejoras del núcleo de la aplicación). Su código y sus planes de
+trabajo se encuentran en un repositorio de GitHub ^[https://github.com/NetLogo].
 
 ## Del Logo al NetLogo
 
@@ -234,8 +232,8 @@ importantes que detallamos en los siguientes puntos ^[Si no has sido usuario de 
   error, se marca antes de la ejecución).
 - NetLogo no tiene el tipo de dato `word` (también
   llamados `símbolos`), pero tiene el tipo `string`
-  (cadena) ^[Por ejemplo, lo que en Logo sería `[una frase]` (una lista de palabras), debería ser en NetLogo `“una frase”` (una cadena) o bien `[“una” “frase”]` (una lista de cadenas).].
-- Las **`Tasks`** (o funciones
+  (cadena) ^[Por ejemplo, lo que en Logo sería `[una frase]` (una lista de palabras), debería ser en NetLogo `"una frase"` (una cadena) o bien `["una" "frase"]` (una lista de cadenas).].
+- Los **procedimientos anónimos** (o funciones
   *lambda* ^[Una función *lambda* es una función anónima, a la que no se le pone nombre, y que puede ser tratada como cualquier otro dato del programa.]) proporcionan una característica
   novedosa que ya es habitual en los lenguajes Lisp modernos, pero no
   en los Logos clásicos.
@@ -243,9 +241,9 @@ importantes que detallamos en los siguientes puntos ^[Si no has sido usuario de 
   **`while`**, son formas especiales, y no funciones
   ordinarias. Las formas especiales no se pueden definir, por lo que
   no se pueden crear nuevas estructuras de
-  control ^[Parte de esta funcionalidad se puede conseguir por medio de las **tasks**, como veremos más adelante.].
+  control ^[Parte de esta funcionalidad se puede conseguir por medio de los procedimientos anónimos, como veremos en el capítulo de [Listas](../Listas/index.html).].
 - El comando **`run`** de NetLogo actúa sobre
-  **`tasks`** y cadenas, pero no sobre listas, y no
+  procedimientos anónimos y cadenas, pero no sobre listas, y no
   permite la definición ni redefinición de procedimientos.
 
 Y, desde luego, NetLogo nos ofrece una capacidad fundamental que no
@@ -256,33 +254,30 @@ individualizados para cada familia.
 
 ## Instalación y ejecución de NetLogo
 
-Gracias a que NetLogo se ejecuta en la máquina virtual de Java,  y
-que admite la posibilidad de grabar los modelos como
-**applets** de Java (obsoleto), hay dos formas de ejecutarlos:
+Gracias a que NetLogo se ejecuta en la máquina virtual de Java, y
+a que existe una versión que funciona en el navegador,
+**NetLogo Web**, hay dos formas de ejecutar los modelos:
 
 1. Tener el programa instalado y abrir el modelo desde la
    aplicación.
 
    ![](img/image07.jpg)
 
-2. Por medio de un navegador web accediendo (en local o en un
-   servidor en internet) al fichero asociado al applet. Esta modalidad
-   presenta algunas limitaciones si se quiere hacer uso de
-   funcionalidades especiales ^[Además de las propias restricciones impuestas por medidas de seguridad en la ejecución de applets, algunas extensiones pueden no funcionar en modo applet.],
+2. Por medio de un navegador web, con NetLogo Web: desde la página
+   `https://netlogoweb.org`, o abriendo el fichero HTML en que NetLogo
+   puede exportar un modelo (en local o en un servidor en internet).
+   Esta modalidad presenta algunas limitaciones si se quiere hacer uso
+   de funcionalidades especiales ^[Por ejemplo, no funcionan NetLogo 3D ni la mayoría de las extensiones. Lo veremos en el capítulo de [Herramientas adicionales](../Herramientas_Adicionales/index.html).],
    pero admite la casi totalidad de ejemplos habituales.
 
-   ![](img/image03.jpg)
+   ![](img/netlogo_web.png width=70%)
 
 A pesar de que ambas son válidas para la ejecución interactiva de
 los modelos y su uso del interfaz, hay notables diferencias entre
-ellas. La más llamativa es que, mientras que en la ejecución del
-applet solo se puede acceder a la vista del interfaz del modelo (y,
-por tanto, no se pueden introducir modificaciones), en la ejecución
-desde el programa completo no sólo se accede a esta vista
-interactiva, sino que se puede acceder a la pestaña de código (que
-permite modificar el modelo) y a las herramientas adicionales que se
-proporcionan en la aplicación y que veremos brevemente en este mismo
-capítulo.
+ellas. La más llamativa es que la ejecución desde el programa
+completo da acceso, además de al modelo y a su código, a las
+herramientas adicionales que se proporcionan en la aplicación y que
+veremos brevemente en este mismo capítulo.
 
 En realidad, existe una tercera forma de ejecutar los modelos de
 NetLogo, o incluso de operar con él, que es lo que se conoce como
@@ -303,14 +298,14 @@ los pasos que se especifican en la página oficial de NetLogo.
 
 Tras el proceso de instalación, podremos encontrar varias
 aplicaciones  en su carpeta junto a **NetLogo
-x.x.x** ^[Los números dependen de la versión. La 5.3.1 es la versión estable en el momento de crear este documento.], que son
+x.x.x** ^[Los números dependen de la versión. Este libro está escrito para NetLogo 7.]. Entre ellas está
 **NetLogo 3D**, una versión que permite trabajar con modelos en
-mundos 3D, y **Hubnet**, que explicaremos brevemente al final de este
-capítulo y más extensamente en el capítulo 14.
+mundos 3D. Desde NetLogo también se accede a **HubNet**, que explicaremos brevemente al final de este
+capítulo y más extensamente en el de [Herramientas adicionales](../Herramientas_Adicionales/index.html).
 
 Al abrir la aplicación lo primero que debe llamar nuestra atención
 es  la existencia de 3 pestañas que contienen las secciones
-principales sobre las que definiremos nuestros modelos:
+principales sobre las que definiremos nuestros modelos ^[NetLogo puede mostrar sus menús y sus mensajes en español (en **Tools → Preferences**, opción *User Interface language*). En este libro usamos los nombres en inglés, que son los de su manual y los de casi todos los recursos que se pueden encontrar sobre él.]:
 
 ![](img/image01.png)
 
@@ -327,31 +322,46 @@ principales sobre las que definiremos nuestros modelos:
 
 3. **Pestaña de código** (**Code**): donde se escriben
    los procedimientos y declaraciones que definen el comportamiento del
-   modelo ^[Proporciona las herramientas mínimas imprescindibles para una correcta edición del código.].
+   modelo ^[Además de colorear el código, numera sus líneas, lo sangra automáticamente, señala los errores y permite saltar a cualquier procedimiento; lo veremos en el capítulo de [Una sola tortuga](../Una_Sola_Tortuga/index.html). Con la casilla **Separate code window** se puede llevar a una ventana aparte, para ver a la vez el código y la interfaz.].
 
    ![](img/image00.png)
 
 Como es habitual en todos los programas que trabajan con ventanas,
 en el menú superior encontraremos, además de las habituales opciones
-de **Ficheros**, **Edición** y **Ayuda**, el menú
-**Tools** (**Herramientas**) con el que accederemos a las
+de **File** (ficheros), **Edit** (edición) y **Help** (ayuda), el menú
+**Zoom**, para agrandar o reducir la interfaz (útil, por ejemplo, con
+un proyector), el menú **Tabs**, para pasar de una pestaña a otra, y el
+menú **Tools** (**Herramientas**), con el que accederemos a las
 herramientas adicionales que complementan la experiencia con
 NetLogo.
 
 Algunas de las más importantes son:
 
-- **Color Swatches**: Permite navegar por el sistema de
-  colores que usa NetLogo ^[Más adelante veremos las peculiaridades de este sistema.]. Además, cuando se accede a él
-  desde algunas secciones del programa, puede usarse para seleccionar
-  colores de forma interactiva.
+- **Preferences**: las preferencias de NetLogo: el idioma de la
+  interfaz, el **tema de color** (claro, oscuro o el clásico de las
+  versiones anteriores), y cómo se comporta el editor de código
+  (números de línea, sangrado automático…).
+- **Extensions**: el gestor de extensiones, con el que se instalan
+  y se ponen al día las extensiones que amplían el lenguaje (las
+  veremos en el capítulo de [Extensiones](../Extensiones/index.html)).
+- **Color Picker**: Permite navegar por el sistema de
+  colores que usa NetLogo ^[Más adelante veremos las peculiaridades de este sistema.]. En su pestaña
+  **Simple** los colores se muestran en una cuadrícula; en
+  **Advanced** se puede ajustar un color por su tono, su saturación y
+  su luminosidad, o escribirlo en varios formatos (RGB, HSB, hexadecimal
+  o como un color de NetLogo), y obtener el número, el nombre o la lista
+  RGB que le corresponde en NetLogo. Este mismo selector es el que se
+  abre cuando, desde algunas secciones del programa, hay que elegir un
+  color de forma interactiva.
 
-  ![](img/image11.png)
+  ![](img/image11.png width=48%) ![](img/image11b.png width=48%)
 
 !!!actividad:#
-    Abre esta herramienta y acostúmbrate al
-    sistema de colores de NetLogo. Cambia la resolución del muestreo por
-    medio del control `Increment` y observa el contraste del
-    color elegido sobre fondos negro y blanco.
+    Abre el selector de color y acostúmbrate al sistema de colores de
+    NetLogo. En la pestaña **Simple**, observa cómo se ordenan los
+    colores; en **Advanced**, escribe un color como `red + 2` (formato
+    *NetLogo word*) y observa el número y la lista RGB que le
+    corresponden.
 
 - **Turtle Shapes Editor**: Permite editar el
   aspecto ^[Este aspecto se define por medio de formas vectoriales, de manera que puedan ser escalables sin perder resolución.] que muestran las tortugas en pantalla de forma que su
@@ -359,7 +369,7 @@ Algunas de las más importantes son:
   (y con él, su posible funcionamiento y comportamiento). Estas formas
   se almacenan en cada modelo, y además el sistema permite importar
   formas de otros modelos ya creados y de una librería que se precarga
-  con el programa.
+  con el programa (con un buscador para encontrarlas por su nombre).
 
   ![](img/image08.png)
 
@@ -405,9 +415,9 @@ ser ejecutados y modificados), y que recorren prácticamente
 cualquier área de conocimiento en el que el modelado de experimentos
 pueda tener sentido.
 
-![Figura [fig-menuficheros]: Menú de Ficheros.](img/image06.png)
+![Figura [fig-menuficheros]: Menú File.](img/image06.png)
 
-Por medio del menú de **Ficheros** (figura
+Por medio del menú **File** (figura
 [[##fig-menuficheros]])  podemos acceder al navegador de modelos
 (**Models Library**), que nos muestra un árbol de carpetas con
 los modelos agrupados según un criterio muy claro:
@@ -425,13 +435,18 @@ los modelos agrupados según un criterio muy claro:
   desarrollando en el *Center for Connected Learning and
   Computer-Based Modeling* (el mismo centro en el que se mantiene
   NetLogo) ^[Algunos de los modelos que aparecen bajo esta clasificación pueden aparecer también en la clasificación anterior bajo alguna de las áreas de conocimiento.].
-- **Code Samples**: presenta algunos modelos que tienen como
+- **Code Examples**: presenta algunos modelos que tienen como
   objetivo destacar, y practicar, algunas de las características del
   lenguaje de programación, por lo que pueden ser usados como pequeñas
   muestras para profundizar en algunos conceptos clave del lenguaje.
 - **HubNet Activities**: muestra algunos modelos que están
   preparados para ser usados como actividades colaborativas por medio
   de la herramienta HubNet de NetLogo.
+- **IABM Textbook**: los modelos del libro *An Introduction to
+  Agent-Based Modeling*, de Uri Wilensky (el creador de NetLogo) y
+  William Rand.
+- **Alternative Visualizations**: versiones de modelos conocidos que
+  muestran otras formas de representar visualmente un mismo fenómeno.
 
 Recomendamos que se empiece directamente por una exploración
 extensiva  de los modelos que vienen en la carpeta **Sample
@@ -467,33 +482,35 @@ que se actualizan con más frecuencia, o que ofrecen un contenido más
 cuidado ^[Debe tenerse en cuenta que casi todo el material disponible en la actualidad se encuentra en inglés.]:
 
 - El primer recurso fundamental es la propia página oficial de
-  NetLogo ^[*http://ccl.northwestern.edu/netlogo/*], desde
-  donde se puede acceder a una gran colección de recursos externos
+  NetLogo ^[*https://www.netlogo.org*], desde
+  donde se puede acceder a una gran colección de recursos
   (algunos de los cuales enumeraremos aquí).
 - Dentro de la página oficial destaca el manual
-  web ^[*http://ccl.northwestern.edu/netlogo/docs/*] que
+  web ^[*https://docs.netlogo.org*] que
   proporcionan (que también se instala localmente junto con la
-  aplicación y al que se puede acceder por el menú de **Ayuda**)
+  aplicación y al que se puede acceder por el menú **Help**)
   y que contiene un completo manual de referencia del lenguaje,
   introducción a la aplicación y algunos tutoriales básicos para
-  adentrarse en su uso.
-- Existe también un Grupo de Usuarios de NetLogo (alojado en
-  Yahoo
-  Grupos ^[*http://groups.yahoo.com/group/netlogo-users/*])
-  donde se pueden compartir dudas e ideas con otros usuarios de la
-  comunidad, así como un Grupo de usuarios de NetLogo en el ámbito
-  educativo ^[*http://groups.yahoo.com/group/netlogo-educators/*].
-- La página oficial también sirve de repositorio de modelos
-  generados por la comunidad, de forma que se puedan descargar o
-  ejecutar como applets en la misma página (aquellos para los que sea
-  posible). Recientemente, se ha inaugurado un sitio en el que se
-  pueden compartir modelos de NetLogo de forma colaborativa, su nombre
-  es *NetLogo Modeling Commons*
-   ^[*http://modelingcommons.org*. Desde la versión 5.0.4, NetLogo añade una opción en el menú de Ficheros para facilitar la subida directa de modelos a este repositorio.]
-- En Yutzu ^[*http://www.yutzu.com/*] se puede encontrar un
-  paquete que contiene información variada sobre la herramienta, así
-  como un conjunto de videos (en inglés) que fueron diseñados a modo
-  de tutorial por Carl Boettiger ^[Fueron diseñados para la versión 4 de NetLogo, pero siguen siendo válidos en un prcentaje muy amplio para la versión actual.].
+  adentrarse en su uso. Con él se instalan también, en español, el
+  diccionario de primitivas (`diccionario.pdf`) y la guía de
+  BehaviorSpace.
+- El **NetLogo Forum** ^[*https://forum.netlogo.org*] es el lugar
+  donde se comparten dudas e ideas con otros usuarios de la
+  comunidad; el antiguo grupo de usuarios ^[*https://groups.google.com/g/netlogo-users*] sigue
+  existiendo, aunque buena parte de su actividad ha pasado al foro.
+- La página oficial también recoge modelos generados por la
+  comunidad ^[*https://ccl.northwestern.edu/netlogo/models/community/*],
+  y existe un sitio en el que se pueden compartir modelos de NetLogo de
+  forma colaborativa, comentarlos y hacer versiones propias de ellos:
+  *NetLogo Modeling Commons* ^[*https://modelingcommons.org*. NetLogo tiene una opción en el menú File, **Upload to Modeling Commons**, para subir directamente el modelo abierto a este repositorio.].
+  Para modelos de investigación, la biblioteca de CoMSES ^[*https://www.comses.net/codebases/*] reúne
+  miles de modelos documentados, muchos de ellos hechos con NetLogo.
+- Para empezar, el diccionario interactivo para principiantes
+  (BIND, *Beginner's Interactive NetLogo Dictionary*), con vídeos
+  cortos que explican las primitivas más usadas ^[*https://ccl.northwestern.edu/netlogo/bind/*],
+  y el libro *An Introduction to Agent-Based Modeling*, de Uri Wilensky y
+  William Rand ^[*https://www.intro-to-abm.com*], cuyos modelos vienen en
+  la Biblioteca de modelos.
 - Como ya dijimos, en GitHub se encuentra el repositorio asociado
   al código fuente de la
   aplicación ^[*https://github.com/NetLogo*] (sólo para
@@ -501,12 +518,9 @@ cuidado ^[Debe tenerse en cuenta que casi todo el material disponible en la actu
 - *James Steiner*, uno de los mejores programadores de
   NetLogo, tiene una interesante biblioteca propia de modelos de
   NetLogo llamada
-  TurtleZero ^[*http://www.turtlezero.com*], junto con una
+  TurtleZero ^[*http://www.turtlezero.com*. Ya no se actualiza, y sus modelos son de versiones antiguas de NetLogo, pero sus ideas siguen siendo útiles.], junto con una
   wiki que profundiza en algunas características del lenguaje que no
   se abordan en el manual oficial.
-- INSISOC (Centro de Ingeniería de Sistemas Sociales) ofrece un
-  pequeño manual/curso acerca de los fundamentos de
-  NetLogo ^[*http://www.insisoc.org*. Es uno de los pocos recursos en español que se pueden encontrar.].
 
 ## Ejercicios
 
@@ -593,5 +607,5 @@ cuidado ^[Debe tenerse en cuenta que casi todo el material disponible en la actu
           relativamente pequeña.
 
 !!!ejercicio:#
-    Apúntate al grupo de usuarios de NetLogo y revisa las dudas y
-    soluciones que se han producido en las últimas fechas.
+    Visita el foro de NetLogo (NetLogo Forum) y revisa las dudas y
+    soluciones que se han planteado en las últimas fechas.

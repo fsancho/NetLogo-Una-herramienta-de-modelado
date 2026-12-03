@@ -49,15 +49,33 @@ window.LIBRO_CREDITOS = {
   "licencia": "CC0 1.0",
   "url_licencia": "https://creativecommons.org/publicdomain/zero/1.0/deed.es"
  },
- "Temas/Familiarizandonos/img/plano_a_toro.png": {
-  "autor": "Lucas Vieira (LucasVB)",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Torus_from_rectangle.gif",
-  "licencia": "Dominio público",
+ "Temas/Interfaz_de_Uso/img/image00.png": {
+  "autor": "Uri Wilensky, NetLogo Models Library",
+  "fuente": "",
+  "licencia": "dominio público (CC0)",
   "url_licencia": ""
  },
- "Temas/Herramientas_Adicionales/img/image03.jpg": {
+ "Temas/Interfaz_de_Uso/img/image04.png": {
   "autor": "Uri Wilensky (1997), NetLogo Models Library",
-  "fuente": "https://ccl.northwestern.edu/netlogo/models/Slime",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/WolfSheepPredation",
+  "licencia": "CC BY-NC-SA 3.0",
+  "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
+ },
+ "Temas/Interfaz_de_Uso/img/image10.png": {
+  "autor": "Uri Wilensky (1998), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Virus",
+  "licencia": "CC BY-NC-SA 3.0",
+  "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
+ },
+ "Temas/Interfaz_de_Uso/img/image11.png": {
+  "autor": "Uri Wilensky, NetLogo Models Library",
+  "fuente": "",
+  "licencia": "dominio público (CC0)",
+  "url_licencia": ""
+ },
+ "Temas/Interfaz_de_Uso/img/image17.png": {
+  "autor": "Uri Wilensky (2005), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/PreferentialAttachment",
   "licencia": "CC BY-NC-SA 3.0",
   "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
  },
@@ -73,6 +91,12 @@ window.LIBRO_CREDITOS = {
   "licencia": "CC BY 2.5",
   "url_licencia": "https://creativecommons.org/licenses/by/2.5/deed.es"
  },
+ "Temas/NetLogo_3D/img/image10.png": {
+  "autor": "Uri Wilensky (2006), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/Fireworks3D",
+  "licencia": "CC BY-NC-SA 3.0",
+  "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
+ },
  "Temas/Un_Paseo_por_NetLogo/img/image00.png": {
   "autor": "Uri Wilensky (1997), NetLogo Models Library",
   "fuente": "https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics",
@@ -85,12 +109,6 @@ window.LIBRO_CREDITOS = {
   "licencia": "CC BY-NC-SA 3.0",
   "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
  },
- "Temas/Un_Paseo_por_NetLogo/img/image03.jpg": {
-  "autor": "Uri Wilensky (1997), NetLogo Models Library",
-  "fuente": "https://ccl.northwestern.edu/netlogo/models/Slime",
-  "licencia": "CC BY-NC-SA 3.0",
-  "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
- },
  "Temas/Un_Paseo_por_NetLogo/img/image04.jpg": {
   "autor": "",
   "fuente": "",
@@ -100,6 +118,18 @@ window.LIBRO_CREDITOS = {
  "Temas/Un_Paseo_por_NetLogo/img/image07.jpg": {
   "autor": "Uri Wilensky (1997), NetLogo Models Library",
   "fuente": "https://ccl.northwestern.edu/netlogo/models/Slime",
+  "licencia": "CC BY-NC-SA 3.0",
+  "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image10.png": {
+  "autor": "Uri Wilensky (2005), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/WolfSheepPredation(SystemDynamics)",
+  "licencia": "CC BY-NC-SA 3.0",
+  "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/image14.png": {
+  "autor": "Michael Novak y Uri Wilensky (2011), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/BugHuntersCompetitionHubNet",
   "licencia": "CC BY-NC-SA 3.0",
   "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
  },
@@ -136,6 +166,12 @@ window.LIBRO_CREDITOS = {
  "Temas/Un_Paseo_por_NetLogo/img/image20.png": {
   "autor": "Uri Wilensky (1997), NetLogo Models Library",
   "fuente": "https://ccl.northwestern.edu/netlogo/models/Fire",
+  "licencia": "CC BY-NC-SA 3.0",
+  "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
+ },
+ "Temas/Un_Paseo_por_NetLogo/img/netlogo_web.png": {
+  "autor": "Uri Wilensky (1997), NetLogo Models Library",
+  "fuente": "https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics",
   "licencia": "CC BY-NC-SA 3.0",
   "url_licencia": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es"
  },

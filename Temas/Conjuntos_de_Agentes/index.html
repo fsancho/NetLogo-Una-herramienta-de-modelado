@@ -2,7 +2,7 @@
 # Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes
 
 !!!note: Modelo del capítulo
-    [Descarga el modelo](modelos/Conjuntos_de_Agentes.nlogo) con los procedimientos que crean las figuras de este capítulo. Está hecho con NetLogo 5.0; las versiones actuales lo convierten al abrirlo (*File → Open*).
+    [Descarga el modelo](modelos/Conjuntos_de_Agentes.nlogox) con los procedimientos que crean las figuras de este capítulo.
 
 Un **Agentset** para NetLogo es, como su nombre
 indica, un **conjunto de agentes**; pero no de cualquier tipo:
@@ -11,7 +11,7 @@ todos links), aunque no necesariamente de la misma raza.
 
 Hasta el momento hemos trabajado con las  familias completas de
 agentes y hemos sido capaces de pedirles que hicieran cosas a todos
-juntos ^[Por ejemplo, haciendo uso de `turles`, `patches`, etc.] o solo a aquellos que verificasen algún
+juntos ^[Por ejemplo, haciendo uso de `turtles`, `patches`, etc.] o solo a aquellos que verificasen algún
 criterio ^[Gracias al uso de `with`; por ejemplo, `patches with [ pcolor = red]`.].
 
 NetLogo nos permite construir con total libertad conjuntos de
@@ -34,7 +34,7 @@ tanto, tiene sentido hacer algo como lo que sigue:
 let rojos patches with [ pcolor = red ]
 let un-rojo one-of rojos
 ask rojos [set pcolor pcolor + 1 ]
-ask unrojo [set pcolor blue]
+ask un-rojo [set pcolor blue]
 ~~~~
 
 Además de los reportes generales, que puede ejecutar el observador y
@@ -77,7 +77,7 @@ Para saber si un agente pertenece a un conjunto o no, podemos usar
 **`member?`**, tal y como vimos con
 listas:
 
-`member? (turtle 0) (turtles with [ color = blue ]`
+`member? (turtle 0) (turtles with [ color = blue ])`
 
 y para comprobar si dos agentes o conjuntos de agentes son iguales o
 distintos podemos usar los comparadores habituales `=`,
@@ -106,6 +106,12 @@ azul ^[Al igual que ocurría con `one-of`, debe tenerse la precaución de que ha
 Debe diferenciarse entre (`n-of 1`) y (`one-of`). El
 primero devuelve un conjunto de agentes formado por un sólo agente,
 mientras que el segundo devuelve un agente.
+
+Si no sabemos si habrá suficientes agentes, podemos usar
+**`up-to-n-of`**, que devuelve como mucho los que le pidamos: si
+el conjunto tiene menos, los devuelve todos. Por ejemplo,
+`ask up-to-n-of 10 turtles [set color red]` pone en rojo diez
+tortugas, o todas si hay menos de diez ^[`n-of` y `up-to-n-of` también funcionan con listas: `up-to-n-of 10 [1 2 3]` devuelve `[1 2 3]`.].
 
 Existen varios procedimientos que permiten extraer de un conjunto de
 agentes aquellos que obtienen los valores extremos ^[Los valores *extremos* de una función son los *máximos* y los *mínimos*.] para un determinado reporte:
@@ -253,7 +259,18 @@ ask patch 0 0 [
   ask other patches in-radius 3 [set pcolor blue]]
 ~~~~
 
-Además del reporte general `is-agenteset?`, para el caso
+Si `patch-set` sirve para unir conjuntos, la *diferencia* se obtiene con
+**`who-are-not`**: `A who-are-not B` devuelve los agentes de `A`
+que no están en `B` (y `B` puede ser también un único agente). Por ejemplo,
+así se colorea un anillo de patches alrededor del centro:
+
+~~~~ netlogo
+ask patch 0 0 [
+  ask (patches in-radius 5) who-are-not (patches in-radius 3)
+    [set pcolor blue]]
+~~~~
+
+Además del reporte general `is-agentset?`, para el caso
 particular de los patches podemos preguntar por
 **`is-patch-set?`**, que es más
 específico.
@@ -610,6 +627,8 @@ añadiremos un **monitor** que mida el *porcentaje de
 madera seca quemada* con respecto al tamaño total del terreno, de
 manera similar a como se muestra en la siguiente figura.
 
+<div class="animacion" data-animacion="modelo" data-modelo="fuego" data-sobre-imagen></div>
+
 ![](img/image05.png)
 
 El código asociado es:  ^[Observa que el código se ha preparado para que el bucle de la ejecución se realice en la propia función `propaga`.]
@@ -671,6 +690,8 @@ evolución del proceso de propagación del mensaje ^[En este caso, y de manera d
 
 El interfaz presenta un aspecto como el que se muestra a
 continuación ^[Observa la forma que sale en la gráfica, porque es muy característica de este tipo de procesos.]:
+
+<div class="animacion" data-animacion="modelo" data-modelo="rumor" data-sobre-imagen></div>
 
 ![](img/image00.png)
 
@@ -768,6 +789,8 @@ determina el juego. Partimos de un procedimiento de inicio que sitúa
 al azar células vivas en el mundo, siguiendo una densidad inicial
 determinada por el usuario. El interfaz se muestra en la figura
 [[##fig-vida]].
+
+<div class="animacion" data-animacion="modelo" data-modelo="vida" data-sobre-imagen></div>
 
 ![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png)
 
@@ -871,6 +894,8 @@ propiedades booleanas de forma adecuada para que el juego comience
 correctamente. La variable `num-jugadores` es una variable
 global definida por un control **slider** en el interfaz
 (figura [[##fig-fuerte]]).
+
+<div class="animacion" data-animacion="modelo" data-modelo="fuerte" data-sobre-imagen></div>
 
 ![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png)
 

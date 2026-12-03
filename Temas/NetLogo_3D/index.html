@@ -103,6 +103,8 @@ propiedades habituales de `xcor` e
 para los patches), que indica su coordenada `z` en el mundo
 (figura [[##fig-ejes3D]]).
 
+<div class="animacion" data-animacion="ejes" data-sobre-imagen></div>
+
 ![Figura [fig-ejes3D]: Sistema de coordenadas 3D.](img/ejes_3d.svg)
 
 Al introducir una tercera dimensión, la orientación de los agentes
@@ -111,6 +113,8 @@ en el espacio. Los nombres que se le asignan a los tres posibles
 movimientos del agente provienen de los usados en la navegación
 aérea. En la siguiente figura puedes ver los tres giros, con sus nombres
 en español:
+
+<div class="animacion" data-animacion="avion" data-sobre-imagen></div>
 
 ![Los tres giros de un avión: alabeo (en rojo), cabeceo (en amarillo) y guiñada (en magenta).](img/giros_avion.png)
 
@@ -205,6 +209,8 @@ curvatura constante, por lo que el proceso resulta
 similar al de dibujar la circunferencia en el plano, tal y como
 vimos en uno de los primeros capítulos.
 
+<div class="animacion" data-animacion="esfera" data-modo="paseo" data-sobre-imagen></div>
+
 ![Figura [fig-geoesf]: Geometría esférica en NetLogo3D.](img/image11.png)
 
 ~~~~ netlogo
@@ -259,6 +265,8 @@ Vamos a hacer alguna figura sobre la esfera usando tortugas. Para
 repasar conceptos vistos en el libro, haremos una curva al estilo
 del *copo de nieve* (o *curva de
 Koch*) de forma recursiva (figura [[##fig-koch3D]]):
+
+<div class="animacion" data-animacion="esfera" data-modo="koch" data-sobre-imagen></div>
 
 ![Figura [fig-koch3D]: Curva de Koch sobre la esfera.](img/image09.png)
 
@@ -317,11 +325,11 @@ end
 to Figura [nivel]
   if nivel > 0 [
     ask turtles with [not desarrollada?] [
-      foreach [-1 1] [
+      foreach [-1 1] [ s ->
         hatch 1 [
-          rt ? * guiñada
-          roll-left ? * alabeo
-          tilt-up ? * cabeceo
+          rt s * guiñada
+          roll-left s * alabeo
+          tilt-up s * cabeceo
           fd size * (Proporcion-Reduccion + 1) / 2
           set size size * Proporcion-Reduccion
           set color lput Transparencia

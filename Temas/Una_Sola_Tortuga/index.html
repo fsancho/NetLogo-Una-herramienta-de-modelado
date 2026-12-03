@@ -2,7 +2,7 @@
 # Usando NetLogo como un Logo clásico. El caso de una sola tortuga
 
 !!!note: Modelo del capítulo
-    [Descarga el modelo](modelos/Una_Sola_Tortuga.nlogo) con los procedimientos de dibujo de este capítulo (polígonos, arcos, espirales…). Está hecho con NetLogo 5.0; las versiones actuales lo convierten al abrirlo (*File → Open*).
+    [Descarga el modelo](modelos/Una_Sola_Tortuga.nlogox) con los procedimientos de dibujo de este capítulo (polígonos, arcos, espirales…).
 
 En este capítulo vamos a centrarnos en el uso de una sola tortuga, incluso sin considerar los patches, de forma similar a como se hace en los Logos clásicos. Así, nos introduciremos en la programación de pequeños procedimientos desde la pestaña de código a la vez que practicamos algunas estructuras de programación y nos familiarizamos con la forma de trabajar con estos agentes móviles, que serán la base de la mayoría de los modelos que diseñemos.
 
@@ -24,13 +24,15 @@ queremos añadir para nuestro mundo. En esencia es un editor de texto simple que
 facilitan la tarea de programar en
 NetLogo ^[Algunas de estas acciones se pueden conseguir por medio del menú **Edit**, otras son automáticas, y otras se puede acceder por medio de un conjunto de teclas de acción asociadas.]:
 
-- Permite las acciones habituales de *cortar*/*copiar*/*pegar*.
-- Tiene un pequeño buscador, que será muy útil cuando la cantidad de procedimientos definidos crezca.
+- Permite las acciones habituales de *cortar*/*copiar*/*pegar* y de *deshacer*.
+- Numera las líneas del código, lo que facilita localizar en él cualquier cosa (y los errores que nos señale NetLogo).
+- Tiene un buscador (botón **Find**) que también permite reemplazar un texto por otro, y que será muy útil cuando la cantidad de procedimientos definidos crezca.
 - Tiene resaltado de texto por medio del coloreado selectivo de las instrucciones, constantes y palabras clave del lenguaje, lo que facilita la tarea de leer código y reduce el número de errores de escritura.
 - Tiene indentación automática del código para resaltar los bloques internos.
 - Facilita la tarea de comentar y descomentar bloques de código.
 - Incluye un comprobador de sintaxis para evitar errores posteriores en tiempo de ejecución.
-- Dispone de un menú desplegable que permite acceder por orden alfabético a los procedimientos definidos en el código.
+- Dispone de un menú desplegable (**Procedures**) que permite saltar a cualquiera de los procedimientos definidos en el código, con un buscador para filtrarlos por su nombre.
+- Pulsando con el botón derecho sobre un nombre, nos muestra dónde se usa (**Show Usage**) o dónde está declarado (**Jump to Declaration**).
 
 ![](img/image04.png)
 
@@ -87,8 +89,9 @@ algún error sintáctico en su definición, basta pulsar en el botón
 esta pestaña. Si la sintaxis es correcta, no habrá ningún mensaje
 por parte del sistema y el botón cambia a deshabilitado (se pone de
 una tonalidad grisácea); en caso contrario, el sistema salta a la
-línea en la que encuentra el error y destaca lo que no entiende con
-un mensaje (en inglés) explicando el problema. Si hay algún error,
+línea en la que encuentra el error, destaca lo que no entiende y
+explica el problema con un mensaje en una franja naranja sobre el
+código. Si hay algún error,
 el sistema no podrá interpretar ni ejecutar los nuevos
 procedimientos definidos, pero tendrá conocimiento de cómo estaban
 las definiciones hasta la última vez que se hizo una evaluación
@@ -96,7 +99,7 @@ correcta. En cuanto hagamos alguna modificación en el código, el
 botón **Check** volverá a habilitarse, indicando que ha habido
 cambios que no han sido comprobados ^[Pero no te preocupes, si te olvidas de pulsar el botón **Check** e intentas ir directamente a la pestaña de interfaz para ejecutar los procedimientos definidos, será NetLogo quien haga la comprobación por ti de forma automática y te indique el error, si lo hubiera. Por ello, si el código es especialmente largo, podremos notar una cierta latencia entre la pulsación sobre la pestaña de interfaz y el paso efectivo a ella).].
 
-![](img/image05.png width=5%) ![](img/image10.png width=5%)
+![](img/image05.png width=14%) ![](img/image10.png width=14%)
 
 Una vez comprobado el código, ya podemos ejecutar el procedimiento
 desde la consola interactiva como si se tratase de una instrucción
@@ -256,6 +259,8 @@ to circunferencia [Radio]
 end
 ~~~~
 
+<div class="animacion" data-animacion="tortuga" data-orden="circunferencia 10" data-sobre-imagen></div>
+
 ![Figura [fig-proccirc]: Ejemplo de uso del procedimiento circunferencia.](img/image09.png)
 
 Partiendo de la idea del polígono y de su uso en la circunferencia,
@@ -297,6 +302,8 @@ to sol [Tam]
     rt 160 ]
 end
 ~~~~
+
+<div class="animacion" data-animacion="tortuga" data-orden="sol 5" data-alto="320" data-sobre-imagen></div>
 
 ![Figura [fig-procarco]: Ejemplos de uso de los procedimientos `arco-i` y
 `arco-d`.](img/image16.png)
@@ -428,9 +435,15 @@ función `poligono`, pero ésta es más versátil y podemos
 producir muchas más figuras (figuras [[##fig-policonrep1]],
 [[##fig-policonrep2]] y [[##fig-policonrep3]]).
 
+<div class="animacion" data-animacion="tortuga" data-orden="poli-con-rep 10 144 10" data-sobre-imagen></div>
+
 ![Figura [fig-policonrep1]: `poli-con-rep 10 144 10`](img/image01.png)
 
+<div class="animacion" data-animacion="tortuga" data-orden="poli-con-rep 10 150 10" data-sobre-imagen></div>
+
 ![Figura [fig-policonrep2]: `poli-con-rep 10 150 10`](img/image15.png)
+
+<div class="animacion" data-animacion="tortuga" data-orden="poli-con-rep 6 72 10" data-sobre-imagen></div>
 
 ![Figura [fig-policonrep3]: `poli-con-rep 6 72 10`](img/image11.png)
 
@@ -447,6 +460,8 @@ to poli2-con-rep [longitud angulo repeticiones]
     pu
 end
 ~~~~
+
+<div class="animacion" data-animacion="tortuga" data-orden="poli2-con-rep 10 144 10" data-sobre-imagen></div>
 
 ![Figura [fig-poli2conrep]: `poli2-con-rep 10 144 10`](img/image19.png)
 
@@ -504,6 +519,24 @@ se verifica y continuar con el resto del procedimiento en caso
 contrario, podemos usar una expresión más simple:
 
 `if condicion  [ acciones caso afirmativo ]`
+
+Y si hay más de dos casos, `ifelse` admite varias condiciones seguidas, cada
+una con su bloque de acciones: NetLogo ejecuta el bloque de la **primera**
+condición que se cumpla y, si no se cumple ninguna, el bloque final (que se
+puede omitir). En este caso, la instrucción completa ha de ir entre
+paréntesis ^[Como ocurre con todas las instrucciones que admiten un número variable de datos de entrada.]:
+
+~~~~ netlogo
+to paso-al-azar [opcion]
+  (ifelse
+    opcion = 0 [ fd 1 ]
+    opcion = 1 [ rt 90 ]
+    [ lt 90 ])
+end
+~~~~
+
+Con `repeat 100 [ paso-al-azar random 3 ]`, la tortuga da un paseo al
+azar: en cada paso avanza, gira a la derecha o gira a la izquierda.
 
 ### Repeticiones sin parada
 
@@ -704,7 +737,6 @@ Respecto a las restricciones que se aplican a los nombres de las variables hay q
 - No sea el nombre de una primitiva o procedimiento definido en NetLogo ^[Por ejemplo, no podemos definir `crt` como variable local, puesto que existe una instrucción llamada así.].
 - No contenga espacios ^[Es decir, debe ser una sola palabra; si se quieren usar varias palabras (por ejemplo `mi variable`) hay varios trucos posibles: separarlas por un guion bajo (`mi_variable`), usar mayúsculas en cada palabra (`MiVariable`), usar puntos (`mi.variable`), u otros similares.].
 - No empiece por un número, aunque sí puede contener números dentro ^[Por ejemplo, `cont12` es válida, pero `12cont` no.].
-- No empiece por `?` ^[Porque, como veremos, es un símbolo reservado para ciertas variables especiales. De hecho, ya vimos que para el caso de `n-values` se usaba `?` como valor que recorría los valores de `0` a `n`.].
 
 En general, es una norma de buen uso dar a la variable un nombre que
 identifique su funcionalidad dentro del procedimiento, de esa forma
@@ -730,10 +762,23 @@ y 2 respectivamente, y después copia en $b$ el valor de
 $a+10$, por lo que valdrán $a=1$ y $b=11$. Observa
 que en la última instrucción el valor de $a$ se recupera directamente.
 
+`let` y `set` también pueden dar valor a varias variables a la vez, si
+escribimos sus nombres en una lista y le pasamos una lista con los valores.
+Por ejemplo, así se intercambian los valores de $a$ y $b$:
+
+~~~~ netlogo
+let [a b] [1 2]
+set [a b] (list b a)
+~~~~
+
+tras lo cual $a=2$ y $b=1$ ^[La lista de valores ha de tener, al menos, tantos elementos como variables; si no, NetLogo da un error de ejecución.].
+
 Veamos un ejemplo de cómo usar variables locales para definir un
 procedimiento que dibuja estructuras más complejas (llamada
 *espirolaterales simples*) a partir de las espirales
 anteriores (figura [[##fig-espiro]]):
+
+<div class="animacion" data-animacion="tortuga" data-orden="espiro 1 144 8 6" data-sobre-imagen></div>
 
 ![Figura [fig-espiro]: `espiro 1 144 8 6`](img/image06.png)
 
@@ -759,6 +804,8 @@ end
     procedimiento `subespiro`?
 
 Otro ejemplo (figura [[##fig-poliarc]]):
+
+<div class="animacion" data-animacion="tortuga" data-orden="poliarc 1 0 30 10" data-sobre-imagen></div>
 
 ![Figura [fig-poliarc]: `poliarc 1 0 30 10`](img/image20.png)
 
@@ -839,6 +886,8 @@ end
     Vamos a analizar un procedimiento recursivo que genera
     **la curva de Koch**:
 
+    <div class="animacion" data-animacion="tortuga" data-orden="koch 27 2" data-rumbo="90" data-ancho="47%" data-alto="200" data-sobre-imagen></div><div class="animacion" data-animacion="tortuga" data-orden="koch 81 4" data-rumbo="90" data-ancho="47%" data-alto="200" data-sobre-imagen></div>
+    
     ![](img/image17.png width=28%) ![](img/image14.png width=28%)
 
     1. Analiza el siguiente procedimiento de tortugas que

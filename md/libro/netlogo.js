@@ -24,7 +24,7 @@
         'abs sqrt sin cos tan atan asin acos exp ln log mod remainder round floor ceiling int precision max min mean ' +
         'median sum variance standard-deviation first last but-first bf but-last bl butfirst butlast item fput lput ' +
         'list sentence se length empty? member? position remove remove-item remove-duplicates replace-item reverse ' +
-        'shuffle sort sublist substring word modes up-to-n-of read-from-string word print show type write output-print ' +
+        'shuffle sort sublist substring word modes up-to-n-of insert-item who-are-not range read-from-string word print show type write output-print ' +
         'output-show output-type user-message user-input user-one-of user-yes-or-no? user-directory user-file ' +
         'user-new-file mouse-down? mouse-xcor mouse-ycor mouse-inside? display no-display plot plotxy plot-pen-up ' +
         'plot-pen-down set-current-plot set-current-plot-pen set-plot-pen-color set-plot-x-range set-plot-y-range ' +

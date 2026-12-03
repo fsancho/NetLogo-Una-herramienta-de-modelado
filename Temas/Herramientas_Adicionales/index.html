@@ -1,5 +1,5 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
-# Herramientas adicionales: Applets, BehaviorSpace y HubNet
+# Herramientas adicionales: NetLogo Web, BehaviorSpace y HubNet
 
 Además de las funcionalidades que hemos visto a lo largo de los
 capítulos anteriores, NetLogo proporciona algunas herramientas
@@ -11,8 +11,7 @@ forma masiva para comprobar el comportamiento del modelo bajo un
 rango amplio de valores de sus parámetros; otra que permite
 interacción multiusuario de agentes individuales por medio de
 conexión en red; una que permite publicar los modelos en la web y
-que se ejecuten en el navegador (con algunas limitaciones impuestas
-por los navegadores y las medidas de seguridad necesarias); y otra
+que se ejecuten en el navegador (con algunas limitaciones); y otra
 que permite definir modelos de una forma ligeramente distinta, por
 medio de sistemas dinámicos en un sentido más clásico.
 
@@ -22,49 +21,42 @@ programar nuestros propios modelos para comprender y  simular
 fenómenos interesantes, podamos extraer el máximo rendimiento de
 ellos.
 
-## Applets
+## NetLogo Web
 
-Para añadir un applet a un fichero HTML
-propio, lo único que se necesita es incluir el siguiente bloque con
-la información relativa al fichero del modelo:
+**NetLogo Web** es una versión de NetLogo que funciona directamente
+en el navegador, sin instalar nada (está escrita en JavaScript). Se
+puede usar de dos formas:
 
-~~~~ html
-<applet code="org.nlogo.lite.Applet"
-    archive="NetLogoLite.jar"  width=xxx height=yyy>
-  <param name="DefaultModel" value="modelo.nlogo">
-</applet>
-~~~~
+- Desde la página `https://netlogoweb.org`, que trae la Biblioteca de
+  Modelos y permite abrir un modelo nuestro con el botón **Upload a
+  Model** (el modelo no sale de nuestro ordenador: se carga en el
+  propio navegador). En ella podemos ejecutar el modelo, y también ver
+  y modificar su código y su información, como en las pestañas de
+  NetLogo.
+- Exportando el modelo desde NetLogo con la opción **Save As NetLogo
+  Web…** del menú **File** (**Archivo**), que genera un único fichero
+  HTML con todo lo necesario para ejecutar el modelo. Basta subir ese
+  fichero a cualquier servidor web (o enviarlo por correo) para que
+  cualquiera pueda usar el modelo desde su navegador, también desde
+  una tableta o un móvil.
 
-Puedes especificar el fichero NetLogo que contiene el modelo y las
-dimensiones que tendrá el applet que lo contenga. Es necesario que
-los ficheros `NetLogoLite.jar` y
-`NetLogoLite.jar.pack.gz` se encuentren en el mismo
-directorio del modelo. Observa que no necesitas hacer nada especial
-con el modelo: la ejecución de este se consigue por medio del motor
-implementado en NetLogoLite (figura [[##fig-applet]]).
+NetLogo Web es capaz de ejecutar la mayoría de los modelos de la
+Biblioteca de Modelos, pero no ofrece todavía toda la funcionalidad
+de NetLogo de escritorio. En particular, no admite NetLogo 3D ni la
+vista 3D de los modelos 2D, HubNet, BehaviorSpace, el modelador de
+Dinámica de Sistemas, las primitivas de ficheros (`file-open` y
+compañía) ni `ask-concurrent`, y solo funcionan algunas de las
+extensiones; además, `wait` y `display` no se comportan igual, por
+lo que los modelos que dependen de ellos pueden no funcionar bien.
+Para leer y escribir ficheros, NetLogo Web tiene sus propias
+extensiones (como `fetch` o `send-to`), que también funcionan en
+NetLogo de escritorio.
 
-Haciendo uso de la opción **Save as applet...** del menú de
-Fichero, NetLogo genera un fichero HTML con la etiqueta
-`applet` configurada para la ejecución web del modelo.
-Incluye el propio código del modelo y la información que se haya
-incluido en la pestaña de Info. Si no se quiere usar el fichero tal
-y como lo prepara NetLogo, podemos quedarnos con la información
-contenida en el applet e incluirla en nuestros propios ficheros
-HTML, como mostraba el cuadro anterior.
-
-![Figura [fig-applet]: Applet asociado a un modelo.](img/image03.jpg)
-
-Los applets pueden leer ficheros del servidor, siempre y cuando se
-encuentren también en el mismo directorio que el modelo. Recuerda
-que por motivos de seguridad los applets no pueden leer ni grabar
-información del ordenador cliente, y que todos los ficheros a los
-que acceda en su directorio del servidor deben tener permisos de
-lectura ^[Los modelos hechos con NetLogo 3D no pueden ser ejecutados en un applet por motivos técnicos, ya que requieren un motor de representación 3D que no funciona en el navegador.].
-
-Si tu modelo emplea alguna extensión de NetLogo (no todas funcionan,
-en particular pueden presentar problemas aquellas que hacen uso de
-librerías nativas) debes colocarla en un subdirectorio con el nombre
-de la extensión dentro del directorio donde se encuentra el modelo.
+!!!actividad:#
+    Exporta a NetLogo Web alguno de los modelos que hayas construido y
+    ábrelo en el navegador. Comprueba si se comporta igual que en
+    NetLogo y, si no, busca qué primitiva o extensión es la
+    responsable.
 
 ## BehaviorSpace
 
@@ -128,25 +120,26 @@ análisis de datos.
 
 Para crear un nuevo experimento, abrimos la herramienta desde el
 menú Tools y seleccionamos **New** del diálogo emergente
-(figura [[##fig-BS1]]).
+(figura [[##fig-BS1]]) ^[NetLogo instala con su manual una traducción al español de la guía de BehaviorSpace (`behaviorspace-spanish.html`, en la carpeta `docs` de la instalación).].
 
 ![Figura [fig-BS1]: Ventana de Diálogo de BehaviorSpace.](img/image00.png)
 
 Este mini gestor de experimentos nos mostrará los experimentos
-diseñados para el modelo actual ^[Los parámetros de los experimentos se almacenan en el mismo fichero del modelo.],
+diseñados para el modelo actual ^[Los parámetros de los experimentos se almacenan en el mismo fichero del modelo. Con los botones **Export** e **Import** también se pueden guardar en un fichero XML aparte y cargarlos en otro modelo.],
 ofreciéndonos la posibilidad de editarlos, duplicarlos (por si
 queremos crear variantes de experimentos existentes), eliminarlos o
 ejecutarlos.
 
 Los datos que podemos incluir en el experimento son los siguientes
-(figura [[##fig-BS2]]):
+(figura [[##fig-BS2]]; al dejar el ratón sobre el título de cada
+apartado, la ventana muestra una pequeña ayuda):
 
 ![Figura [fig-BS2]: Ventana de definición de experimentos.](img/image02.png)
 
-- **Nombre del experimento**: que después servirá para reconocerlo
+- **Experiment name** (nombre del experimento): que después servirá para reconocerlo
   entre la lista de experimentos, y también se incluirá en los
   resultados que se vayan almacenando durante su ejecución.
-- **Variación de variables**: en esta zona indicaremos los parámetros
+- **Vary variables as follows** (variación de variables): en esta zona indicaremos los parámetros
   que vamos a modificar a lo largo de los experimentos y los diversos
   valores que tomarán. La forma de expresar esta variación debe seguir
   alguno de los formatos siguientes:
@@ -182,17 +175,37 @@ Los datos que podemos incluir en el experimento son los siguientes
 
   `(x,y)=(1,10),(1,11),(1,12),(2,10),(2,11),(2,12)`
 
-  en este orden.
+  en este orden (si se desmarca la casilla **Run combinations in
+  sequential order**, la primera variable es la que cambia más deprisa).
+
+  Si no queremos todas las combinaciones, sino solo algunas, podemos
+  escribir cada combinación como un *subexperimento*, con dobles
+  corchetes. Por ejemplo:
+
+  ~~~~ netlogo
+     ["x" 1]
+     [["y" 10] ["z" 5]]
+     [["y" 20] ["z" 7]]
+  ~~~~
+
+  hará solo dos ejecuciones, `(x,y,z)=(1,10,5),(1,20,7)`: las variables
+  que van fuera de los subexperimentos (que deben ir antes que ellos)
+  son comunes a todos.
 - **Repetitions**: Indica el número de repeticiones que se hará para
   cada punto del espacio de parámetros. Esta repetición puede ser
   importante si la evolución del modelo varía incluso para los mismos
   valores de los parámetros ^[Por ejemplo, si depende de números aleatorios.].
-- **Measure runs**: Indica qué valores mediremos en cada ejecución.
+- **Measure runs using these reporters**: Indica qué valores mediremos en cada ejecución.
   Aquí se puede escribir cualquier reporte, por ejemplo: `count
   turtles`, y se pueden poner tantas medidas como se desee, una en
   cada línea ^[Si no se pone ningún reporte el experimento se ejecutará, pero no devolverá ningún indicador de sus ejecuciones, lo que puede ser interesante si se quiere que el propio modelo se encargue de ir grabando los valores según el código, haciendo uso de las primitivas de entrada/salida que vimos.].
-- **Measure runs at every step**: Indica si las grabaciones de datos
-  deben hacerse en cada paso del modelo o no ^[Por ejemplo, si solo se quiere el resultado final, pero no toda la evolución.].
+- **Run metrics every step**: Indica si las medidas
+  deben tomarse en cada paso del modelo o no ^[Por ejemplo, si solo se quiere el resultado final, pero no toda la evolución.]. Si no se marca,
+  se toman al final de cada ejecución y, además, cuando se cumpla la
+  condición que escribamos en **Run metrics when** (por ejemplo,
+  `ticks mod 10 = 0` las tomaría cada 10 pasos).
+- **Pre experiment commands**: Son comandos que se ejecutan una sola
+  vez, antes de empezar el experimento.
 - **Setup commands**: Son los comandos que se usarán para iniciar el
   modelo en cada ejecución.
 - **Go commands**: Los comandos que se usarán para ejecutar cada paso
@@ -204,77 +217,96 @@ Los datos que podemos incluir en el experimento son los siguientes
   se graban, por lo que si se usa el control de parada en los
   procedimientos `Go`, es conveniente hacer la comprobación al
   principio del ciclo, no al final.
-- **Final commands**: Son comandos adicionales que deben ejecutarse cuando
+- **Post run commands**: Son comandos adicionales que deben ejecutarse cuando
   cada ciclo de ejecución haya parado, por ejemplo para hacer algunos
   cálculos que también sea necesario almacenar cuando el modelo se
   haya detenido.
+- **Post experiment commands**: Son comandos que se ejecutan una sola
+  vez, cuando han terminado todas las ejecuciones del experimento.
 - **Time limit**: Permite fijar un número máximo de pasos en cada
   ejecución. Si se desea que no haya máximo ^[Recuerda en este caso controlarlo por alguna condición de parada en alguno de los procedimientos de **Go Commands**.] basta poner el límite a
   `0`.
 
-NetLogo proporciona un reporte que permite reconocer cómo van las
-ejecuciones de los experimentos desde el código, devolviendo qué
-ejecución del experimento es la actual:
+NetLogo proporciona dos reportes que permiten reconocer cómo van las
+ejecuciones de los experimentos desde el código: el primero devuelve
+qué ejecución del experimento es la actual, y el segundo, el nombre
+del experimento:
 
-**`behaviorspace-run-number`**
+**`behaviorspace-run-number`**, **`behaviorspace-experiment-name`**
 
 ### Ejecución de experimentos
 
 Para ejecutar un experimento basta seleccionarlo en el gestor de
 experimentos y pulsar sobre **Run**.
 
-La ventana de diálogo que aparece (figura [[##fig-BS3]]) nos permite
-seleccionar el formato en el que se almacenarán los datos. En
-general, se graba siempre el estado inicial del modelo tras ejecutar
-los comandos de setup, después se grabará en cada paso o al final de
-cada ejecución dependiendo de la opción **Measure runs at
-every step** seleccionada en el experimento.
+La ventana de diálogo que aparece (**Run Options**, figura
+[[##fig-BS3]]) nos permite seleccionar los formatos en los que se
+almacenarán los datos, cada uno en su fichero (que por defecto tendrá
+extensión CSV, un formato de texto que entienden las hojas de cálculo
+y los programas de análisis de datos). En general, se graba siempre
+el estado inicial del modelo tras ejecutar los comandos de setup, y
+después las medidas que indiquen **Run metrics every step** y **Run
+metrics when**. Todos los ficheros empiezan con unas filas de
+cabecera: la versión de NetLogo, el modelo, el experimento, la fecha y
+las dimensiones del mundo.
 
 ![Figura [fig-BS3]: Ventana de diálogo de ejecución de experimentos.](img/image01.png)
 
-El formato *Tabla* genera una tabla en la que se
-escribe cada bloque en una fila y cada medida en una columna. Los
-datos se van grabando cuando se acaba cada ciclo de ejecución. Es un
-formato adecuado para importarlo en una base de datos o para
-manipularlo posteriormente con un paquete estadístico.
+El formato *Tabla* (**Table output**) genera una tabla en la que
+cada medida de cada ejecución ocupa una fila, con una columna para el
+número de ejecución (`[run number]`), otra para el paso (`[step]`), una
+por cada variable del experimento y una por cada medida. Los datos se
+van grabando cuando se acaba cada ciclo de ejecución. Es un formato
+adecuado para importarlo en una base de datos o para manipularlo
+posteriormente con un paquete estadístico.
 
 El formato de *hoja de cálculo*
-(*Spreadsheet*)
-calcula el mínimo, máximo, media y valores finales de cada métrica,
-y después los almacena con cada bloque en una fila y cada medida en
-una columna. Este formato es apropiado para importarlo directamente
+(**Spreadsheet output**) pone cada ejecución en columnas, alineadas
+paso a paso, y calcula el mínimo, máximo, media y valor final de cada
+medida. Este formato es apropiado para importarlo directamente
 en software de hojas de cálculo ^[Por ejemplo, Excel.]; se
 almacena en memoria y solo se graba al final, por lo que puede
-consumir una cantidad excesiva de memoria. En consecuencia, es
+consumir una cantidad excesiva de memoria (y, si el experimento se
+interrumpe, no se graba nada). En consecuencia, es
 aconsejable usar el formato de Tabla.
 
-Además, este diálogo nos permite seleccionar el número de
-experimentos en paralelo que se harán ^[Por defecto mostrará el número de núcleos que tenga el ordenador donde se esté ejecutando.]. Se debe tener en cuenta lo siguiente:
+A cualquiera de los dos se le pueden añadir otros dos ficheros: uno
+de **estadísticas** (**Statistics output**), con la media y la
+desviación típica de cada medida, paso a paso, entre las repeticiones
+de cada combinación de parámetros; y otro de **listas** (**Lists
+output**), para las medidas que devuelven una lista, con cada elemento
+en su propia celda.
 
-1. Aunque haya más de un experimento corriendo, solo uno de ellos se
+Además, este diálogo nos permite decidir si se actualizan las gráficas
+y los monitores durante la ejecución (desmarcarlo la acelera) y
+seleccionar el número de ejecuciones en paralelo que se harán ^[Muestra un número recomendado, que depende de los núcleos del ordenador donde se esté ejecutando.]. Se debe tener en cuenta lo siguiente:
+
+1. Aunque haya más de una ejecución en marcha, solo una de ellas se
    mostrará en pantalla. El resto se ejecutará en segundo plano.
-2. El punto 1 implica que solo el experimento visible podrá ejecutar
+2. El punto 1 implica que solo la ejecución visible podrá ejecutar
    primitivas que hagan uso del interfaz gráfico (por ejemplo, grabar
    una película).
 3. Como las ejecuciones paralelas no tienen por qué tardar lo mismo,
-   el formato de tabla puede aparecer desordenado.
+   las filas del formato de tabla pueden aparecer desordenadas (se
+   pueden ordenar después por su número de ejecución).
 4. Si se usan todos los núcleos del ordenador, podría notarse una
    bajada de rendimiento en otras tareas del ordenador mientras se
    ejecuta el experimento.
-5. Cada experimento en paralelo consume la misma memoria ^[Por lo que la necesidad de memoria se incrementa proporcionalmente al número de procesadores involucrados.].
-
-Tras seleccionar el formato de salida, la herramienta pedirá un
-fichero donde almacenarlo (que por defecto tendrá extensión
-CSV).
+5. Cada ejecución en paralelo consume la misma memoria ^[Por lo que la necesidad de memoria se incrementa proporcionalmente al número de ejecuciones simultáneas.].
+6. Cada ejecución en paralelo tiene su propio mundo, que se reutiliza
+   para otras ejecuciones sin borrarlo: conviene que los comandos de
+   setup empiecen con `clear-all`.
 
 Mientras se ejecuta un experimento, aparece una ventana de título
 **Running Experiment** que ofrece información acerca de cómo
-está evolucionando el experimento. Si la opción **Measure runs
-at every step** fue seleccionada, se mostrará un gráfico con las
-medidas escritas durante la ejecución ^[La ejecución en marcha también se puede ver en la ventana de interfaz habitual, lo que consume tiempo de ejecución, por lo que si quieres que sea más rápido puedes deshabilitar la opción de **updating** en la ventana de **Running Experiment**.]. Si es necesario parar el
-experimento mientras está en ejecución, es mejor pulsar el botón
-**Abort**, porque de esta forma se grabarán todos los
-resultados generados.
+está evolucionando el experimento. Si la opción **Run metrics
+every step** fue seleccionada, se mostrará un gráfico con las
+medidas escritas durante la ejecución ^[La ejecución en marcha también se puede ver en la ventana de interfaz habitual, lo que consume tiempo de ejecución, por lo que si quieres que sea más rápido puedes desmarcar las casillas de actualización de la ventana de **Running Experiment**.]. Si es necesario parar el
+experimento, podemos pulsar **Pause**, que espera a que acaben las
+ejecuciones en marcha y permite continuarlo más adelante (el
+experimento aparecerá marcado como *In Progress*, y se reanuda con
+**Run**), o **Abort**, que lo detiene inmediatamente, aunque grabando
+todos los resultados generados hasta ese momento.
 
 !!!actividad:#
     Abre algunos de los modelos que conozcas bien (por ejemplo,
@@ -304,18 +336,15 @@ HubNet**, mientras que los
 participantes usan una aplicación cliente para conectarse al
 servidor e interactuar con él ^[Este tipo de simulaciones están basadas en una **arquitectura de cliente/servidor**.].
 
-Hay dos tipos de actividades HubNets: las basadas en ordenadores y
-las basadas en calculadoras. En las primeras se usa un ordenador
-normal que ejecuta un **cliente HubNet**
-en el navegador, mientras que en el segundo se hacen uso de las
-calculadoras de TI como clientes vía el **TI-Navigator
-system** ^[Se espera que en breve haya soporte para otros tipos de clientes, como serían las tabletas y teléfonos smartphones.].
+Los participantes usan como cliente la aplicación **HubNet Client**,
+que se instala junto con NetLogo, en ordenadores conectados a la misma
+red que el del director de la actividad ^[Existe también **HubNet Web** (`https://hubnetweb.org`), una versión que funciona en el navegador, también en tabletas y móviles, con actividades preparadas para ella.].
 
 Los modelos que quieran hacer uso de esta herramienta deben haber
 sido diseñados expresamente (o adaptados) para ello. NetLogo trae
 varias actividades para **HubNet** en la carpeta
 correspondiente de su biblioteca de modelos. Por ejemplo, en la
-simulación de **Gridlock**, cada estudiante controla un
+simulación de **Gridlock HubNet**, cada estudiante controla un
 semáforo en una ciudad simulada. El objetivo es que la clase
 completa consiga hacer el flujo de tráfico más eficiente; y a medida
 que la simulación corre, se va almacenando toda la información del
@@ -355,7 +384,8 @@ determinados casos:
 - **Logging**: Es una funcionalidad para mantener
   control de las interacciones de los usuarios de manera invisible, de
   forma que se puede seguir el trabajo de un grupo de estudiantes o
-  usuarios de un modelo.
+  usuarios de un modelo (se activa en **Tools → Preferences**, pestaña
+  **Logging**).
 - **Mathematica Link**: Proporciona una
   conexión en tiempo de ejecución entre NetLogo y *Mathematica*
   (de *Wolfram Research*), por lo que las funcionalidades de
@@ -366,8 +396,9 @@ determinados casos:
     Dynamics** (**Exponential Growth** y **Logistic Growth**) y
     fíjate en la diferente aproximación que proponen en el modelado. A
     continuación abre las dos versiones del modelo de presa-depredador
-    (**Wolf Sheep Predation**) para poder compararlas (una que
-    hace uso de agentes y otra de **System Dynamics**).
+    (**Wolf Sheep Predation** y **Wolf Sheep Predation (System
+    Dynamics)**) para poder compararlas (una que hace uso de agentes y
+    otra de **System Dynamics**).
 
 ## Ejercicios
 

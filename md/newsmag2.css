@@ -1132,6 +1132,28 @@ html.cabecera-oculta {
     .md .crono-fecha { flex-basis: 100%; }
 }
 
+/* Capítulo anterior y siguiente (lo añade md/cursos.js: orden del libro, o del itinerario del curso del alumno) */
+.cap-nav-arriba { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; font-size: 13px;
+    margin: 0 0 .6em; color: #999; }
+.cap-nav-arriba .ant, .cap-nav-arriba .sig { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cap-nav-arriba .sig { text-align: right; }
+.cap-nav-arriba .rot { flex: 0 0 auto; font-variant: small-caps; letter-spacing: .08em; }
+.cap-nav-arriba a { color: #8a9fb8; text-decoration: none; }
+.cap-nav-arriba a:hover { color: var(--acento); }
+.cap-nav-abajo { max-width: 900px; margin: 3em auto 0; }
+.cap-nav-abajo .rot { text-align: center; font-variant: small-caps; letter-spacing: .1em; font-size: 13px; color: #999; margin-bottom: .5em; }
+.cap-nav-abajo .tarjetas { display: flex; gap: 1em; }
+.cap-nav-abajo .ant, .cap-nav-abajo .sig { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .15em;
+    padding: .7em 1em; border: 1px solid #e3e3e3; border-radius: 6px; text-decoration: none; color: inherit; }
+.cap-nav-abajo .sig { text-align: right; }
+.cap-nav-abajo a:hover { border-color: var(--acento); }
+.cap-nav-abajo .vacia { border: none; }
+.cap-nav-abajo .que { font-size: 12px; color: #999; }
+.cap-nav-abajo .num { font-size: 12px; font-variant: small-caps; letter-spacing: .08em; color: var(--acento); }
+.cap-nav-abajo .tit { font-weight: bold; color: var(--color-enlace, #2a5d8f); }
+@media (max-width: 600px) { .cap-nav-abajo .tarjetas { flex-direction: column; } .cap-nav-arriba .rot { display: none; } }
+@media print { .cap-nav { display: none; } }
+
 /* Pie de licencia de todas las páginas (lo añade md/cursos.js) */
 .pie-licencia { text-align: center; font-size: 12px; color: #999; margin: 2.5em auto .5em; padding-top: .8em;
     border-top: 1px solid #e3e3e3; max-width: 900px; }

@@ -50,13 +50,13 @@ scripts `img/figuras.jl` de cada tema, con las librerías del libro. Esta lista 
 
 - `tortuga_marina.svg`: [horse50 (Openclipart)](https://openclipart.org/detail/74233/green-sea-turtle-line-art) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es)
 
-**Temas/Familiarizandonos/index.html**
+**Temas/Interfaz_de_Uso/index.html**
 
-- `plano_a_toro.png`: [Lucas Vieira (LucasVB)](https://commons.wikimedia.org/wiki/File:Torus_from_rectangle.gif) · Dominio público
-
-**Temas/Herramientas_Adicionales/index.html**
-
-- `image03.jpg`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Slime) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
+- `image00.png`: Uri Wilensky, NetLogo Models Library · dominio público (CC0)
+- `image04.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/WolfSheepPredation) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
+- `image10.png`: [Uri Wilensky (1998), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Virus) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
+- `image11.png`: Uri Wilensky, NetLogo Models Library · dominio público (CC0)
+- `image17.png`: [Uri Wilensky (2005), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/PreferentialAttachment) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 
 **Temas/Listas/index.html**
 
@@ -65,20 +65,23 @@ scripts `img/figuras.jl` de cada tema, con las librerías del libro. Esta lista 
 **Temas/NetLogo_3D/index.html**
 
 - `giros_avion.png`: [ZeroOne](https://commons.wikimedia.org/wiki/File:Flight_dynamics.png) · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/deed.es)
+- `image10.png`: [Uri Wilensky (2006), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Fireworks3D) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 
 **Temas/Un_Paseo_por_NetLogo/index.html**
 
 - `image00.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image01.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
-- `image03.jpg`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Slime) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image04.jpg`: autor sin identificar · licencia sin comprobar
 - `image07.jpg`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Slime) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
+- `image10.png`: [Uri Wilensky (2005), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/WolfSheepPredation%28SystemDynamics%29) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
+- `image14.png`: [Michael Novak y Uri Wilensky (2011), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/BugHuntersCompetitionHubNet) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image15.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image16.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image17.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Termites) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image18.png`: [Uri Wilensky (1998), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Flocking) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image19.png`: [Uri Wilensky (2003), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/TrafficGrid) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `image20.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/Fire) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
+- `netlogo_web.png`: [Uri Wilensky (1997), NetLogo Models Library](https://ccl.northwestern.edu/netlogo/models/DiffusionGraphics) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.es)
 - `tortuga_valiant.jpg`: [Valiant Technology Ltd.](https://commons.wikimedia.org/wiki/File:Turtle_draw.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es)
 
 <!-- creditos:fin -->

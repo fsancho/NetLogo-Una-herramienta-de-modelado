@@ -382,6 +382,20 @@ to-report fact [n]
 end
 ~~~~
 
+Como `ifelse`, `ifelse-value` admite varias condiciones, cada una con su
+valor, y devuelve el de la primera que se cumpla (o el último, si no se
+cumple ninguna); también entonces va todo entre paréntesis. Por ejemplo, el
+*signo* de un número:
+
+~~~~ netlogo
+to-report signo [n]
+  report (ifelse-value
+    n > 0 [ 1 ]
+    n < 0 [ -1 ]
+    [ 0 ])
+end
+~~~~
+
 En principio, esta estructura no añade una funcionalidad nueva, pero en algunos
 casos puede ahorrarnos
 el tener que definir procedimientos auxiliares, evitando las respectivas
@@ -391,12 +405,12 @@ una cierta función (*reporte*) para ir calculando los valores
 de la lista. Por tanto, para obtener este resultado:
 
 ~~~~ netlogo
-n-values 10 [ifelse-value (? < 5) [0] [1]]
+n-values 10 [ i -> ifelse-value (i < 5) [0] [1] ]
 ~~~~
 
 si no hubiéramos hecho uso de `ifelse-value`,
 tendríamos que haber definido un reporte auxiliar para pasárselo a
-la función `n-values` ^[Esta característica de poder trabajar con funciones anónimas definidas en el momento de usarlas es lo que se conoce como *lambda-cálculo*. NetLogo da un soporte bastante completo de ellas por medio de las **`tasks`**, que veremos más adelante.].
+la función `n-values` ^[Esta característica de poder trabajar con funciones anónimas definidas en el momento de usarlas es lo que se conoce como *lambda-cálculo*. NetLogo da un soporte bastante completo de ellas por medio de los **procedimientos anónimos**, como el que acabamos de pasar a `n-values`, y los usaremos mucho al trabajar con listas.].
 
 ### Ejecuciones cuidadosas
 
@@ -565,7 +579,7 @@ procedimientos por áreas de aplicación en ficheros de código
 independiente. En NetLogo se puede hacer por medio de la instrucción
 **`__includes`** ^[El doble guion bajo por el que comienza la instrucción indica que es una propiedad experimental que podría cambiar en futuras versiones, aunque debido a su uso lo más probable es que cambie sólo para estabilizarse.].
 
-`__includes [“fichero1.nls” “fichero2.nls”]`
+`__includes ["fichero1.nls" "fichero2.nls"]`
 
 Se pueden usar tantos ficheros externos como se quiera (se
 almacenarán con extensión .nls) y contienen todo
@@ -578,10 +592,12 @@ los ficheros, y será accesible por todos los procedimientos,
 independientemente de en qué fichero haya sido definida.
 
 Cuando un modelo hace uso de múltiples ficheros aparecerá junto al
-desplegable de procedimientos de la pestaña de código un nuevo menú
-que permite moverse entre los distintos ficheros que componen su
-código, crear uno nuevo o cargar uno existente ^[Para crear un fichero nuevo añade la instrucción `\_\_includes` con el nombre del fichero y pulsa sobre el botón Check; aprovecha entonces para crear un fichero nuevo por medio del menú desplegable y grábalo con el nombre que has escrito en la instrucción anterior (ten la precaución de grabarlo en el mismo directorio en el que está el fichero principal y con el nombre usado en la instrucción `\_\_includes`).]. Los ficheros abiertos se mostrarán como
-pestañas adicionales con su nombre.
+desplegable de procedimientos de la pestaña de código un nuevo menú,
+**Included Files**, que permite moverse entre los distintos ficheros
+que componen su código, crear uno nuevo (**New Source File**) o cargar
+uno existente (**Open Source File**) ^[Para crear un fichero nuevo añade la instrucción `__includes` con el nombre del fichero y pulsa sobre el botón Check; aprovecha entonces para crear un fichero nuevo por medio del menú desplegable y grábalo con el nombre que has escrito en la instrucción anterior (ten la precaución de grabarlo en el mismo directorio en el que está el fichero principal y con el nombre usado en la instrucción `__includes`).]. Los ficheros abiertos se mostrarán como
+pestañas adicionales con su nombre, que se cierran con la `x` que
+llevan a la derecha.
 
 ![](img/image06.png)
 

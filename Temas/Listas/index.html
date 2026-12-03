@@ -147,11 +147,11 @@ Devuelve los elementos de lista que verifican el reporte;
 debe ser un reporte que devuelva `true`/`false`, es
 decir, una *condición* o
 *predicado*. El reporte que se proporciona
-como condición debe usar `?` como dato de
-entrada ^[Será la variable que se irá sustituyendo por cada valor de lista para saber si verifica el filtro. Su uso ya lo hemos visto en situaciones similares y nos volveremos a encontrar con él en repetidas ocasiones.]. Por ejemplo:
+como condición es un procedimiento anónimo con un dato de
+entrada ^[El nombre de ese dato (`x`, en el ejemplo) es la variable que se irá sustituyendo por cada valor de la lista para saber si verifica el filtro. Ya los vimos al presentar `n-values`, y nos volveremos a encontrar con ellos en repetidas ocasiones.]. Por ejemplo:
 
 ~~~~ netlogo
-observer> filter [? > 0] [1 2 3 -1 -2 0 -3]
+observer> filter [ x -> x > 0 ] [1 2 3 -1 -2 0 -3]
 observer: [1 2 3]
 ~~~~
 
@@ -169,8 +169,8 @@ to-report ordena-rapido [lista]
   ifelse empty? lista
   [ report lista ]
   [ let x (first lista)
-    let menores filter [ ? < x] lista
-    let mayores filter [ ? > x] lista
+    let menores filter [ y -> y < x ] lista
+    let mayores filter [ y -> y > x ] lista
     report (sentence (ordena-rapido menores)
                       x
                      (ordena-rapido mayores))]
@@ -204,21 +204,22 @@ observer: [0 4]
 Si se desea obtener un orden siguiendo otro criterio, se puede usar
 el comando `sort-by` que, además de la lista sobre la que se
 aplica, debe recibir un reporte booleano que defina el orden entre
-los elementos ^[En consecuencia, este reporte debe estar preparado para recibir dos datos de entrada]. Por ejemplo:
+los elementos ^[En consecuencia, este reporte debe estar preparado para recibir dos datos de entrada: cuando un procedimiento anónimo tiene varios, sus nombres se escriben entre corchetes delante de la flecha.]. Por ejemplo:
 
 ~~~~ netlogo
-observer> sort-by [ abs ?1 < abs ?2]
-                  [n-values 10 [random 20 - 10]
-observer: [-1 -2 3 -5 7 -8 8 -9 -10 -10]
+observer> sort-by [ [a b] -> abs a < abs b ]
+                  n-values 10 [random 20 - 10]
+observer: [-1 3 -4 -6 7 -7 7 8 8 -9]
 ~~~~
 
-Es interesante saber cómo funcionan estos reportes, que hacen uso de
-las variables reservadas `?1` y `?2`. Lo que hace
+Es interesante saber cómo funcionan estos reportes, que reciben dos
+elementos de la lista, `a` y `b`, y dicen si `a` debe ir antes
+que `b`. Lo que hace
 NetLogo para reordenar los elementos de la lista es aplicar un
 algoritmo similar al quicksort que vimos anteriormente y utilizar la
-expresión que pasamos a `sort-by` (`abs ?1 < abs ?2`,
+expresión que pasamos a `sort-by` (`abs a < abs b`,
 en el ejemplo) para decidir qué elementos son menores que
-otros ^[Teniendo en cuenta que si dos elementos, $a$ y $b$, verifican la condición cuando $?1 = a$ y $?2 = b$, entonces $a$ se pondrá antes que $b$. Si dos elementos tienen el mismo valor en el reporte, es posible que en distintas ejecuciones salgan con posiciones intercambiadas en la lista resultante.].
+otros ^[Teniendo en cuenta que si dos elementos verifican la condición cuando el primero es el dato `a` y el segundo el dato `b`, entonces el primero se pondrá antes que el segundo. Si dos elementos tienen el mismo valor en el reporte, es posible que en distintas ejecuciones salgan con posiciones intercambiadas en la lista resultante.].
 
 También podemos desordenar aleatoriamente una lista:
 
@@ -244,51 +245,51 @@ dependerá de si queremos realizar acciones o aplicar reportes.
   sobre elementos de listas genéricas y se respeta el orden que los
   elementos siguen en la lista. Su formato básico es:
 
-  `foreach lista [ bloque acciones (?) ]`
+  `foreach lista [ x -> bloque acciones ]`
 
-  Así, `foreach [1 2 3] [ show ? ]`, devolverá en el
+  Así, `foreach [1 2 3] [ x -> show x ]`, devolverá en el
   Centro de Comandos los valores `1`, `2` y
-  `3` ^[Como hemos visto ya en otras ocasiones, el símbolo `?` representa al elemento de la lista que está ejecutando el bloque.].
+  `3` ^[Como en `n-values` y `filter`, `x` representa al elemento de la lista sobre el que se está ejecutando el bloque. Este procedimiento anónimo no devuelve un valor, sino que ejecuta acciones: es un *comando* anónimo.].
 
   Además de esta versión básica, `foreach` admite una versión
   ampliada que posibilita recorrer varias
   listas simultáneamente  ^[Con la única restricción de que todas deben ser de igual longitud.] de forma que, en cada iteración, vaya tomando por
   orden un elemento de cada lista y ejecutando el bloque de acciones
-  sobre él. Para diferenciar los elementos de las distintas listas, se representa por `?i` al elemento correspondiente de la lista `i`-ésima se. En este caso, debe
-  tenerse la precaución de incluir entre paréntess toda la expresión:
+  sobre él. Para diferenciar los elementos de las distintas listas, el procedimiento anónimo recibe un dato de cada una, con sus nombres entre corchetes delante de la flecha. En este caso, debe
+  tenerse la precaución de incluir entre paréntesis toda la expresión:
 
-  `(foreach lista1 ... listaN [ bloque acciones (?1 ... ?N)])`
+  `(foreach lista1 ... listaN [ [x1 ... xN] -> bloque acciones ])`
 
-  Por ejemplo: `(foreach [1 2 3] [4 5 6] [ show ?1 + ?2])`,
+  Por ejemplo: `(foreach [1 2 3] [4 5 6] [ [a b] -> show a + b ])`,
   mostrará los valores `5`, `7` y `9`.
 - La estructura **`map`** es similar a `foreach`,
   pero funciona como un reporte que aplica una determinada función a
   cada elemento de la lista, y devuelve la lista resultante:
 
-  `map [reporte] lista`
+  `map [ x -> reporte ] lista`
 
   Formalmente: $map [f] [a_1 \cdots a_N] = [f(a_1) \cdots f(a_N)]$
 
-  Por ejemplo: `map [2 * ?] [1 2 3]` devuelve `[2 4 6]`.
+  Por ejemplo: `map [ x -> 2 * x ] [1 2 3]` devuelve `[2 4 6]`.
 
   Al igual que con `foreach`, `map` puede aplicarse
   sobre varias listas simultáneamente, y en este caso:
 
-  `(map[f(?1...?N)][a11...a1M] ... [aN1...aNM])=`
+  `(map [ [x1 ... xN] -> f(x1 ... xN) ] [a11 ... a1M] ... [aN1 ... aNM]) =`
 
-  `                       =[f(a11...aN1) ... f(a1M...aNM)]`
+  `                       = [f(a11 ... aN1) ... f(a1M ... aNM)]`
 
-  Por ejemplo: `(map [?1 + ?2] [1 2 3] [4 5 6]) = [5 7 9]`.
+  Por ejemplo: `(map [ [a b] -> a + b ] [1 2 3] [4 5 6]) = [5 7 9]`.
 
-  La  instrucción `n-values`, que ya vimos anteriormente se
-  puede conseguir por medio de `map`: `n-values N [f(?)]
-  = map [f(?)] [0 ... N-1]`.
+  La  instrucción `n-values`, que ya vimos anteriormente, se
+  puede conseguir por medio de `map` y `range`: `n-values N [ i -> f(i) ]
+  = map [ i -> f(i) ] range N`.
 
 Existe otra estructura que trabaja de manera iterada sobre listas,
 aunque su comportamiento es ligeramente distinto. Se trata de
 **`reduce`**, que reduce una lista de
-izquierda a derecha usando el reporte/task de manera iterada hasta
-dejarla en un valor simple ^[Desde la versión 5 de NetLogo, en la que se introducen las `tasks` (y que veremos más adelante), se ha extendido la funcionalidad de algunos de los comandos que trabajan sobre reportes, entre ellos `map`, de forma que ahora se pueden poner tasks o reportes sin necesidad de hacer uso de la definición por medio de las variables `?`, por lo que se puede escribir: `(map + [1 2 3] [4 5 6])`.].
+izquierda a derecha usando un reporte de dos entradas de manera iterada hasta
+dejarla en un valor simple ^[Cuando el procedimiento anónimo se limita a aplicar una primitiva o un procedimiento a sus datos de entrada, basta escribir su nombre: `(map + [1 2 3] [4 5 6])` es lo mismo que `(map [ [a b] -> a + b ] [1 2 3] [4 5 6])`. Es lo que hacemos con `reduce +` en el ejemplo.].
 Por ejemplo:
 
 ~~~~ netlogo
@@ -309,8 +310,8 @@ Por ejemplo, la forma de evaluar un polinomio en un punto a partir
 de sus coeficientes sería:
 
 ~~~~ netlogo
-to-report evalua-poliniomio [coeficientes x]
-  report reduce [(x * ?1) + ?2] coeficientes
+to-report evalua-polinomio [coeficientes x]
+  report reduce [ [acumulado c] -> x * acumulado + c ] coeficientes
 end
 ;; evaluar 3x^2 + 2x + 1 en x = 4
 show evalua-polinomio [3 2 1] 4 => 57
@@ -320,6 +321,60 @@ show evalua-polinomio [3 2 1] 4 => 57
     Haciendo uso de `map`, dar un procedimiento que reciba
     dos listas del mismo tamaño y devuelva la lista de pares. Por
     ejemplo: `zip [1 2 3] [4 5 6] = [[1 4] [2 5] [3 6]]`
+
+## Procedimientos anónimos
+
+Los procedimientos anónimos que hemos ido pasando a `n-values`,
+`filter`, `sort-by`, `foreach`, `map` o `reduce` no son una sintaxis
+especial de esas primitivas, sino un tipo de dato más de NetLogo, como
+los números, las cadenas o las listas. Su forma general es
+
+`[ [x1 ... xN] -> cuerpo ]`
+
+donde, a la izquierda de la flecha, van los nombres de sus datos de
+entrada (entre corchetes si hay más de uno; si no hay ninguno, la
+flecha va sola: `[ -> cuerpo ]`) y, a la derecha, un reporte (un *reporte anónimo*, que devuelve
+un valor) o un bloque de comandos (un *comando anónimo*, que ejecuta
+acciones).
+
+Como cualquier otro dato, se pueden guardar en variables, pasarse a
+procedimientos o devolverse como resultado, y se ejecutan con
+**`runresult`** (los reportes) y **`run`** (los comandos), que reciben
+sus datos de entrada detrás, todo ello entre paréntesis:
+
+~~~~ netlogo
+observer> let cuadrado [ x -> x * x ] show (runresult cuadrado 5)
+observer: 25
+observer> let cuadrado [ x -> x * x ] show map cuadrado [1 2 3]
+observer: [1 4 9]
+observer> let saluda [ nombre -> print word "Hola, " nombre ] (run saluda "Ana")
+Hola, Ana
+~~~~
+
+Fíjate en que cada línea de la consola es independiente, por lo que
+la variable local `cuadrado` tiene que definirse en cada una. Para
+saber si un dato es un procedimiento anónimo, NetLogo dispone de
+`is-anonymous-reporter?` y `is-anonymous-command?`.
+
+Esta posibilidad de tratar las funciones como datos (lo que se conoce
+como funciones *lambda* o de *orden superior*) permite escribir
+procedimientos muy generales. Por ejemplo, el siguiente aplica
+`n` veces una función `f` a un valor inicial:
+
+~~~~ netlogo
+to-report itera [f n x]
+  repeat n [ set x (runresult f x) ]
+  report x
+end
+~~~~
+
+de forma que `itera [ x -> 2 * x ] 10 1` devuelve `1024`.
+
+!!!actividad:#
+    Escribe un reporte `compone` que reciba dos reportes anónimos de
+    una entrada, `f` y `g`, y devuelva el reporte anónimo que calcula
+    `f(g(x))`. Por ejemplo, `(runresult (compone [ x -> x + 1 ] [ x -> 2 * x ]) 5)`
+    debería devolver `11`.
 
 ## Conjuntos de agentes y listas
 
@@ -361,7 +416,7 @@ ordena las tortugas según tu tamaño en orden creciente:
 
 ~~~~ netlogo
 observer> crt 4 [set size random 5]
-observer> sort-by [[size] of ?1 < [size] of ?2] turtles
+observer> sort-by [ [t1 t2] -> [size] of t1 < [size] of t2 ] turtles
 observer: [(turtle 1) (turtle 0) (turtle 3) (turtle 2)]
 ~~~~
 
@@ -373,8 +428,8 @@ instrucciones de tipo `ask`.
 
 ~~~~ netlogo
 foreach (sort conjunto-de-agentes)
- [
-  ask ? [acciones]
+ [ agente ->
+  ask agente [acciones]
  ]
 ~~~~
 
@@ -511,7 +566,7 @@ to-report crea-matriz [ n m ]
 end
 to muestra [m]
   show "--------"
-  foreach m  [ show ? ]
+  foreach m [ fila -> show fila ]
   show "--------"
 end
 to-report elemento [i j m]
@@ -525,7 +580,7 @@ to-report pon-elemento [i j m val]
 end
 to-report identidad [n]
   let A crea-matriz n n
-  foreach n-values n [? + 1] [set A pon-elemento ? ? A 1]
+  foreach (range 1 (n + 1)) [ i -> set A pon-elemento i i A 1 ]
   report A
 end
 to test

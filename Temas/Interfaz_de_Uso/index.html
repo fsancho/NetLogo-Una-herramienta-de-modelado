@@ -45,16 +45,23 @@ los procedimientos que se definen en la pestaña de código.
 
 ### Añadir controles
 
-Esencialmente, hay dos formas de manipular (añadir, modificar o
-eliminar) los controles para el interfaz:
+La barra de herramientas de la interfaz tiene, a la izquierda, dos
+menús desplegables (**Add Widget**, para añadir controles, y **Align
+Widgets**, para alinearlos) y cuatro botones que deciden qué ocurre al
+pulsar sobre un control: la herramienta de **interacción** (una mano,
+la que está activa normalmente, con la que usamos los controles), la
+de **selección** (un cursor con un recuadro), la de **edición** (un
+lápiz) y la de **borrado** (una papelera). Mientras está activa una de
+las tres últimas, los controles se muestran atenuados y no responden
+(y los botones que estaban en marcha se detienen); la tecla `Esc`
+devuelve a la herramienta de interacción. Con ellos:
 
 1. Para añadir un control basta seleccionar el tipo de control
-   en el menú desplegable (figura
-   [[##fig-barracontroles]]) y, a continuación, pulsar en la parte del
-   interfaz en donde queremos situarlo; su posición será aproximada,
-   después puede ajustarse con más precisión. Si se desea añadir otro
-   control del mismo tipo, basta pulsar en el botón **Add** y
-   después en la parte donde se quiera situar .
+   en el menú desplegable **Add Widget** (figura
+   [[##fig-barracontroles]]); aparecerá una imagen tenue del control
+   que sigue al ratón, y basta pulsar en la parte del
+   interfaz en donde queremos situarlo (su posición será aproximada,
+   después puede ajustarse con más precisión).
 
    ![Figura [fig-barracontroles]: Menú desplegable de controles.](img/image01.png)
 
@@ -71,38 +78,42 @@ eliminar) los controles para el interfaz:
    parámetros correspondientes al control. Cuando analicemos los
    controles de forma individualizada, detallaremos cómo funcionan las ventanas de
    diálogo, que dependen de cada tipo de control.
-2. Para modificar un control previamente hay que seleccionarlo, bien por medio del arrastre del ratón (como se haría para seleccionar una sección de texto en un editor tradicional), bien con el botón derecho sobre el control y pulsando en **Select** del menú emergente (figura [[##fig-select]]).
+2. Para modificar un control previamente hay que seleccionarlo: con la
+   herramienta de selección activa, basta pulsar sobre él o rodearlo
+   con un rectángulo arrastrando el ratón (como se haría para
+   seleccionar una sección de texto en un editor tradicional); también
+   se puede pulsar con el botón derecho sobre el control y elegir
+   **Select** en el menú emergente (figura [[##fig-select]]).
 
    ![Figura [fig-select]: **Select** en menú emergente.](img/image15.png)
 
    Una vez seleccionado podremos modificar sus dimensiones por medio de
    los puntos de control que lo rodean y cambiar su posición
-   arrastrándolo (figura [[##fig-puntosdecontrol]]).
+   arrastrándolo, o con las flechas del teclado (figura [[##fig-puntosdecontrol]]).
 
    ![Figura [fig-puntosdecontrol]: Puntos de control.](img/image09.png)
 
-   Por el método del arrastre se pueden seleccionar varios controles
-   simultáneamente con el fin de moverlos juntos.
-3. Para *de-seleccionar* un control, basta pulsar sobre cualquier área vacía
+   Por el método del arrastre (o pulsando sobre ellos con la tecla
+   `Ctrl`) se pueden seleccionar varios controles
+   simultáneamente, con el fin de moverlos juntos o de alinearlos con
+   el menú **Align Widgets** (alinear sus bordes, repartirlos a la misma
+   distancia o igualar su tamaño).
+3. Para *de-seleccionar* los controles, basta pulsar sobre cualquier área vacía
    de la interfaz.
 4. Para editar las características del control (los mismos
    parámetros que nos piden en su creación), se puede o bien
-   seleccionarlo y después pulsar sobre el botón **Edit** de la
-   barra de herramientas, o bien pulsar con el botón derecho sobre el
-   control y seleccionar **Edit...** del menú emergente.
-5. Para eliminar un control basta seleccionarlo y pulsar en el
-   botón **Delete** de la barra de herramientas, o bien pulsar con
-   el botón derecho sobre el control y seleccionar **Delete** del
+   activar la herramienta de edición y pulsar sobre él, o bien pulsar
+   con el botón derecho sobre el control y seleccionar **Edit** del
    menú emergente.
-6. El propio mundo reacciona de forma similar a como se
+5. Para eliminar un control basta activar la herramienta de borrado y
+   pulsar sobre él, o bien pulsar con el botón derecho sobre el
+   control y seleccionar **Delete** del menú emergente.
+6. Los controles seleccionados se pueden copiar (`Ctrl+C`) y pegar
+   (`Ctrl+V`), en el mismo modelo o en otro ^[Al pegarlo en el mismo modelo, la copia usa la misma variable global que el original, así que normalmente habrá que editarla.].
+7. El propio mundo reacciona de forma similar a como se
    ha indicado en los puntos anteriores, con la salvedad de que no se
    puede crear ni eliminar, y que dispone de algunas opciones más en su
-   menú emergente. Proporciona unas flechas en su esquina
-   superior izquierda (figura
-   [[##fig-flechas]]) para cambiar el tamaño de forma
-   directa ^[El funcionamiento de estas flechas no es el mismo que el que se obtiene por medio del arrastre de los puntos de control cuando está seleccionado, sino que modifican el número de patches directamente (las flechas diagonales reducen o amplían ambas direcciones simultáneamente, las flechas horizontales reducen o amplían el número de patches en el eje `X`, y las flechas verticales lo hacen en el eje `Y`), mientras que por el método del arrastre lo que se cambia es el tamaño en pixels de cada patch, pero manteniendo el número de patches en cada dirección del mundo. Es decir, las flechas cambian el tamaño del mundo en el que viven los agentes y los puntos de control solo cambian la representación del mundo en pantalla.].
-
-   ![Figura [fig-flechas]: Flechas para control del mundo.](img/image18.png)
+   menú emergente ^[Agrandar o reducir la vista arrastrando sus puntos de control no cambia el número de patches del mundo, sino el tamaño en pixels de cada patch: solo cambia la representación del mundo en pantalla. Para cambiar el tamaño del mundo en el que viven los agentes hay que editar sus características (botón **Settings** de la barra de herramientas).].
 
 ### Finalidad y parámetros de cada control
 
@@ -142,7 +153,7 @@ Los controles disponibles son:
 
    - **Global variable**: especifica el nombre de la variable global asociada ^[Importante: la variable que se asocia aquí no debe declararse con el comando `globals` en la cabecera de la pestaña de código.].
    - Los posibles valores que tomará la variable asociada a este control irán desde **Minimum** hasta **Maximum**, considerando un incremento de **Increment** ^[Por ejemplo, si $Minimum=1$, $Maximum=5$ e $Increment=2$, los posibles valores que puede tomar serían 1,3 y 5.]; pueden ser reportes, de manera que se adapten automáticamente a otras condiciones del modelo.
-   - **Value**: es el valor actual de la variable asociada; para usar este valor en cualquier parte del modelo basta hacer uso del nombre de la variable global asociada.
+   - **Value**: es el valor actual de la variable asociada; para usar este valor en cualquier parte del modelo basta hacer uso del nombre de la variable global asociada. Además de arrastrando el deslizador, el valor se puede escribir directamente en la pequeña caja de texto que muestra el control.
    - **Units**: permite añadir un texto que indique (solo a título informativo) las unidades en que se mide esta variable.
    - Si la opción **vertical?** está marcada, el `slider` tendrá dirección vertical y no horizontal, que es la representación por defecto.
 
@@ -176,7 +187,7 @@ Los controles disponibles son:
    - Si es de **tipo cadena** (`String`) se puede decidir si se quiere una caja de texto multilínea ^[En este caso añade un botón, **Change**, al control que se muestra en el interfaz para cambiar su contenido por medio de un mini editor de texto muy básico, pero que admite el retorno de carro.].
 
      ![](img/image20.png)
-   - Si es de **tipo Color**, el control muestra el valor del color seleccionado de forma visual y usa la herramienta **Color Swatches** para proporcionar al usuario el entorno de selección de colores (figura [[##fig-inputcolor]]).
+   - Si es de **tipo Color**, el control muestra el valor del color seleccionado de forma visual y, al pulsar sobre él, abre el selector de color (**Color Picker**) para que el usuario elija uno (figura [[##fig-inputcolor]]).
 
      ![Figura [fig-inputcolor]: Aspecto de un control selector de color.](img/image08.png)
    - Debido a su bajo uso, las opciones de **string (reporter)** y **string (commands)** no las veremos aquí.
@@ -185,7 +196,7 @@ Los controles disponibles son:
     Añade al modelo la opción de seleccionar el color de las tortugas creadas
     por medio de un **input** de tipo **color**.
 
-6. **Monitor**: los monitores permiten mostrar el valor de un reporte en tiempo real. En la caja **Reporter** se puede poner directamente el nombre de una variable, una *fórmula* que devuelva un valor, o el nombre de cualquier reporte existente. Se puede establecer el **nombre** con el que se mostrará, seleccionar la **precisión** en caso de que el resultado sea numérico y definir el **tamaño de fuente** que se usará para su representación.
+6. **Monitor**: los monitores permiten mostrar el valor de un reporte en tiempo real. En la caja **Reporter** se puede poner directamente el nombre de una variable, una *fórmula* que devuelva un valor, o el nombre de cualquier reporte existente. Se puede establecer el **nombre** con el que se mostrará, seleccionar la **precisión** (el número de decimales) en caso de que el resultado sea numérico, añadir sus **unidades** y definir el **tamaño de fuente** que se usará para su representación.
 
    ![](img/image19.png)
 
@@ -194,21 +205,21 @@ Los controles disponibles son:
 
 7. **Plot / Gráfica**: permite mostrar gráficas de diversos tipos ^[Debido a su importancia y mayor complejidad de uso, dedicaremos una sección especial a el control Plot más adelante en este mismo capítulo.].
 8. **Output / Salida**: este control proporciona una área (con barras deslizantes) para la salida de texto ^[Se admite únicamente un control de este tipo en el interfaz, de hecho, cuando se ha añadido uno, no se puede volver a seleccionar del conjunto de controles disponibles.]. Su función es mostrar, por ejemplo, información mientras se va ejecutando el modelo ^[Una vez en ejecución, por medio del menú emergente podemos seleccionar texto, copiar el texto seleccionado, borrar su contenido y exportar el contenido a un fichero de texto.]. El único parámetro personalizable es el **tamaño de fuente** que se usará para mostrar la salida. NetLogo proporciona funciones específicas para mostrar información (imprimir) en este control, que veremos en el capítulo en el que tratemos la entrada/salida de datos.
-9. **Note / Nota**: permite añadir etiquetas de texto al interfaz. Su contenido no puede ser modificado por medio de código, sino únicamente accediendo a su diálogo de edición (figura [[##fig-note]]).
+9. **Note / Nota**: permite añadir etiquetas de texto al interfaz. Su contenido no puede ser modificado por medio de código, sino únicamente accediendo a su diálogo de edición, en el que también se eligen el tamaño de la letra, los colores del texto y del fondo (para el tema claro y para el oscuro) y si su texto se escribe en Markdown, como el de la pestaña de información que veremos más adelante (figura [[##fig-note]]).
 
    ![Figura [fig-note]: Ventana de diálogo del control **Note**.](img/image25.png)
 
-Obsérvese que NetLogo colorea los controles según su funcionalidad: gris los de **ejecución** (solo los botones), verde los de **introducción de datos** y beis los de **muestra de información**.
+Obsérvese que NetLogo colorea los controles según su funcionalidad: azul intenso los de **ejecución** (solo los botones), azul más suave los de **introducción de datos** y gris los de **muestra de información** ^[Con el tema de color clásico (**Tools → Preferences**, pestaña **Color Themes**) los controles usan otros colores: gris los botones, verde los de introducción de datos y beis los de muestra de información.].
 
 ## Representando gráficas con el control Plot
 
 Sin lugar a dudas, las gráficas son útiles aliadas
 para comprender cómo está sucediendo un fenómeno, y poder visualizar medidas que cuantifican algunas de las variables que nos interesan de él. El control **Plot**
-que proporciona NetLogo permite representar valores numéricos de una forma más visual e intuitiva con distintos tipos de gráficas ^[La forma en que funcionan las gráficas en NetLogo es ligeramente distinta desde la versión 5.0, ya que el código que maneja las acciones de iniciación y actualización de las gráficas se añaden en el propio control, lo que quiere decir que en los casos más habituales no es necesario escribir procedimientos para ellos en la pestaña de código (aunque se puede hacer y a veces es deseable, porque puede dar más flexibilidad), sino que cada elemento de la gráfica (incluídos los lápices) puede tener sus propios trozos de código que le dicen cuándo y cómo han de dibujar en la gráfica.].
+que proporciona NetLogo permite representar valores numéricos de una forma más visual e intuitiva con distintos tipos de gráficas ^[En NetLogo, el código que maneja las acciones de iniciación y actualización de las gráficas se añade en el propio control, lo que quiere decir que en los casos más habituales no es necesario escribir procedimientos para ellos en la pestaña de código (aunque se puede hacer y a veces es deseable, porque puede dar más flexibilidad), sino que cada elemento de la gráfica (incluídos los lápices) puede tener sus propios trozos de código que le dicen cuándo y cómo han de dibujar en la gráfica.].
 
-![](img/image04.png width=18%) ![](img/image10.png width=18%) ![](img/image17.png width=18%)
+![](img/image04.png width=32%) ![](img/image10.png width=32%) ![](img/image17.png width=32%)
 
-Al crear un plot aparece la siguiente  la ventana de diálogo :
+Al crear un plot aparece la siguiente ventana de diálogo:
 
 ![](img/image24.png)
 
@@ -224,8 +235,8 @@ Depende de los siguientes parámetros:
 - Si **Show
   legend?** está activado, se mostrarán junto a la gráfica los nombres de los diversos
   lápices que intervienen en ella.
-- Si **Auto Scale?** está activado,
-  entonces los ejes `X` e `Y` se adaptarán automáticamente para mostrar
+- Si **Auto scale x-axis?** (o **Auto scale y-axis?**) está activado,
+  entonces el eje `X` (o el `Y`) se adaptará automáticamente para mostrar
   los nuevos puntos que se vayan dibujando y caigan fuera del tamaño
   actual de la gráfica ^[El tamaño inicial será el que marquen los valores de **X min**, **X max**, **Y min**, **Y max**.].
 - Por medio de **Plot setup commands** y
@@ -239,12 +250,12 @@ Depende de los siguientes parámetros:
   tabla que aparece debajo representa un lápiz (por
   defecto se proporciona uno llamado **default**). Para cambiar
   el color con el que escribe, basta pulsar sobre el rectángulo
-  coloreado que aparece junto al nombre del lápiz ^[Se mostrará la herramienta de Color Swatches para la selección.]. Para cambiar
+  coloreado que aparece junto al nombre del lápiz ^[Se abrirá el selector de color (Color Picker).]. Para cambiar
   el nombre del lápiz, basta hacer doble clic sobre él. Y por medio de
   la columna **Pen Update Commands** se pueden introducir
   comandos que se ejecutarán cada vez que se deba realizar una
-  actualización de la gráfica ^[Esta actualización se llevará a cabo por medio de la ejecución de `reset-ticks`, de `tick`, o de la instrucción `update-plots`, que veremos más adelante.]. La última columna permite eliminar el lápiz
-  o personalizar parámetros adicionales:
+  actualización de la gráfica ^[Esta actualización se llevará a cabo por medio de la ejecución de `reset-ticks`, de `tick`, o de la instrucción `update-plots`, que veremos más adelante.]. La última columna tiene dos botones: el lápiz
+  permite personalizar parámetros adicionales, y la papelera elimina el lápiz de la gráfica:
 
   ![](img/image26.png)
 
@@ -259,7 +270,7 @@ Desde código, hay dos comandos básicos para representar información
 en las gráficas: **`plot`** y
 **`plotxy`**.
 
-1. Con **`plotxy`** sólo se necesita especificar el valor de `Y`; se supone que el valor de `X` se actualiza automáticamente según el valor de `interval` en la definición del lápiz (comenzando por `0`). Por ejemplo, si quisiéramos representar el número de patches de color rojo  que hay a medida que va evolucionando el modelo, lo escribiríamos como sigue:
+1. Con **`plot`** sólo se necesita especificar el valor de `Y`; se supone que el valor de `X` se actualiza automáticamente según el valor de `interval` en la definición del lápiz (comenzando por `0`). Por ejemplo, si quisiéramos representar el número de patches de color rojo  que hay a medida que va evolucionando el modelo, lo escribiríamos como sigue:
 
    `plot count patches with [ pcolor = red ]`
 2. Si queremos explicitar el valor del par `(x,y)` para la representación del punto, simplemente se hará uso de la instrucción `plotxy`. Por ejemplo:
@@ -272,14 +283,14 @@ intervienen tienen comandos de `setup` (inicio) y `update`
 (actualización) ^[Usualmente, en alguno de ellos (si no en los dos) aparecerá la instrucción `plot` o `plotxy`.]. Estos comandos serán disparados
 automáticamente por otros comandos de NetLogo:
 
-- **`setup-plots`** ejecuta los comandos para cada control **Plot** (uno cada vez). Para cada uno de ellos se ejecutan los comandos que aparezcan en su campo **Setup Commands**; tras esta operación, se ejecutan los comandos que aparezcan en el campo **Setup Commands** de cada uno de sus lápices ^[Si no se quiere ejecutar los comandos de cada lápiz, debe ponerse una instrucción `Stop` al final del **Setup Commands** del control.].
+- **`setup-plots`** ejecuta los comandos para cada control **Plot** (uno cada vez). Para cada uno de ellos se ejecutan los comandos que aparezcan en su campo **Setup Commands**; tras esta operación, se ejecutan los comandos que aparezcan en el campo **Setup Commands** de cada uno de sus lápices ^[Si no se quiere ejecutar los comandos de cada lápiz, debe ponerse una instrucción `stop` al final del **Setup Commands** del control.].
 - **`update-plots`** funciona de forma similar a `setup-plots`, pero ejecutando los comandos de **Update Commands** del control y los lápices.
 - La instrucción **`tick`**, tras incrementar el contador de `ticks`, realiza una llamada a `update-plots`.
 - La instrucción **`reset-ticks`**, tras poner el contador de `ticks` a `0`, realiza una llamada a `setup-plots` seguida de otra a `update-plots`.
 
 Si necesitamos manipular las gráficas directamente desde código o modificar el valor de alguno de los parámetros de una gráfica durante la ejecución del modelo, disponemos de un amplio conjunto de instrucciones que nos permiten hacerlo. A continuación mostramos algunas de las más comunes ^[En el manual de referencia de NetLogo se puede encontrar una explicación detallada de todas ellas.]:
 
-- **`clear-plot`**, **`clear-all-plot`** borra la gráfica plot actual, o todas las gráficas del interfaz. La instrucción `clear-all` también borra todos las gráficas.
+- **`clear-plot`**, **`clear-all-plots`** borra la gráfica plot actual, o todas las gráficas del interfaz. La instrucción `clear-all` también borra todos las gráficas.
 - **`set-current-plot`**: permite indicar cuál es la gráfica actual sobre la que actuarán los comandos relacionados con gráficas que se ejecuten a continuación.
 - **`set-plot-x-range`**, **`set-plot-y-range`** establecen los valores mínimo y máximo de los ejes `X` e `Y`.
 - **`plot-x-min`**, **`plot-x-max`**, **`plot-y-min`**, **`plot-y-max`** devuelven los valores mínimos/máximos representados en el eje correspondiente.
@@ -368,17 +379,17 @@ Por defecto, la vista que se ofrece es no editable. Para pasar al
 modo de edición ha de pulsarse sobre el botón **Edit** que se
 encuentra en la barra de herramientas de la misma pestaña. El
 sistema que se usa para la edición del texto se basa en un sistema
-de marcas llamado Markdown ^[Es prácticamente el mismo que usan sistemas de edición de wikis tan famosos como el de la Wikipedia.]. Como características principales para el formateo
+de marcas llamado Markdown ^[Es el que usan muchos sitios web, como GitHub o los foros de discusión, y se parece a los que usan las wikis.]. Como características principales para el formateo
 del texto destacamos:
 
 - **Cabeceras de título**: Comienzan con la marca #:
 
-  - # Primer nivel
-  - ## Segundo nivel
-  - ### Tercer nivel
-  - #### Cuarto nivel
+  - `# Primer nivel`
+  - `## Segundo nivel`
+  - `### Tercer nivel`
+  - `#### Cuarto nivel`
 - **Párrafos**: No hacen uso de sangrías y se separan entre sí por medio de líneas en blanco. Si no se pone la línea en blanco, se considera continuación de la línea anterior.
-- **Itálicas y negritas**: Para las itálicas, rodea el texto con guiones bajos (`_texto_`) y para las negritas, con doble asterisco (**`texto`**). Se puede combinar (`_**texto**_`).
+- **Itálicas y negritas**: Para las itálicas, rodea el texto con guiones bajos (`_texto_`) y para las negritas, con doble asterisco (`**texto**`). Se puede combinar (`_**texto**_`).
 
 !!!actividad:#
     Puedes encontrar multitud de ejemplos viendo cómo están hechas las documentaciones de los modelos que NetLogo trae como ejemplo. En especial, deberías mirar el que viene en los ejemplos de código de nombre **Info Tab Example**.
@@ -441,7 +452,7 @@ La idea es dar un procedimiento  que, aprovechando una propiedad adicional de lo
 
 Con lo aprendido en este capítulo podemos montar un interfaz (no precisará mucha elaboración) que disponga de dos botones: uno para crear un mundo y otro para calcular los grupos que existen; y un monitor para mostrar el número de grupos encontrados:
 
-![](img/image12.png width=28%) ![](img/image03.png width=28%)
+![](img/image12.png width=40%) ![](img/image03.png width=40%)
 
 Proponemos el siguiente código como posible solución al problema ^[Como es habitual, no hay solución única; y la decisión de hacerlo de esta forma se debe a dos razones: utiliza únicamente conceptos vistos hasta el momento e introduce algunas ideas interesantes, como un proceso de recursión sobre patches. Observa que el código es realmente corto y el problema no es tan sencillo.]. Comenzamos mostrando la cabecera y el procedimiento que genera el mundo al azar (en la columna al margen se da una explicación del código).
 

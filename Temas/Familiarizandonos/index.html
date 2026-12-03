@@ -2,7 +2,7 @@
 # Familiarizándonos con NetLogo
 
 !!!note: Modelo del capítulo
-    [Descarga el modelo](modelos/Familiarizandonos.nlogo) con el procedimiento que dibuja las orientaciones de las tortugas. Está hecho con NetLogo 5.0; las versiones actuales lo convierten al abrirlo (*File → Open*).
+    [Descarga el modelo](modelos/Familiarizandonos.nlogox) con el procedimiento que dibuja las orientaciones de las tortugas.
 
 ## El mundo de NetLogo
 
@@ -46,12 +46,15 @@ herramienta visual que proporciona el entorno.
 Para ello basta pulsar sobre el botón **Settings...**, que se
 encuentra en la barra de herramientas de la pestaña
 **Interface**, o bien pulsar en el mundo con el botón derecho y
-seleccionar **Edit...**. Aquí podemos definir las dimensiones
-del mundo, la posición del origen de coordenadas, el tamaño visual
-del mundo (indicando cuántos pixels ocupará cada patch en la
-pantalla), la topología del mundo, el tamaño de letra de las
-etiquetas que usarán los agentes y algunas otras opciones en las que
-no entraremos por ahora (figura [[##fig-mundosetting]]).
+seleccionar **Edit**. Las opciones de esta ventana están agrupadas
+en tres bloques: el **mundo** (sus dimensiones, la posición del origen
+de coordenadas y su topología), la **vista** (el tamaño visual del
+mundo, indicando cuántos pixels ocupará cada patch en la pantalla, y el
+tamaño de letra de las etiquetas que usarán los agentes) y el
+**contador de ticks**, en el que no entraremos por ahora (figura
+[[##fig-mundosetting]]). Solo los cambios del primer bloque cambian el
+mundo en el que viven los agentes; los otros dos solo cambian cómo se
+muestra.
 
 ![Figura [fig-mundosetting]: Ventana de edición de las características del mundo.](img/image08.png)
 
@@ -69,7 +72,9 @@ identificamos simultáneamente izquierdo con derecho y superior con
 inferior, obtenemos una figura que matemáticamente se conoce como un
 **toro**.
 
-![](img/plano_a_toro.png width=100%)
+<div class="animacion" data-animacion="toro"></div>
+
+*(La animación se detiene con ❚❚, se recorre a mano con el deslizador y se gira arrastrando con el ratón.)*
 
 Una vez establecida alguna de estas identificaciones en los
 extremos, los agentes móviles que se desplacen más allá de alguno de
@@ -293,7 +298,7 @@ También puede haber problemas de precisión con cantidades
 fraccionarias ^[Este es un problema general en todas las herramientas basadas en Java.]. Por ejemplo:
 
 ~~~~ netlogo
-observer> 1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6
+observer> 1 / 6 + 1 / 6 + 1 / 6 + 1 / 6 + 1 / 6 + 1 / 6
 observer: 0.9999999999999999
 ~~~~
 
@@ -314,13 +319,13 @@ una cantidad que cambia continuamente). La secuencia de
 instrucciones siguiente puede servir para entender este fenómeno:
 
 ~~~~ netlogo
-observer> random 100            => 9
-observer> random 100            => 1
-observer> random 100            => 44
+observer> random 100            => 63
+observer> random 100            => 15
+observer> random 100            => 11
 observer> random-seed 1
-observer> random 100            => 81
+observer> random 100            => 29
 observer> random-seed 1
-observer> random 100            => 81
+observer> random 100            => 29
 ~~~~
 
 !!!side:
@@ -378,10 +383,10 @@ El segundo gran tipo de dato con el que puede trabajar NetLogo son
 las *cadenas de texto*. Una
 **cadena** (**string**) es simplemente un
 conjunto de caracteres encerrados entre
-comillas ^[Desde la versión 5.0, NetLogo puede trabajar con caracteres *Unicode*.]. Por
+comillas ^[NetLogo trabaja con caracteres *Unicode*, así que una cadena puede contener letras acentuadas, eñes o caracteres de cualquier alfabeto.]. Por
 ejemplo `“esto es una
 cadena”` ^[NetLogo no diferencia entre cadenas, palabras o caracteres. Únicamente la longitud de la cadena y la existencia o no de espacios hace que nosotros lo interpretemos de una forma u otra.]. Para representar la cadena vacía se usa
-`“”` ^[La cadena vacía ya la hemos encontrado en las etiquetas de patches y tortugas para generar etiquetas vacías (o lo que sería equivalente, no usarlas.].
+`""` ^[La cadena vacía ya la hemos encontrado en las etiquetas de patches y tortugas para generar etiquetas vacías (o lo que sería equivalente, no usarlas.].
 
 A continuación mostramos algunas de las funciones más habituales para
 trabajar con cadenas:
@@ -401,6 +406,7 @@ observer> position "e" "Perro chino"      => 1
 observer> remove " " "Perro chino"        => "Perrochino"
 observer> remove "s" "Perro chino"        => "Perro chino"
 observer> replace-item 5 "Perro chino" "-"=> "Perro-chino"
+observer> insert-item 5 "Perrochino" " "  => "Perro chino"
 observer> reverse "Perro chino"           => "onihc orreP"
 observer> word "Perro" "chino"            => "Perrochino"
 ~~~~
@@ -433,7 +439,7 @@ menores que `10`. Una característica interesante de las
 listas es que no tienen que ser homogéneas, sino que pueden contener
 distintos tipos de datos dentro, incluso otras listas. Por ejemplo:
 
-`[0 2 “cara” 6 [1 3 5] “col”]`
+`[0 2 "cara" 6 [1 3 5] "col"]`
 
 Veremos que las listas se convierten en aliados muy eficientes para
 trabajar de manera muy cómoda con información estructurada
@@ -467,15 +473,15 @@ Una forma muy útil de construir listas es por medio de la función
 determinada longitud por medio de una función. Por ejemplo:
 
 ~~~~ netlogo
-observer> n-values 10 [2 * ?]
+observer> n-values 10 [ i -> 2 * i ]
 observer: [0 2 4 6 8 10 12 14 16 18]
 ~~~~
 
 construye una lista de tamaño `10` y para rellenarla usa la
-función $2x$ ^[Observa el uso de la variable especial, `?`, como variable de la función que se usa.]. El formato
+función $2x$, escrita como un **procedimiento anónimo** ^[Una función sin nombre, entre corchetes: a la izquierda de la flecha `->`, el nombre que damos a su dato de entrada (aquí `i`, pero puede ser cualquier otro); a la derecha, el valor que devuelve. Los usaremos mucho al trabajar con listas.]. El formato
 general es:
 
-`n-values k [ f(?) ]`
+`n-values k [ i -> f(i) ]`
 
 que genera la lista `[f(0) f(1) …
 f(k-1)]`.
@@ -485,10 +491,18 @@ Algunos ejemplos de su uso son:
 ~~~~ netlogo
 observer> n-values 5 [0]
 observer: [0 0 0 0 0]
-observer> n-values 5 [?]
+observer> n-values 5 [ i -> i ]
 observer: [0 1 2 3 4]
-observer> n-values 3 [sin (? * 360 / 3)]
+observer> n-values 3 [ i -> sin (i * 360 / 3) ]
 observer: [0 0.8660254037844387 -0.8660254037844385]
+~~~~
+
+La lista de los primeros números naturales, `[0 1 … k-1]`, es tan habitual que tiene su propia función,
+**`range`** ^[`range` admite también un principio y un paso: `(range 2 10 3)` es `[2 5 8]`.]:
+
+~~~~ netlogo
+observer> range 5
+observer: [0 1 2 3 4]
 ~~~~
 
 La mayoría de las instrucciones que vimos para manipular cadenas
@@ -506,6 +520,7 @@ observer> member? 1 [0 1 2 3 4 5]        => true
 observer> position 1 [0 1 2 3 4 5]       => 1
 observer> remove 1 [0 1 2 3 4 5]         => [0 2 3 4 5]
 observer> replace-item 1 [0 1 2 3 4] "a" => [0 "a" 2 3 4]
+observer> insert-item 2 [0 1 2 3 4] "a"  => [0 1 "a" 2 3 4]
 observer> reverse [0 1 2 3 4 5]          => [5 4 3 2 1 0]
 ~~~~
 
@@ -516,8 +531,8 @@ amplio que se pueden aplicar, por ejemplo, a listas numéricas:
 observer> max [1 2 3 4 5 4 3 2 1]      => 5
 observer> min [1 2 3 4 5 4 3 2 1]      => 1
 observer> sum [1 2 3 4 5 4 3 2 1]      => 25
-observer> variance [1 2 3 4 5 4 3 2 1] => 1.94444444444446
-observer> mean [1 2 3 4 5 4 3 2 1]     => 2.77777777777777
+observer> variance [1 2 3 4 5 4 3 2 1] => 1.9444444444444446
+observer> mean [1 2 3 4 5 4 3 2 1]     => 2.7777777777777777
 observer> modes [1 2 3 4 5 4 3 2 1]    => [1 2 3 4]
 observer> sum [1 2 3 4 5 4 3 2 1 "a"]  => 25
 ~~~~
@@ -575,7 +590,7 @@ comparaciones ^[También se pueden realizar comparaciones entre cadenas, donde a
 observer> 3 > 2              => true
 observer> "a" > "b"          => false
 observer> "a" < "b"          => true
-observer> n-values 4 [? < 3] => [true true true false]
+observer> n-values 4 [ i -> i < 3 ] => [true true true false]
 ~~~~
 
 !!!actividad:#
@@ -636,8 +651,8 @@ propiedad, pero ni los patches ni el observador podrán
 ejecutarla ^[Aunque ya mostraremos las formas que existen de que un agente/observador le pida a otros agentes realicen operaciones.].
 
 La figura [[##fig-contextos-patches]] puede aclarar la diferencia.
-¿Qué ha ocurrido al ejecutar “`1 +
-1`”en el contexto de los `patches`? Si lo
+¿Qué ha ocurrido al ejecutar `1 + 1`
+en el contexto de los `patches`? Si lo
 hubiéramos hecho en el contexto `observer` el sistema hubiera
 respondido simplemente `observer: 2`, pero al haberlo
 ejecutado en el contexto de los patches lo que realmente se ha hecho
@@ -646,10 +661,10 @@ resultado.
 
 ![Figura [fig-contextos-patches]: Ejecución de un comando por los patches. En la ventana se
 muestran los últimos patches en su devolución, por ejemplo, el patch
-que está situado en las coordenadas `(4, 2)` devuelve:
-`(patch 4 2): 2`, al igual que el patch de  coordenadas
+que está situado en las coordenadas `(7, 3)` devuelve:
+`(patch 7 3): 2`, al igual que el patch de coordenadas
 `(1,2)`. No te preocupes si al ejecutarlo has obtenido otro
-orden en la lista de patches, más adelante sabremos porqué.](img/image00.png)
+orden en la lista de patches, más adelante sabremos por qué.](img/image00.png)
 
 !!!actividad:#
     Vamos a aprovechar esta característica para hacer algunas

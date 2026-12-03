@@ -112,8 +112,8 @@
     },
     {
      "carpeta": "Herramientas_Adicionales",
-     "titulo": "Herramientas adicionales: Applets, BehaviorSpace y HubNet",
-     "descripcion": "Modelos en la web (applets), experimentos con BehaviorSpace, ejecución sin interfaz y simulaciones participativas con HubNet",
+     "titulo": "Herramientas adicionales: NetLogo Web, BehaviorSpace y HubNet",
+     "descripcion": "Modelos en el navegador con NetLogo Web, experimentos con BehaviorSpace, ejecución sin interfaz y simulaciones participativas con HubNet",
      "numerado": true
     },
     {

@@ -149,7 +149,7 @@
   },
   {
    "id": "herramientas_adicionales",
-   "titulo": "Herramientas adicionales: Applets, BehaviorSpace y HubNet",
+   "titulo": "Herramientas adicionales: NetLogo Web, BehaviorSpace y HubNet",
    "bloque": "mas_alla",
    "numero": "14",
    "orden": 15,
@@ -337,7 +337,7 @@
     },
     {
      "unidad": "herramientas_adicionales",
-     "seccion": "Herramientas adicionales: Applets, BehaviorSpace y HubNet",
+     "seccion": "Herramientas adicionales: NetLogo Web, BehaviorSpace y HubNet",
      "ancla": null,
      "rol": "usa"
     },
@@ -638,7 +638,7 @@
    "nombre": "Biblioteca de modelos",
    "tipo": "herramienta",
    "unidad": "un_paseo_por_netlogo",
-   "descripcion": "La colección de modelos completos que trae NetLogo (Models Library), listos para ejecutarlos y modificarlos, agrupados en Sample Models, Curricular Models, Code Examples y HubNet Activities.",
+   "descripcion": "La colección de modelos completos que trae NetLogo (Models Library), listos para ejecutarlos y modificarlos, agrupados en Sample Models, Curricular Models, Code Examples, HubNet Activities, IABM Textbook y Alternative Visualizations.",
    "alias": [
     "Models Library"
    ],
@@ -701,6 +701,12 @@
      "unidad": "herramientas_adicionales",
      "seccion": "Otras herramientas",
      "ancla": "otras_herramientas",
+     "rol": "usa"
+    },
+    {
+     "unidad": "herramientas_adicionales",
+     "seccion": "NetLogo Web",
+     "ancla": "netlogo_web",
      "rol": "usa"
     },
     {
@@ -1018,6 +1024,12 @@
      "rol": "amplía"
     },
     {
+     "unidad": "extensiones",
+     "seccion": "Otras extensiones del mismo equipo",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/otras_extensiones_del_mismo_equipo",
+     "rol": "amplía"
+    },
+    {
      "unidad": "proyectos",
      "seccion": "El dilema del prisionero",
      "ancla": "el_dilema_del_prisionero",
@@ -1184,6 +1196,12 @@
      "seccion": "Entrada y salida. Grabando el mundo, imágenes, videos y ficheros",
      "ancla": null,
      "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "Python y R",
+     "ancla": "algunas_extensiones_desarrolladas_por_terceros/python_y_r",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -1297,7 +1315,7 @@
    "nombre": "Cadena de texto",
    "tipo": "definicion",
    "unidad": "familiarizandonos",
-   "descripcion": "Tipo de dato formado por caracteres entre comillas (la vacía es \"\"), con posiciones desde 0 y distinción de mayúsculas; se concatena con word y admite secuencias de escape.",
+   "descripcion": "Tipo de dato formado por caracteres entre comillas (la vacía es \"\"), con posiciones desde 0 y distinción de mayúsculas; se concatena con word, se le insertan caracteres con insert-item y admite secuencias de escape.",
    "alias": [
     "cadenas",
     "string",
@@ -1351,7 +1369,7 @@
    "nombre": "Lista",
    "tipo": "definicion",
    "unidad": "familiarizandonos",
-   "descripcion": "Estructura ordenada, no necesariamente homogénea, que almacena muchos datos (incluso otras listas) entre corchetes; se construye con list o n-values, se manipula con las mismas operaciones que las cadenas y con fput, lput y sentence, y admite funciones numéricas como sum o mean.",
+   "descripcion": "Estructura ordenada, no necesariamente homogénea, que almacena muchos datos (incluso otras listas) entre corchetes; se construye con list, n-values o range, se manipula con las mismas operaciones que las cadenas (también insert-item) y con fput, lput y sentence, y admite funciones numéricas como sum o mean.",
    "alias": [
     "listas",
     "datos compuestos",
@@ -1369,7 +1387,8 @@
     "sum",
     "mean",
     "variance",
-    "modes"
+    "modes",
+    "range"
    ],
    "definido_en": {
     "unidad": "familiarizandonos",
@@ -1429,6 +1448,12 @@
      "unidad": "extensiones",
      "seccion": "String",
      "ancla": "algunas_extensiones_desarrolladas_por_terceros/string",
+     "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "Rnd",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/rnd",
      "rol": "usa"
     }
    ],
@@ -1503,6 +1528,18 @@
      "seccion": "Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes",
      "ancla": null,
      "rol": "amplía"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "CSV",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/csv",
+     "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "Python y R",
+     "ancla": "algunas_extensiones_desarrolladas_por_terceros/python_y_r",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -1889,6 +1926,18 @@
      "rol": "usa"
     },
     {
+     "unidad": "listas",
+     "seccion": "Procedimientos anónimos",
+     "ancla": "procedimientos_an%C3%B3nimos",
+     "rol": "usa"
+    },
+    {
+     "unidad": "agentes_moviles_y_redes",
+     "seccion": "Ejecución concurrente",
+     "ancla": "ejecuci%C3%B3n_concurrente",
+     "rol": "usa"
+    },
+    {
      "unidad": "netlogo_3d",
      "seccion": "Geometría esférica",
      "ancla": "geometr%C3%ADa_esf%C3%A9rica",
@@ -1944,7 +1993,7 @@
     {
      "unidad": "extensiones",
      "seccion": "Graphics",
-     "ancla": "algunas_extensiones_desarrolladas_por_terceros/graphics",
+     "ancla": null,
      "rol": "usa"
     }
    ],
@@ -1966,7 +2015,7 @@
    "nombre": "Estructura condicional",
    "tipo": "definicion",
    "unidad": "una_sola_tortuga",
-   "descripcion": "Estructura que evalúa una condición y ejecuta un bloque si se cumple y, con ifelse, otro si no se cumple: ifelse condicion [ acciones-SI ] [ acciones-NO ], o if condicion [ acciones ].",
+   "descripcion": "Estructura que evalúa una condición y ejecuta un bloque si se cumple y, con ifelse, otro si no se cumple: ifelse condicion [ acciones-SI ] [ acciones-NO ], o if condicion [ acciones ]. Con varias condiciones, (ifelse c1 [ … ] c2 [ … ] … [ … ]) ejecuta el bloque de la primera que se cumpla.",
    "alias": [
     "condicional",
     "if",
@@ -2183,7 +2232,7 @@
    "nombre": "Variable local",
    "tipo": "definicion",
    "unidad": "una_sola_tortuga",
-   "descripcion": "Variable (espacio de memoria con nombre que guarda un dato que se lee y modifica) que solo existe mientras se ejecuta el procedimiento o bloque donde se declara; se declara con let y un valor inicial y se cambia con set. Los datos de entrada de un procedimiento también son variables locales.",
+   "descripcion": "Variable (espacio de memoria con nombre que guarda un dato que se lee y modifica) que solo existe mientras se ejecuta el procedimiento o bloque donde se declara; se declara con let y un valor inicial y se cambia con set (ambos pueden dar valor a varias a la vez: let [a b] [1 2]). Los datos de entrada de un procedimiento también son variables locales.",
    "alias": [
     "variable",
     "variables locales",
@@ -2790,6 +2839,12 @@
      "rol": "usa"
     },
     {
+     "unidad": "listas",
+     "seccion": "Procedimientos anónimos",
+     "ancla": "procedimientos_an%C3%B3nimos",
+     "rol": "usa"
+    },
+    {
      "unidad": "entrada_y_salida",
      "seccion": "Lectura simultánea de varios ficheros",
      "ancla": "lectura_y_escritura_de_ficheros/lectura_simult%C3%A1nea_de_varios_ficheros",
@@ -2819,7 +2874,7 @@
    "nombre": "Condicional que devuelve un valor (ifelse-value)",
    "tipo": "definicion",
    "unidad": "procedimientos_y_modelos",
-   "descripcion": "Variante de ifelse que funciona como reporte: ifelse-value condición [valor si es cierta] [valor si no] devuelve uno de los dos valores, lo que evita definir reportes auxiliares, por ejemplo dentro de n-values.",
+   "descripcion": "Variante de ifelse que funciona como reporte: ifelse-value condición [valor si es cierta] [valor si no] devuelve uno de los dos valores, lo que evita definir reportes auxiliares, por ejemplo dentro de n-values; con varias condiciones, entre paréntesis, devuelve el valor de la primera que se cumpla.",
    "alias": [
     "ifelse-value",
     "condicional que devuelve valores"
@@ -2917,6 +2972,12 @@
      "unidad": "interfaz_de_uso",
      "seccion": "Pequeño programa de multidibujo",
      "ancla": "ejemplos_completos/peque%C3%B1o_programa_de_multidibujo",
+     "rol": "usa"
+    },
+    {
+     "unidad": "herramientas_adicionales",
+     "seccion": "NetLogo Web",
+     "ancla": "netlogo_web",
      "rol": "usa"
     },
     {
@@ -3102,7 +3163,7 @@
     {
      "unidad": "extensiones",
      "seccion": "Manipulación de controles del interfaz (Goo)",
-     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/manipulaci%C3%B3n_de_controles_del_interfaz_goo",
+     "ancla": null,
      "rol": "usa"
     }
    ],
@@ -3198,7 +3259,7 @@
     {
      "unidad": "extensiones",
      "seccion": "Manipulación de controles del interfaz (Goo)",
-     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/manipulaci%C3%B3n_de_controles_del_interfaz_goo",
+     "ancla": null,
      "rol": "usa"
     },
     {
@@ -3457,7 +3518,7 @@
     {
      "unidad": "herramientas_adicionales",
      "seccion": "Applets",
-     "ancla": "applets",
+     "ancla": null,
      "rol": "usa"
     }
    ],
@@ -3555,7 +3616,13 @@
     {
      "unidad": "extensiones",
      "seccion": "R",
-     "ancla": "algunas_extensiones_desarrolladas_por_terceros/r",
+     "ancla": null,
+     "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "Python y R",
+     "ancla": "algunas_extensiones_desarrolladas_por_terceros/python_y_r",
      "rol": "usa"
     }
    ],
@@ -3702,10 +3769,10 @@
   },
   {
    "id": "conjuntos_de_agentes.seleccion_al_azar",
-   "nombre": "Selección de agentes al azar (one-of, n-of)",
+   "nombre": "Selección de agentes al azar (one-of, n-of, up-to-n-of)",
    "tipo": "tecnica",
    "unidad": "conjuntos_de_agentes",
-   "descripcion": "one-of devuelve un agente elegido al azar de un conjunto (no vacío) y n-of devuelve un conjunto con n agentes elegidos al azar; n-of 1 da un conjunto de un agente, one-of da el agente.",
+   "descripcion": "one-of devuelve un agente elegido al azar de un conjunto (no vacío) y n-of devuelve un conjunto con n agentes elegidos al azar (up-to-n-of, como mucho n: todos si hay menos); n-of 1 da un conjunto de un agente, one-of da el agente.",
    "alias": [
     "one-of",
     "n-of",
@@ -3932,10 +3999,10 @@
   },
   {
    "id": "conjuntos_de_agentes.union_de_conjuntos",
-   "nombre": "Unión de conjuntos de agentes (patch-set, turtle-set)",
+   "nombre": "Unión y diferencia de conjuntos de agentes (patch-set, turtle-set, who-are-not)",
    "tipo": "tecnica",
    "unidad": "conjuntos_de_agentes",
-   "descripcion": "patch-set y turtle-set forman un conjunto con todos los agentes de los conjuntos (o agentes) que reciben; no-patches y no-turtles dan el conjunto vacío, útil para empezar a acumular.",
+   "descripcion": "patch-set y turtle-set forman un conjunto con todos los agentes de los conjuntos (o agentes) que reciben; no-patches y no-turtles dan el conjunto vacío, útil para empezar a acumular; A who-are-not B da los agentes de A que no están en B.",
    "alias": [
     "patch-set",
     "turtle-set",
@@ -4319,7 +4386,14 @@
     "seccion": "El juego de la vida",
     "ancla": "ejemplos_completos/el_juego_de_la_vida"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "agentes_moviles_y_redes",
+     "seccion": "Ejecución concurrente",
+     "ancla": "ejecuci%C3%B3n_concurrente",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -4449,12 +4523,11 @@
    "nombre": "Filtrado de listas (filter)",
    "tipo": "definicion",
    "unidad": "listas",
-   "descripcion": "Reporte filter [condición] lista, que devuelve los elementos de la lista que verifican un predicado, en el que ? representa a cada elemento; es el análogo para listas de with.",
+   "descripcion": "Reporte filter [ x -> condición ] lista, que devuelve los elementos de la lista que verifican un predicado, escrito como un procedimiento anónimo de una entrada; es el análogo para listas de with.",
    "alias": [
     "filter",
     "filtrar listas",
-    "predicado",
-    "?"
+    "predicado"
    ],
    "codigo": [
     "filter"
@@ -4464,7 +4537,14 @@
     "seccion": "Filtrado de listas",
     "ancla": "filtrado_de_listas"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Procedimientos anónimos",
+     "ancla": "procedimientos_an%C3%B3nimos",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -4524,15 +4604,13 @@
    "nombre": "Ordenación de listas (sort, sort-by)",
    "tipo": "definicion",
    "unidad": "listas",
-   "descripcion": "Primitivas que ordenan una lista: sort por el orden natural (números o cadenas; en listas heterogéneas se queda con los números) y sort-by con un reporte booleano de dos entradas (?1, ?2) que define el orden; shuffle la desordena al azar.",
+   "descripcion": "Primitivas que ordenan una lista: sort por el orden natural (números o cadenas; en listas heterogéneas se queda con los números) y sort-by con un reporte booleano de dos entradas ([ [a b] -> … ]) que define el orden; shuffle la desordena al azar.",
    "alias": [
     "sort",
     "sort-by",
     "shuffle",
     "ordenar listas",
-    "criterio de ordenación",
-    "?1",
-    "?2"
+    "criterio de ordenación"
    ],
    "codigo": [
     "sort",
@@ -4544,7 +4622,14 @@
     "seccion": "Sistemas de ordenación en listas",
     "ancla": "sistemas_de_ordenaci%C3%B3n_en_listas"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Procedimientos anónimos",
+     "ancla": "procedimientos_an%C3%B3nimos",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -4568,7 +4653,7 @@
    "nombre": "Recorrido de listas (foreach)",
    "tipo": "definicion",
    "unidad": "listas",
-   "descripcion": "Comando foreach lista [acciones], que ejecuta un bloque de comandos para cada elemento de la lista, en su orden (? es el elemento); con paréntesis recorre varias listas de la misma longitud a la vez (?1, ?2…).",
+   "descripcion": "Comando foreach lista [ x -> acciones ], que ejecuta un bloque de comandos para cada elemento de la lista, en su orden; con paréntesis recorre varias listas de la misma longitud a la vez ([ [a b] -> … ]).",
    "alias": [
     "foreach",
     "iterar sobre una lista",
@@ -4587,6 +4672,12 @@
      "unidad": "listas",
      "seccion": "Creando nuevas estructuras de datos",
      "ancla": "creando_nuevas_estructuras_de_datos",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "Procedimientos anónimos",
+     "ancla": "procedimientos_an%C3%B3nimos",
      "rol": "usa"
     },
     {
@@ -4610,7 +4701,13 @@
     {
      "unidad": "extensiones",
      "seccion": "Graphics",
-     "ancla": "algunas_extensiones_desarrolladas_por_terceros/graphics",
+     "ancla": null,
+     "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "The New Netlogo Network Extension (NW)",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw",
      "rol": "usa"
     }
    ],
@@ -4637,7 +4734,7 @@
    "nombre": "Aplicar a cada elemento (map)",
    "tipo": "definicion",
    "unidad": "listas",
-   "descripcion": "Reporte map [reporte] lista, que devuelve la lista de los resultados de aplicar el reporte a cada elemento; con paréntesis combina varias listas elemento a elemento; n-values es un caso particular.",
+   "descripcion": "Reporte map [ x -> reporte ] lista, que devuelve la lista de los resultados de aplicar el reporte a cada elemento; con paréntesis combina varias listas elemento a elemento; n-values equivale a map sobre range.",
    "alias": [
     "map",
     "aplicar una función a una lista",
@@ -4645,7 +4742,8 @@
    ],
    "codigo": [
     "map",
-    "n-values"
+    "n-values",
+    "range"
    ],
    "definido_en": {
     "unidad": "listas",
@@ -4674,7 +4772,7 @@
     {
      "unidad": "extensiones",
      "seccion": "Graphics",
-     "ancla": "algunas_extensiones_desarrolladas_por_terceros/graphics",
+     "ancla": null,
      "rol": "usa"
     }
    ],
@@ -4713,9 +4811,15 @@
    },
    "aparece_en": [
     {
+     "unidad": "listas",
+     "seccion": "Procedimientos anónimos",
+     "ancla": "procedimientos_an%C3%B3nimos",
+     "rol": "usa"
+    },
+    {
      "unidad": "extensiones",
      "seccion": "Graphics",
-     "ancla": "algunas_extensiones_desarrolladas_por_terceros/graphics",
+     "ancla": null,
      "rol": "usa"
     }
    ],
@@ -4737,7 +4841,7 @@
    "nombre": "Listas de agentes ordenadas",
    "tipo": "tecnica",
    "unidad": "listas",
-   "descripcion": "sort y sort-by aplicados a un conjunto de agentes (que no tiene orden) devuelven una LISTA de sus agentes, por identificador o por el criterio dado; como no es un conjunto de agentes, para pedirles acciones en ese orden se recorre con foreach y ask ? [ … ].",
+   "descripcion": "sort y sort-by aplicados a un conjunto de agentes (que no tiene orden) devuelven una LISTA de sus agentes, por identificador o por el criterio dado; como no es un conjunto de agentes, para pedirles acciones en ese orden se recorre con foreach y foreach (sort agentes) [ agente -> ask agente [ … ] ].",
    "alias": [
     "ordenar agentes",
     "sort turtles",
@@ -4897,6 +5001,69 @@
    ]
   },
   {
+   "id": "listas.procedimiento_anonimo",
+   "nombre": "Procedimientos anónimos",
+   "tipo": "definicion",
+   "unidad": "listas",
+   "descripcion": "Tipo de dato de NetLogo, [ [x1 … xN] -> cuerpo ], que guarda un reporte anónimo (devuelve un valor) o un comando anónimo (ejecuta acciones); se guarda en variables, se pasa a procedimientos o se devuelve, y se ejecuta con runresult o run pasándole sus datos de entrada. Es lo que reciben n-values, filter, sort-by, foreach, map y reduce, y permite procedimientos de orden superior.",
+   "alias": [
+    "procedimiento anónimo",
+    "reporte anónimo",
+    "comando anónimo",
+    "función lambda",
+    "lambda",
+    "funciones de orden superior"
+   ],
+   "codigo": [
+    "->",
+    "run",
+    "runresult",
+    "is-anonymous-reporter?",
+    "is-anonymous-command?"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "Procedimientos anónimos",
+    "ancla": "procedimientos_an%C3%B3nimos"
+   },
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Conjuntos de agentes y listas",
+     "ancla": "conjuntos_de_agentes_y_listas",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "Creando nuevas estructuras de datos",
+     "ancla": "creando_nuevas_estructuras_de_datos",
+     "rol": "usa"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "una_sola_tortuga.comando_y_reporte",
+     "por_que": "un procedimiento anónimo es un comando o un reporte sin nombre"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "familiarizandonos.tipos_de_datos",
+     "por_que": "se presentan como un tipo de dato más, junto a números, cadenas y listas"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "listas.map",
+     "por_que": "generaliza los procedimientos anónimos que ya se pasaban a map, filter, foreach o reduce"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "una_sola_tortuga.variable_local",
+     "por_que": "se guardan en variables locales para reutilizarlos"
+    }
+   ]
+  },
+  {
    "id": "interaccion_con_el_usuario.ventana_de_dialogo",
    "nombre": "Ventanas de diálogo",
    "tipo": "definicion",
@@ -5003,7 +5170,7 @@
     {
      "unidad": "extensiones",
      "seccion": "Manipulación de controles del interfaz (Goo)",
-     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/manipulaci%C3%B3n_de_controles_del_interfaz_goo",
+     "ancla": null,
      "rol": "usa"
     }
    ],
@@ -5518,30 +5685,26 @@
   },
   {
    "id": "entrada_y_salida.grabacion_de_peliculas",
-   "nombre": "Grabación de películas (movie-start, movie-grab-view)",
+   "nombre": "Grabación de películas (extensión vid)",
    "tipo": "tecnica",
    "unidad": "entrada_y_salida",
-   "descripcion": "Grabación de la evolución del modelo como una película MOV: se empieza con movie-start, se añade cada fotograma con movie-grab-view o movie-grab-interface (sin mezclarlos) y se termina con movie-close; movie-set-frame-rate, movie-status y movie-cancel ayudan a controlarla.",
+   "descripcion": "Grabación de la evolución del modelo como una película MP4 con la extensión vid (declarada con extensions [ vid ]): se empieza con vid:start-recorder, se añade cada fotograma con vid:record-view o vid:record-interface (sin mezclarlos) y se guarda con vid:save-recording; vid:recorder-status y vid:reset-recorder ayudan a controlarla. La misma extensión puede usar una película o la cámara como fuente de vídeo.",
    "alias": [
     "películas",
     "vídeo",
     "fotogramas",
-    "movie-start",
-    "movie-grab-view",
-    "movie-grab-interface",
-    "movie-close",
-    "movie-set-frame-rate",
-    "movie-status",
-    "movie-cancel"
+    "vid",
+    "extensión vid",
+    "MP4"
    ],
    "codigo": [
-    "movie-start",
-    "movie-grab-view",
-    "movie-grab-interface",
-    "movie-close",
-    "movie-set-frame-rate",
-    "movie-status",
-    "movie-cancel"
+    "extensions",
+    "vid:start-recorder",
+    "vid:record-view",
+    "vid:record-interface",
+    "vid:save-recording",
+    "vid:recorder-status",
+    "vid:reset-recorder"
    ],
    "definido_en": {
     "unidad": "entrada_y_salida",
@@ -5553,6 +5716,12 @@
      "unidad": "herramientas_adicionales",
      "seccion": "Ejecución de experimentos",
      "ancla": "behaviorspace/ejecuci%C3%B3n_de_experimentos",
+     "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "Otras extensiones del mismo equipo",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/otras_extensiones_del_mismo_equipo",
      "rol": "usa"
     }
    ],
@@ -5594,6 +5763,12 @@
     "ancla": "lectura_y_escritura_de_ficheros"
    },
    "aparece_en": [
+    {
+     "unidad": "herramientas_adicionales",
+     "seccion": "NetLogo Web",
+     "ancla": "netlogo_web",
+     "rol": "usa"
+    },
     {
      "unidad": "extensiones",
      "seccion": "Pathdir",
@@ -5678,7 +5853,14 @@
     "seccion": "Leyendo y escribiendo datos de un fichero",
     "ancla": "lectura_y_escritura_de_ficheros/leyendo_y_escribiendo_datos_de_un_fichero"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "extensiones",
+     "seccion": "CSV",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/csv",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -5726,6 +5908,12 @@
      "unidad": "herramientas_adicionales",
      "seccion": "Diseño de experimentos",
      "ancla": "behaviorspace/dise%C3%B1o_de_experimentos",
+     "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "CSV",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/csv",
      "rol": "usa"
     }
    ],
@@ -6130,7 +6318,7 @@
    "nombre": "Vecinos y enlaces de un nodo (link-neighbors, my-links)",
    "tipo": "definicion",
    "unidad": "grafos_y_redes",
-   "descripcion": "Reportes con los que una tortuga obtiene los nodos conectados con ella (link-neighbors, in-link-neighbors, out-link-neighbors), pregunta si otra es vecina, obtiene el enlace que las une (link-with) o el conjunto de sus enlaces (my-links); la vecindad la definen los enlaces y no la posición.",
+   "descripcion": "Reportes con los que una tortuga obtiene los nodos conectados con ella (link-neighbors, in-link-neighbors, out-link-neighbors), pregunta si otra es vecina, obtiene el enlace que las une (link-with) o el conjunto de sus enlaces (my-links); la vecindad la definen los enlaces y no la posición. link-neighbors cuenta los enlaces de cualquier tipo, y los vecinos de entrada y de salida incluyen los no dirigidos.",
    "alias": [
     "vecinos en el grafo",
     "vecindad por enlaces",
@@ -6720,7 +6908,7 @@
    "nombre": "Ejecución concurrente (ask-concurrent)",
    "tipo": "definicion",
    "unidad": "agentes_moviles_y_redes",
-   "descripcion": "Variante de ask en la que los agentes, en un orden aleatorio, ejecutan el bloque acción a acción por turnos (todos la primera acción, después todos la segunda…) en vez de completarlo uno tras otro; simula mejor la simultaneidad, aunque en NetLogo no hay paralelismo real.",
+   "descripcion": "Variante de ask en la que los agentes, en un orden aleatorio, ejecutan el bloque acción a acción por turnos (todos la primera acción, después todos la segunda…) en vez de completarlo uno tras otro; simula mejor la simultaneidad, aunque en NetLogo no hay paralelismo real. NetLogo lo mantiene solo por compatibilidad: su documentación lo desaconseja en modelos nuevos y no funciona en NetLogo Web.",
    "alias": [
     "ask-concurrent",
     "concurrencia",
@@ -6736,7 +6924,14 @@
     "seccion": "Ejecución concurrente",
     "ancla": "ejecuci%C3%B3n_concurrente"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "herramientas_adicionales",
+     "seccion": "NetLogo Web",
+     "ancla": "netlogo_web",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -6777,13 +6972,19 @@
     {
      "unidad": "herramientas_adicionales",
      "seccion": "Applets",
-     "ancla": "applets",
+     "ancla": null,
      "rol": "usa"
     },
     {
      "unidad": "herramientas_adicionales",
      "seccion": "Ejecución de experimentos",
      "ancla": "behaviorspace/ejecuci%C3%B3n_de_experimentos",
+     "rol": "usa"
+    },
+    {
+     "unidad": "herramientas_adicionales",
+     "seccion": "NetLogo Web",
+     "ancla": "netlogo_web",
      "rol": "usa"
     },
     {
@@ -7066,39 +7267,6 @@
    ]
   },
   {
-   "id": "herramientas_adicionales.applet",
-   "nombre": "Applet de NetLogo",
-   "tipo": "herramienta",
-   "unidad": "herramientas_adicionales",
-   "descripcion": "Forma de publicar un modelo en una página web para que se ejecute en el navegador con el motor NetLogo Lite, con las restricciones de seguridad de los applets (no leen ni graban en el ordenador cliente, no admiten modelos 3D).",
-   "alias": [
-    "applets",
-    "NetLogo Lite",
-    "NetLogoLite.jar",
-    "Save as applet",
-    "publicar en la web"
-   ],
-   "codigo": [],
-   "definido_en": {
-    "unidad": "herramientas_adicionales",
-    "seccion": "Applets",
-    "ancla": "applets"
-   },
-   "aparece_en": [],
-   "requisitos": [
-    {
-     "fuerza": "necesario",
-     "id": "un_paseo_por_netlogo.netlogo",
-     "por_que": "el applet ejecuta un modelo de NetLogo en el navegador"
-    },
-    {
-     "fuerza": "recomendable",
-     "id": "interfaz_de_uso.documentacion_del_modelo",
-     "por_que": "la página generada incluye la información de la pestaña Info"
-    }
-   ]
-  },
-  {
    "id": "herramientas_adicionales.espacio_de_parametros",
    "nombre": "Espacio de parámetros de un modelo",
    "tipo": "definicion",
@@ -7156,6 +7324,12 @@
      "unidad": "extensiones",
      "seccion": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
      "ancla": null,
+     "rol": "usa"
+    },
+    {
+     "unidad": "extensiones",
+     "seccion": "Otras extensiones del mismo equipo",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/otras_extensiones_del_mismo_equipo",
      "rol": "usa"
     },
     {
@@ -7252,7 +7426,7 @@
    "nombre": "Ejecución de experimentos y formatos de resultados",
    "tipo": "tecnica",
    "unidad": "herramientas_adicionales",
-   "descripcion": "Al ejecutar un experimento se elige el formato de los resultados, tabla (una fila por medida, grabada al acabar cada ciclo) u hoja de cálculo (resúmenes en memoria, grabados al final), y cuántas ejecuciones van en paralelo; se guardan en CSV.",
+   "descripcion": "Al ejecutar un experimento se elige el formato de los resultados, tabla (cada ejecución en filas y cada medida en una columna, grabada al acabar cada ciclo) u hoja de cálculo (resúmenes en memoria, grabados al final), y cuántas ejecuciones van en paralelo; se guardan en CSV.",
    "alias": [
     "formato tabla",
     "formato hoja de cálculo",
@@ -7306,7 +7480,7 @@
    "nombre": "HubNet",
    "tipo": "herramienta",
    "unidad": "herramientas_adicionales",
-   "descripcion": "Tecnología de NetLogo para simulaciones participativas con arquitectura cliente/servidor: NetLogo hace de servidor HubNet y los participantes se conectan con un cliente (ordenador o calculadora); los modelos deben diseñarse para ello.",
+   "descripcion": "Tecnología de NetLogo para simulaciones participativas con arquitectura cliente/servidor: NetLogo hace de servidor HubNet y los participantes se conectan con la aplicación HubNet Client (o desde el navegador, con HubNet Web); los modelos deben diseñarse para ello.",
    "alias": [
     "servidor HubNet",
     "cliente HubNet",
@@ -7366,6 +7540,42 @@
    ]
   },
   {
+   "id": "herramientas_adicionales.netlogo_web",
+   "nombre": "NetLogo Web",
+   "tipo": "herramienta",
+   "unidad": "herramientas_adicionales",
+   "descripcion": "Versión de NetLogo escrita en JavaScript que ejecuta los modelos en el navegador sin instalar nada, desde netlogoweb.org o exportando el modelo a un único fichero HTML con «Save As NetLogo Web…»; no admite NetLogo 3D, HubNet, BehaviorSpace, la dinámica de sistemas, las primitivas de ficheros ni ask-concurrent.",
+   "alias": [
+    "netlogoweb.org",
+    "Save As NetLogo Web",
+    "publicar en la web",
+    "modelo en el navegador",
+    "Upload a Model"
+   ],
+   "codigo": [
+    "fetch",
+    "send-to"
+   ],
+   "definido_en": {
+    "unidad": "herramientas_adicionales",
+    "seccion": "NetLogo Web",
+    "ancla": "netlogo_web"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "un_paseo_por_netlogo.netlogo",
+     "por_que": "es otra versión de NetLogo que ejecuta los mismos modelos en el navegador"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "un_paseo_por_netlogo.entorno_de_trabajo",
+     "por_que": "permite ver y modificar el código y la información como en las pestañas de NetLogo"
+    }
+   ]
+  },
+  {
    "id": "extensiones.extension",
    "nombre": "Extensión de NetLogo",
    "tipo": "herramienta",
@@ -7376,7 +7586,9 @@
     "extensions",
     "instalar una extensión",
     "API de extensiones",
-    "fichero JAR"
+    "fichero JAR",
+    "gestor de extensiones",
+    "Extension Manager"
    ],
    "codigo": [
     "extensions"
@@ -7845,7 +8057,14 @@
     "seccion": "The New Netlogo Network Extension (NW)",
     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "extensiones",
+     "seccion": "Rnd",
+     "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/rnd",
+     "rol": "práctica"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -7871,12 +8090,15 @@
     "eigenvector",
     "centralidad de intermediación",
     "centralidad de cercanía",
-    "autovalor de centralidad"
+    "autovalor de centralidad",
+    "PageRank"
    ],
    "codigo": [
     "nw:betweenness-centrality",
     "nw:closeness-centrality",
-    "nw:eigenvector-centrality"
+    "nw:eigenvector-centrality",
+    "nw:page-rank",
+    "nw:weighted-closeness-centrality"
    ],
    "definido_en": {
     "unidad": "extensiones",
@@ -7898,99 +8120,11 @@
    ]
   },
   {
-   "id": "extensiones.goo",
-   "nombre": "Manipulación de controles en ejecución (extensión Goo)",
-   "tipo": "herramienta",
-   "unidad": "extensiones",
-   "descripcion": "Extensión experimental que muestra, oculta, mueve y crea controles de la interfaz durante la ejecución, identificándolos por su nombre, y cambia las opciones de un selector.",
-   "alias": [
-    "Goo",
-    "controles dinámicos",
-    "añadir controles en ejecución"
-   ],
-   "codigo": [
-    "goo:show",
-    "goo:hide",
-    "goo:move",
-    "goo:add",
-    "goo:recompile",
-    "goo:chooser-items",
-    "goo:set-chooser-items"
-   ],
-   "definido_en": {
-    "unidad": "extensiones",
-    "seccion": "Manipulación de controles del interfaz (Goo)",
-    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/manipulaci%C3%B3n_de_controles_del_interfaz_goo"
-   },
-   "aparece_en": [],
-   "requisitos": [
-    {
-     "fuerza": "necesario",
-     "id": "extensiones.extension",
-     "por_que": "es una extensión que se instala y se carga con extensions [goo]"
-    },
-    {
-     "fuerza": "necesario",
-     "id": "interfaz_de_uso.control_de_interfaz",
-     "por_que": "manipula los controles de la interfaz"
-    }
-   ]
-  },
-  {
-   "id": "extensiones.graphics",
-   "nombre": "Dibujo en la capa de dibujo (extensión Graphics)",
-   "tipo": "herramienta",
-   "unidad": "extensiones",
-   "descripcion": "Extensión que dibuja directamente en la capa de dibujo rectángulos, circunferencias, elipses, arcos, polígonos, polilíneas, caminos con curvas de Bézier y texto, con control del trazo, del relleno (también con gradientes) y de la fuente.",
-   "alias": [
-    "Graphics",
-    "gradientes",
-    "curvas de Bézier",
-    "polígonos rellenos",
-    "tipos de trazo"
-   ],
-   "codigo": [
-    "graphics:initialize",
-    "graphics:draw-rectangle",
-    "graphics:draw-circle",
-    "graphics:draw-polygon",
-    "graphics:fill-polygon",
-    "graphics:draw-path",
-    "graphics:draw-text",
-    "graphics:set-stroke",
-    "graphics:set-fill-color",
-    "graphics:set-gradient"
-   ],
-   "definido_en": {
-    "unidad": "extensiones",
-    "seccion": "Graphics",
-    "ancla": "algunas_extensiones_desarrolladas_por_terceros/graphics"
-   },
-   "aparece_en": [],
-   "requisitos": [
-    {
-     "fuerza": "necesario",
-     "id": "extensiones.extension",
-     "por_que": "es una extensión que se carga con extensions [graphics]"
-    },
-    {
-     "fuerza": "recomendable",
-     "id": "familiarizandonos.movimiento_de_la_tortuga",
-     "por_que": "amplía lo que las tortugas pueden hacer en la capa de dibujo"
-    },
-    {
-     "fuerza": "recomendable",
-     "id": "familiarizandonos.colores_de_netlogo",
-     "por_que": "sus colores se dan en formato RGB"
-    }
-   ]
-  },
-  {
    "id": "extensiones.extension_string",
    "nombre": "Manipulación de cadenas (extensión String)",
    "tipo": "herramienta",
    "unidad": "extensiones",
-   "descripcion": "Extensión con primitivas cómodas para cadenas: comprobar prefijos y sufijos, partir en caracteres, pasar a mayúsculas o minúsculas, eliminar espacios, leer un fichero entero y trabajar con expresiones regulares.",
+   "descripcion": "Extensión con primitivas cómodas para cadenas: comprobar prefijos y sufijos, partir en caracteres o por un separador, unir una lista, pasar a mayúsculas o minúsculas, eliminar espacios, leer un fichero entero y trabajar con expresiones regulares.",
    "alias": [
     "String",
     "operador infijo"
@@ -8002,7 +8136,9 @@
     "string:from-file",
     "string:lower-case",
     "string:upper-case",
-    "string:trim"
+    "string:trim",
+    "string:from-list",
+    "string:split-on"
    ],
    "definido_en": {
     "unidad": "extensiones",
@@ -8072,15 +8208,17 @@
    ],
    "codigo": [
     "pathdir:get-separator",
-    "pathdir:get-model",
-    "pathdir:get-home",
-    "pathdir:get-current",
+    "pathdir:get-model-path",
+    "pathdir:get-home-path",
+    "pathdir:get-CWD-path",
     "pathdir:create",
     "pathdir:list",
     "pathdir:move",
     "pathdir:delete",
     "pathdir:get-size",
-    "pathdir:get-date"
+    "pathdir:get-date",
+    "pathdir:get-model-name",
+    "pathdir:get-env-var"
    ],
    "definido_en": {
     "unidad": "extensiones",
@@ -8102,52 +8240,213 @@
    ]
   },
   {
-   "id": "extensiones.extension_r",
-   "nombre": "Conexión con R (extensión R)",
-   "tipo": "herramienta",
+   "id": "extensiones.coeficiente_de_agrupamiento",
+   "nombre": "Coeficiente de agrupamiento",
+   "tipo": "metrica",
    "unidad": "extensiones",
-   "descripcion": "Extensión que intercambia datos con el paquete estadístico R (variables, listas, propiedades de agentes como listas o data.frames), evalúa en él órdenes y abre su consola o su ventana de gráficos; RNetLogo hace lo contrario, ejecutar modelos desde R.",
+   "descripcion": "Medida de cuánto están conectados entre sí los vecinos de un nodo: el número de enlaces que hay entre ellos dividido entre el de los que podría haber.",
    "alias": [
-    "R",
-    "RNetLogo",
-    "data.frame",
-    "estadística con R"
+    "clustering coefficient",
+    "coeficiente de clustering",
+    "transitividad local"
    ],
    "codigo": [
-    "r:eval",
-    "r:get",
-    "r:put",
-    "r:putagent",
-    "r:putagentdf",
-    "r:putlist",
-    "r:putnamedlist",
-    "r:putdataframe",
-    "r:interactiveShell",
-    "r:setPlotDevice",
-    "r:clear",
-    "r:clearLocal"
+    "nw:clustering-coefficient"
    ],
    "definido_en": {
     "unidad": "extensiones",
-    "seccion": "R",
-    "ancla": "algunas_extensiones_desarrolladas_por_terceros/r"
+    "seccion": "The New Netlogo Network Extension (NW)",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "grafos_y_redes.vecinos_en_el_grafo",
+     "por_que": "se calcula sobre los enlaces entre los vecinos del nodo"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "extensiones.nw",
+     "por_que": "la extensión lo calcula con nw:clustering-coefficient"
+    }
+   ]
+  },
+  {
+   "id": "extensiones.comunidades",
+   "nombre": "Detección de comunidades (algoritmo de Louvain)",
+   "tipo": "algoritmo",
+   "unidad": "extensiones",
+   "descripcion": "Búsqueda de las comunidades de una red, grupos de nodos con muchos enlaces entre ellos y pocos con el resto; la extensión NW usa el algoritmo de Louvain y las devuelve como una lista de conjuntos de nodos.",
+   "alias": [
+    "comunidad",
+    "Louvain",
+    "algoritmo de Louvain",
+    "detección de comunidades"
+   ],
+   "codigo": [
+    "nw:louvain-communities"
+   ],
+   "definido_en": {
+    "unidad": "extensiones",
+    "seccion": "The New Netlogo Network Extension (NW)",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "extensiones.nw",
+     "por_que": "se calcula con nw:louvain-communities sobre el contexto de la extensión"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "grafos_y_redes.componente_conexa",
+     "por_que": "es una agrupación de nodos más fina que las componentes conexas"
+    }
+   ]
+  },
+  {
+   "id": "extensiones.extension_csv",
+   "nombre": "Ficheros CSV (extensión csv)",
+   "tipo": "herramienta",
+   "unidad": "extensiones",
+   "descripcion": "Extensión que lee y escribe datos en formato CSV (valores separados por comas, una fila por línea), convirtiendo cada valor en el tipo de dato de NetLogo que le corresponde y cada fila en una lista.",
+   "alias": [
+    "CSV",
+    "valores separados por comas",
+    "csv"
+   ],
+   "codigo": [
+    "csv:from-row",
+    "csv:to-row",
+    "csv:from-string",
+    "csv:from-file",
+    "csv:to-file",
+    "csv:from-line",
+    "csv:to-line"
+   ],
+   "definido_en": {
+    "unidad": "extensiones",
+    "seccion": "CSV",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/csv"
    },
    "aparece_en": [],
    "requisitos": [
     {
      "fuerza": "necesario",
      "id": "extensiones.extension",
-     "por_que": "es una extensión que se carga con extensions [r]"
+     "por_que": "es una extensión que se carga con extensions [csv]"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "entrada_y_salida.fichero",
+     "por_que": "lee y escribe ficheros, como las primitivas file- del lenguaje"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "familiarizandonos.lista",
+     "por_que": "cada fila se representa como una lista y el fichero como una lista de filas"
+    }
+   ]
+  },
+  {
+   "id": "extensiones.eleccion_ponderada",
+   "nombre": "Elección aleatoria ponderada (extensión rnd)",
+   "tipo": "tecnica",
+   "unidad": "extensiones",
+   "descripcion": "Elección al azar no uniforme de agentes o elementos de una lista, en la que la probabilidad de elegir cada uno es proporcional a un peso que da un reporte; la añade la extensión rnd.",
+   "alias": [
+    "rnd",
+    "elección no uniforme",
+    "elección ponderada",
+    "ruleta",
+    "probabilidad proporcional al peso"
+   ],
+   "codigo": [
+    "rnd:weighted-one-of",
+    "rnd:weighted-n-of",
+    "rnd:weighted-one-of-list",
+    "rnd:weighted-n-of-list"
+   ],
+   "definido_en": {
+    "unidad": "extensiones",
+    "seccion": "Rnd",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/rnd"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "extensiones.extension",
+     "por_que": "es una extensión que se carga con extensions [rnd]"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_de_agentes.seleccion_al_azar",
+     "por_que": "generaliza la elección uniforme de one-of y n-of"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "familiarizandonos.numeros_pseudoaleatorios",
+     "por_que": "la elección se basa en el azar de NetLogo"
+    }
+   ]
+  },
+  {
+   "id": "extensiones.python_y_r",
+   "nombre": "Conexión con Python y R (extensiones py y sr)",
+   "tipo": "herramienta",
+   "unidad": "extensiones",
+   "descripcion": "Extensiones que abren una sesión de Python (py) o de R (Simple R, sr) que se mantiene viva con el modelo, para ejecutar en ella código, evaluar expresiones y recibir su valor como dato de NetLogo, y pasarle variables, listas, agentes o data.frames.",
+   "alias": [
+    "Python",
+    "R",
+    "py",
+    "sr",
+    "Simple R",
+    "data.frame",
+    "estadística con R"
+   ],
+   "codigo": [
+    "py:setup",
+    "py:python",
+    "py:run",
+    "py:runresult",
+    "py:set",
+    "sr:setup",
+    "sr:run",
+    "sr:runresult",
+    "sr:set",
+    "sr:set-agent",
+    "sr:set-agent-data-frame",
+    "sr:set-list",
+    "sr:set-named-list",
+    "sr:set-data-frame",
+    "sr:set-plot-device",
+    "sr:show-console"
+   ],
+   "definido_en": {
+    "unidad": "extensiones",
+    "seccion": "Python y R",
+    "ancla": "algunas_extensiones_desarrolladas_por_terceros/python_y_r"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "extensiones.extension",
+     "por_que": "son extensiones que se cargan con extensions [py] o extensions [sr]"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "interaccion_con_el_usuario.run_runresult",
+     "por_que": "py:run y py:runresult evalúan cadenas de código como run y runresult"
     },
     {
      "fuerza": "recomendable",
      "id": "familiarizandonos.lista",
      "por_que": "los datos se intercambian convertidos en listas"
-    },
-    {
-     "fuerza": "recomendable",
-     "id": "herramientas_adicionales.behaviorspace",
-     "por_que": "el entorno de R se comparte entre los experimentos de BehaviorSpace"
     }
    ]
   },

@@ -390,6 +390,41 @@ ask-concurrent moviles [mover]
 Con lo que cada agente ejecutará cada sección del bloque mover con
 el tipo de concurrencia explicado anteriormente ^[Por las características de `ask-concurrent`, podemos prescindir de la instrucción `display`, lo que acelera la ejecución considerablemente.].
 
+Sin embargo, `ask-concurrent` se mantiene en NetLogo solo por
+compatibilidad con los modelos antiguos: su documentación desaconseja
+usarlo en modelos nuevos (y no funciona en NetLogo Web), porque su
+mecanismo de turnos es difícil de predecir. Una forma más clara de
+conseguir el mismo efecto es separar la *decisión* de cada agente
+(elegir su próximo nodo) de su *desplazamiento*, y desplazar a todos
+los agentes a la vez, un poco en cada paso. Para ello, cada móvil
+guarda también la longitud de `paso` que tiene que dar
+(`moviles-own [localizacion paso]`):
+
+~~~~ netlogo
+to elegir-destino
+  let vecinos [link-neighbors] of localizacion
+  if any? vecinos [ set localizacion one-of vecinos ]
+  set paso distance localizacion / 100
+end
+
+to go
+  if not any? moviles with [color = blue] [stop]
+  ask moviles [elegir-destino]
+  repeat 100 [
+    ask moviles [ face localizacion fd paso ]
+    display ]
+  ask moviles [move-to localizacion]
+  ask moviles with [color = red] [
+    ask moviles-here with [color = blue]
+    [ set color red ]]
+  tick
+end
+~~~~
+
+Ahora todos los móviles avanzan juntos, una centésima parte de su
+recorrido en cada repetición, y `display` muestra en la vista cada
+uno de esos pasos intermedios.
+
 ## Ejercicios
 
 !!!ejercicio:#
