@@ -11,7 +11,7 @@
 [libro]
 titulo = "NetLogo"
 # (se muestra bajo el título de la portada; puede llevar HTML sencillo)
-subtitulo = "Una herramienta de modelado"
+subtitulo = "Una herramienta de modelado (actualizado a la v7)"
 autor = "Juan Carlos García Vázquez y Fernando Sancho Caparrini"
 autor_url = "https://www.cs.us.es/~fsancho"
 # (el año del © en el pie de las páginas)
