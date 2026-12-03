@@ -22,7 +22,7 @@ propio modelo, por medio del **control
 input** cuando se configura el tipo de dato como
 **color** (figura [[##fig-color]]).
 
-![Figura [fig-color]: Ventana de Diálogo **Color Swatches**.](img/image03.png width=188px)
+![Figura [fig-color]: Ventana de Diálogo **Color Swatches**.](img/image03.png)
 
 Otras ventanas de diálogo disponibles son las que analizaremos a continuación.
 
@@ -44,7 +44,7 @@ figura [[##fig-mensaje]]:
   user-message (word a " + " b " son " (a + b))
 ~~~~
 
-![Figura [fig-mensaje]: Ventana de mensajes.](img/image00.png width=188px)
+![Figura [fig-mensaje]: Ventana de mensajes.](img/image00.png)
 
 Como resultado, su ejecución detiene el procedimiento en el que se haya ejecutado y espera hasta que el usuario pulse uno de los dos botones:
 
@@ -68,7 +68,7 @@ medio del diálogo que genera, y que podremos usar para alimentar un
 procedimiento o una variable. Por ejemplo el siguiente código genera
 el diálogo mostrado en la figura [[##fig-input]]:
 
-![Figura [fig-input]: Ventana de introducción de datos.](img/image05.png width=189px)
+![Figura [fig-input]: Ventana de introducción de datos.](img/image05.png)
 
 ~~~~ netlogo
 let num user-input "¿Cuántas tortugas quieres crear?"
@@ -91,7 +91,7 @@ proporcionar:
 El valor devuelto lo podemos asignar a una variable o usarlo
 directamente. Por ejemplo (figura [[##fig-seleccion]]):
 
-![Figura [fig-seleccion]: Ventana de selección.](img/image04.png width=151px)
+![Figura [fig-seleccion]: Ventana de selección.](img/image04.png)
 
 ~~~~ netlogo
 let resp user-one-of "Selecciona un valor:"
@@ -112,7 +112,7 @@ usuario:
 
 Por ejemplo (figura [[##fig-sino]]):
 
-![Figura [fig-sino]: Ventana de Sí/No.](img/image02.png width=189px)
+![Figura [fig-sino]: Ventana de Sí/No.](img/image02.png)
 
 ~~~~ netlogo
 ifelse (user-yes-or-no? "¿Deseas continuar?") [go][stop]
@@ -125,7 +125,7 @@ sí indicaremos aquí que NetLogo proporciona tres ventanas de diálogo
 específicas para manipular ficheros y directorios (figura
 [[##fig-user-file]]):
 
-![Figura [fig-user-file]: Ventana de selección de fichero.](img/image06.png width=189px)
+![Figura [fig-user-file]: Ventana de selección de fichero.](img/image06.png)
 
 1. Selección de directorio: **`user-directory`**, que devuelve una cadena con el path absoluto ^[Esto es, la localización completa del fichero dentro del sistema de archivos del ordenador.] del directorio seleccionado; si el usuario pulsa en **Cancel**, la devolución será `false`:
 
@@ -217,8 +217,8 @@ construidos a partir de ellas, que serán de utilidad para cualquier
 modelo en el que deseemos permitir al usuario interactuar con el
 mundo directamente ^[Como se puede observar, el sistema sólo permite controlar el botón izquierdo del ratón para interaccionar con los agentes del mundo, ya que el botón derecho se reserva para acceder a características avanzadas del interfaz (inspeccionar los agentes, editar el mundo, manipular los controles, etc.).]:
 
-- **`mouse-inside¿**: es un reporte booleano que indica si el ratón se encuentra dentro o no del área que delimita el mundo.
-- **`mouse-down¿**: reporte que indica si el botón izquierdo del ratón ha sido pulsado. Si el ratón está fuera del mundo, la respuesta siempre es `false`.
+- **`mouse-inside?`**: es un reporte booleano que indica si el ratón se encuentra dentro o no del área que delimita el mundo.
+- **`mouse-down?`**: reporte que indica si el botón izquierdo del ratón ha sido pulsado. Si el ratón está fuera del mundo, la respuesta siempre es `false`.
 - **`mouse-xcor`**, **`mouse-ycor`**: devuelve las coordenadas del ratón en el mundo (usando  los patches como unidades). Si el ratón se encuentra fuera del mundo, devuelve las últimas coordenadas que tuvo estando dentro.
 
 Con estos simples comandos podemos proporcionar al
@@ -317,7 +317,7 @@ código, necesitarás un botón que ejecute el procedimiento setup, y
 otro botón forever que ejecute el procedimiento go ^[Tras haber pulsado `setup`, y mientras está presionado el botón `go`, ve pulsando en las tortugas que desees seleccionar.]
 (figura [[##fig-raton]]):
 
-![Figura [fig-raton]: Ejemplo de uso del ratón en un modelo.](img/image01.png width=188px)
+![Figura [fig-raton]: Ejemplo de uso del ratón en un modelo.](img/image01.png)
 
 ~~~~ netlogo
 to-report seleccion-tortuga
@@ -381,43 +381,56 @@ o incluso que el segundo reporte fuera
 
 ## Ejercicios
 
-1. Haz uso de lo que has aprendido en este capítulo para generar un
-   modelo en el que, tras seleccionar alguna de las tortugas del mundo,
-   te muestre en una ventana de diálogo información relativa a dicha tortuga.
-2. Haz un modelo que te permita poner, quitar o modificar tortugas en el
-   mundo por medio del ratón y de ventanas de diálogo para pedir la
-   información necesaria para establecer sus propiedades.
-3. Escribe un procedimiento que permita ir seleccionando, por
-   medio de pulsaciones sucesivas del ratón, un conjunto de
-   agentes ^[Piensa alguna forma para destacar los agentes que están siendo seleccionados.].
-4. Haz un procedimiento que permita desplazar simultáneamente
-   todas las tortugas presentes en el mundo por medio del ratón (por
-   *drag & drop*, es decir, pulsando en una zona y
-   arrastrando) ^[Combínalo con el ejercicio de selección múltiple que hemos visto antes, para aplicar el mismo procedimiento al conjunto de agentes seleccionados.].
-5. Distribuye aleatoriamente tortugas por el mundo y haz un
-   procedimiento (que se ejecutará con un botón **forever**) que
-   las oriente en dirección a la posición del ratón.
-6. **Modelo de balística**:
+!!!ejercicio:#
+    Haz uso de lo que has aprendido en este capítulo para generar un
+    modelo en el que, tras seleccionar alguna de las tortugas del mundo,
+    te muestre en una ventana de diálogo información relativa a dicha tortuga.
 
-   1. Sitúa en una de las esquinas del mundo una tortuga que será la
-      encargada de hacer el disparo, a la que llamaremos `cañón`.
-   2. Sitúa en el mundo un conjunto de `objetivos` ^[Más adelante puedes hacer que estos objetivos sean móviles, o hacer que aparezcan automáticamente cuando otros vayan desapareciendo.].
-   3. Por medio del ratón dirige el disparo, tanto en dirección (el
-      `cañón` se orienta hacia el punto en el que se ha realizado
-      la pulsación con el ratón) como en fuerza (proporcional a la
-      distancia entre el cañón y el punto en el que se ha pulsado).
-   4. El cañón lanzará una `bala` en las condiciones de disparo fijadas
-      anteriormente, que debe seguir un movimiento
-      parabólico ^[Ahora mismo no nos preocuparemos por las leyes exactas de la física, aunque si quieres puedes intentar simularlas.].
-   5. Controla si la `bala` choca con alguno de los `objetivos` que hay
-      en el mundo.
-7. Genera un modelo en el que puedas crear varias tortugas y en la
-   ejecución éstas persigan al ratón por la pantalla ^[Inventa variantes del ejercicio. Por ejemplo, puedes poner distintas velocidades, que dejen o no rastro, ángulo máximo de giro durante la persecución, etc.].
-8. Realiza un **programa de dibujo** tan completo como puedas:
+!!!ejercicio:#
+    Haz un modelo que te permita poner, quitar o modificar tortugas en el
+    mundo por medio del ratón y de ventanas de diálogo para pedir la
+    información necesaria para establecer sus propiedades.
 
-   1. Añade los controles necesarios para poder modificar el color
-      que esté en uso.
-   2. Puedes usar la función `stamp`, junto con formas de tortugas
-      adecuadas, para simular el uso de distintos pinceles ^[Puedes usar algunos de los patches no sólo como lienzo, sino también como zonas de selección de pinceles, colores o formas, para facilitar la interacción al usuario.].
-   3. Añade controles para que el usuario pueda dibujar segmentos,
-      círculos, etc.
+!!!ejercicio:#
+    Escribe un procedimiento que permita ir seleccionando, por
+    medio de pulsaciones sucesivas del ratón, un conjunto de
+    agentes ^[Piensa alguna forma para destacar los agentes que están siendo seleccionados.].
+
+!!!ejercicio:#
+    Haz un procedimiento que permita desplazar simultáneamente
+    todas las tortugas presentes en el mundo por medio del ratón (por
+    *drag & drop*, es decir, pulsando en una zona y
+    arrastrando) ^[Combínalo con el ejercicio de selección múltiple que hemos visto antes, para aplicar el mismo procedimiento al conjunto de agentes seleccionados.].
+
+!!!ejercicio:#
+    Distribuye aleatoriamente tortugas por el mundo y haz un
+    procedimiento (que se ejecutará con un botón **forever**) que
+    las oriente en dirección a la posición del ratón.
+
+!!!ejercicio:# Modelo de balística
+    1. Sitúa en una de las esquinas del mundo una tortuga que será la
+       encargada de hacer el disparo, a la que llamaremos `cañón`.
+    2. Sitúa en el mundo un conjunto de `objetivos` ^[Más adelante puedes hacer que estos objetivos sean móviles, o hacer que aparezcan automáticamente cuando otros vayan desapareciendo.].
+    3. Por medio del ratón dirige el disparo, tanto en dirección (el
+       `cañón` se orienta hacia el punto en el que se ha realizado
+       la pulsación con el ratón) como en fuerza (proporcional a la
+       distancia entre el cañón y el punto en el que se ha pulsado).
+    4. El cañón lanzará una `bala` en las condiciones de disparo fijadas
+       anteriormente, que debe seguir un movimiento
+       parabólico ^[Ahora mismo no nos preocuparemos por las leyes exactas de la física, aunque si quieres puedes intentar simularlas.].
+    5. Controla si la `bala` choca con alguno de los `objetivos` que hay
+       en el mundo.
+
+!!!ejercicio:#
+    Genera un modelo en el que puedas crear varias tortugas y en la
+    ejecución éstas persigan al ratón por la pantalla ^[Inventa variantes del ejercicio. Por ejemplo, puedes poner distintas velocidades, que dejen o no rastro, ángulo máximo de giro durante la persecución, etc.].
+
+!!!ejercicio:#
+    Realiza un **programa de dibujo** tan completo como puedas:
+
+    1. Añade los controles necesarios para poder modificar el color
+       que esté en uso.
+    2. Puedes usar la función `stamp`, junto con formas de tortugas
+       adecuadas, para simular el uso de distintos pinceles ^[Puedes usar algunos de los patches no sólo como lienzo, sino también como zonas de selección de pinceles, colores o formas, para facilitar la interacción al usuario.].
+    3. Añade controles para que el usuario pueda dibujar segmentos,
+       círculos, etc.

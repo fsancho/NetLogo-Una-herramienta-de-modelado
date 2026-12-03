@@ -11,7 +11,7 @@ adicional del sistema, NetLogo 3D, prácticamente igual salvo las
 instrucciones que se encargan de gestionar la 3ª dimensión del
 mundo ^[Está planeado que, eventualmente, ambas versiones acaben unidas en un solo programa en el que podremos decidir si trabajamos en un entorno 2D o 3D.] (figura [[##fig-vista3D]]).
 
-![Figura [fig-vista3D]: Mundo en NetLogo 3D.](img/image07.png width=188px)
+![Figura [fig-vista3D]: Mundo en NetLogo 3D.](img/image07.png)
 
 Antes de empezar a detallar los comandos adicionales de la versión
 3D, hagamos un breve inciso para señalar las diferencias que nos
@@ -24,7 +24,7 @@ motivos puramente técnicos), la ventana que muestra el mundo no está
 integrada en la pestaña de interfaz, sino que es una ventana
 independiente:
 
-![](img/image10.png width=378px)
+![](img/image10.png)
 
 Obviamente, una diferencia que encontraremos en la configuración del
 mundo es que ahora podemos decidir su tamaño en la coordenada z, así
@@ -38,7 +38,7 @@ que cada vez que salgamos por un extremo, apareceremos por el otro
 queremos que esto no ocurra así, tendremos que controlarlo por medio
 de programación.
 
-![Figura [fig-settings3D]: Propiedades del mundo en NetLogo 3D.](img/image00.png width=188px)
+![Figura [fig-settings3D]: Propiedades del mundo en NetLogo 3D.](img/image00.png)
 
 ## El observador
 
@@ -46,7 +46,7 @@ En la ventana que muestra el modelo 3D aparecen una serie de
 controles en su parte inferior que permiten cambiar el punto de
 vista de observación por medio del ratón.
 
-![](img/image13.png width=378px)
+![](img/image13.png)
 
 Ha de tenerse en cuenta que para establecer una observación en 3D se
 necesitan dos puntos: la localización del observador, y la
@@ -70,7 +70,7 @@ espacio y su orientación. De esta manera, ejecutar instrucciones
 como **`setxyz`** ^[Que tiene el comportamiento análogo a `setxy`.] desde el
 contexto del observador provocará un cambio en el punto de vista de
 la representación 3D, así como
-`**facexyz**` o `face` para
+**`facexyz`** o `face` para
 modificar el foco de observación. Por tanto, el sistema de
 navegación de las tortugas, que veremos a continuación, se aplica
 también al observador ^[La única diferencia es que, obviamente, el observador no tiene su localización limitada al tamaño del mundo, sino que puede salirse de él para ofrecer un punto de vista exterior.].
@@ -103,7 +103,7 @@ propiedades habituales de `xcor` e
 para los patches), que indica su coordenada `z` en el mundo
 (figura [[##fig-ejes3D]]).
 
-![Figura [fig-ejes3D]: Sistema de coordenadas 3D.](img/ejes_3d.svg width=188px)
+![Figura [fig-ejes3D]: Sistema de coordenadas 3D.](img/ejes_3d.svg)
 
 Al introducir una tercera dimensión, la orientación de los agentes
 móviles es bastante más compleja, ya que tiene más opciones de giro
@@ -112,7 +112,7 @@ movimientos del agente provienen de los usados en la navegación
 aérea. En la siguiente figura puedes ver los tres giros, con sus nombres
 en español:
 
-![Los tres giros de un avión: alabeo (en rojo), cabeceo (en amarillo) y guiñada (en magenta).](img/giros_avion.png width=302px)
+![Los tres giros de un avión: alabeo (en rojo), cabeceo (en amarillo) y guiñada (en magenta).](img/giros_avion.png)
 
 Las propiedades que miden cada una de estas posiciones son:
 
@@ -126,7 +126,7 @@ Relacionado con este sistema de navegación se implementan nuevos
 comandos que permiten manipular la orientación de la
 tortuga ^[Debe tenerse en cuenta que los siguientes comandos modifican la orientación de la tortuga de manera relativa, y cualquiera de ellos puede modificar, dependiendo de la orientación previa de la tortuga, varias de las propiedades anteriores simultáneamente.]:
 
-- **`roll-left n`**, `**roll-right n**`: modifica `n` grados el alabeo relativo de
+- **`roll-left n`**, **`roll-right n`**: modifica `n` grados el alabeo relativo de
   la tortuga.
 - **`tilt-up n`**, **`tilt-down n`**: modifica `n` grados el cabeceo
   relativo de la tortuga.
@@ -159,7 +159,7 @@ figura se muestran los reportes: neighbors4
 neighbors (rojo) y patches
 in-radius 3 (azul).
 
-![](img/image04.png width=265px)
+![](img/image04.png)
 
 Para los enlaces, además del reporte
 `link-heading` que ya existía en 2D,
@@ -181,13 +181,13 @@ representación real en 3D, como muestra la figura
 [[##fig-formas3D]]; las formas en 3D tienen la restricción de poder
 usar únicamente un color, pero admiten transparencias.
 
-![Figura [fig-formas3D]: Formas básicas de las tortugas 3D.](img/image06.png width=188px)
+![Figura [fig-formas3D]: Formas básicas de las tortugas 3D.](img/image06.png)
 
 Además, permite importar formas 3D por medio del comando
 load-shapes-3d, que lee un fichero en un formato propio (que puedes
 encontrar en el manual de NetLogo)(figura [[##fig-importar3D]]).
 
-![Figura [fig-importar3D]: Ejemplo de importación de forma 3D compleja.](img/image08.png width=188px)
+![Figura [fig-importar3D]: Ejemplo de importación de forma 3D compleja.](img/image08.png)
 
 ## Geometría esférica
 
@@ -205,7 +205,7 @@ curvatura constante, por lo que el proceso resulta
 similar al de dibujar la circunferencia en el plano, tal y como
 vimos en uno de los primeros capítulos.
 
-![Figura [fig-geoesf]: Geometría esférica en NetLogo3D.](img/image11.png width=188px)
+![Figura [fig-geoesf]: Geometría esférica en NetLogo3D.](img/image11.png)
 
 ~~~~ netlogo
 breed [tortugas-esfericas tortuga-esferica]
@@ -260,7 +260,7 @@ repasar conceptos vistos en el libro, haremos una curva al estilo
 del *copo de nieve* (o *curva de
 Koch*) de forma recursiva (figura [[##fig-koch3D]]):
 
-![Figura [fig-koch3D]: Curva de Koch sobre la esfera.](img/image09.png width=188px)
+![Figura [fig-koch3D]: Curva de Koch sobre la esfera.](img/image09.png)
 
 ~~~~ netlogo
 to koch [nivel lado]
@@ -278,7 +278,7 @@ end
 
 !!!actividad:#
     Añade los comandos de
-    `**sube**`/`**baja**` (por ejemplo una
+    **`sube`**/**`baja`** (por ejemplo una
     unidad) que permiten a las tortugas esféricas aumentar/disminuir su
     `Radio`.
 
@@ -288,13 +288,13 @@ Como segundo ejemplo, vamos a presentar un pequeño modelo que
 permite generar fractales 3D por un proceso de iteración muy simple.
 Algunas figuras que se pueden conseguir son:
 
-![](img/image05.png width=189px) ![](img/image12.png width=208px)
+![](img/image05.png width=26%) ![](img/image12.png width=28%)
 
 La interfaz de uso se muestra en la figura [[##fig-interfaz3D]]; en
 ella, el único código que debemos tener en cuenta es el asociado al
 botón **Dibuja Figura**, que es:
 
-![Figura [fig-interfaz3D]: Interfaz del modelo Fractales 3D.](img/image02.png width=188px)
+![Figura [fig-interfaz3D]: Interfaz del modelo Fractales 3D.](img/image02.png)
 
 ~~~~ netlogo
 setup Figura Num-iteraciones
@@ -346,38 +346,51 @@ tortugas generen hijas una sola vez.
 
 ## Ejercicios
 
-1. Crea un modelo en el que haya una escena fija (puedes hacerla
-   a partir de un conjunto de agentes de diferentes formas) y controles
-   el **movimiento del observador** por medio de
-   botones para observar la escena desde cualquier punto de vista.
-2. Haz un modelo para ejecutar el **juego de la vida en 3D**, en el
-   que permitas que el usuario decida los límites de vecindad que deben
-   cumplir las células para vivir o morir.
-3. Experimentando con la **geometría esférica**:
+!!!ejercicio:#
+    Crea un modelo en el que haya una escena fija (puedes hacerla
+    a partir de un conjunto de agentes de diferentes formas) y controles
+    el **movimiento del observador** por medio de
+    botones para observar la escena desde cualquier punto de vista.
 
-   1. Escribe un procedimiento para dibujar triángulos. Sabemos que
-      la suma de los ángulos de un triángulo en el plano es 180 grados:
-      ¿qué podemos afirmar de la suma de sus ángulos en el caso de la
-      geometría esférica?
-   2. Experimenta con otros polígonos regulares.
-4. Busca información sobre **curvas paramétricas** ^[Las curvas paramétricas hacen uso de la geometría coordenada en 3D, ya que nos proporcionan cada coordenada de la curva en función de un parámetro.] en 3D:
+!!!ejercicio:#
+    Haz un modelo para ejecutar el **juego de la vida en 3D**, en el
+    que permitas que el usuario decida los límites de vecindad que deben
+    cumplir las células para vivir o morir.
 
-   1. Haz procedimientos que permitan representarlas por medio del lápiz
-      de la tortuga.
-   2. Intenta escribir procedimientos para ella que hagan uso de
-      la geometría local de la tortuga; es decir, decidiendo en cada
-      momento la cantidad que debe avanzar la tortuga y el giro que debe
-      hacer.
-5. En la geometría euclídea 3D, intenta escribir procedimientos
-   para dibujar ^[Mediante mallas o, como también se conocen, *estructuras de alambre*, representadas por los lápices de las tortugas.] cubos, esferas, superficies de funciones, algún
-   poliedro regular, etc.
-6. Amplía el modelo de fractales 3D que hemos visto en la última
-   sección, añadiendo modificaciones que permitan obtener otro tipo de
-   figuras ^[Este modelo genera el equivalente 3D de los árboles fractales que vimos en uno de los primeros capítulos.].
-7. Crea procedimientos para crear figuras fractales como las que
-   vimos en el capítulo 3 (triángulo de Sierpinski,
-   curva de Koch, etc.), pero a partir de
-   estructuras tridimensionales.
-8. Modifica el modelo de enlace preferencial en grafos que vimos
-   en el ejercicio 9 del capítulo 11 para que pueda trabajar en
-   3D ^[Observa que casi todos los modelos que hemos hecho pueden ser reescritos para NetLogo 3D, e incluso en muchos de ellos no es necesario cambiar más que un par de instrucciones, porque al haber trabajado con geometrías locales y abstracción de procedimientos, el comportamiento de los agentes sigue siendo el mismo.].
+!!!ejercicio:# Experimentando con la geometría esférica
+    1. Escribe un procedimiento para dibujar triángulos. Sabemos que
+       la suma de los ángulos de un triángulo en el plano es 180 grados:
+       ¿qué podemos afirmar de la suma de sus ángulos en el caso de la
+       geometría esférica?
+    2. Experimenta con otros polígonos regulares.
+
+!!!ejercicio:#
+    Busca información sobre **curvas paramétricas** ^[Las curvas paramétricas hacen uso de la geometría coordenada en 3D, ya que nos proporcionan cada coordenada de la curva en función de un parámetro.] en 3D:
+
+    1. Haz procedimientos que permitan representarlas por medio del lápiz
+       de la tortuga.
+    2. Intenta escribir procedimientos para ella que hagan uso de
+       la geometría local de la tortuga; es decir, decidiendo en cada
+       momento la cantidad que debe avanzar la tortuga y el giro que debe
+       hacer.
+
+!!!ejercicio:#
+    En la geometría euclídea 3D, intenta escribir procedimientos
+    para dibujar ^[Mediante mallas o, como también se conocen, *estructuras de alambre*, representadas por los lápices de las tortugas.] cubos, esferas, superficies de funciones, algún
+    poliedro regular, etc.
+
+!!!ejercicio:#
+    Amplía el modelo de fractales 3D que hemos visto en la última
+    sección, añadiendo modificaciones que permitan obtener otro tipo de
+    figuras ^[Este modelo genera el equivalente 3D de los árboles fractales que vimos en uno de los primeros capítulos.].
+
+!!!ejercicio:#
+    Crea procedimientos para crear figuras fractales como las que
+    vimos en el capítulo 3 (triángulo de Sierpinski,
+    curva de Koch, etc.), pero a partir de
+    estructuras tridimensionales.
+
+!!!ejercicio:#
+    Modifica el modelo de enlace preferencial en grafos que vimos
+    en el ejercicio 9 del capítulo 11 para que pueda trabajar en
+    3D ^[Observa que casi todos los modelos que hemos hecho pueden ser reescritos para NetLogo 3D, e incluso en muchos de ellos no es necesario cambiar más que un par de instrucciones, porque al haber trabajado con geometrías locales y abstracción de procedimientos, el comportamiento de los agentes sigue siendo el mismo.].

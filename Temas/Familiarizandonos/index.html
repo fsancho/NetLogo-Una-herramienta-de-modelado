@@ -17,19 +17,21 @@ NetLogo proporciona tres tipos de agentes:
    que define el mundo. Se distribuyen como una cuadrícula rellenando
    el mundo y son inmóviles.
 
-   ![](img/image14.png width=151px)
+   ![](img/image14.png)
+
 2. Las **turtles** (o **tortugas**) son una extensión
    de la tortuga de Logo y pueden desplazarse por el mundo e
    interactuar con los patches del terreno y entre sí.
 
-   ![](img/image01.png width=38px)
+   ![](img/image01.png)
+
 3. Los **links** (**enlaces**) definen relaciones entre
    agentes móviles (tortugas) a modo de aristas de un grafo. No son
    móviles, en el sentido de que no podemos desplazarlos
    individualmente por el mundo, ya que su posición depende
    exclusivamente de la posición de los agentes que relacionan.
 
-   ![](img/image15.png width=113px)
+   ![](img/image15.png)
 
 Por el momento nos centraremos en los patches y las tortugas, en un
 capítulo posterior profundizaremos en el uso de los links.
@@ -51,7 +53,7 @@ pantalla), la topología del mundo, el tamaño de letra de las
 etiquetas que usarán los agentes y algunas otras opciones en las que
 no entraremos por ahora (figura [[##fig-mundosetting]]).
 
-![Figura [fig-mundosetting]: Ventana de edición de las características del mundo.](img/image08.png width=188px)
+![Figura [fig-mundosetting]: Ventana de edición de las características del mundo.](img/image08.png)
 
 Respecto a la **topología** del mundo hemos de
 tener en cuenta lo siguiente: *los mundos que se pueden
@@ -82,7 +84,7 @@ aparece por el izquierdo (identificación en el eje horizontal),
 mientras que la azul atraviesa el extremo superior y aparece por el
 inferior (identificación en el eje vertical).
 
-![](img/toro.svg width=189px) ![](img/image10.png width=151px)
+![](img/toro.svg width=26%) ![](img/image10.png width=20%)
 
 Cada patch del mundo (como cualquier otro agente) tiene un conjunto
 de propiedades básicas. Para acceder a ellas por medio del interfaz,
@@ -90,7 +92,7 @@ basta hacer click con el botón derecho sobre el patch que se desea
 inspeccionar, y seleccionar **Inspect
 patch...** (figura [[##fig-inspectpatch]]).
 
-![Figura [fig-inspectpatch]: Ventana de inspección de patches.](img/image03.png width=188px)
+![Figura [fig-inspectpatch]: Ventana de inspección de patches.](img/image03.png)
 
 La ventana emergente nos muestra una visión local y ampliada del
 patch seleccionado y sus propiedades básicas: coordenadas en el
@@ -122,7 +124,7 @@ intermedios). Además, para los 14 colores básicos, NetLogo tiene
 constantes definidas para poder nombrarlos. Por ejemplo, a todos los
 efectos decir `orange` y `25` es lo mismo ^[Si queremos obtener un color de la gama del verde más clara, basta escribir algo del tipo `(green + 2)`, un rojo oscuro puede ser `(red - 2)`. Se trata de un método directo para trabajar con colores al que le sacaremos mucho provecho.]:
 
-![](img/image12.png width=321px)
+![](img/image12.png)
 
 ### Presentando a las tortugas
 
@@ -134,14 +136,14 @@ cómo se crean y se manipulan, vamos a suponer que tenemos una
 tortuga en el mundo y analicemos sus características por defecto
 (figura [[##fig-tortuganueva]]).
 
-![Figura [fig-tortuganueva]: Tortuga recién creada en el centro del mundo.](img/image17.png width=113px)
+![Figura [fig-tortuganueva]: Tortuga recién creada en el centro del mundo.](img/image17.png)
 
 Al hacer click con el botón derecho sobre la tortuga accedemos al
 menú contextual que nos muestra las tortugas que hay bajo el ratón
 (también aparecerá el patch sobre el que está la tortuga) para que
 seleccionemos la tortuga que corresponda.
 
-![](img/image13.png width=227px)
+![](img/image13.png)
 
 Como queremos acceder a las propiedades de la tortuga, pulsamos
 sobre “**inspect
@@ -150,7 +152,7 @@ las demás opciones), que abre una ventana similar a la que vimos
 para mostrar las propiedades del patch (figura
 [[##fig-inspectturtle]]).
 
-![Figura [fig-inspectturtle]: Ventana de inspección de tortugas.](img/image19.png width=151px)
+![Figura [fig-inspectturtle]: Ventana de inspección de tortugas.](img/image19.png)
 
 Las propiedades que por defecto tiene una tortuga (algunas más que
 las que tienen los patches) son:
@@ -170,19 +172,22 @@ las que tienen los patches) son:
   desde el eje positivo de la Y y crece en sentido horario (figura
   [[##fig-heading]]).
 
-  ![Figura [fig-heading]: Sistema de orientación de NetLogo.](img/image18.png width=132px)
+  ![Figura [fig-heading]: Sistema de orientación de NetLogo.](img/image18.png)
+
 - **`xcor`**, **`ycor`**: coordenadas de la posición que ocupa
   en el espacio. Se mide en unidades de patches pero, a diferencia de
   estos, puede tomar valores decimales, que representan todos los
   valores intermedios entre las coordenadas de dos patches
   consecutivos (figura [[##fig-coor]]).
 
-  ![Figura [fig-coor]: Coordenadas de la tortuga.](img/image11.png width=113px)
+  ![Figura [fig-coor]: Coordenadas de la tortuga.](img/image11.png)
+
 - **`shape`**: forma de la tortuga. Por defecto es la que se muestra
   en las imágenes, pero los modelos vienen con diversas formas que
   pueden utilizarse y con un editor de formas para crearlas.
 
-  ![](img/image02a.png width=227px)
+  ![](img/image02a.png)
+
 - **`label`**: etiqueta que la tortuga mostrará en pantalla (si no es
   vacía) ^[En la figura [[##fig-coor]] se muestran las coordenadas de la tortuga por medio de su etiqueta.].
 - **`label-color`**: color de la etiqueta.
@@ -191,7 +196,7 @@ las que tienen los patches) son:
   nos permite definir familias de agentes que pueden tener distintos
   conjuntos de propiedades y comportamientos. Lo veremos en un
   capítulo posterior.
-- **`hidden¿**: indica si la tortuga está oculta o visible. Por
+- **`hidden?`**: indica si la tortuga está oculta o visible. Por
   defecto las tortugas son visibles, pero pueden ocultarse
   individualmente en la representación del mundo.
 - **`size`**: determina el tamaño de la tortuga (en patches). Su
@@ -208,7 +213,7 @@ las que tienen los patches) son:
   en pixels, del lápiz que se usa para dibujar el rastro. Su valor por
   defecto es 1 (figura [[##fig-pensize]]).
 
-  ![Figura [fig-pensize]: Una figura realizada con variaciones de tamaño de lápiz.](img/image06.png width=188px)
+  ![Figura [fig-pensize]: Una figura realizada con variaciones de tamaño de lápiz.](img/image06.png)
 
 Al igual que en el caso de los patches, podemos cambiar los valores
 de sus propiedades por medio de esta ventana, aunque lo normal será
@@ -232,7 +237,7 @@ horizontal inferior de la pestaña de Interfaz, aunque podemos
 cambiarla a la zona vertical derecha. Su tamaño se puede cambiar
 arrastrando la barra que lo separa del interfaz, y su contenido se
 puede borrar por medio del botón **Clear** que
-proporciona.](img/image16.png width=188px)
+proporciona.](img/image16.png)
 
 Por medio de este centro podemos comunicarnos con NetLogo escribiendo
 instrucciones que se ejecutarán al pulsar la tecla de retorno de carro.
@@ -240,7 +245,7 @@ Comenzaremos con unos ejemplos sencillos, usándolos para mostrar el
 tipo de datos que es capaz de manejar NetLogo, es decir, a modo de
 calculadora extendida:
 
-![](img/image05.png width=416px)
+![](img/image05.png)
 
 El Centro de Comandos se compone de una barra inferior, donde se
 introducen los comandos, y un área donde se muestran los resultados
@@ -607,7 +612,7 @@ observer> is-boolean? true => true
     introducción de comandos? Si pulsamos sobre él nos resultará más
     fácil entender su significado (figura [[##fig-contextos]]).
 
-![Figura [fig-contextos]: Contextos del Centro de Comandos.](img/image09.png width=113px)
+![Figura [fig-contextos]: Contextos del Centro de Comandos.](img/image09.png)
 
 Fijémonos que de las cuatro opciones que aparecen, tres de ellas son
 los diversos tipos de agentes que tiene NetLogo, mientras que el
@@ -644,7 +649,7 @@ muestran los últimos patches en su devolución, por ejemplo, el patch
 que está situado en las coordenadas `(4, 2)` devuelve:
 `(patch 4 2): 2`, al igual que el patch de  coordenadas
 `(1,2)`. No te preocupes si al ejecutarlo has obtenido otro
-orden en la lista de patches, más adelante sabremos porqué.](img/image00.png width=113px)
+orden en la lista de patches, más adelante sabremos porqué.](img/image00.png)
 
 !!!actividad:#
     Vamos a aprovechar esta característica para hacer algunas
@@ -691,7 +696,7 @@ El significado de las instrucciones desconocidas es:
 4. **`pu`** : (**`pen-up`**) sube el lápiz
    de la tortuga para que no deje rastro en su movimiento.
 
-![](img/image04.png width=378px)
+![](img/image04.png)
 
 Observa que al ejecutar `heading` la tortuga ejecuta
 realmente la instrucción `show heading` que da como resultado
@@ -702,7 +707,7 @@ tortugas cuando tienen el lápiz bajado se almacenan en una capa
 distinta, la capa de dibujo, con la que no pueden interactuar los
 agentes ^[Esta capa puede borrarse por medio de **`clear-drawing`**, o **`cd`** en su versión abreviada.].
 
-![](img/capas.png width=416px)
+![](img/capas.png)
 
 A diferencia de otros Logos, en NetLogo no existen instrucciones de
 rellenado (fill) de áreas, y la forma de fijar un color de fondo es
@@ -741,114 +746,109 @@ A pesar de que hasta ahora solo hemos acariciado la superficie de
 las capacidades de NetLogo ya podemos hacer algunas cosas
 interesantes ^[Si nunca has trabajado con tortugas, la mejor forma de familiarizarte con su forma de trabajo es interactuando con ellas y viendo cómo responden a las distintas órdenes en tiempo real.]:
 
-1. **Diferentes topologías** ^[La *Topología* es la rama de las matemáticas dedicada al estudio de las propiedades de los cuerpos geométricos que permanecen inalteradas por transformaciones continuas. Es decir, aquellas que siguen siendo ciertas aunque el mundo lo estires y deformes, siempre y cuando no lo rompas ni pegues dos partes separadas, por eso a veces se le conoce como *Geometría de la lámina elástica*.]:
+!!!side:
+    La *Topología* es la rama de las matemáticas dedicada al estudio de las propiedades de los cuerpos geométricos que permanecen inalteradas por transformaciones continuas. Es decir, aquellas que siguen siendo ciertas aunque el mundo lo estires y deformes, siempre y cuando no lo rompas ni pegues dos partes separadas, por eso a veces se le conoce como *Geometría de la lámina elástica*.
+!!!ejercicio:# Diferentes topologías
+    1. Crea una tortuga y deselecciona en la configuración del mundo
+       la opciones **mundo sin límite horizontal** y **mundo sin
+       límite vertical**.
+    2. Establece los valores `max-pxcor` y `max-pycor`
+       para que el mundo tenga tamaño $21\times 21$.
+    3. Orienta la tortuga hacia al norte, y desplázala en esa dirección.
+       ¿Qué ocurre con la tortuga cuando la desplazamos una cantidad mayor
+       que el tamaño del mundo?
+    4. Devuelve la tortuga al origen de coordenadas, oriéntala hacia el
+       este y comprueba que ocurre lo mismo que en el caso anterior.
+    5. Haz lo mismo pero marcando esta vez las opciones **mundo sin
+       límite horizontal** y/o **mundo sin límite
+       vertical** ^[Hazlo con todas las posibles combinaciones.].
+    6. Teniendo en cuenta las tres topologías que proporciona NetLogo
+       (*plano euclídeo*, *cilindro* y *toro*),
+       intenta prever cuál sería el camino más corto entre dos puntos en
+       cualquiera de las topologías.
+    7. Para dimensiones fijas del mundo, si supones un toro, ¿eres
+       capaz de deducir alguna regla que te permita que una tortuga que se
+       mueve en línea recta vuelva alguna vez al punto de origen?
+    8. Después de haber dibujado algunas figuras sobre el cilindro o
+       el toro, ¿puedes imaginar el aspecto que tendrían sobre la
+       representación 3D de la superficie?
 
-   1. Crea una tortuga y deselecciona en la configuración del mundo
-      la opciones **mundo sin límite horizontal** y **mundo sin
-      límite vertical**.
-   2. Establece los valores `max-pxcor` y `max-pycor`
-      para que el mundo tenga tamaño $21\times 21$.
-   3. Orienta la tortuga hacia al norte, y desplázala en esa dirección.
-      ¿Qué ocurre con la tortuga cuando la desplazamos una cantidad mayor
-      que el tamaño del mundo?
-   4. Devuelve la tortuga al origen de coordenadas, oriéntala hacia el
-      este y comprueba que ocurre lo mismo que en el caso anterior.
-   5. Haz lo mismo pero marcando esta vez las opciones **mundo sin
-      límite horizontal** y/o **mundo sin límite
-      vertical** ^[Hazlo con todas las posibles combinaciones.].
-   6. Teniendo en cuenta las tres topologías que proporciona NetLogo
-      (*plano euclídeo*, *cilindro* y *toro*),
-      intenta prever cuál sería el camino más corto entre dos puntos en
-      cualquiera de las topologías.
-   7. Para dimensiones fijas del mundo, si supones un toro, ¿eres
-      capaz de deducir alguna regla que te permita que una tortuga que se
-      mueve en línea recta vuelva alguna vez al punto de origen?
-   8. Después de haber dibujado algunas figuras sobre el cilindro o
-      el toro, ¿puedes imaginar el aspecto que tendrían sobre la
-      representación 3D de la superficie?
-2. **Dibujo de un polígono** ^[La **geometría intrínseca** de la tortuga, algo en lo que profundizaremos más adelante, hace que su manipulación permita entender las figuras geométricas independientemente de un sistema de referencia rígido, por lo que su uso, decidiendo el mejor sistema de referencia para cada figura que queramos hacer, puede simplificar el proceso de generación de las mismas.]:
+!!!side:
+    La **geometría intrínseca** de la tortuga, algo en lo que profundizaremos más adelante, hace que su manipulación permita entender las figuras geométricas independientemente de un sistema de referencia rígido, por lo que su uso, decidiendo el mejor sistema de referencia para cada figura que queramos hacer, puede simplificar el proceso de generación de las mismas.
+!!!ejercicio:# Dibujo de un polígono
+    1. Crea un tortuga desde el centro de comandos.
+    2. Usa el inspector de tortugas para cambiar el color, tamaño  y forma
+       de la tortuga ^[Recuerda que si quieres saber las formas disponibles en tu modelo, puedes abrir la herramienta que NetLogo trae para trabajar con formas. Intenta importar una nueva forma de la biblioteca.].
+    3. Dibuja con la tortuga un pentágono de lado 4, de color azul, y
+       anchura de trazo igual a 2 pixels. Es posible que tengas que ampliar
+       el tamaño del mundo.
+    4. Calcula el ángulo de giro para dibujar un polígono regular de
+       $n$ lados cualquiera.
 
-   1. Crea un tortuga desde el centro de comandos.
-   2. Usa el inspector de tortugas para cambiar el color, tamaño  y forma
-      de la tortuga ^[Recuerda que si quieres saber las formas disponibles en tu modelo, puedes abrir la herramienta que NetLogo trae para trabajar con formas. Intenta importar una nueva forma de la biblioteca.].
-   3. Dibuja con la tortuga un pentágono de lado 4, de color azul, y
-      anchura de trazo igual a 2 pixels. Es posible que tengas que ampliar
-      el tamaño del mundo.
-   4. Calcula el ángulo de giro para dibujar un polígono regular de
-      $n$ lados cualquiera.
-3. **Caminos aleatorios** ^[Matemáticamente, los caminos aleatorios son cualquier proceso aleatorio donde la posición del objeto en cierto instante depende sólo de su posición en el instante anterior y de una variable aleatoria que determina su dirección y longitud de avance en cada momento.]:
+!!!side:
+    Matemáticamente, los caminos aleatorios son cualquier proceso aleatorio donde la posición del objeto en cierto instante depende sólo de su posición en el instante anterior y de una variable aleatoria que determina su dirección y longitud de avance en cada momento.
+!!!ejercicio:# Caminos aleatorios
+    1. Crea una tortuga, activa el rastro  y elige un color y un ancho de trazo.
+    2. Utiliza el comando `random` para orientar a la tortuga con un ángulo aleatorio entre $-90$ y $90$ grados, y desplázala un paso hacia delante.
+    3. Repite la acción varias veces y observa el camino aleatorio descrito.
+    4. Haz lo mismo pero restringiendo el ángulo de giro de otro modo y avanzando una longitud aleatoria, pongamos entre $0$ y $10$ unidades.
 
-   1. Crea una tortuga, activa el rastro  y elige un color y un
-      ancho de trazo.
-   2. Utiliza el comando `random` para orientar a la tortuga
-      con un ángulo aleatorio entre $-90$ y $90$ grados, y desplázala un
-      paso hacia delante.
-   3. Repite la acción varias veces y observa el camino aleatorio
-      descrito.
-   4. Haz lo mismo pero restringiendo el ángulo de giro de otro modo
-      y avanzando una longitud aleatoria, pongamos entre $0$ y $10$
-      unidades.
-4. **Contexto patches**:
+!!!ejercicio:# Contexto patches
+    1. Selecciona el contexto `patches` en el centro de comandos.
+    2. Consigue diferentes patrones de colores en los patches usando las coordenadas de los mismos y la instrucción `set`. Prueba con diferentes fórmulas ^[Por ejemplo: `set pcolor pxcor`,  `set pcolor pxcor + pycor`, `set pcolor pxcor - pycor`,  `set pcolor pxcor * pycor`, etc.].
+    3. Utiliza `random` para asignar colores aleatorios a los patches en la gama de los verdes.
+    4. Utiliza la operación `x  mod 2`, que devuelve el resto de $x$ entre 2, para dibujar un damero de dos colores asignando a cada patch un color según el valor de `(pxcor + pycor) mod 2`. Investiga los efectos si cambiamos 2 por otro número
+       natural.
 
-   1. Selecciona el contexto `patches` en el centro de
-      comandos.
-   2. Consigue diferentes patrones de colores en los patches
-      usando las coordenadas de los mismos y la instrucción `set`.
-      Prueba con diferentes fórmulas ^[Por ejemplo: `set pcolor pxcor`,  `set pcolor pxcor + pycor`, `set pcolor pxcor - pycor`,  `set pcolor pxcor * pycor`, etc.].
-   3. Utiliza `random` para asignar colores aleatorios a
-      los patches en la gama de los verdes.
-   4. Utiliza la operación `x  mod 2`, que devuelve el
-      resto de $x$ entre 2, para dibujar un damero de dos colores
-      asignando a cada patch un color según el valor de `(pxcor +
-      pycor) mod 2`. Investiga los efectos si cambiamos 2 por otro número
-      natural.
-5. **Creando listas**: escribe instrucciones para crear las
-   siguientes listas:
+!!!ejercicio:# Creando listas
+    Escribe instrucciones para crear las
+    siguientes listas:
 
-   1. La lista de los 100 primeros números naturales.
-   2. La lista de los 100 primeros números pares.
-   3. La lista de los 100 primeros números impares.
-   4. La lista de las potencias de 2 hasta donde permita Netlogo.
-   5. A partir de una palabra fija, genera una lista de letras
-      elegidas al azar de entre las que forman esa palabra.
-   6. Genera una lista de listas con todas las posibles
-      permutaciones de la lista `[0 1 2]`.
-6. **Números aleatorios**:
+    1. La lista de los 100 primeros números naturales.
+    2. La lista de los 100 primeros números pares.
+    3. La lista de los 100 primeros números impares.
+    4. La lista de las potencias de 2 hasta donde permita Netlogo.
+    5. A partir de una palabra fija, genera una lista de letras
+       elegidas al azar de entre las que forman esa palabra.
+    6. Genera una lista de listas con todas las posibles
+       permutaciones de la lista `[0 1 2]`.
 
-   1. Genera un boleto al azar de la Lotería Primitiva
-       ^[Recuerda que, en su versión simple, la Lotería Primitiva consta de seis números elegidos entre el $1$ y el $49$.].
-   2. Genera una lista de 1000 números naturales aleatorios
-      elegidos entre 0 y 1000. Calcula la media, la varianza y la
-      desviación estandard de la lista, así como el máximo y el mínimo
-      valor de la lista.
-   3. Genera una lista de 10.000 números binarios al azar (0's y 1's).
-      Calcula la media, la varianza y la desviación estandard de la lista.
-7. **Ángulos y polígonos regulares**:
+!!!ejercicio:# Números aleatorios
+    1. Genera un boleto al azar de la Lotería Primitiva ^[Recuerda que, en su versión simple, la Lotería Primitiva consta de seis números elegidos entre el $1$ y el $49$.].
+    2. Genera una lista de 1000 números naturales aleatorios
+       elegidos entre 0 y 1000. Calcula la media, la varianza y la
+       desviación estandard de la lista, así como el máximo y el mínimo
+       valor de la lista.
+    3. Genera una lista de 10.000 números binarios al azar (0's y 1's).
+       Calcula la media, la varianza y la desviación estandard de la lista.
 
-   1. Calcula la lista de los ángulos acumulados al recorrer un
-      polígono regular en función del número de lados del
-      polígono ^[En el caso de un cuadrado la lista resultante debería ser `[0 90 180 270]`.].
-   2. Genera la misma lista del apartado anterior, pero esta vez
-      midiendo el ángulo en radianes ^[NetLogo tiene la constante `pi`  para representar el número $\pi$.].
-   3. Genera la lista de los cosenos y senos de los ángulos de la
-      lista del primer apartado.
-8. **Números cuadrados**:
+!!!ejercicio:# Ángulos y polígonos regulares
+    1. Calcula la lista de los ángulos acumulados al recorrer un
+       polígono regular en función del número de lados del
+       polígono ^[En el caso de un cuadrado la lista resultante debería ser `[0 90 180 270]`.].
+    2. Genera la misma lista del apartado anterior, pero esta vez
+       midiendo el ángulo en radianes ^[NetLogo tiene la constante `pi`  para representar el número $\pi$.].
+    3. Genera la lista de los cosenos y senos de los ángulos de la
+       lista del primer apartado.
 
-   1. Calcula la lista de los cuadrados de los primeros 1000
-      números naturales.
-   2. ¿Es $516$ un cuadrado perfecto? ¿y $2025$? ^[Puedes hacer uso del comando `member¿ para responder a esta pregunta.]
-   3. Comprueba que la fórmula
+!!!ejercicio:# Números cuadrados
+    1. Calcula la lista de los cuadrados de los primeros 1000
+       números naturales.
+    2. ¿Es $516$ un cuadrado perfecto? ¿y $2025$? ^[Puedes hacer uso del comando `member?` para responder a esta pregunta.]
+    3. Comprueba que la fórmula
 
-      $$ 1^2+2^2+\cdots +n^2=\frac{n(n+1)(2n+1)}{6} $$
+       $$ 1^2+2^2+\cdots +n^2=\frac{n(n+1)(2n+1)}{6} $$
 
-      es válida para  $n=10,100$ y $1000$.
-9. **Logaritmos** ^[En matemáticas, el logaritmo de un número, en una base determinada, es el exponente al cual hay que elevar la base para obtener dicho número. Por ejemplo, el logaritmo de 1000 en base 10 es 3, porque $1000= 10^3 = 10×10×10$.]:
+       es válida para  $n=10,100$ y $1000$.
 
-   1. Genera la lista de los logaritmos en base 10 de los primeros 100
-      números naturales.
-   2. ¿Cuál es el primer número natural cuyo logaritmo en base 10 es
-      mayor que $0.5$?
-   3. Genera la lista de los logaritmos de $100$ en base $k$, con $k=2,\dots 100$.
-   4. Calcula la suma de los logaritmos en base 2 de los primeros 10
-      números naturales no nulos y comprueba que es igual al logaritmo en
-      base $2$ del producto de todos ellos.
+!!!side:
+    En matemáticas, el logaritmo de un número, en una base determinada, es el exponente al cual hay que elevar la base para obtener dicho número. Por ejemplo, el logaritmo de 1000 en base 10 es 3, porque $1000= 10^3 = 10×10×10$.
+!!!ejercicio:# Logaritmos
+    1. Genera la lista de los logaritmos en base 10 de los primeros 100
+       números naturales.
+    2. ¿Cuál es el primer número natural cuyo logaritmo en base 10 es
+       mayor que $0.5$?
+    3. Genera la lista de los logaritmos de $100$ en base $k$, con $k=2,\dots 100$.
+    4. Calcula la suma de los logaritmos en base 2 de los primeros 10
+       números naturales no nulos y comprueba que es igual al logaritmo en
+       base $2$ del producto de todos ellos.

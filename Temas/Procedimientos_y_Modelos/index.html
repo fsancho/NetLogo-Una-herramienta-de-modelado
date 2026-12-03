@@ -48,7 +48,7 @@ representa. Para ello, basta escribir la siguiente línea:
 en la cabecera ^[La **cabecera** del código es la sección que se encuentra antes de la definición del primer procedimiento.] del
 código (figura [[##fig-altura]]).
 
-![Figura [fig-altura]: Definición de propiedades para los patches.](img/image05.png width=151px)
+![Figura [fig-altura]: Definición de propiedades para los patches.](img/image05.png)
 
 !!!actividad:#
     Para verificar que realmente se ha añadido esta propiedad, ve a
@@ -57,7 +57,7 @@ código (figura [[##fig-altura]]).
     patches, no sólo del que estás inspeccionando) aparece una nueva
      llamada `altura` (figura [[##fig-altura2]]).
 
-![Figura [fig-altura2]: Definición de propiedades para los patches.](img/image04.png width=151px)
+![Figura [fig-altura2]: Definición de propiedades para los patches.](img/image04.png)
 
 Debe tenerse en cuenta que, por defecto, cada propiedad nueva se
 añade con el valor `0` en todos los agentes,
@@ -85,8 +85,8 @@ El siguiente código muestra cómo se definen y usan las propiedades
 adicionales en un modelo. Además, se hace uso de estructuras de
 programación vistas en los capítulos anteriores (`while` o
 `if`), de variables locales y de algunas otras funciones
-(como `**min-pxcor**`,
-`**max-pxcor**`) cuyo significado se
+(como **`min-pxcor`**,
+**`max-pxcor`**) cuyo significado se
 puede deducir fácilmente ^[Para ver cómo funciona, cópialo en la pestaña de código, y ejecuta sucesivamente `setup` y `carrera`. Analiza el papel que juega la variable temporal `deben-seguir?` que se ha usado en el último procedimiento.]:
 
 ~~~~ netlogo
@@ -126,7 +126,7 @@ el mundo, de forma que los coches solo pudiesen moverse en línea
 recta por la pista de carreras y los peatones  por todas las áreas verdes.
 
 Para definir estas razas se usa el comando
-`**breed**`  ^[Como en el caso de las propiedades añadidas, debe situarse en la cabecera del código, antes de ningún procedimiento.]. Su formato
+**`breed`**  ^[Como en el caso de las propiedades añadidas, debe situarse en la cabecera del código, antes de ningún procedimiento.]. Su formato
 es ^[Para que después la lectura de las instrucciones sea más sencilla y resulte más cercana al lenguaje natural (sobre todo en inglés), NetLogo permite asignar nombres distintos para referirnos al conjunto total de agentes de la nueva raza o a uno de sus individuos.]:
 
 `breed [Grupo-nueva-raza Individuo-nueva-raza]`
@@ -140,11 +140,11 @@ breed [ peatones peaton]
 
 Es aconsejable que el código se estructure de la siguiente forma:
 
-![](img/image00.png width=265px)
+![](img/image00.png)
 
 Una vez definida, una raza nueva se comporta como un nuevo tipo de
 agente desde todos los puntos de vista: se pueden crear nuevos
-agentes de dicha raza (`**create-coches**`), pedir a un
+agentes de dicha raza (**`create-coches`**), pedir a un
 grupo que haga algo (`ask coches [ ... ]`), añadir
 propiedades específicas en la cabecera (`coches-own`),
 etc ^[Es importante el orden en que se definen las nuevas razas, porque aquellas definidas primero ocuparán las capas más bajas de representación, y podrán quedar ocultas por otras. Es decir, según el ejemplo anterior, si en un mismo patch hay agentes de tipo `coche` y `peaton`, los de raza `peaton` se situarán sobre los de raza `coche`.]. En
@@ -208,9 +208,9 @@ to carrera
 end
 ~~~~
 
-![Figura [fig-peaton]: Propiedades del tipo `peaton`.](img/image031.png width=132px)
+![Figura [fig-peaton]: Propiedades del tipo `peaton`.](img/image031.png)
 
-![Figura [fig-coche]: Propiedades del tipo `coche`.](img/image032.png width=132px)
+![Figura [fig-coche]: Propiedades del tipo `coche`.](img/image032.png)
 
 En las figuras [[##fig-peaton]] y [[##fig-coche]] se muestran
 ventanas de inspección de dos de los representantes de las razas que
@@ -233,7 +233,7 @@ sencilla: basta declararlas en la cabecera del código por medio de
 la palabra clave
 **`globals`** ^[Debemos precisar que éstas no son las únicas variables globales que admite NetLogo: algunos de los controles que veremos en el capítulo siguiente llevan asociados una variable global por defecto.].
 
-![](img/image02.png width=227px)
+![](img/image02.png)
 
 Las variables globales deben cumplir las mismas restricciones en
 cuanto a su nombre que las variables locales: no existir como
@@ -282,7 +282,7 @@ La definición de este tipo de procedimientos presenta algunas
 diferencias:
 
 1. Se definen por medio de la palabra clave **`to-report`**.
-2. Hacen uso de la instrucción `**report**` para devolver el valor final
+2. Hacen uso de la instrucción **`report`** para devolver el valor final
    de su ejecución. Independientemente de dónde esté situada, la
    ejecución de dicha instrucción provocará la detención del
    procedimiento.
@@ -416,7 +416,7 @@ comandos, en vez de parar e informar del error, se ejecuta el bloque
 `acciones2` ^[Un uso habitual de `carefully` se da cuando se está realizando una división y no se ha controlado si el divisor puede ser 0.]. Como internamente se ha registrado el
 error (aunque la ejecución no haya parado), podemos hacer uso de
 dicha información por medio del report
-`**error-message**`. Por ejemplo,
+**`error-message`**. Por ejemplo,
 si tenemos definido el siguiente procedimiento:
 
 ~~~~ netlogo
@@ -530,7 +530,7 @@ Procedimientos auxiliares (habitualmente reportes)
 Es momento de indicar que existe un nombre reservado de
 procedimiento que NetLogo, en caso de que lo hayamos definido, usa
 de forma especial. Si creamos un procedimiento de nombre
-`**startup**`, NetLogo lo ejecutará automáticamente cada
+`startup`, NetLogo lo ejecutará automáticamente cada
 vez que carguemos el modelo, lo que nos permite ejecutar una serie
 de comandos y acciones ^[Como leer información de ciertos ficheros, preparar de partida un conjunto de agentes que se sitúen en ciertas zonas, dibujar algunas figuras en el mundo que puedan servir de guía, proporcionar valores iniciales a variables globales, etc.] que no necesitan de la intervención del usuario para
 su funcionamiento.
@@ -583,64 +583,71 @@ que permite moverse entre los distintos ficheros que componen su
 código, crear uno nuevo o cargar uno existente ^[Para crear un fichero nuevo añade la instrucción `\_\_includes` con el nombre del fichero y pulsa sobre el botón Check; aprovecha entonces para crear un fichero nuevo por medio del menú desplegable y grábalo con el nombre que has escrito en la instrucción anterior (ten la precaución de grabarlo en el mismo directorio en el que está el fichero principal y con el nombre usado en la instrucción `\_\_includes`).]. Los ficheros abiertos se mostrarán como
 pestañas adicionales con su nombre.
 
-![](img/image06.png width=151px)
+![](img/image06.png)
 
 ## Ejercicios
 
-1. **Alturas en los patches**:
+!!!ejercicio:# Alturas en los patches
+    1. Define una función:
 
-   1. Define una función:
+       `gama-color color-base numero rango1 rango2`
 
-      `gama-color color-base numero rango1 rango2`
+       que devuelva la gama de `color-base` proporcional
+       al valor de `numero` en el rango `[rango1,rango2]`.
+       Cuanto más cerca esté este valor de `rango1`, más oscuro será;
+       y cuanto más cerca de `rango2`, más claro.
 
-      que devuelva la gama de `color-base` proporcional
-      al valor de `numero` en el rango `[rango1,rango2]`.
-      Cuanto más cerca esté este valor de `rango1`, más oscuro será;
-      y cuanto más cerca de `rango2`, más claro.
+       ![Figura [fig-gama]: Aplicación de gama-color.](img/image08.png)
+    2. Utiliza el reporte anterior para generar un procedimiento que, dada una propiedad `altura` en los patches, asigne a cada patch un valor aleatorio (entre `0` y `100`) para esta propiedad y calcule adecuadamente un color asociado para representar el mapa de alturas según la tonalidad del patch.
+    3. Repite el ejercicio asignando una `altura` a cada patch por medio de una función que haga uso de las coordenadas del patch (producto de coordenadas, suma de coordenadas, máximo de las coordenadas, etc.)  (figura [[##fig-gama]]).
 
-      ![Figura [fig-gama]: Aplicación de gama-color.](img/image08.png width=189px)
-   2. Utiliza el reporte anterior para generar un procedimiento que, dada una propiedad `altura` en los patches, asigne a cada patch un valor aleatorio (entre `0` y `100`) para esta propiedad y calcule adecuadamente un color asociado para representar el mapa de alturas según la tonalidad del patch.
-   3. Repite el ejercicio asignando una `altura` a cada patch por medio de una función que haga uso de las coordenadas del patch (producto de coordenadas, suma de coordenadas, máximo de las coordenadas, etc.)  (figura [[##fig-gama]]).
-2. **Sombreado**:
+!!!ejercicio:# Sombreado
+    1. Crea dos grupos de tortugas con posiciones al azar y orientadas
+       al oeste unas y al norte otras.
+    2. Haz un procedimiento que las mueva en la dirección de su orientación,
+       de forma que cambien el tono de su color a medida que se acercan al
+       borde izquierdo o al borde superior ^[Puedes utilizar el procedimiento definido en el ejercicio anterior para graduar el cambio de color.].
 
-   1. Crea dos grupos de tortugas con posiciones al azar y orientadas
-      al oeste unas y al norte otras.
-   2. Haz un procedimiento que las mueva en la dirección de su orientación,
-      de forma que cambien el tono de su color a medida que se acercan al
-      borde izquierdo o al borde superior ^[Puedes utilizar el procedimiento definido en el ejercicio anterior para graduar el cambio de color.].
-3. Haz un modelo que sitúe unas cuantas tortugas en el mundo y que se muevan con el comportamiento que quieras, de forma que tanto la velocidad como el color de la tortuga dependan de su posición en el mundo (es decir, dependan de `xcor` e `ycor`).
-4. Crea un procedimiento que reciba como dato de entrada una cadena
-   de texto y devuelva por consola las palabras que la forman; se
-   reconocen por los espacios que hay entre ellas.
-5. Crea un procedimiento que, usando una variable global, haga que
-   las tortugas puedan numerarse a sí mismas y que muestren esa
-   numeración en su etiqueta. No hagas uso de la propiedad
-   `who`.
-6. Haz un modelo en el que se comience por 3 tortugas situadas al azar y después, en cada ejecución de un procedimiento que se definirá a tal fin, se cree una tortuga que se sitúe en el punto medio de dos de las tortugas existentes (figura [[##fig-medio]]). ¿Puedes decir algo acerca del punto del triángulo en el que se concentran las tortugas?
+!!!ejercicio:#
+    Haz un modelo que sitúe unas cuantas tortugas en el mundo y que se muevan con el comportamiento que quieras, de forma que tanto la velocidad como el color de la tortuga dependan de su posición en el mundo (es decir, dependan de `xcor` e `ycor`).
 
-   ![Figura [fig-medio]: Resultado esperado para el ejercicio 6.](img/image01.png width=189px)
-7. **Movimiento con obstáculos**:
+!!!ejercicio:#
+    Crea un procedimiento que reciba como dato de entrada una cadena
+    de texto y devuelva por consola las palabras que la forman; se
+    reconocen por los espacios que hay entre ellas.
 
-   En este ejercicio vamos a hacer
-   uso de la instrucción `patch-ahead`.
+!!!ejercicio:#
+    Crea un procedimiento que, usando una variable global, haga que
+    las tortugas puedan numerarse a sí mismas y que muestren esa
+    numeración en su etiqueta. No hagas uso de la propiedad
+    `who`.
 
-   1. Colorea  de azul los patches con coordenadas `pxcor` y `pycor`
-      múltiplos de tres (los obstáculos).
-   2. Crea grupos de  tortugas y disponlas sobre patches no azules.
-   3. Haz un procedimiento de movimiento de las tortugas de modo que
-      avancen una unidad si no chocan con un obstáculo (patches azules) y
-      en caso contrario se orienten al azar ^[Usa para ello la expresión `[pcolor] of patch-ahead 1`.].
-   4. Usa una variable global de las tortugas para que a los 10 choques mueran.
-8. **Movimiento con rebotes**:
+!!!ejercicio:#
+    Haz un modelo en el que se comience por 3 tortugas situadas al azar y después, en cada ejecución de un procedimiento que se definirá a tal fin, se cree una tortuga que se sitúe en el punto medio de dos de las tortugas existentes (figura [[##fig-medio]]). ¿Puedes decir algo acerca del punto del triángulo en el que se concentran las tortugas?
 
-   ![Figura [fig-rebote]: Tortugas rebotando con las paredes.](img/image07.png width=189px)
+    ![Figura [fig-medio]: Resultado esperado para el ejercicio 6.](img/image01.png)
 
-   1. Colorea los patches del borde del mundo de color rojo.
-   2. Genera tortugas con posición y orientación aleatorias dentro de la
-      caja roja, y que tengan forma circular.
-   3. Haz un procedimiento para que las tortugas se muevan en línea
-      recta hasta que choquen con el borde y programa su comportamiento
-      para que reboten en él ^[Ten en cuenta que el ángulo de salida debe ser igual al ángulo de entrada.] (figura
-      [[##fig-rebote]]).
-   4. Genera dos tipos de tortugas, cada uno de ellos con velocidad
-      distinta y con diferentes rebotes.
+!!!ejercicio:# Movimiento con obstáculos
+    En este ejercicio vamos a hacer
+    uso de la instrucción `patch-ahead`.
+
+    1. Colorea  de azul los patches con coordenadas `pxcor` y `pycor`
+       múltiplos de tres (los obstáculos).
+    2. Crea grupos de  tortugas y disponlas sobre patches no azules.
+    3. Haz un procedimiento de movimiento de las tortugas de modo que
+       avancen una unidad si no chocan con un obstáculo (patches azules) y
+       en caso contrario se orienten al azar ^[Usa para ello la expresión `[pcolor] of patch-ahead 1`.].
+    4. Usa una variable global de las tortugas para que a los 10 choques mueran.
+
+!!!ejercicio:# Movimiento con rebotes
+    ![Figura [fig-rebote]: Tortugas rebotando con las paredes.](img/image07.png)
+
+    1. Colorea los patches del borde del mundo de color rojo.
+    2. Genera tortugas con posición y orientación aleatorias dentro de la
+       caja roja, y que tengan forma circular.
+    3. Haz un procedimiento para que las tortugas se muevan en línea
+       recta hasta que choquen con el borde y programa su comportamiento
+       para que reboten en él ^[Ten en cuenta que el ángulo de salida debe ser igual al ángulo de entrada.] (figura
+       [[##fig-rebote]]).
+    4. Genera dos tipos de tortugas, cada uno de ellos con velocidad
+       distinta y con diferentes rebotes.

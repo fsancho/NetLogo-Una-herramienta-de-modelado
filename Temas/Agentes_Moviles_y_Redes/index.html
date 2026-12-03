@@ -32,7 +32,7 @@ manipulación geométrica, lo cierto es que polígonos como los
 hexágonos pueden realizar una función similar (figura
 [[##fig-teshexagonal]]).
 
-![Figura [fig-teshexagonal]: Teselación hexagonal del plano.](img/image00.png width=188px)
+![Figura [fig-teshexagonal]: Teselación hexagonal del plano.](img/image00.png)
 
 Si nos fijamos en la figura anterior, podemos observar que
 verticalmente las columnas de los hexágonos de una
@@ -48,13 +48,13 @@ teselación considerando únicamente los patches:
    requerida (figura [[##fig-teshexagonal1]]).
 
    ![Figura [fig-teshexagonal1]: Primer paso para conseguir la teselación hexagonal del
-   plano.](img/image01.png width=151px)
+   plano.](img/image01.png)
 2. Y ahora vamos a desplazar las columnas alternas media unidad
    para que el aspecto sea el que queremos  (figura
    [[##fig-teshexagonal2]]).
 
    ![Figura [fig-teshexagonal2]: Segundo paso para conseguir la teselación hexagonal del
-   plano.](img/image04.png width=151px)
+   plano.](img/image04.png)
 
 Aún no es suficiente: es verdad que hemos conseguido darle el
 aspecto visual de una teselación
@@ -141,7 +141,7 @@ que se debe bajar previamente el lápiz del agente para que deje
 rastro (figura [[##fig-movhex]]).
 
 ![Figura [fig-movhex]: Movimiento de una tortuga por el plano con teselación
-hexagonal.](img/image02.png width=151px)
+hexagonal.](img/image02.png)
 
 ~~~~ netlogo
 to go
@@ -230,15 +230,15 @@ end
 Para manejar el modelo desde el interfaz, se añaden los siguientes
 controles:
 
-![](img/image03.png width=378px)
+![](img/image03.png)
 
 - **`radio`**: slider que controla el radio del
   grafo geométrico  ^[Es decir, la condición de cercanía de los nodos para que queden conectados por un enlace.].
-- `**Tam-Mundo**`: slider para fijar el número de nodos que tendrá el grafo soporte.
-- `**Poblacion**`: slider para fijar el número de agentes móviles que se situarán en el mundo.
-- `**setup**`: botón que ejecuta el procedimiento `setup`, que genera el grafo soporte y sitúa en él los agentes.
-- `**go**`: botón de tipo forever que ejecuta el procedimiento `go`.
-- `**plot 1**`: gráfica que muestra la evolución temporal del número de individuos que conocen el mensaje.
+- **`Tam-Mundo`**: slider para fijar el número de nodos que tendrá el grafo soporte.
+- **`Poblacion`**: slider para fijar el número de agentes móviles que se situarán en el mundo.
+- **`setup`**: botón que ejecuta el procedimiento `setup`, que genera el grafo soporte y sitúa en él los agentes.
+- **`go`**: botón de tipo forever que ejecuta el procedimiento `go`.
+- **`plot 1`**: gráfica que muestra la evolución temporal del número de individuos que conocen el mensaje.
 
 El único procedimiento que presenta algunas diferencias con respecto
 al caso de la teselación hexagonal es
@@ -392,69 +392,74 @@ el tipo de concurrencia explicado anteriormente ^[Por las características de `a
 
 ## Ejercicios
 
-1. Aprovechando la teselación hexagonal que hemos visto en este
-   capítulo, genera tres tipos de tortugas que se desplacen en cada una
-   de las tres direcciones principales del mundo hexagonal y haz que se
-   muevan en su dirección de patch hexagonal en patch hexagonal, con la
-   restricción de que en cada hexágono sólo cabe una tortuga, por lo
-   que, si el hexágono está ocupado, la otra tortuga no avanza (figura
-   [[##fig-hex2]]).
+!!!ejercicio:#
+    Aprovechando la teselación hexagonal que hemos visto en este
+    capítulo, genera tres tipos de tortugas que se desplacen en cada una
+    de las tres direcciones principales del mundo hexagonal y haz que se
+    muevan en su dirección de patch hexagonal en patch hexagonal, con la
+    restricción de que en cada hexágono sólo cabe una tortuga, por lo
+    que, si el hexágono está ocupado, la otra tortuga no avanza (figura
+    [[##fig-hex2]]).
 
-   ![Figura [fig-hex2]: Tres familias de móviles en la teselación hexagonal.](img/image05.png width=151px)
-2. Adapta, en aquellos que tenga sentido, los modelos que hayamos
-   visto en capítulos anteriores al caso en el que el soporte físico de
-   los agentes móviles sea un grafo. En donde tenga sentido, aplica
-   también los grafos dirigidos.
-3. Realiza un modelo en el que los agentes móviles vayan visitando
-   de forma aleatoria los nodos de un grafo y contabiliza el número de
-   veces que un nodo es visitado. ¿Qué información nos puede dar este
-   dato?, ¿en qué situaciones del mundo real puede ser aplicable esta
-   información?, ¿encuentras alguna similitud entre los resultados
-   obtenidos y el ejercicio de difusión en grafos visto en el tema
-   anterior?
-4. **Problemas de caminos mínimos en grafos** ^[El procedimiento que vamos a ver aquí se basa en lo que se conoce **recorrido en anchura de un grafo**.]:
+    ![Figura [fig-hex2]: Tres familias de móviles en la teselación hexagonal.](img/image05.png)
 
-   En este ejercicio vamos a aplicar el siguiente método para calcular
-   los caminos más cortos entre dos nodos de un grafo, usando agentes
-   móviles: si queremos calcular el camino más corto (en cuanto a
-   número de pasos) que une los nodos `N1` y `N2`,
-   creamos agentes buscadores que irán explorando todas las opciones
-   desde `N1` moviéndose por el grafo hasta llegar a N2, el
-   primero que llegue habrá recorrido el camino más corto ^[El camino más corto no es necesariamente único, puede haber varios caminos del mismo tamaño que conecten esos dos nodos.].
+!!!ejercicio:#
+    Adapta, en aquellos que tenga sentido, los modelos que hayamos
+    visto en capítulos anteriores al caso en el que el soporte físico de
+    los agentes móviles sea un grafo. En donde tenga sentido, aplica
+    también los grafos dirigidos.
 
-   1. Como ya hemos hecho en este capítulo, crea una raza de `nodos` y
-      otra de agentes móviles llamada `buscadores`. No necesitamos
-      crear una raza especial de enlaces, sino que usaremos los links no
-      dirigidos que por defecto crea NetLogo.
-   2. Añade la propiedad `camino` a los buscadores y la propiedad
-      `visitado¿ a los nodos ^[En `camino` los buscadores irán almacenando el camino que van construyendo. Como los buscadores van explorando los nodos, esta propiedad permite almacenar si el nodo ya ha sido visitado por algún buscador, en cuyo caso no se vuelve a considerar.]. Inicialmente, el valor de
-      `visitado¿ en todos los nodos es `false`.
-   3. Comenzamos por situar un buscador en el nodo inicial, `N1`, y
-      hacemos que, en ese buscador, `camino = [N1]`. Cambiamos el
-      valor de `visitado¿ en `N1` a `true`.
-   4. Ahora seguimos un procedimiento iterado similar al que hemos
-      realizado en ocasiones anteriores: mientras no hayamos encontrado el
-      nodo `N2` y siga habiendo nodos sin visitar, hacemos que
-      todos los buscadores generen copias suyas y las muevan a todos los
-      vecinos, que no hayan sido visitados, del nodo en el que están.
-      Debes actualizar el valor de `camino` de cada uno de ellos
-      para que añada el nuevo nodo en el que se sitúa al camino que tenía
-      almacenado hasta el momento, y también actualizar el valor de
-      `visitado¿ de los nuevos nodos que vamos
-      visitando ^[¿Cómo puedes controlar la posibilidad de que no haya un camino desde N1 a N2 (porque el grafo no sea conexo)?].
-   5. Cuando uno de los buscadores llegue al nodo `N2`, en su
-      propiedad `camino` tenemos almacenado el recorrido que le ha
-      llevado desde `N1` a `N2`.
-   6. Observa que los buscadores, una vez que han generado sus
-      clones, ya no son útiles, así que para ahorrar memoria podemos ir
-      eliminándolos.
-   7. Crea un procedimiento que, dado el grafo en las condiciones
-      anteriores, seleccione al azar dos de sus nodos y calcule (y
-      muestre) un camino mínimo entre ellos.
-5. **Problemas de búsqueda en grafos**:
+!!!ejercicio:#
+    Realiza un modelo en el que los agentes móviles vayan visitando
+    de forma aleatoria los nodos de un grafo y contabiliza el número de
+    veces que un nodo es visitado. ¿Qué información nos puede dar este
+    dato?, ¿en qué situaciones del mundo real puede ser aplicable esta
+    información?, ¿encuentras alguna similitud entre los resultados
+    obtenidos y el ejercicio de difusión en grafos visto en el tema
+    anterior?
 
-   Vamos a utilizar el procedimiento anterior para resolver un problema
-   de búsqueda en un grafo. Suponiendo que tenemos un agente móvil en
-   el grafo que debe llegar hasta cierto nodo, ayúdale a encontrar el
-   camino más corto que lo lleva hasta su objetivo y haz que lo
-   recorra.
+!!!ejercicio:# Problemas de caminos mínimos en grafos ^[El procedimiento que vamos a ver aquí se basa en lo que se conoce **recorrido en anchura de un grafo**.]
+    En este ejercicio vamos a aplicar el siguiente método para calcular
+    los caminos más cortos entre dos nodos de un grafo, usando agentes
+    móviles: si queremos calcular el camino más corto (en cuanto a
+    número de pasos) que une los nodos `N1` y `N2`,
+    creamos agentes buscadores que irán explorando todas las opciones
+    desde `N1` moviéndose por el grafo hasta llegar a N2, el
+    primero que llegue habrá recorrido el camino más corto ^[El camino más corto no es necesariamente único, puede haber varios caminos del mismo tamaño que conecten esos dos nodos.].
+
+    1. Como ya hemos hecho en este capítulo, crea una raza de `nodos` y
+       otra de agentes móviles llamada `buscadores`. No necesitamos
+       crear una raza especial de enlaces, sino que usaremos los links no
+       dirigidos que por defecto crea NetLogo.
+    2. Añade la propiedad `camino` a los buscadores y la propiedad
+       `visitado?` a los nodos ^[En `camino` los buscadores irán almacenando el camino que van construyendo. Como los buscadores van explorando los nodos, esta propiedad permite almacenar si el nodo ya ha sido visitado por algún buscador, en cuyo caso no se vuelve a considerar.]. Inicialmente, el valor de
+       `visitado?` en todos los nodos es `false`.
+    3. Comenzamos por situar un buscador en el nodo inicial, `N1`, y
+       hacemos que, en ese buscador, `camino = [N1]`. Cambiamos el
+       valor de `visitado?` en `N1` a `true`.
+    4. Ahora seguimos un procedimiento iterado similar al que hemos
+       realizado en ocasiones anteriores: mientras no hayamos encontrado el
+       nodo `N2` y siga habiendo nodos sin visitar, hacemos que
+       todos los buscadores generen copias suyas y las muevan a todos los
+       vecinos, que no hayan sido visitados, del nodo en el que están.
+       Debes actualizar el valor de `camino` de cada uno de ellos
+       para que añada el nuevo nodo en el que se sitúa al camino que tenía
+       almacenado hasta el momento, y también actualizar el valor de
+       `visitado?` de los nuevos nodos que vamos
+       visitando ^[¿Cómo puedes controlar la posibilidad de que no haya un camino desde N1 a N2 (porque el grafo no sea conexo)?].
+    5. Cuando uno de los buscadores llegue al nodo `N2`, en su
+       propiedad `camino` tenemos almacenado el recorrido que le ha
+       llevado desde `N1` a `N2`.
+    6. Observa que los buscadores, una vez que han generado sus
+       clones, ya no son útiles, así que para ahorrar memoria podemos ir
+       eliminándolos.
+    7. Crea un procedimiento que, dado el grafo en las condiciones
+       anteriores, seleccione al azar dos de sus nodos y calcule (y
+       muestre) un camino mínimo entre ellos.
+
+!!!ejercicio:# Problemas de búsqueda en grafos
+    Vamos a utilizar el procedimiento anterior para resolver un problema
+    de búsqueda en un grafo. Suponiendo que tenemos un agente móvil en
+    el grafo que debe llegar hasta cierto nodo, ayúdale a encontrar el
+    camino más corto que lo lleva hasta su objetivo y haz que lo
+    recorra.

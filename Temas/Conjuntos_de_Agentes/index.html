@@ -49,7 +49,7 @@ pregunta por `other C`, el sistema le devolverá el resto de
 agentes que están en `C` y que no son él mismo. Por ejemplo
 (figura [[##fig-other]]):
 
-![Figura [fig-other]: Resultado del código.](img/image16.png width=151px)
+![Figura [fig-other]: Resultado del código.](img/image16.png)
 
 ~~~~ netlogo
 ask patch 0 0 [ask other patches [set pcolor blue]]
@@ -61,8 +61,8 @@ Una vez que disponemos de conjuntos de agentes, además de pedirles que
 realicen acciones por medio de `ask`, podemos inspeccionar
 algunas propiedades básicas del conjunto; por ejemplo:
 
-- **`any¿**: permite saber si un conjunto de agentes es vacío (devuelve `true` o `false`).
-- **`all¿**: permite saber si todos los agentes de un conjunto de agentes verifican una condición (devuelve `true` o `false`).
+- **`any?`**: permite saber si un conjunto de agentes es vacío (devuelve `true` o `false`).
+- **`all?`**: permite saber si todos los agentes de un conjunto de agentes verifican una condición (devuelve `true` o `false`).
 - **`count`**: permite saber cuántos agentes hay en un conjunto de agentes.
 
 En el ejemplo anterior:
@@ -96,7 +96,7 @@ devuelve al *azar* uno de ellos ^[Se debe tener precaución al ejecutar este rep
 
 Existe un reporte similar, pero que en vez de devolver un solo
 agente, devuelve la cantidad que le indiquemos:
-`**n-of**`. Por ejemplo:
+**`n-of`**. Por ejemplo:
 
 `ask n-of 10 patches [set pcolor blue]`
 
@@ -109,13 +109,13 @@ mientras que el segundo devuelve un agente.
 
 Existen varios procedimientos que permiten extraer de un conjunto de
 agentes aquellos que obtienen los valores extremos ^[Los valores *extremos* de una función son los *máximos* y los *mínimos*.] para un determinado reporte:
-`**max-one-of**`,
-`**max-n-of**`,
-`**min-n-of**`,
+**`max-one-of`**,
+**`max-n-of`**,
+**`min-n-of`**,
 **min-one-of**. Veamos un ejemplo de uso para
 entender cómo funcionan (figura [[##fig-max]]):
 
-![Figura [fig-max]: Resultado del código.](img/image03.png width=113px)
+![Figura [fig-max]: Resultado del código.](img/image03.png)
 
 ~~~~ netlogo
 crt 6 [setxy random-pxcor random-pycor]
@@ -133,8 +133,8 @@ doble de tamaño) y la que tiene la coordenada `X` menor
 (cambiando su forma a circular) ^[Estos reportes, en caso de que haya más agentes de los que se piden verificando la condición, realizan una selección al azar entre los candidatos, tal y como indica el siguiente apartado.]. Existen versiones similares
 que se combinan con `with` para extraer los agentes en los
 que se obtienen los valores extremos de un reporte:
-`**with-max**`,
-`**with-min**`.
+**`with-max`**,
+**`with-min`**.
 
 ## Conjuntos de patches
 
@@ -156,24 +156,24 @@ Si un patch determinado ejecuta
 **`neighbors`** obtendrá los 8 vecinos
 que le rodean ^[4 en las direcciones principales y 4 en las diagonales.] (figura [[##fig-vecinos]]):
 
-![Figura [fig-vecinos]: `neighbors` de un patch.](img/image09.png width=113px)
+![Figura [fig-vecinos]: `neighbors` de un patch.](img/image09.png)
 
 ~~~~ netlogo
 ask patch 0 0 [ ask neighbors [set pcolor blue]]
 ~~~~
 
-Si ejecuta `**neighbors4**` obtendrá
+Si ejecuta **`neighbors4`** obtendrá
 los 4 vecinos que se encuentran en las direcciones principales
 (horizontal y vertical, como muestra la figura [[##fig-vecinos4]]):
 
-![Figura [fig-vecinos4]: `neighbors4` de un patch.](img/image17.png width=113px)
+![Figura [fig-vecinos4]: `neighbors4` de un patch.](img/image17.png)
 
 ~~~~ netlogo
 ask patch 0 0 [ask neighbors4 [set pcolor blue]]
 ~~~~
 
 Si una tortuga ejecuta
-`**patch-here**`, obtiene el
+**`patch-here`**, obtiene el
 patch sobre el que se encuentra. Y si una tortuga pregunta por los
 procedimientos anteriores (`neighbors` y `neighbors4`)
 obtendrá los patches vecinos del patch en el que se encuentra en el
@@ -184,7 +184,7 @@ por medio de la instrucción
 **`patch-set`** (figura
 [[##fig-patchset]]):
 
-![Figura [fig-patchset]: Ejemplo de `patchset`.](img/image10.png width=113px)
+![Figura [fig-patchset]: Ejemplo de `patchset`.](img/image10.png)
 
 ~~~~ netlogo
 ca
@@ -194,7 +194,7 @@ let Cpatches (patch-set ([neighbors] of turtle 0)
 ask Cpatches [ set pcolor blue ]
 ~~~~
 
-Observa el uso de `**of**` unido al
+Observa el uso de **`of`** unido al
 tratamiento entre corchetes de un reporte de un agente para obtener
 la respuesta que dicho agente tendría si ejecutara el reporte:
 `[reporte-agente] of agente`. Este uso también nos puede dar el
@@ -204,7 +204,7 @@ valor de una de sus propiedades, por ejemplo:
 
 Otro ejemplo de interacción entre tortugas y patches sobre los que se sitúan es el siguiente (figura [[##fig-comunicacion]]):
 
-![Figura [fig-comunicacion]: Comunicación tortuga-patch.](img/image01.png width=188px)
+![Figura [fig-comunicacion]: Comunicación tortuga-patch.](img/image01.png)
 
 ~~~~ netlogo
 to comunicacionTP
@@ -220,7 +220,7 @@ end
 donde se pone de manifiesto cómo las tortugas hacen uso de un reporte perteneciente al patch sobre el que están situadas (`neighbors`) y modifican directamente una propiedad de dicho patch (`pcolor`).
 
 Existe un reporte especial, llamado
-`**no-patches**`, que devuelve el
+**`no-patches`**, que devuelve el
 *conjunto de patches vacío* (sin patches) y que podemos
 utilizar, por ejemplo, para dar un valor inicial a una variable en
 la que acumularemos patches por medio de
@@ -246,7 +246,7 @@ una determinada distancia de un patch dado, éste puede hacer uso del
 comando **`in-radius`** (figura
 [[##fig-inradius]]):
 
-![Figura [fig-inradius]: Ejemplo de `in-radius`.](img/image07.png width=113px)
+![Figura [fig-inradius]: Ejemplo de `in-radius`.](img/image07.png)
 
 ~~~~ netlogo
 ask patch 0 0 [
@@ -280,7 +280,7 @@ tortuga que se encuentran en dicho patch. Si lo ejecuta una tortuga,
 como ya va siendo habitual, devuelve el conjunto de agentes de tipo
 tortuga que comparten patch con ella ^[En esta devolución se incluye ella misma; si queremos excluirla podemos hacer uso de `other`.] (figura [[##fig-turtleshere]]):
 
-![Figura [fig-turtleshere]: Ejemplo de `turtles-here`.](img/image04.png width=113px)
+![Figura [fig-turtleshere]: Ejemplo de `turtles-here`.](img/image04.png)
 
 ~~~~ netlogo
 crt 20 [setxy random-xcor random-ycor]
@@ -306,7 +306,7 @@ conjuntos de tortugas es
 **`turtle-set`** (figura
 [[##fig-turtle-set]]):
 
-![Figura [fig-turtle-set]: Ejemplo de `turtle-set`.](img/image13.png width=113px)
+![Figura [fig-turtle-set]: Ejemplo de `turtle-set`.](img/image13.png)
 
 ~~~~ netlogo
 crt 10 [
@@ -331,7 +331,7 @@ los agentes que están dentro de un cierto cono de visión que se
 definer por la distancia máxima y el ángulo de apertura (figura
 [[##fig-in-cone]]):
 
-![Figura [fig-in-cone]: Ejemplo de `in-cone`.](img/image14.png width=113px)
+![Figura [fig-in-cone]: Ejemplo de `in-cone`.](img/image14.png)
 
 ~~~~ netlogo
 crt 1000 [
@@ -514,9 +514,9 @@ Ambos tienen la misma estructura que el comando
 aparecen a continuación   (figuras [[##fig-hatch]] y
 [[##fig-sprout]]):
 
-![Figura [fig-hatch]: Ejemplo de `hatch`.](img/image15.png width=151px)
+![Figura [fig-hatch]: Ejemplo de `hatch`.](img/image15.png)
 
-![Figura [fig-sprout]: Ejemplo de `sprout`.](img/image06.png width=151px)
+![Figura [fig-sprout]: Ejemplo de `sprout`.](img/image06.png)
 
 ~~~~ netlogo
 to crea-tortugas
@@ -542,7 +542,7 @@ end
 ~~~~
 
 La forma de destruir agentes (no patches ^[Obviamente, los patches no se pueden crear ni destruir durante la ejecución.]) es
-por medio del comando `**die**`, pero deben
+por medio del comando **`die`**, pero deben
 ejecutarlo ellos mismos. El siguiente ejemplo muestra cómo generar
 una población cambiante combinando los comandos que hemos visto en
 este apartado:
@@ -610,7 +610,7 @@ añadiremos un **monitor** que mida el *porcentaje de
 madera seca quemada* con respecto al tamaño total del terreno, de
 manera similar a como se muestra en la siguiente figura.
 
-![](img/image05.png width=302px)
+![](img/image05.png)
 
 El código asociado es:  ^[Observa que el código se ha preparado para que el bucle de la ejecución se realice en la propia función `propaga`.]
 
@@ -672,12 +672,12 @@ evolución del proceso de propagación del mensaje ^[En este caso, y de manera d
 El interfaz presenta un aspecto como el que se muestra a
 continuación ^[Observa la forma que sale en la gráfica, porque es muy característica de este tipo de procesos.]:
 
-![](img/image00.png width=378px)
+![](img/image00.png)
 
 En la figura siguiente se muestran los datos necesarios para el
 control **plot**:
 
-![](img/image11.png width=416px)
+![](img/image11.png)
 
 Y el código responsable de que todo funcione es:
 
@@ -769,7 +769,7 @@ al azar células vivas en el mundo, siguiendo una densidad inicial
 determinada por el usuario. El interfaz se muestra en la figura
 [[##fig-vida]].
 
-![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png width=188px)
+![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png)
 
 Los procedimientos que tenemos son:
 
@@ -858,10 +858,10 @@ añadida a las tortugas:
 
 - `fuerza`: almacena la fuerza que tiene cada tortuga;
   se asigna en el momento de nacer.
-- `ha-jugado¿: como hemos impuesto que cada tortuga solo
+- `ha-jugado?`: como hemos impuesto que cada tortuga solo
   juegue con un contrincante en cada turno, esta propiedad indica si
   la tortuga ya ha jugado en este turno o no.
-- `muerta¿: indica si tras un combate la tortuga ha
+- `muerta?`: indica si tras un combate la tortuga ha
   muerto ^[Debido a que no podemos eliminar la tortuga directamente tras haber perdido un combate (porque está dentro de un bucle de ejecución que podría llamarla más adelante y entonces se provocaría un error), marcamos las que han ido muriendo en los enfrentamientos y, solo cuando todos los enfrentamientos han terminado, las eliminamos del mundo.].
 
 El procedimiento `setup` no presenta diferencias interesantes
@@ -872,7 +872,7 @@ correctamente. La variable `num-jugadores` es una variable
 global definida por un control **slider** en el interfaz
 (figura [[##fig-fuerte]]).
 
-![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png width=188px)
+![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png)
 
 El procedimiento `juego` es el que contiene toda la lógica
 del modelo:
@@ -893,7 +893,7 @@ del modelo:
   la segunda tortuga hemos de hacer uso de `myself` para acudir
   a las propiedades de la *tortuga accionadora*.
 - La tortuga que pierda en cada enfrentamiento se marca como muerta
-  por medio de la propiedad `muerta¿, y tras realizar todos
+  por medio de la propiedad `muerta?`, y tras realizar todos
   los combates del turno se eliminan las tortugas que estén marcadas.
 
 !!!actividad:#
@@ -917,7 +917,7 @@ cortes ^[Como el reporte `intersection`, que no mostramos aquí porque usa méto
 el código que hace uso de propiedades de agentes para facilitar la
 tarea y que reproducimos a continuación:
 
-![Figura [fig-segmentos]: Interfaz del modelo de **Intersección de segmentos**.](img/image02.png width=189px)
+![Figura [fig-segmentos]: Interfaz del modelo de **Intersección de segmentos**.](img/image02.png)
 
 ~~~~ netlogo
 breed [ segments segment ]
@@ -982,124 +982,139 @@ El interés de este ejemplo radica en:
 
 ## Ejercicios
 
-1. Haz un procedimiento que reciba como dato de entrada un
-   número, $N$ (que debe ser menor que el número de patches del mundo),
-   y haga que en $N$ patches distintos aparezcan
-   tortugas ^[Observa que puedes intentar hacer este procedimiento de varias formas, haz al menos una que haga uso de `sprout` y otra que no.].
-2. **Supervivencia**:
+!!!ejercicio:#
+    Haz un procedimiento que reciba como dato de entrada un
+    número, $N$ (que debe ser menor que el número de patches del mundo),
+    y haga que en $N$ patches distintos aparezcan
+    tortugas ^[Observa que puedes intentar hacer este procedimiento de varias formas, haz al menos una que haga uso de `sprout` y otra que no.].
 
-   1. Crea 3 tortugas de color rosa (`fértiles`) dispuestas sobre
-      la circunferencia de centro el origen y radio 3 (botón
-      **setup**). Cada tortuga tiene un valor asignado al azar, entre
-      40 y 60, que será el número de años (pasos) que va a vivir.
-   2. Las tortugas deben moverse de forma aleatoria por el mundo
-      (procedimiento `deambula`). A cada paso con probabilidad
-      igual a $q=1/5$, cada tortuga generará un descendiente
-      (procedimiento `reproduce`). Las nuevas tortugas, con
-      probabilidad $p$ serán fértiles, y con probabilidad $1-p$ serán
-      estériles (color azul). Cada paso de tiempo equivale a un año de
-      vida (procedimiento `envejece`).
-   3. Añade botones al interfaz para llamar a los procedimientos
-      y **sliders** para introducir los parámetros globales $q$ y
-      $p$. Haz un **plot** que muestre el número de tortugas en cada
-      paso. Ejecuta el modelo para diferentes valores de $q$ y $p$.
-   4. Introduce controles para estabilizar la población: si el
-      número de habitantes sobrepasa una cierta cantidad, añade un factor
-      extra de mortalidad; si el número es muy pequeño, añade un factor
-      extra de natalidad.
-3. Haz un procedimiento muy simple de **alimentación de herbívoros**:
+!!!ejercicio:# Supervivencia
+    1. Crea 3 tortugas de color rosa (`fértiles`) dispuestas sobre
+       la circunferencia de centro el origen y radio 3 (botón
+       **setup**). Cada tortuga tiene un valor asignado al azar, entre
+       40 y 60, que será el número de años (pasos) que va a vivir.
+    2. Las tortugas deben moverse de forma aleatoria por el mundo
+       (procedimiento `deambula`). A cada paso con probabilidad
+       igual a $q=1/5$, cada tortuga generará un descendiente
+       (procedimiento `reproduce`). Las nuevas tortugas, con
+       probabilidad $p$ serán fértiles, y con probabilidad $1-p$ serán
+       estériles (color azul). Cada paso de tiempo equivale a un año de
+       vida (procedimiento `envejece`).
+    3. Añade botones al interfaz para llamar a los procedimientos
+       y **sliders** para introducir los parámetros globales $q$ y
+       $p$. Haz un **plot** que muestre el número de tortugas en cada
+       paso. Ejecuta el modelo para diferentes valores de $q$ y $p$.
+    4. Introduce controles para estabilizar la población: si el
+       número de habitantes sobrepasa una cierta cantidad, añade un factor
+       extra de mortalidad; si el número es muy pequeño, añade un factor
+       extra de natalidad.
 
-   1. El mundo no tendrá limitaciones y su evolución será por pasos
-      discretos.
-   2. Por medio de un **slider** determinaremos el porcentaje de patches
-      que tendrán hierba, y otro **slider** indicará cuántas ovejas
-      hay inicialmente distribuidas por el mundo (puedes ponerles una de
-      las forma de oveja que encontrarás entre las formas predefinidas de
-      la biblioteca).
-   3. Cada oveja tendrá una propiedad que indique su `energía` y otra
-      que indique su `edad` (ambas pueden ir entre 0 y 100). En el
-      momento de nacer, cada oveja tiene valores aleatorios para estas
-      propiedades.
-   4. En cada paso las ovejas envejecen una cierta cantidad de tiempo y se
-      mueven aleatoriamente por el mundo buscando comida; además, un
-      porcentaje nuevo de patches se vuelven comestibles. Cada oveja
-      consume la hierba que hay en su patch y la acaba.
-   5. Una oveja puede reproducirse si `energía > 70` y `edad >
-      20` ^[Consideraremos reproducción asexual.].
-   6. En el movimiento en busca de comida las ovejas gastan una
-      cierta cantidad de energía, llamada
-      **metabolismo** ^[Puedes decidirla de antemano o poner un **slider** para que el usuario decida qué cantidad de energía gasta.], y si come energía recupera otra cierta cantidad.
-   7. Una oveja que se queda sin energía muere; y también cuando
-      supera las 100 unidades de edad.
-   8. Cuando tengas todo definido, intenta encontrar parámetros para
-      los que se mantenga un equilibrio; es decir, que el número de ovejas
-      en el mundo permanezca entre márgenes aceptables.
-   9. Añade un **plot** en el que se muestre, por medio de dos lápices,
-      la cantidad de patches con hierba y el número de ovejas en cada
-      unidad de tiempo.
-4. Por medio de instrucciones de la familia patch-at, escribe de nuevo el
-   procedimiento que permite a una tortuga dibujar una espiral
-   cuadrada ^[Observa que para dibujar una espiral cuadrada, la tortuga puede seguir un procedimiento muy simple: si no ha estado en el patch que hay a su izquierda que gire en esa dirección y se sitúe sobre él; en caso contrario, debe avanzar recto.]. Recuerda que la tortuga debe *marcar* de alguna
-   forma los patches por los que va pasando y tener el lápiz bajado
-   para que su rastro dibuje la espiral.
-5. Ahora estás en condiciones de comprender completamente el
-   código del modelo **Flocking** que
-   puedes encontrar en la Biblioteca de Modelos:
+!!!ejercicio:#
+    Haz un procedimiento muy simple de **alimentación de herbívoros**:
 
-   1. Ábrelo e intenta diferenciar los 3 comportamientos básicos que
-      rigen el comportamiento global del grupo de aves.
-   2. Introduce una raza de halcones, de forma que se vayan moviendo
-      de forma libre por el mundo ^[Puedes hacer que dependa de los parámetros que quieras: velocidad, capacidad de giro, etc.].
-   3. Añade un comportamiento simple de alejamiento en las aves.
-   4. Añade la capacidad de caza para los halcones, de forma que
-      persigan a las piezas más cercanas; si las alcanzan, éstas
-      desaparecen.
-   5. Añade un **plot** que muestre el número de aves en todo momento, y
-      analiza la evolución de la curva resultante en función de los
-      parámetros del modelo. ¿Puedes extraer alguna conclusión?
-6. Crea un `report` que reciba como dato de entrada un conjunto de
-   agentes y devuelva una tortuga situada en el centro de masa del
-   conjunto original.
-7. En este ejercicio vamos a generar **tortugas escaladoras** (figura [[##fig-escaladoras]]). Para
-   ello:
+    1. El mundo no tendrá limitaciones y su evolución será por pasos
+       discretos.
+    2. Por medio de un **slider** determinaremos el porcentaje de patches
+       que tendrán hierba, y otro **slider** indicará cuántas ovejas
+       hay inicialmente distribuidas por el mundo (puedes ponerles una de
+       las forma de oveja que encontrarás entre las formas predefinidas de
+       la biblioteca).
+    3. Cada oveja tendrá una propiedad que indique su `energía` y otra
+       que indique su `edad` (ambas pueden ir entre 0 y 100). En el
+       momento de nacer, cada oveja tiene valores aleatorios para estas
+       propiedades.
+    4. En cada paso las ovejas envejecen una cierta cantidad de tiempo y se
+       mueven aleatoriamente por el mundo buscando comida; además, un
+       porcentaje nuevo de patches se vuelven comestibles. Cada oveja
+       consume la hierba que hay en su patch y la acaba.
+    5. Una oveja puede reproducirse si `energía > 70` y `edad >
+       20` ^[Consideraremos reproducción asexual.].
+    6. En el movimiento en busca de comida las ovejas gastan una
+       cierta cantidad de energía, llamada
+       **metabolismo** ^[Puedes decidirla de antemano o poner un **slider** para que el usuario decida qué cantidad de energía gasta.], y si come energía recupera otra cierta cantidad.
+    7. Una oveja que se queda sin energía muere; y también cuando
+       supera las 100 unidades de edad.
+    8. Cuando tengas todo definido, intenta encontrar parámetros para
+       los que se mantenga un equilibrio; es decir, que el número de ovejas
+       en el mundo permanezca entre márgenes aceptables.
+    9. Añade un **plot** en el que se muestre, por medio de dos lápices,
+       la cantidad de patches con hierba y el número de ovejas en cada
+       unidad de tiempo.
 
-   ![Figura [fig-escaladoras]: Tortugas escaladoras.](img/image18.png width=151px)
+!!!ejercicio:#
+    Por medio de instrucciones de la familia patch-at, escribe de nuevo el
+    procedimiento que permite a una tortuga dibujar una espiral
+    cuadrada ^[Observa que para dibujar una espiral cuadrada, la tortuga puede seguir un procedimiento muy simple: si no ha estado en el patch que hay a su izquierda que gire en esa dirección y se sitúe sobre él; en caso contrario, debe avanzar recto.]. Recuerda que la tortuga debe *marcar* de alguna
+    forma los patches por los que va pasando y tener el lápiz bajado
+    para que su rastro dibuje la espiral.
 
-   1. Añade una propiedad `altura` en los patches y asigna a cada uno
-      de ellos un valor aleatorio entre 0 y 200.
-   2. Ejecuta la instrucción `(diffuse altura 0.3)` 5
-      veces ^[La instrucción **`(diffuse prop porc)`** actúa sobre todos los patches y su resultado es: cada patch toma la proporción `proc` de su propiedad `prop` y la distribuye uniformemente entre sus vecinos. De esta forma, cada uno se queda con `(1-porc)*prop` más la cantidad que haya recibido de sus vecinos, porque todos han hecho la misma operación.]. ¿Qué resultado tiene esta operación en el mundo?, ¿qué
-      efecto produce repetirla más o menos veces?
-   3. Asocia a cada patch una gama de gris proporcional a su valor
-      de `altura`, de forma que podamos reconocer como en un mapa
-      las alturas de los patches (este procedimiento lo hemos hecho en
-      ejercicios anteriores).
-   4. Genera la cantidad que desees de tortugas ^[Puedes hacer que dependa de un control para el usuario.] y distribúyelas
-      aleatoriamente en el mundo.
-   5. Haz un procedimiento que, en cada paso, permita que cada tortuga
-      se desplace al patch de su alrededor que tiene más `altura`.
-      Si está en el más alto de su vecindad, no se moverá. Repite el
-      procedimiento hasta que no haya tortugas moviéndose.
-   6. Si has puesto los colores de los patches adecuadamente, podrás
-      observar cómo las tortugas escalan el mundo ^[Baja el lápiz de las tortugas para que marquen el camino que han seguido en su desplazamiento.].
-8. Crea un procedimiento, llamado `mueve-sin-chocar`, que,
-   suponiendo que una tortuga se encuentra sobre un patch de un color,
-   le permita moverse por el mundo, pero solo pasando sobre patches del
-   mismo color. El movimiento ha de producirse de la siguiente forma:
+!!!ejercicio:#
+    Ahora estás en condiciones de comprender completamente el
+    código del modelo **Flocking** que
+    puedes encontrar en la Biblioteca de Modelos:
 
-   1. En cada paso, la tortuga avanza un unidad (pequeña, por
-      ejemplo, `.01`) si a esa distancia no hay un patch de otro
-      color.
-   2. Si en esa distancia hubiera un cambio de color, la tortuga
-      gira una cantidad aleatoria de grados e intenta moverse.
-9. Haciendo uso de reportes como `in-radius` o `in-cone`, genera un
-   procedimiento que permita a las tortugas desplazarse por el mundo
-   sin chocarse entre sí ^[Si no lo has hecho, intenta hacer primero el ejercicio anterior.].
-10. **Modelo de segregación racial de Schelling**:
+    1. Ábrelo e intenta diferenciar los 3 comportamientos básicos que
+       rigen el comportamiento global del grupo de aves.
+    2. Introduce una raza de halcones, de forma que se vayan moviendo
+       de forma libre por el mundo ^[Puedes hacer que dependa de los parámetros que quieras: velocidad, capacidad de giro, etc.].
+    3. Añade un comportamiento simple de alejamiento en las aves.
+    4. Añade la capacidad de caza para los halcones, de forma que
+       persigan a las piezas más cercanas; si las alcanzan, éstas
+       desaparecen.
+    5. Añade un **plot** que muestre el número de aves en todo momento, y
+       analiza la evolución de la curva resultante en función de los
+       parámetros del modelo. ¿Puedes extraer alguna conclusión?
 
+!!!ejercicio:#
+    Crea un `report` que reciba como dato de entrada un conjunto de
+    agentes y devuelva una tortuga situada en el centro de masa del
+    conjunto original.
+
+!!!ejercicio:#
+    En este ejercicio vamos a generar **tortugas escaladoras** (figura [[##fig-escaladoras]]). Para
+    ello:
+
+    ![Figura [fig-escaladoras]: Tortugas escaladoras.](img/image18.png)
+
+    1. Añade una propiedad `altura` en los patches y asigna a cada uno
+       de ellos un valor aleatorio entre 0 y 200.
+    2. Ejecuta la instrucción `(diffuse altura 0.3)` 5
+       veces ^[La instrucción **`(diffuse prop porc)`** actúa sobre todos los patches y su resultado es: cada patch toma la proporción `proc` de su propiedad `prop` y la distribuye uniformemente entre sus vecinos. De esta forma, cada uno se queda con `(1-porc)*prop` más la cantidad que haya recibido de sus vecinos, porque todos han hecho la misma operación.]. ¿Qué resultado tiene esta operación en el mundo?, ¿qué
+       efecto produce repetirla más o menos veces?
+    3. Asocia a cada patch una gama de gris proporcional a su valor
+       de `altura`, de forma que podamos reconocer como en un mapa
+       las alturas de los patches (este procedimiento lo hemos hecho en
+       ejercicios anteriores).
+    4. Genera la cantidad que desees de tortugas ^[Puedes hacer que dependa de un control para el usuario.] y distribúyelas
+       aleatoriamente en el mundo.
+    5. Haz un procedimiento que, en cada paso, permita que cada tortuga
+       se desplace al patch de su alrededor que tiene más `altura`.
+       Si está en el más alto de su vecindad, no se moverá. Repite el
+       procedimiento hasta que no haya tortugas moviéndose.
+    6. Si has puesto los colores de los patches adecuadamente, podrás
+       observar cómo las tortugas escalan el mundo ^[Baja el lápiz de las tortugas para que marquen el camino que han seguido en su desplazamiento.].
+
+!!!ejercicio:#
+    Crea un procedimiento, llamado `mueve-sin-chocar`, que,
+    suponiendo que una tortuga se encuentra sobre un patch de un color,
+    le permita moverse por el mundo, pero solo pasando sobre patches del
+    mismo color. El movimiento ha de producirse de la siguiente forma:
+
+    1. En cada paso, la tortuga avanza un unidad (pequeña, por
+       ejemplo, `.01`) si a esa distancia no hay un patch de otro
+       color.
+    2. Si en esa distancia hubiera un cambio de color, la tortuga
+       gira una cantidad aleatoria de grados e intenta moverse.
+
+!!!ejercicio:#
+    Haciendo uso de reportes como `in-radius` o `in-cone`, genera un
+    procedimiento que permita a las tortugas desplazarse por el mundo
+    sin chocarse entre sí ^[Si no lo has hecho, intenta hacer primero el ejercicio anterior.].
+
+!!!ejercicio:# Modelo de segregación racial de Schelling
     ![Figura [fig-seg]: Modelo de Schelling, inspirado en
     un trabajo de Thomas Schelling de 1971, *Dynamic Models of
-    Segregation*.](img/image19.png width=151px)
+    Segregation*.](img/image19.png)
 
     1. Abre el modelo **Segregation** de la Biblioteca de Modelos y mira
        cómo funciona, intentando entender cada uno de los parámetros que

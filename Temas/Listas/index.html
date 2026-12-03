@@ -177,7 +177,7 @@ to-report ordena-rapido [lista]
 end
 ~~~~
 
-![](img/image02.png width=378px)
+![](img/image02.png)
 
 ## Sistemas de ordenación en listas
 
@@ -248,7 +248,7 @@ dependerá de si queremos realizar acciones o aplicar reportes.
 
   Así, `foreach [1 2 3] [ show ? ]`, devolverá en el
   Centro de Comandos los valores `1`, `2` y
-  `3` ^[Como hemos visto ya en otras ocasiones, el símbolo `¿ representa al elemento de la lista que está ejecutando el bloque.].
+  `3` ^[Como hemos visto ya en otras ocasiones, el símbolo `?` representa al elemento de la lista que está ejecutando el bloque.].
 
   Además de esta versión básica, `foreach` admite una versión
   ampliada que posibilita recorrer varias
@@ -438,7 +438,7 @@ que mide cómo de frecuentes son los valores que contiene una lista.
 Supongamos  que tenemos unas tortugas que, naciendo en el origen, pueden moverse en cada paso en una dirección
 aleatoria ^[A este tipo de movimiento se le llama un **movimiento browniano** (en nuestro caso, al ser discreto, suele recibir el nombre de **camino aleatorio**).]; la pregunta es, ¿cuánto puede alejarse la tortuga con este tipo de movimiento en, por ejemplo, 100 pasos? Para responder podemos lanzar 1000 veces el experimento de crear una tortuga en el centro y moverla, o bien podemos crear 1000 tortugas simulatáneamente y hacer que cada una de ellas realice el experimento; a partir de la lista de distancias de las tortugas al origen podemos extraer el comportamiento estadístico de la tortuga. Si representamos el histograma de estas distancias quizás podamos sacar algunas conclusiones:
 
-![](img/image01.png width=265px)
+![](img/image01.png)
 
 !!!actividad:#
     ¿Qué conclusión puedes extraer? Observa que también hemos
@@ -466,7 +466,7 @@ al **plot** que lo aplique sobre la lista de
 propiedades en uno de sus
 lápices ^[Recuerda que si quieres que aparezcan las barras en el histograma necesitarás modificar las propiedades del lápiz asociado, así como el intervalo para que el número de barras utilizado sea mayor.]:
 
-![](img/image00.png width=416px)
+![](img/image00.png)
 
 Por supuesto, unos cálculos equivalentes se pueden aplicar a
 cualquier tipo de lista numérica,  no necesariamente proveniente de
@@ -503,7 +503,7 @@ escribir el valor de uno de sus elementos por medio de sus
 coordenadas, y crear la matriz identidad ^[Observa que, habitualmente, las matrices matemáticas tienen índices que comienzan en $1$, mientras que NetLogo, como muchos otros lenguajes de programación, usa el $0$ como primer índice.]. En la figura
 [[##fig-matriztest]] se muestra un ejemplo de uso:
 
-![Figura [fig-matriztest]: Ejecución de `test`.](img/image03.png width=188px)
+![Figura [fig-matriztest]: Ejecución de `test`.](img/image03.png)
 
 ~~~~ netlogo
 to-report crea-matriz [ n m ]
@@ -542,84 +542,115 @@ end
 
 ## Ejercicios
 
-1. A partir de listas, vamos a crear una estructura nueva de datos para
-   poder manipular *tablas* (una tabla está formada
-   por pares de la forma `[clave valor]`, de modo que para cada
-   clave sólo existe un par en la lista). Las instrucciones necesarias
-   son ^[Más adelante veremos una extensión de NetLogo que permite incorporar este tipo de datos.]:
+!!!ejercicio:#
+    A partir de listas, vamos a crear una estructura nueva de datos para
+    poder manipular *tablas* (una tabla está formada
+    por pares de la forma `[clave valor]`, de modo que para cada
+    clave sólo existe un par en la lista). Las instrucciones necesarias
+    son ^[Más adelante veremos una extensión de NetLogo que permite incorporar este tipo de datos.]:
 
-   - `Crea-tabla`: devuelve una lista vacía que servirá para comenzar
-     a trabajar con tablas.
-   - `add-tabla T c v`: si `T` es una tabla que tiene algún
-     par con clave `c`, sustituye el valor que tenga esa clave por
-     `v`. En caso contrario, añade el par `[c v]` a la
-     tabla.
-   - `lee-tabla T c`: si `T` es una tabla que tiene algún
-     par con clave `c`, devuelve el valor que tenga asociado esa
-     clave en `T`. En caso contrario, devuelve `false`.
-   - `borra-tabla T c`: si `T` es una tabla que tiene algún
-     par con clave `c`, elimina ese par de `T` y devuelve
-     la tabla resultante. En caso contrario, devuelve la tabla `T`.
+    - `Crea-tabla`: devuelve una lista vacía que servirá para comenzar
+      a trabajar con tablas.
+    - `add-tabla T c v`: si `T` es una tabla que tiene algún
+      par con clave `c`, sustituye el valor que tenga esa clave por
+      `v`. En caso contrario, añade el par `[c v]` a la
+      tabla.
+    - `lee-tabla T c`: si `T` es una tabla que tiene algún
+      par con clave `c`, devuelve el valor que tenga asociado esa
+      clave en `T`. En caso contrario, devuelve `false`.
+    - `borra-tabla T c`: si `T` es una tabla que tiene algún
+      par con clave `c`, elimina ese par de `T` y devuelve
+      la tabla resultante. En caso contrario, devuelve la tabla `T`.
 
-   Usa los procedimientos que acabas de definir para construir, por
-   ejemplo, un diccionario básico ^[Observa que ahora cada agente podría tener una propiedad en la que almacenase su propio diccionario.].
-2. Haciendo uso de listas, genera un nuevo tipo de estructura que
-   permita trabajar con
-   **conjuntos** ^[Puedes ver un conjunto como una lista que no contiene elementos repetidos y en el que no importa el orden.]. Define un reporte que devuelva el
-   `conjunto-vacio` y las operaciones habituales entre
-   conjuntos: `union`, `interseccion`,
-   `pertenence¿, igualdad de conjuntos, etc.
-3. Genera un procedimiento, `aplana`, que dada una lista
-   (que puede contener otras listas como elementos) devuelva la lista
-   que se consigue aplanando todas las listas al mismo nivel. Por
-   ejemplo:
+    Usa los procedimientos que acabas de definir para construir, por
+    ejemplo, un diccionario básico ^[Observa que ahora cada agente podría tener una propiedad en la que almacenase su propio diccionario.].
 
-   `aplana [1 2 [3 [4]] 5] = [1 2 3 4 5]`
-4. Genera un procedimiento, `profundidad`, que dada una lista,
-   devuelva el número de niveles de profundidad que tiene, contando un
-   nivel de profundidad como la existencia de una lista dentro de ella.
-   Por ejemplo: `profundidad [1 2] = 1`, `profundidad [1
-   2 [3]] = 2`, `profundidad [[[1]]] = 3`.
-5. Definir el reporte `rango` tal que `rango L` es la
-   lista formada por los elementos menor y mayor de
-   `L` ^[Suponemos que `L` es una lista numérica.]. Por ejemplo `rango [3,1,9,5] = [1,9]`.
-6. Definir la función `palindromo` de forma que
-   `palindromo L` devuelva true si `L` es
-   palíndroma ^[Una lista es un *palíndromo* si se lee igual de izquierda a derecha que de derecha a izquierda.] y
-   `false` en caso contrario. Por ejemplo: `palindromo
-   [3,2,5,2,3] = true`, `palindromo [3,2,5,6,2,3] = false`.
-7. Definir por recursión la función `take n L`, que
-   devuelve la lista de los `n` primeros elementos de
-   `L`. Por ejemplo, `take 2 [4 5 6 7 8] = [4,5]`.
-8. Haciendo uso de `foreach`, escribe un procedimiento que
-   reciba como dato de entrada un número y escriba como resultado su
-   tabla de multiplicar.
-9. Haciendo uso de `map` y `reduce`, escribe un
-   reporte para calcular el producto escalar de dos vectores (que
-   vendrán representados por medio de dos listas numéricas de igual
-   longitud) ^[El producto escalar de dos vectores, $\vec{a}$, $\vec{b}$, se calcula como: $$ (a_1,\dots,a_n)\cdot
-(b_1,\dots,b_n)=\sum_{i=1}^n a_ib_i $$].
-10. Amplía los procedimientos que hemos visto para trabajar con
+!!!ejercicio:#
+    Haciendo uso de listas, genera un nuevo tipo de estructura que
+    permita trabajar con
+    **conjuntos** ^[Puedes ver un conjunto como una lista que no contiene elementos repetidos y en el que no importa el orden.]. Define un reporte que devuelva el
+    `conjunto-vacio` y las operaciones habituales entre
+    conjuntos: `union`, `interseccion`,
+    `pertenence?`, igualdad de conjuntos, etc.
+
+!!!ejercicio:#
+    Genera un procedimiento, `aplana`, que dada una lista
+    (que puede contener otras listas como elementos) devuelva la lista
+    que se consigue aplanando todas las listas al mismo nivel. Por
+    ejemplo:
+
+    `aplana [1 2 [3 [4]] 5] = [1 2 3 4 5]`
+
+!!!ejercicio:#
+    Genera un procedimiento, `profundidad`, que dada una lista,
+    devuelva el número de niveles de profundidad que tiene, contando un
+    nivel de profundidad como la existencia de una lista dentro de ella.
+    Por ejemplo: 
+    
+    `profundidad [1 2] = 1`, `profundidad [1 2 [3]] = 2`, `profundidad [[[1]]] = 3`.
+
+!!!ejercicio:#
+    Definir el reporte `rango` tal que `rango L` es la
+    lista formada por los elementos menor y mayor de
+    `L` ^[Suponemos que `L` es una lista numérica.]. Por ejemplo:
+    
+    `rango [3,1,9,5] = [1,9]`.
+
+!!!ejercicio:#
+    Definir la función `palindromo` de forma que `palindromo L` devuelva true si `L` es palíndroma ^[Una lista es un *palíndromo* si se lee igual de izquierda a derecha que de derecha a izquierda.] y
+    `false` en caso contrario. Por ejemplo: 
+
+    `palindromo [3,2,5,2,3] = true`, `palindromo [3,2,5,6,2,3] = false`.
+
+!!!ejercicio:#
+    Definir por recursión la función `take n L`, que
+    devuelve la lista de los `n` primeros elementos de
+    `L`. Por ejemplo, 
+    
+    `take 2 [4 5 6 7 8] = [4,5]`.
+
+!!!ejercicio:#
+    Haciendo uso de `foreach`, escribe un procedimiento que
+    reciba como dato de entrada un número y escriba como resultado su
+    tabla de multiplicar.
+
+!!!ejercicio:#
+    Haciendo uso de `map` y `reduce`, escribe un
+    reporte para calcular el producto escalar de dos vectores (que
+    vendrán representados por medio de dos listas numéricas de igual
+    longitud) ^[El producto escalar de dos vectores, $\vec{a}$, $\vec{b}$, se calcula como: $$ (a_1,\dots,a_n)\cdot
+    (b_1,\dots,b_n)=\sum_{i=1}^n a_ib_i $$].
+
+!!!ejercicio:#
+    Amplía los procedimientos que hemos visto para trabajar con
     matrices introduciendo reportes que permitan realizar operaciones
     como: suma de matrices, producto de matrices, producto de un escalar
     por una matriz, etc.
-11. Selecciona algunos de los modelos que hemos hecho hasta el
+
+!!!ejercicio:#
+    Selecciona algunos de los modelos que hemos hecho hasta el
     momento en los que tengamos propiedades numéricas asociadas a
     conjuntos de agentes, y añade (si tiene sentido)
     **plots** que muestren los histogramas relativos a la
     distribución de esas propiedades en el conjunto.
-12. Crea un modelo en el que tengas tortugas moviéndose
+
+!!!ejercicio:#
+    Crea un modelo en el que tengas tortugas moviéndose
     aleatoriamente por el mundo, y en cada instante seleccione las
     tortugas que estén más lejos del origen de coordenadas y haga que su
     tamaño sea el doble que el resto.
-13. Crea un modelo en el que las tortugas se distribuyan
+
+!!!ejercicio:#
+    Crea un modelo en el que las tortugas se distribuyan
     aleatoriamente por el mundo y después, ordenadamente según su
     coordenada `X`, cada una se desplace aleatoriamente a un patch
     vecino no ocupado por otra tortuga.
-14. Creando una lista adecuada con letras, genera un reporte que
+
+!!!ejercicio:#
+    Creando una lista adecuada con letras, genera un reporte que
     reciba como dato de entrada una cadena y un valor numérico, $n$, y
     devuelva la codificación de
     César ^[La codificación de César mueve cada letra un determinado número de espacios en el alfabeto. En el siguiente ejemplo se usa un desplazamiento con $n=3$, por lo que una B en el texto original se convierte en una E en el texto codificado.] de esa
     cadena usando como valor de traslación $n$.
 
-    ![](img/cesar.png width=188px)
+    ![](img/cesar.png)

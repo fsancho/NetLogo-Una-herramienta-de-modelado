@@ -103,7 +103,7 @@ actual. Hagamos un repaso por las distintas opciones que ofrecen.
 Respecto a las opciones de exportación (figura
 [[##fig-exportacion]]):
 
-![Figura [fig-exportacion]: Menú de exportación.](img/image02.png width=188px)
+![Figura [fig-exportacion]: Menú de exportación.](img/image02.png)
 
 - **Export World** (**Exporta Mundo**): graba en un fichero toda la información del mundo: las variables con sus valores actuales, el estado actual de todas las tortugas y patches, la capa de dibujo, las gráficas, el área de salida y el estado de las semillas aleatorias (las que determinan la generación de números aleatorios). Dependiendo del tamaño del mundo y del número de agentes, el tamaño del fichero resultante puede ser bastante grande. Puede ejecutarse desde código por medio de la instrucción `export-world
   fichero`.
@@ -115,7 +115,7 @@ Respecto a las opciones de exportación (figura
 
 Respecto a las opciones de importación (figura [[##fig-importacion]]):
 
-![Figura [fig-importacion]: Menú de importación.](img/image07.png width=188px)
+![Figura [fig-importacion]: Menú de importación.](img/image07.png)
 
 - **Import World**
   (**Importa Mundo**): carga de un fichero
@@ -164,7 +164,7 @@ representa la importación al usar los tres métodos
 (`import-pcolors`, `import-pcolors-rgb` y
 `import-drawing`) sobre una malla de 33x33 patches.
 
-![](img/image01.png width=113px) ![](img/image06.png width=113px) ![](img/image00.png width=113px)
+![](img/image01.png width=15%) ![](img/image06.png width=15%) ![](img/image00.png width=15%)
 
 Aprovechando la capacidad de importación de imágenes y la interacción de las tortuga con la información almacenada en los patches, vamos a hacer un pequeño programa que simule distintos estilos pictóricos a partir de una imagen que carga el usuario. Para ello, tras cargar la imagen en los patches, hacemos que las tortugas se muevan por el mundo y dejen impresa su propia figura con el color del patch sobre el que se sitúan:
 
@@ -191,11 +191,11 @@ El procedimiento `go` va asociado a un botón
 relativamente parecido al obtenido por algunos programas de dibujo
 (figura [[##fig-efecto]]).
 
-![Figura [fig-efecto]: Resultado del programa anterior sobre una imagen de muestra.](img/image04.png width=188px)
+![Figura [fig-efecto]: Resultado del programa anterior sobre una imagen de muestra.](img/image04.png)
 
 Como muestran las imágenes siguientes, si se modifica la forma de las tortugas para generar formas de pinceles y se añaden comportamientos dependiendo del pincel, se pueden obtener resultados muy variados.
 
-![](img/image03.png width=180px) ![](img/image05.png width=227px)
+![](img/image03.png width=24%) ![](img/image05.png width=31%)
 
 !!!actividad:#
     En algún modelo que hayamos construido anteriormente, prueba la
@@ -335,13 +335,13 @@ contenido:
   `read-from-string`, para poder
   interpretar el contenido de la línea.
 - **`file-read-characters n`**: devuelve los `n` próximos caracteres del fichero abierto en forma de cadena. Si quedan menos de `n` caracteres para llegar al final del fichero, devolverá todos los que quedan. Si entre los caracteres se encuentran símbolos de nueva línea, espacios, etc., también los devuelve.
-- **`file-at-end¿**: no es una instrucción que devuelve datos leídos del fichero; su función es leer si el siguiente carácter en el fichero es el de fin de fichero, devolviendo un valor booleano indicando si es así o no ^[Al usar esta instrucción en una estructura repetitiva podremos controlar la lectura del fichero completo si desconocemos su tamaño exacto.].
+- **`file-at-end?`**: no es una instrucción que devuelve datos leídos del fichero; su función es leer si el siguiente carácter en el fichero es el de fin de fichero, devolviendo un valor booleano indicando si es así o no ^[Al usar esta instrucción en una estructura repetitiva podremos controlar la lectura del fichero completo si desconocemos su tamaño exacto.].
 
 Las primitivas que nos permiten escribir datos en los ficheros son
 adaptaciones (y con el mismo comportamiento) de las primitivas que
 vimos para salida en el apartado anterior:
 **`file-print`**, **`file-show`**,
-**`file-type`** y `**file-write**`.
+**`file-type`** y **`file-write`**.
 
 Como ejemplo, el siguiente código graba las coordenadas de cada
 tortuga en un fichero y, después de situarlas aleatoriamente en el
@@ -411,22 +411,33 @@ end
 
 ## Ejercicios
 
-1. Realiza extensiones al ejemplo de las tortugas pintoras. Por ejemplo, añadiendo comportamientos a los pinceles, tipos de pinceles, cambios cromáticos, etc. Intenta crear comportamientos que simulen diversos estilos (puntillismo, Van Gogh, abstracto, etc.). Añade una opción para grabar una película de cómo se puede ir formando el dibujo final.
-2. Escribe un procedimiento que lea un fichero de texto y lo muestre completo en el centro de comandos o en el control **output** (en caso de que exista).
-3. Escribe un procedimiento que reciba como dato de entrada un fichero y realice una copia de seguridad del mismo, copiando su contenido en otro que tendrá el mismo nombre que el original, pero con extensión .bak.
-4. **Grabación/lectura de gráficas**:
+!!!ejercicio:#
+    Realiza extensiones al ejemplo de las tortugas pintoras. Por ejemplo, añadiendo comportamientos a los pinceles, tipos de pinceles, cambios cromáticos, etc. Intenta crear comportamientos que simulen diversos estilos (puntillismo, Van Gogh, abstracto, etc.). Añade una opción para grabar una película de cómo se puede ir formando el dibujo final.
 
-   1. Genera un modelo que tenga un reporte para calcular una función matemática (por ejemplo, $y= x^2$).
-   2. Genera un procedimiento que vaya grabando en un fichero ^[El nombre del fichero será seleccionado por el usuario.] los pares de puntos $(x,f(x))$.
-   3. Genera otro procedimiento que permita leer los puntos almacenados en el fichero anterior y representarlos en un **plot**.
-   4. Repite el procedimiento con distintas funciones matemáticas.
-5. Escribe un programa que lea un fichero de texto y vuelque su contenido en una lista, de forma que sus elementos sean las palabras ^[Puedes hacer también variantes en la que los elementos sean los caracteres o las líneas.].
-6. Escribe procedimientos que reciban el nombre de un fichero y realicen las siguientes operaciones:
+!!!ejercicio:#
+    Escribe un procedimiento que lea un fichero de texto y lo muestre completo en el centro de comandos o en el control **output** (en caso de que exista).
 
-   1. `Caracteres f`: devuelva el número de caracteres que tiene el fichero `f`.
-   2. `Palabras f`: devuelva el número de palabras que tiene el fichero `f`.
-   3. `Cabecera f N`: devuelva las `N` primeras líneas del fichero `f`.
-   4. `Pie f N`: devuelva las `N` últimas líneas del fichero `f`.
-   5. `Contraccion f N`: devuelva los `N` primeros caracteres de cada línea de `f`, seguidos de puntos suspensivos en caso de que la línea haya sido cortada.
-   6. `Resumen f`: devuelva un resumen del fichero haciendo uso de los procedimientos anteriores.
-7. Para algunos de los modelos que hemos visto y que usan variables globales por medio de controles en el interfaz, escribe procedimientos que permitan cargar y grabar configuraciones del modelo en el que se almacenen los valores de estas variables.
+!!!ejercicio:#
+    Escribe un procedimiento que reciba como dato de entrada un fichero y realice una copia de seguridad del mismo, copiando su contenido en otro que tendrá el mismo nombre que el original, pero con extensión .bak.
+
+!!!ejercicio:# Grabación/lectura de gráficas
+    1. Genera un modelo que tenga un reporte para calcular una función matemática (por ejemplo, $y= x^2$).
+    2. Genera un procedimiento que vaya grabando en un fichero ^[El nombre del fichero será seleccionado por el usuario.] los pares de puntos $(x,f(x))$.
+    3. Genera otro procedimiento que permita leer los puntos almacenados en el fichero anterior y representarlos en un **plot**.
+    4. Repite el procedimiento con distintas funciones matemáticas.
+
+!!!ejercicio:#
+    Escribe un programa que lea un fichero de texto y vuelque su contenido en una lista, de forma que sus elementos sean las palabras ^[Puedes hacer también variantes en la que los elementos sean los caracteres o las líneas.].
+
+!!!ejercicio:#
+    Escribe procedimientos que reciban el nombre de un fichero y realicen las siguientes operaciones:
+
+    1. `Caracteres f`: devuelva el número de caracteres que tiene el fichero `f`.
+    2. `Palabras f`: devuelva el número de palabras que tiene el fichero `f`.
+    3. `Cabecera f N`: devuelva las `N` primeras líneas del fichero `f`.
+    4. `Pie f N`: devuelva las `N` últimas líneas del fichero `f`.
+    5. `Contraccion f N`: devuelva los `N` primeros caracteres de cada línea de `f`, seguidos de puntos suspensivos en caso de que la línea haya sido cortada.
+    6. `Resumen f`: devuelva un resumen del fichero haciendo uso de los procedimientos anteriores.
+
+!!!ejercicio:#
+    Para algunos de los modelos que hemos visto y que usan variables globales por medio de controles en el interfaz, escribe procedimientos que permitan cargar y grabar configuraciones del modelo en el que se almacenen los valores de estas variables.

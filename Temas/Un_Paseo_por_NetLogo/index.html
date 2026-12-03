@@ -1,7 +1,7 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Un paseo por NetLogo. Antecedentes y entorno
 
-![](img/image04.jpg width=416px)
+![](img/image04.jpg width=100%)
 
 Debemos iniciar este libro con una breve revisión de qué significa
 modelar, del papel que juega en el proceso de experimentación y
@@ -104,7 +104,7 @@ acumulada en diversas disciplinas que hacen uso del modelado como
 herramienta esencial, se han destacado las siguientes fases para
 construir un buen modelo:
 
-![](img/image22.png width=340px)
+![](img/image22.png width=60%)
 
 1. A partir del fenómeno real, tras una fase de interpretación
    de las observaciones pasamos a otra de formalización (haciendo uso
@@ -140,7 +140,7 @@ brinda la gran ventaja de ofrecer en un solo bloque una herramienta
 capaz de abordar prácticamente todo el proceso de modelado que hemos
 expuesto.
 
-![](img/image23.png width=378px)
+![](img/image23.png width=60%)
 
 Al tratarse de un lenguaje de programación, el proceso de
 implementación es natural en NetLogo; aunque, gracias al tipo de
@@ -158,46 +158,14 @@ La mejor definición de lo que puede ser esta herramienta la aportan
 sus propios creadores ^[Fue creado en 1999 por Uri Wilensky y ha estado en desarrollo ininterrumpido desde entonces en el *Center for Connected Learning and Computer-Based Modeling*, de la Universidad de Northwestern, Evanston, Illinois.] que, como
 dicen en el manual online de NetLogo:
 
-- es un entorno de programación para la simulación de fenómenos
-  naturales y sociales.
-- es suficientemente simple para estudiantes y profesores, y
-  suficientemente avanzado para que sirva de herramienta potente a
-  investigadores de muchas áreas.
-- permite a los usuarios cargar simulaciones y *jugar*
-  con ellas, explorando sus comportamientos bajo condiciones
-  cambiantes. Y también proporciona un entorno de desarrollo que
-  permite a estudiantes, profesores y creadores de currículos crear
-  sus propios modelos.
-- es especialmente adecuado para el modelado de sistemas
-  complejos que evolucionan en el tiempo. El programador puede dar
-  instrucciones a cientos o miles de *agentes* ^[Por ahora es suficiente con pensar en un *agente* como un individuo que es capaz de trabajar de forma autónoma y que interactúa con su entorno y otros agentes.] que actúan
-  independientemente, lo que hace posible explorar las conexiones
-  entre el comportamiento de los individuos a nivel local (nivel
-  **micro**) y los patrones que emergen de sus interacciones a
-  nivel global (nivel **macro**).
-- representa a la siguiente generación de lenguajes de modelado
-  *multiagente* ^[*Multiagente* significa que no trabaja con un solo individuo, sino con un grupo de ellos.], que
-  incluyen, entre otros, a **StarLogo** y **StarLogo TNG**.
-- tiene una extensa documentación y numerosos tutoriales. También
-  viene con la **Biblioteca de Modelos**, una gran colección de
-  simulaciones predefinidas que pueden ser usadas y modificadas. Estas
-  simulaciones abordan contenido de áreas de las ciencias naturales y
-  sociales, incluyendo biología, medicina, física, química,
-  matemáticas, computación, economía y psicología social. Muchos
-  currículos basados en modelos desarrollados con esta herramienta
-  están disponibles en la biblioteca, y hay más en desarrollo.
-- también puede ayudar a crear simulaciones participativas en
-  clase con una herramienta llamada **HubNet** ^[A través de una red de ordenadores o haciendo uso de dispositivos móviles. Actualmente únicamente soporta las calculadoras gráficas de Texas Instruments como ejemplo de dispositivo móvil, pero está en marcha su adaptación a tabletas y smartphones.] que trae
-  incorporada, de forma que cada estudiante puede controlar uno de los
-  agentes en una simulación.
-- se ejecuta en una máquina virtual Java (JVM), por tanto, funciona
-  en todas las plataformas principales (Mac, Windows, Linux, y otras).
-  Se puede ejecutar como una aplicación independiente, pero los
-  modelos diseñados en él también pueden ejecutarse como applets de
-  Java en un navegador web. También permite trabajar por medio de la
-  línea de comandos y por manipulación directa desde otros lenguajes
-  de programación y/o herramientas, ya que proporciona una interfaz de
-  comunicación para su manejo a bajo nivel.
+- es un entorno de programación para la simulación de fenómenos naturales y sociales.
+- es suficientemente simple para estudiantes y profesores, y suficientemente avanzado para que sirva de herramienta potente a investigadores de muchas áreas.
+- permite a los usuarios cargar simulaciones y *jugar* con ellas, explorando sus comportamientos bajo condiciones cambiantes. Y también proporciona un entorno de desarrollo que permite a estudiantes, profesores y creadores de currículos crear sus propios modelos.
+- es especialmente adecuado para el modelado de sistemas complejos que evolucionan en el tiempo. El programador puede dar instrucciones a cientos o miles de *agentes* ^[Por ahora es suficiente con pensar en un *agente* como un individuo que es capaz de trabajar de forma autónoma y que interactúa con su entorno y otros agentes.] que actúan independientemente, lo que hace posible explorar las conexiones entre el comportamiento de los individuos a nivel local (nivel **micro**) y los patrones que emergen de sus interacciones a nivel global (nivel **macro**).
+- representa a la siguiente generación de lenguajes de modelado *multiagente* ^[*Multiagente* significa que no trabaja con un solo individuo, sino con un grupo de ellos.], que incluyen, entre otros, a **StarLogo** y **StarLogo TNG**.
+- tiene una extensa documentación y numerosos tutoriales. También viene con la **Biblioteca de Modelos**, una gran colección de simulaciones predefinidas que pueden ser usadas y modificadas. Estas simulaciones abordan contenido de áreas de las ciencias naturales y sociales, incluyendo biología, medicina, física, química, matemáticas, computación, economía y psicología social. Muchos   currículos basados en modelos desarrollados con esta herramienta están disponibles en la biblioteca, y hay más en desarrollo.
+- también puede ayudar a crear simulaciones participativas en clase con una herramienta llamada **HubNet** ^[A través de una red de ordenadores o haciendo uso de dispositivos móviles. Actualmente únicamente soporta las calculadoras gráficas de Texas Instruments como ejemplo de dispositivo móvil, pero está en marcha su adaptación a tabletas y smartphones.] que trae incorporada, de forma que cada estudiante puede controlar uno de los agentes en una simulación.
+- se ejecuta en una máquina virtual Java (JVM), por tanto, funciona en todas las plataformas principales (Mac, Windows, Linux, y otras). Se puede ejecutar como una aplicación independiente, pero los modelos diseñados en él también pueden ejecutarse como applets de Java en un navegador web. También permite trabajar por medio de la línea de comandos y por manipulación directa desde otros lenguajes de programación y/o herramientas, ya que proporciona una interfaz de comunicación para su manejo a bajo nivel.
 
 Además, se debe añadir que en la actualidad NetLogo es un proyecto
 de  software libre que está siendo mantenido por una comunidad
@@ -217,7 +185,7 @@ aprendizaje, por lo que ha sido usado durante mucho tiempo como
 primera aproximación para mostrar los principios de programación a
 niños y jóvenes (figura [[##fig-tortugareal]]).
 
-![Figura [fig-tortugareal]: Implementación hardware de una tortuga para dibujar.](img/tortuga_valiant.jpg width=188px)
+![Figura [fig-tortugareal]: Implementación hardware de una tortuga para dibujar.](img/tortuga_valiant.jpg width=50%)
 
 Sin embargo, a pesar de estas intenciones didácticas, no debemos
 creer  que es un lenguaje pobre, ya que dispone de todas las
@@ -231,7 +199,7 @@ permiten la realización de figuras geométricas por medio de
 instrucciones básicas, y que, como podemos ver en la figura
 [[##fig-tortugareal]], incluso a veces han tomado forma física.
 
-![](img/tortuga_cuadrado.svg width=227px)
+![](img/tortuga_cuadrado.svg width=50%)
 
 Aunque realmente hablamos de Logo como *un lenguaje*, se
 corresponde  con una familia de lenguajes similares entre sí y no
@@ -254,7 +222,7 @@ importantes que detallamos en los siguientes puntos ^[Si no has sido usuario de 
   Comandos**. En los siguientes capítulos profundizaremos en estos dos
   elementos.
 - Las funciones que devuelven valores deben ser definidas con
-  la palabra clave `**to-report**`, y en estos casos, el
+  la palabra clave **`to-report`**, y en estos casos, el
   comando para devolver un valor ha de ser **`report`**.
 - Al definir un procedimiento que admite parámetros de entrada,
   éstos deben estar encerrados entre corchetes.
@@ -271,13 +239,13 @@ importantes que detallamos en los siguientes puntos ^[Si no has sido usuario de 
   *lambda* ^[Una función *lambda* es una función anónima, a la que no se le pone nombre, y que puede ser tratada como cualquier otro dato del programa.]) proporcionan una característica
   novedosa que ya es habitual en los lenguajes Lisp modernos, pero no
   en los Logos clásicos.
-- Las estructuras de control, como `**if**` o
-  `**while**`, son formas especiales, y no funciones
+- Las estructuras de control, como **`if`** o
+  **`while`**, son formas especiales, y no funciones
   ordinarias. Las formas especiales no se pueden definir, por lo que
   no se pueden crear nuevas estructuras de
   control ^[Parte de esta funcionalidad se puede conseguir por medio de las **tasks**, como veremos más adelante.].
-- El comando `**run**` de NetLogo actúa sobre
-  `**tasks**` y cadenas, pero no sobre listas, y no
+- El comando **`run`** de NetLogo actúa sobre
+  **`tasks`** y cadenas, pero no sobre listas, y no
   permite la definición ni redefinición de procedimientos.
 
 Y, desde luego, NetLogo nos ofrece una capacidad fundamental que no
@@ -295,14 +263,15 @@ que admite la posibilidad de grabar los modelos como
 1. Tener el programa instalado y abrir el modelo desde la
    aplicación.
 
-   ![](img/image07.jpg width=265px)
+   ![](img/image07.jpg)
+
 2. Por medio de un navegador web accediendo (en local o en un
    servidor en internet) al fichero asociado al applet. Esta modalidad
    presenta algunas limitaciones si se quiere hacer uso de
    funcionalidades especiales ^[Además de las propias restricciones impuestas por medidas de seguridad en la ejecución de applets, algunas extensiones pueden no funcionar en modo applet.],
    pero admite la casi totalidad de ejemplos habituales.
 
-   ![](img/image03.jpg width=246px)
+   ![](img/image03.jpg)
 
 A pesar de que ambas son válidas para la ejecución interactiva de
 los modelos y su uso del interfaz, hay notables diferencias entre
@@ -343,7 +312,7 @@ Al abrir la aplicación lo primero que debe llamar nuestra atención
 es  la existencia de 3 pestañas que contienen las secciones
 principales sobre las que definiremos nuestros modelos:
 
-![](img/image01.png width=265px)
+![](img/image01.png)
 
 1. **Pestaña de interfaz** (**Interface**): en la que se
    representa el mundo en el que se ejecutan las simulaciones, y donde
@@ -354,12 +323,13 @@ principales sobre las que definiremos nuestros modelos:
    aclarar conceptos de programación, explicar su funcionamiento, el
    modelo real que simula, etc. ^[El editor que proporciona es muy sencillo pero, usando un formato parecido al de las wikis, podemos conseguir resultados similares a los de cualquier página HTML.]
 
-   ![](img/image15.png width=265px)
+   ![](img/image15.png)
+
 3. **Pestaña de código** (**Code**): donde se escriben
    los procedimientos y declaraciones que definen el comportamiento del
    modelo ^[Proporciona las herramientas mínimas imprescindibles para una correcta edición del código.].
 
-   ![](img/image00.png width=265px)
+   ![](img/image00.png)
 
 Como es habitual en todos los programas que trabajan con ventanas,
 en el menú superior encontraremos, además de las habituales opciones
@@ -375,7 +345,7 @@ Algunas de las más importantes son:
   desde algunas secciones del programa, puede usarse para seleccionar
   colores de forma interactiva.
 
-  ![](img/image11.png width=265px)
+  ![](img/image11.png)
 
 !!!actividad:#
     Abre esta herramienta y acostúmbrate al
@@ -391,7 +361,7 @@ Algunas de las más importantes son:
   formas de otros modelos ya creados y de una librería que se precarga
   con el programa.
 
-  ![](img/image08.png width=208px)
+  ![](img/image08.png)
 
 !!!actividad:#
     Carga algunas formas en el editor para ver
@@ -404,24 +374,27 @@ Algunas de las más importantes son:
   para controlar su curvatura y las características visuales de las
   líneas e indicadores.
 
-  ![](img/image05.png width=113px)
+  ![](img/image05.png)
+
 - **BehaviorSpace**: Permite definir y lanzar conjuntos
   de experimentos sobre el modelo y grabar automáticamente todos sus
   resultados para ser analizados posteriormente con herramientas
   externas ^[Además, si disponemos de un ordenador con multiprocesador, permite hacer paralelismo real en su ejecución, lanzando experimentos independientes en cada uno de ellos.].
 
-  ![](img/image09.png width=265px)
+  ![](img/image09.png)
+
 - **System Dynamics Modeler**: Abre una funcionalidad de
   NetLogo que permite diseñar un modelo de NetLogo por medio de
   técnicas habituales y estandarizadas de sistemas
   dinámicos ^[En la actualidad tiene muy poco uso, aunque es una funcionalidad que para ciertos tipos de problemas puede resultar muy cómoda.].
 
-  ![](img/image10.png width=265px)
+  ![](img/image10.png)
+
 - **HubNet Client Editor**: Abre el editor de interfaces de
   clientes para los experimentos colaborativos que se pueden ejecutar
   por medio de **HubNet**.
 
-  ![](img/image14.png width=265px)
+  ![](img/image14.png)
 
 ## La Biblioteca de modelos
 
@@ -432,14 +405,14 @@ ser ejecutados y modificados), y que recorren prácticamente
 cualquier área de conocimiento en el que el modelado de experimentos
 pueda tener sentido.
 
-![Figura [fig-menuficheros]: Menú de Ficheros.](img/image06.png width=188px)
+![Figura [fig-menuficheros]: Menú de Ficheros.](img/image06.png)
 
 Por medio del menú de **Ficheros** (figura
 [[##fig-menuficheros]])  podemos acceder al navegador de modelos
 (**Models Library**), que nos muestra un árbol de carpetas con
 los modelos agrupados según un criterio muy claro:
 
-![](img/image12.png width=302px)
+![](img/image12.png)
 
 - **Sample Models**: Contiene los modelos clasificados
   según el área de conocimiento al que pertenecen (Arte, Biología,
@@ -537,81 +510,88 @@ cuidado ^[Debe tenerse en cuenta que casi todo el material disponible en la actu
 
 ## Ejercicios
 
-1. Abre la herramienta de creación de formas de tortugas y crea
-   alguna que puedas usar posteriormente en los modelos que haremos a
-   lo largo del libro.
-2. Visita el repositorio de NetLogo en GitHub y busca información
-   acerca del proyecto y su comunidad de desarrolladores.
-3. Biblioteca de modelos:
+!!!ejercicio:#
+    Abre la herramienta de creación de formas de tortugas y crea
+    alguna que puedas usar posteriormente en los modelos que haremos a
+    lo largo del libro.
 
-   1. **Diffusion Graphics** (figura [[##fig-d-g]]):
+!!!ejercicio:#
+    Visita el repositorio de NetLogo en GitHub y busca información
+    acerca del proyecto y su comunidad de desarrolladores.
 
-      1. Localiza el modelo **Diffusion Graphics** que viene bajo
-         la clasificación **Art** y cárgalo en NetLogo.
-      2. Ejecuta varios experimentos cambiando el *número de tortugas*
-         iniciales, el *coeficiente de difusión* y la
-         *velocidad* de las tortugas.
+!!!ejercicio:# Biblioteca de modelos
+    1. **Diffusion Graphics** (figura [[##fig-d-g]]):
 
-         ![Figura [fig-d-g]: Diffusion Graphics.](img/image16.png width=188px)
-      3. Abre la **pestaña de información** y lee las explicaciones y
-         comentarios del modelo.
-      4. Abre la **pestaña de Código** y échale un vistazo a los
-         procedimientos y las instrucciones que aparecen en ellos.
-   2. **Termites** (figura [[##fig-ter]]):
+       1. Localiza el modelo **Diffusion Graphics** que viene bajo
+          la clasificación **Art** y cárgalo en NetLogo.
+       2. Ejecuta varios experimentos cambiando el *número de tortugas*
+          iniciales, el *coeficiente de difusión* y la
+          *velocidad* de las tortugas.
 
-      ![Figura [fig-ter]: Termites.](img/image17.png width=188px)
+          ![Figura [fig-d-g]: Diffusion Graphics.](img/image16.png)
 
-      1. Localiza el modelo **Termites** en el apartado
-         **Biology** y cárgalo en NetLogo.
-      2. Lee el apartado de información para hacerte una idea de lo
-         que pretende el modelo y el papel que juegan los parámetros.
-      3. Cuando una termita recoge madera ¿de qué color se muestra?
-         Busca en la **pestaña de código** el lugar donde se asigna este
-         color y haz que cambie a verde (`green`).
-   3. **Flocking** (figura [[##fig-flock]]):
+       3. Abre la **pestaña de información** y lee las explicaciones y
+          comentarios del modelo.
+       4. Abre la **pestaña de Código** y échale un vistazo a los
+          procedimientos y las instrucciones que aparecen en ellos.
+    2. **Termites** (figura [[##fig-ter]]):
 
-      1. Localiza el modelo **Flocking** en el apartado
-         **Biology** y cárgalo en NetLogo.
+       ![Figura [fig-ter]: Termites.](img/image17.png)
 
-         ![Figura [fig-flock]: Flocking.](img/image18.png width=188px)
-      2. Lee el apartado de información para hacerte una idea de lo
-         que pretende el modelo.
-      3. ¿Cuál es el papel de cada uno de los seis parámetros?
-      4. Comprueba que  los valores de los parámetros cargados por defecto
-         producen un comportamiento de organización en las tortugas y en un
-         periodo de tiempo relativamente corto todas se orientan en la misma
-         dirección.
-      5. ¿Cómo varía el tiempo que tarda el grupo en ordenarse completamente
-         respecto de los parámetros *visión* (`vision`) y
-         *separación mínima* (`minimum-separation`)? ¿y
-         respecto del *número de tortugas*?
-      6. Una vez consensuada la orientación del vuelo, ¿qué ocurre si variamos
-         el valor de los parámetros anteriores?
-   4. **Traffic grid** (figura [[##fig-tg]]):
+       1. Localiza el modelo **Termites** en el apartado
+          **Biology** y cárgalo en NetLogo.
+       2. Lee el apartado de información para hacerte una idea de lo
+          que pretende el modelo y el papel que juegan los parámetros.
+       3. Cuando una termita recoge madera ¿de qué color se muestra?
+          Busca en la **pestaña de código** el lugar donde se asigna este
+          color y haz que cambie a verde (`green`).
+    3. **Flocking** (figura [[##fig-flock]]):
 
-      ![Figura [fig-tg]: Traffic grid.](img/image19.png width=188px)
+       1. Localiza el modelo **Flocking** en el apartado
+          **Biology** y cárgalo en NetLogo.
 
-      1. Localiza el modelo **Traffic grid**  que viene bajo la
-         clasificación **Social Science** y cárgalo en NetLogo.
-      2. Inspecciona la **pestaña de información** para saber lo
-         que hace el modelo y el significado de sus parámetros, así como del
-         papel que juegan los diversos controles de su interfaz
-         (**botones**, **sliders** y **switches**).
-      3. Observa las diferencias en la simulación dependiendo de si
-         los semáforos están encendidos o no.
-   5. **Fire** (figura [[##fig-fire]]):
+          ![Figura [fig-flock]: Flocking.](img/image18.png)
 
-      ![Figura [fig-fire]: Fire.](img/image20.png width=188px)
+       2. Lee el apartado de información para hacerte una idea de lo
+          que pretende el modelo.
+       3. ¿Cuál es el papel de cada uno de los seis parámetros?
+       4. Comprueba que  los valores de los parámetros cargados por defecto
+          producen un comportamiento de organización en las tortugas y en un
+          periodo de tiempo relativamente corto todas se orientan en la misma
+          dirección.
+       5. ¿Cómo varía el tiempo que tarda el grupo en ordenarse completamente
+          respecto de los parámetros *visión* (`vision`) y
+          *separación mínima* (`minimum-separation`)? ¿y
+          respecto del *número de tortugas*?
+       6. Una vez consensuada la orientación del vuelo, ¿qué ocurre si variamos
+          el valor de los parámetros anteriores?
+    4. **Traffic grid** (figura [[##fig-tg]]):
 
-      1. Localiza el modelo **Fire** en el apartado
-         **Earth Science** y cárgalo. Este modelo simula la propagación
-         de un fuego por un bosque.
-      2. Ejecuta el modelo para diferentes valores del **slider**
-         `density` y observa la proporción del bosque que es quemado en cada caso.
-      3. Comprueba que existe un valor de *densidad crítica* (alrededor
-         del 60%) de modo que para densidades superiores a éste el incendio
-         se propaga casi por todo el bosque, mientras que si la densidad
-         permanece por debajo de él la proporción de bosque quemado es
-         relativamente pequeña.
-4. Apúntate al grupo de usuarios de NetLogo y revisa las dudas y
-   soluciones que se han producido en las últimas fechas.
+       ![Figura [fig-tg]: Traffic grid.](img/image19.png)
+
+       1. Localiza el modelo **Traffic grid**  que viene bajo la
+          clasificación **Social Science** y cárgalo en NetLogo.
+       2. Inspecciona la **pestaña de información** para saber lo
+          que hace el modelo y el significado de sus parámetros, así como del
+          papel que juegan los diversos controles de su interfaz
+          (**botones**, **sliders** y **switches**).
+       3. Observa las diferencias en la simulación dependiendo de si
+          los semáforos están encendidos o no.
+    5. **Fire** (figura [[##fig-fire]]):
+
+       ![Figura [fig-fire]: Fire.](img/image20.png)
+
+       1. Localiza el modelo **Fire** en el apartado
+          **Earth Science** y cárgalo. Este modelo simula la propagación
+          de un fuego por un bosque.
+       2. Ejecuta el modelo para diferentes valores del **slider**
+          `density` y observa la proporción del bosque que es quemado en cada caso.
+       3. Comprueba que existe un valor de *densidad crítica* (alrededor
+          del 60%) de modo que para densidades superiores a éste el incendio
+          se propaga casi por todo el bosque, mientras que si la densidad
+          permanece por debajo de él la proporción de bosque quemado es
+          relativamente pequeña.
+
+!!!ejercicio:#
+    Apúntate al grupo de usuarios de NetLogo y revisa las dudas y
+    soluciones que se han producido en las últimas fechas.

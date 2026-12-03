@@ -25,7 +25,7 @@ entre átomos de una molécula, etc.) o relaciones abstractas (por
 ejemplo, podemos conectar dos números si tienen algún divisor común,
 palabras que mantienen relaciones semánticas, etc.).
 
-![Figura [fig-carretera]: Red de carreteras.](img/image12.png width=188px)
+![Figura [fig-carretera]: Red de carreteras.](img/image12.png)
 
 Una vez representado nuestro problema mediante un grafo,
 descubriremos que muchas de las preguntas que el fenómeno real nos
@@ -87,7 +87,7 @@ mediante un par de nodos, $l=(i,j)$; también suele ser denotado por
 $l_{ij}$, en el que el orden de los nodos no importa (figura
 [[##fig-nodirigido]]).
 
-![Figura [fig-nodirigido]: Grafo no dirigido.](img/image18.png width=151px)
+![Figura [fig-nodirigido]: Grafo no dirigido.](img/image18.png)
 
 En los **grafos dirigidos** cada lado, $l$, lleva una
 orientación determinada por el orden de escritura de los nodos, de
@@ -96,7 +96,7 @@ indica un lado dirigido del nodo $i$ al nodo $j$, mientras que
 $l_{ji}$ representa el lado que va dirigido desde $j$ hasta $i$
 (figura [[##fig-dirigido]]).
 
-![Figura [fig-dirigido]: Grafo  dirigido.](img/image17.png width=151px)
+![Figura [fig-dirigido]: Grafo  dirigido.](img/image17.png)
 
 En general si $l=l_{ij}$ diremos que el lado $l$ es
 **incidente** en los nodos $i$ y $j$, o que une los dos nodos.
@@ -108,7 +108,7 @@ tampoco que puedan existir dos nodos conectados por dos o más lados
 distintos. Los **multigrafos** son aquellos grafos en los que
 sí se permite este tipo de conexiones (figura [[##fig-multigrafo]]).
 
-![Figura [fig-multigrafo]: Ejemplo de multigrafo.](img/image06.png width=151px)
+![Figura [fig-multigrafo]: Ejemplo de multigrafo.](img/image06.png)
 
 también son interesantes los **grafos con peso** o
 **ponderados**, en los que cada lado, $l$, lleva asociado un
@@ -133,7 +133,7 @@ entre sí los dos nodos que lo delimitan en la sucesión (figura
 [[##fig-camino]]).
 
 ![Figura [fig-camino]: Ejemplo de camino entre los nodos 4 y 5. Observa que no es
-el más corto entre esos dos nodos.](img/image19.png width=151px)
+el más corto entre esos dos nodos.](img/image19.png)
 
 La **longitud del camino** es el número de lados de la cadena.
 Un **trail** es un camino en el que no se repiten lados y un
@@ -172,14 +172,14 @@ radica en que los árboles son grafos que conectan todos los nodos
 utilizando el menor número posible de aristas (figura
 [[##fig-arbol]]).
 
-![Figura [fig-arbol]: Ejemplo de árbol.](img/image15.png width=151px)
+![Figura [fig-arbol]: Ejemplo de árbol.](img/image15.png)
 
 ## Representación de grafos en NetLogo
 
 Pero volvamos a NetLogo. Visto lo anterior, no resulta difícil
 imaginar que la manera en la que vamos a conseguir representar
 grafos pasa por construir agentes de tipo enlace
-(`**link**`) entre pares de agentes móviles (de tipo
+(**`link`**) entre pares de agentes móviles (de tipo
 tortuga). De esta forma, los nodos del grafo se representan por los
 agentes de tipo `turtle`, y las relaciones del grafo vienen
 representadas por medio de agentes de tipo `link`.
@@ -201,7 +201,7 @@ acceder, como en los otros casos, seleccionándola en el menú
 emergente que aparece al hacer clic con el botón derecho sobre el
 enlace (figura [[##fig-proplink]]).
 
-![Figura [fig-proplink]: Ventana de inspección de links.](img/image08.png width=151px)
+![Figura [fig-proplink]: Ventana de inspección de links.](img/image08.png)
 
 - **`end1`**, **`end2`**: representan
   los dos extremos del enlace, es decir, qué agentes móviles son los
@@ -286,7 +286,7 @@ entrada el número de nodos y genere un grafo no dirigido que conecte
 todos los nodos entre sí; es decir, un grafo completo (figura
 [[##fig-completo]]):
 
-![Figura [fig-completo]: Grafo completo en el toro.](img/image02.png width=151px)
+![Figura [fig-completo]: Grafo completo en el toro.](img/image02.png)
 
 ~~~~ netlogo
 to Grafo-Completo [n]
@@ -315,7 +315,7 @@ Destaquemos dos detalles:
    límites. La figura [[##fig-completo2]] muestra el mismo grafo
    completo, pero sin las identificaciones entre límites del mundo.
 
-   ![Figura [fig-completo2]: Grafo completo.](img/image01.png width=151px)
+   ![Figura [fig-completo2]: Grafo completo.](img/image01.png)
 
 también podemos pedirles a los links que realicen una acción tras
 ser creados. Por ejemplo:
@@ -356,7 +356,7 @@ El reporte más simple para obtener los vecinos de una tortuga es
 tortugas que están conectadas con ella por medio de enlaces no
 dirigidos. Por ejemplo (figura [[##fig-grafovecinos]]):
 
-![Figura [fig-grafovecinos]: Vecinos en el grafo.](img/image05.png width=151px)
+![Figura [fig-grafovecinos]: Vecinos en el grafo.](img/image05.png)
 
 ~~~~ netlogo
 ask one-of turtles [
@@ -377,7 +377,7 @@ caso general son, respectivamente:
 [[##fig-vecinosdirigidos]]). O en sus versiones para razas:
 **in-raza-neighbors**, **out-raza-neighbors**.
 
-![Figura [fig-vecinosdirigidos]: Vecinos en el grafo dirigido.](img/image10.png width=151px)
+![Figura [fig-vecinosdirigidos]: Vecinos en el grafo dirigido.](img/image10.png)
 
 ~~~~ netlogo
 ask one-of turtles [
@@ -444,7 +444,7 @@ enlaces a los que pertenece ejecutando los siguientes reportes:
   devuelve el conjunto de todos los enlaces dirigidos (de tipo
   `raza`) que salen del agente.
 
-![Figura [fig-grado]: Grado de los nodos de un grafo.](img/image09.png width=151px)
+![Figura [fig-grado]: Grado de los nodos de un grafo.](img/image09.png)
 
 ~~~~ netlogo
   ask turtles [ set label count my-links ]
@@ -468,7 +468,7 @@ link-set [links] of turtles with [ color = blue ]
 
 O, por ejemplo (figura [[##fig-link-set]]):
 
-![Figura [fig-link-set]: Ejemplo de uso de `link-set`.](img/image07.png width=151px)
+![Figura [fig-link-set]: Ejemplo de uso de `link-set`.](img/image07.png)
 
 ~~~~ netlogo
 ask one-of turtles [
@@ -494,7 +494,7 @@ Un enlace se puede establecer  como una *atadura*
 movimiento de uno de ellos afecte al otro y provoque cambios en su
 localización y orientación. Para controlar el tipo de atadura que un
 enlace produce entre los nodos que conecta podemos asignar alguno de
-los valores siguientes a la propiedad `**tie-mode**` del
+los valores siguientes a la propiedad **`tie-mode`** del
 enlace:
 
 - **none**: no existe atadura entre los agentes y sus movimientos
@@ -532,7 +532,7 @@ llegar a ser tan complejas, que muchas veces una buena distribución
 visual es el mejor modo de aproximarnos a entenderlas.
 
 NetLogo proporciona un conjunto de procedimientos automáticos de
-distribución (`**layouts**`) que es aconsejable conocer
+distribución (**`layouts`**) que es aconsejable conocer
 para poder extraer más conocimiento de las redes que se construyan.
 
 ### distribución circular
@@ -547,7 +547,7 @@ general, espera que `nodos` sea un conjunto de agentes, pero
 si se le pasa una lista de agentes usa el orden de la lista para
 ordenar los nodos por ángulos crecientes.
 
-![Figura [fig-circular]: Ejemplo de distribución circular.](img/image00.png width=151px)
+![Figura [fig-circular]: Ejemplo de distribución circular.](img/image00.png)
 
 ### distribución radial
 
@@ -563,7 +563,7 @@ distribución ^[A diferencia de la distribución circular, donde no tiene sentid
 árbol (figura [[##fig-radial]]). El proceso interno que se sigue en
 la distribución de los nodos es el siguiente:
 
-![Figura [fig-radial]: Ejemplo de distribución radial.](img/image04.png width=151px)
+![Figura [fig-radial]: Ejemplo de distribución radial.](img/image04.png)
 
 1. Toma el agente que será `raíz` y lo sitúa en el origen del mundo.
 2. Los `nodos` que están conectados con él por medio de `enlaces` los sitúa en círculo alrededor de él.
@@ -601,7 +601,7 @@ sirven para que el procedimiento iterado no colapse en un punto.
 Puedes ver un resultado de su aplicación en la figura
 [[##fig-tutte]].
 
-![Figura [fig-tutte]: Ejemplo de distribución Tutte.](img/image11.png width=151px)
+![Figura [fig-tutte]: Ejemplo de distribución Tutte.](img/image11.png)
 
 ### distribución spring
 
@@ -626,7 +626,7 @@ El comando para obtener esta distribución es:
 
 Se deben tener en cuenta los siguientes detalles (figura [[##fig-spring]]):
 
-![Figura [fig-spring]: Ejemplo de distribución spring.](img/image03.png width=151px)
+![Figura [fig-spring]: Ejemplo de distribución spring.](img/image03.png)
 
 - sólo ordena los nodos que están en `nodos-S` y considera
   como muelles los enlaces de `enlaces-S`. Los enlaces que hay
@@ -766,7 +766,7 @@ La segunda solución la hacemos sin contador, trabajando sobre los
 vecinos de los nodos ya etiquetados ^[Es equivalente a la anterior, pero usa la información que hay en las etiquetas de los nodos directamente, sin necesidad de un contador externo.]
 (figura [[##fig-distancia]]).
 
-![Figura [fig-distancia]: Ejemplo de distancias sobre un grafo.](img/image16.png width=227px)
+![Figura [fig-distancia]: Ejemplo de distancias sobre un grafo.](img/image16.png)
 
 ~~~~ netlogo
 to Distancia-desde2 [nod]
@@ -808,7 +808,7 @@ El algoritmo es muy parecido al que se hizo para numerar los grupos
 de colores en patches, pero ahora la vecindad que se considera es la
 que viene determinada por los enlaces (figura [[##fig-componente]]):
 
-![Figura [fig-componente]: Ejemplo de cálculo de componentes.](img/image13.png width=227px)
+![Figura [fig-componente]: Ejemplo de cálculo de componentes.](img/image13.png)
 
 ~~~~ netlogo
 to componentes-conexas
@@ -851,7 +851,7 @@ end
     conectados si su distancia es menor que el radio de conectividad
     (figura [[##fig-geometrico]]).
 
-![Figura [fig-geometrico]: Ejemplo de grafo geométrico.](img/image14.png width=188px)
+![Figura [fig-geometrico]: Ejemplo de grafo geométrico.](img/image14.png)
 
 ~~~~ netlogo
 to grafo-geometrico [n r]
@@ -863,71 +863,86 @@ end
 
 ## Ejercicios
 
-1. Haz un procedimiento que, supuesto que existe un grafo
-   con nodos y links, reciba como dato de entrada dos nodos y devuelva,
-   si existe, un **camino mínimo** en el grafo que una esos dos
-   nodos ^[Puedes basarte en los que hemos visto relacionados con distancias.].
-2. Haz un procedimiento que, dado un grafo,
-   calcule su **distribución de grados** ^[La distribución de grados es el histograma asociado a los grados de los nodos.] y la
-   represente como un histograma.
-3. Haciendo uso de las instrucciones para manejar el ratón,
-   genera un procedimiento (que se ejecutará por medio de un botón
-   **forever**) que permita seleccionar un nodo de un grafo y
-   resalte las aristas incidentes en él y sus vecinos.
-4. Haz un procedimiento de **transmisión de mensajes en un
-   grafo**; dado un grafo ^[Puedes usar cualquiera de los que hemos ido generando en este capítulo.]:
+!!!ejercicio:#
+    Haz un procedimiento que, supuesto que existe un grafo
+    con nodos y links, reciba como dato de entrada dos nodos y devuelva,
+    si existe, un **camino mínimo** en el grafo que una esos dos
+    nodos ^[Puedes basarte en los que hemos visto relacionados con distancias.].
 
-   1. El usuario puede seleccionar qué nodo será el que emita por
-      primera vez el mensaje.
-   2. El procedimiento general es que cada nodo que tiene un
-      mensaje se lo transmite a sus vecinos.
-   3. El procedimiento debe acabar automáticamente si no hay más
-      opciones de transmisión. ¿Qué condiciones son necesarias para que
-      esto ocurra?
+!!!ejercicio:#
+    Haz un procedimiento que, dado un grafo,
+    calcule su **distribución de grados** ^[La distribución de grados es el histograma asociado a los grados de los nodos.] y la
+    represente como un histograma.
 
-   ¿Cuál es el número máximo de pasos que hace falta dar? ¿Tiene alguna
-   relación con alguno de los procedimientos que hemos visto antes?
-5. Busca información acerca del **coeficiente de
-   clustering** y haz un procedimiento que calcule dicho coeficiente
-   para todos los nodos de un grafo y lo use como etiqueta de cada
-   nodo. Haz una representación de la distribución (histograma) de
-   clustering del grafo.
-6. Haz un procedimiento que, dado un grafo, $G$, y un subconjunto
-   de nodos suyo, calcule el subgrafo de $G$
-   generado ^[El subgrafo generado es el mayor grafo que puedes conseguir con esos nodos y haciendo uso de aristas de $G$.] por ese subconjunto. Por ejemplo, coloreando nodos y aristas
-   para resaltarlo. Haz también una variante en la que sea un reporte
-   que devuelva el conjunto de agentes dado por las aristas que
-   correspondan.
-7. Haz un procedimiento que, dado un grafo conexo, calcule un
-   árbol dentro que tenga todos los nodos; es lo que se llama
-   *un* **árbol spanning** del grafo. Comprueba que, en
-   general, este árbol no es único (figura [[##fig-spa]]).
+!!!ejercicio:#
+    Haciendo uso de las instrucciones para manejar el ratón,
+    genera un procedimiento (que se ejecutará por medio de un botón
+    **forever**) que permita seleccionar un nodo de un grafo y
+    resalte las aristas incidentes en él y sus vecinos.
 
-   ![Figura [fig-spa]: árbol spanning de un grafo geométrico.](img/image23.png width=151px)
-8. Haciendo uso de las ataduras (`tie`) haz un
-   procedimiento que dibuje **cicloides** ^[Una *cicloide*, en su versión más simple, es una curva generada por un punto perteneciente a una circunferencia generatriz al rodar sobre una línea recta directriz sin deslizarse.]. Puedes componer
-   distintos movimientos para conseguir cicloides muy variadas:
+!!!ejercicio:#
+    Haz un procedimiento de **transmisión de mensajes en un
+    grafo**; dado un grafo ^[Puedes usar cualquiera de los que hemos ido generando en este capítulo.]:
 
-   ![](img/hipotrocoide.svg width=189px)![](img/cicloide.svg width=189px)
-9. Generación de grafos por **enlace preferencial**:
+    1. El usuario puede seleccionar qué nodo será el que emita por
+       primera vez el mensaje.
+    2. El procedimiento general es que cada nodo que tiene un
+       mensaje se lo transmite a sus vecinos.
+    3. El procedimiento debe acabar automáticamente si no hay más
+       opciones de transmisión. ¿Qué condiciones son necesarias para que
+       esto ocurra?
 
-   1. Abre el modelo **Preferential Attachment** ^[Este modelo propone un método para generar grafos que entran dentro de la denominación de Libre de escala, y que son muy habituales en redes relacionadas con sistemas complejos (figura [[##fig-libre]]).] de la
-      Biblioteca de NetLogo.
+    ¿Cuál es el número máximo de pasos que hace falta dar? ¿Tiene alguna
+    relación con alguno de los procedimientos que hemos visto antes?
 
-      ![Figura [fig-libre]: Grafo libre de escala.](img/image22.png width=188px)
-   2. Ejecuta el modelo varias veces y observa la gráfica que
-      muestra su distribución de grados y la representación
-      `log-log` de dicha distribución. ¿Qué significa que esta
-      segunda gráfica sea (aproximadamente) lineal?
-   3. Lee la información que viene en su pestaña de código e intenta
-      comprender el procedimiento que sigue para formarse.
-   4. Asigna una propiedad adicional a los nodos, y haz que la
-      probabilidad de que un nodo sea seleccionado en cada paso dependa de
-      su grado y de esta nueva propiedad (puedes introducir un
-      **slider** para controlar cuánto afecta cada una de estas
-      cantidades y observar los diversos comportamientos que surgen).
-10. **Difusión de propiedades numéricas en grafos**:
+!!!ejercicio:#
+    Busca información acerca del **coeficiente de
+    clustering** y haz un procedimiento que calcule dicho coeficiente
+    para todos los nodos de un grafo y lo use como etiqueta de cada
+    nodo. Haz una representación de la distribución (histograma) de
+    clustering del grafo.
 
+!!!ejercicio:#
+    Haz un procedimiento que, dado un grafo, $G$, y un subconjunto
+    de nodos suyo, calcule el subgrafo de $G$
+    generado ^[El subgrafo generado es el mayor grafo que puedes conseguir con esos nodos y haciendo uso de aristas de $G$.] por ese subconjunto. Por ejemplo, coloreando nodos y aristas
+    para resaltarlo. Haz también una variante en la que sea un reporte
+    que devuelva el conjunto de agentes dado por las aristas que
+    correspondan.
+
+!!!ejercicio:#
+    Haz un procedimiento que, dado un grafo conexo, calcule un
+    árbol dentro que tenga todos los nodos; es lo que se llama
+    *un* **árbol spanning** del grafo. Comprueba que, en
+    general, este árbol no es único (figura [[##fig-spa]]).
+
+    ![Figura [fig-spa]: árbol spanning de un grafo geométrico.](img/image23.png)
+
+!!!ejercicio:#
+    Haciendo uso de las ataduras (`tie`) haz un
+    procedimiento que dibuje **cicloides** ^[Una *cicloide*, en su versión más simple, es una curva generada por un punto perteneciente a una circunferencia generatriz al rodar sobre una línea recta directriz sin deslizarse.]. Puedes componer
+    distintos movimientos para conseguir cicloides muy variadas:
+
+    ![](img/hipotrocoide.svg width=26%)![](img/cicloide.svg width=26%)
+
+!!!ejercicio:# Generación de grafos por enlace preferencial
+    1. Abre el modelo **Preferential Attachment** ^[Este modelo propone un método para generar grafos que entran dentro de la denominación de Libre de escala, y que son muy habituales en redes relacionadas con sistemas complejos (figura [[##fig-libre]]).] de la Biblioteca de NetLogo.
+
+       ![Figura [fig-libre]: Grafo libre de escala.](img/image22.png)
+
+    2. Ejecuta el modelo varias veces y observa la gráfica que
+       muestra su distribución de grados y la representación
+       `log-log` de dicha distribución. ¿Qué significa que esta
+       segunda gráfica sea (aproximadamente) lineal?
+    3. Lee la información que viene en su pestaña de código e intenta
+       comprender el procedimiento que sigue para formarse.
+    4. Asigna una propiedad adicional a los nodos, y haz que la
+       probabilidad de que un nodo sea seleccionado en cada paso dependa de
+       su grado y de esta nueva propiedad (puedes introducir un
+       **slider** para controlar cuánto afecta cada una de estas
+       cantidades y observar los diversos comportamientos que surgen).
+
+!!!ejercicio:# Difusión de propiedades numéricas en grafos
     Ya hemos visto un procedimiento, llamado `diffuse`, que
     permite diseminar una propiedad entre los patches (toma una
     propiedad numérica y en cada iteración cada patch disemina una

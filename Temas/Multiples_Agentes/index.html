@@ -25,14 +25,9 @@ Y no sólo veremos que es potente, sino que además es sencillo.
 ## Actuando nada más nacer
 
 Ya sabemos que para crear una tortuga disponemos de la instrucción
-`create-turtles 1` (`crt
-1`). Es fácil suponer que si en vez de escribir 1, escribimos
-`crt 10` se crearán 10 tortugas (cada una con su
-identificador `who` distinto), y podemos comprobar
-que todas ellas nacerán en el origen de coordenadas, pero con una
-orientación y color distintos (aleatorios) (figura [[##fig-crt10]]).
+`create-turtles 1` (`crt 1`). Es fácil suponer que si en vez de escribir 1, escribimos `crt 10` se crearán 10 tortugas (cada una con su identificador `who` distinto), y podemos comprobar que todas ellas nacerán en el origen de coordenadas, pero con una orientación y color distintos (aleatorios) (figura [[##fig-crt10]]).
 
-![Figura [fig-crt10]: Efecto de la creación de 10 tortugas en el mundo.](img/image17.png width=113px)
+![Figura [fig-crt10]: Efecto de la creación de 10 tortugas en el mundo.](img/image17.png)
 
 El comando `create-turtles` tiene una estructura un poco más
 compleja y potente (hasta ahora hemos usado una versión
@@ -59,7 +54,7 @@ to setup
 end
 ~~~~
 
-![Figura [fig-azules]: Resultado de la ejecución de `setup`.](img/image02.png width=151px)
+![Figura [fig-azules]: Resultado de la ejecución de `setup`.](img/image02.png)
 
 El proceso parece ser paralelo, es decir, que lo realizan todas las tortugas
 simultáneamente, pero se trata de un efecto óptico debido a la velocidad de
@@ -71,7 +66,8 @@ ejecuta el sistema:
    del sistema, que por defecto está en **normal**, por medio del
    deslizador de velocidad que hay en la barra de botones.
 
-   ![](img/image00.png width=151px)
+   ![](img/image00.png)
+
 3. Desde el Centro de Comandos, en el contexto `observer`, ejecuta `setup`.
 
 Puedes observar que el sistema genera en un primer paso todas las
@@ -120,7 +116,7 @@ anterior, aunque hemos introducido algunas variantes para ir
 conociendo poco a poco más instrucciones de lenguaje (figura
 [[##fig-setup1]]):
 
-![Figura [fig-setup1]: Resultado de la ejecución de `setup`.](img/image16.png width=188px)
+![Figura [fig-setup1]: Resultado de la ejecución de `setup`.](img/image16.png)
 
 - Tras limpiar el mundo, les pedimos a los patches que
   elijan un color aleatorio. Cada patch realiza la acción de
@@ -138,7 +134,7 @@ a las tortugas que avancen una unidad, lo que cada una hará en la
 dirección que marque su orientación
 original ^[Aunque las tortugas están inicialmente situadas sobre los centros de los patches, al tener orientaciones aleatorias, con mucha probabilidad, tras varias ejecuciones de `avanza`, algunas de ellas acabarán ocupando zonas intermedias, porque se mueven en un mundo continuo (hasta la precisión que  permite el ordenador); pero no confundamos la zona que ocupa la tortuga con su posición: su tamaño puede hacer que quede sobre varios patches distintos pero, en cada momento, su posición es un punto del plano que se sitúa dentro de un solo patch.] (figura [[##fig-setupavanza]]).
 
-![Figura [fig-setupavanza]: Resultado de la ejecución de `avanza`.](img/image03.png width=188px)
+![Figura [fig-setupavanza]: Resultado de la ejecución de `avanza`.](img/image03.png)
 
 !!!actividad:#
     Modifica el procedimiento anterior para hacer que las tortugas
@@ -177,15 +173,12 @@ resultado de los siguientes procedimientos,que combinan el uso de
 los identificadores de patches y tortugas con la instrucción
 `ask`:
 
-![Figura [fig-unpatch]: Acción
-de `ask` sobre un patch.](img/image07.png)
-
-![Figura [fig-unatortuga]: Acción
-de `ask` sobre una tortuga.](img/image13.png)
-
 ~~~~ netlogo
 ask patch 2 2 [ set pcolor blue ]
 ~~~~
+
+![Figura [fig-unpatch]: Acción
+de `ask` sobre un patch.](img/image07.png)
 
 ~~~~ netlogo
 to UnaTortuga
@@ -194,6 +187,11 @@ to UnaTortuga
   ask turtle 1 [ set size 3 ]
 end
 ~~~~
+
+![Figura [fig-unatortuga]: Acción
+de `ask` sobre una tortuga.](img/image13.png)
+
+
 
 ## Eligiendo con precisión los agentes
 
@@ -220,9 +218,9 @@ turtles with [ heading < 180 ]
 
 Vamos a aprovechar esta instrucción para generar un
 damero ^[En este procedimiento aprovechamos que por defecto los patches tienen el color negro. La función `n mod m` devuelve el resto de la división de `n` por `m`.]
-(figura [[##fig-damero]]:
+(figura [[##fig-damero]]):
 
-![Figura [fig-damero]: Resultado de la ejecución de `damero`.](img/image09.png width=151px)
+![Figura [fig-damero]: Resultado de la ejecución de `damero`.](img/image09.png)
 
 ~~~~ netlogo
 to crea-damero
@@ -242,13 +240,13 @@ Sin embargo, la instrucción `with` hace más comprensible el código y puede re
 
 Las figuras [[##fig-damero2]], [[##fig-patron1]], [[##fig-patron2]] y [[##fig-patron3]] son una pequeña muestra de lo que podemos conseguir jugando con las propiedades básicas de los patches:
 
-![Figura [fig-damero2]: Resultado de la ejecución de `crea-damero2`.](img/image14.png width=151px)
+![Figura [fig-damero2]: Resultado de la ejecución de `crea-damero2`.](img/image14.png)
 
-![Figura [fig-patron1]: Resultado de la ejecución de `patron1`.](img/image11.png width=151px)
+![Figura [fig-patron1]: Resultado de la ejecución de `patron1`.](img/image11.png)
 
-![Figura [fig-patron2]: Resultado de la ejecución de `patron2`.](img/image06.png width=151px)
+![Figura [fig-patron2]: Resultado de la ejecución de `patron2`.](img/image06.png)
 
-![Figura [fig-patron3]: Resultado de la ejecución de `patron3`.](img/image12.png width=151px)
+![Figura [fig-patron3]: Resultado de la ejecución de `patron3`.](img/image12.png)
 
 ~~~~ netlogo
 to crea-damero2
@@ -303,6 +301,8 @@ ask turtles
  [ fd 1
    set color red ]
 ~~~~
+
+O bien:
 
 ~~~~ netlogo
 ask turtles [ fd 1 ]
@@ -374,7 +374,7 @@ el mundo, el sistema lo representa.
 Observemos que es el modo por defecto que se muestra en la
 pestaña de interfaz:
 
-![](img/image10.png width=76px)
+![](img/image10.png)
 
 ¿Qué implicaciones tiene esta *continuidad*? Depende del
 modelo que estemos buscando o del problema que queramos resolver
@@ -386,11 +386,11 @@ ejecución de las acciones ^[De nuevo basta que disminuyas la velocidad de cualq
 
 En otros muchos modelos de NetLogo, sin embargo, el tiempo pasa en
 **pasos discretos**, llamados
-`**ticks**`. NetLogo incluye un contador de
+**`ticks`**. NetLogo incluye un contador de
 `ticks` interno, con las instrucciones necesarias para poder
 manejar su paso.
 
-![](img/image01.png width=189px)
+![](img/image01.png)
 
 Podemos cambiar el modo temporal por medio del desplegable de la
 pestaña de interfaz, pero además habrá que usar las instrucciones
@@ -447,74 +447,79 @@ la biblioteca de modelos del sistema.
 
 ## Ejercicios
 
-1. **Usando multiagentes**:
+!!!ejercicio:# Usando multiagentes
+    1. Haz un procedimiento que dibuje las circunferencias giradas del capítulo anterior (procedimiento `rosquilla`) utilizando varias tortugas que realicen el procedimiento circunferencia simultáneamente.
+    2. Haz un procedimiento que dibuje circunferencias concéntricas como en el capítulo anterior usando para ello varias tortugas que dibujen simultáneamente. Lo mismo con polígonos concéntricos.
 
-   1. Haz un procedimiento que dibuje las circunferencias giradas del capítulo anterior (procedimiento `rosquilla`) utilizando varias tortugas que realicen el procedimiento circunferencia simultáneamente.
-   2. Haz un procedimiento que dibuje circunferencias concéntricas como en el capítulo anterior usando para ello varias tortugas que dibujen simultáneamente. Lo mismo con polígonos concéntricos.
-2. **Coordenadas polares**:
+!!!ejercicio:# Coordenadas polares
+    1. Haz un procedimiento que cree $N$ tortugas (haz que $N$ sea suficientemente grande) y oriéntalas con una
+       distribución uniforme entre 0 y 360 grados (con ángulos $360k/N)$,
+       con $k=0,\dots, N-1)$. Asígnales la forma `dot`.
+    2. Haz que se dispongan sobre una circunferencia de radio $R$.
+    3. Haz que la tortuga orientada con ángulo  $360k/N$ se coloque a distancia $k$ del origen. ¿Qué figura puntean?
+    4. Haz que la tortuga orientada con ángulo  $360k/N$ se disponga a distancia $5(1-\cos(360k/N))$. Esta figura se llama *cardioide* (figura [[##fig-cardio]]).
 
-   1. Haz un procedimiento que cree $N$ tortugas (haz que $N$ sea suficientemente grande) y oriéntalas con una
-      distribución uniforme entre 0 y 360 grados (con ángulos $360k/N)$,
-      con $k=0,\dots, N-1)$. Asígnales la forma `dot`.
-   2. Haz que se dispongan sobre una circunferencia de radio $R$.
-   3. Haz que la tortuga orientada con ángulo  $360k/N$ se coloque a distancia $k$ del origen. ¿Qué figura puntean?
-   4. Haz que la tortuga orientada con ángulo  $360k/N$ se disponga a distancia $5(1-\cos(360k/N))$. Esta figura se llama *cardioide* (figura [[##fig-cardio]]).
+       ![Figura [fig-cardio]: Cardioide.](img/image18.png)
+    5. Haz que la tortuga orientada con ángulo  $360k/N$ se disponga a
+       distancia $5(|\sin(4 \times 360k/N|)$. Esta figura se llama
+       *rosa de 8 pétalos* (figura [[##fig-rosa]]). Haz las
+       modificaciones necesarias para conseguir distinto tamaño y número de pétalos.
 
-      ![Figura [fig-cardio]: Cardioide.](img/image18.png width=113px)
-   5. Haz que la tortuga orientada con ángulo  $360k/N$ se disponga a
-      distancia $5(|\sin(4 \times 360k/N|)$. Esta figura se llama
-      *rosa de 8 pétalos* (figura [[##fig-rosa]]). Haz las
-      modificaciones necesarias para conseguir distinto tamaño y número de pétalos.
+       ![Figura [fig-rosa]: Rosa de 8 pétalos.](img/image19.png)
+    6. Prueba con otras dependencias de la distancia al centro en función del ángulo de cada tortuga.
 
-      ![Figura [fig-rosa]: Rosa de 8 pétalos.](img/image19.png width=151px)
-   6. Prueba con otras dependencias de la distancia al centro en función del ángulo de cada tortuga.
-3. Genera distintos patrones en la composición de los patches del
-   mundo cambiando sus colores ^[Intenta, por ejemplo, crear patrones que te permitan generar con facilidad distribuciones parecidas a banderas.].
-4. Genera dos grupos de tortugas diferenciadas, por ejemplo, por
-   su color. Asigna a cada grupo una forma distinta y haz que cada
-   grupo se desplace con una regla de movimiento distinta por el mundo ^[Haz que la evolución del mundo sea en un tiempo por pasos, no continuo.].
-5. **Cambios de colores por regiones**:
+!!!ejercicio:#
+    Genera distintos patrones en la composición de los patches del
+    mundo cambiando sus colores ^[Intenta, por ejemplo, crear patrones que te permitan generar con facilidad distribuciones parecidas a banderas.].
 
-   1. Haz un procedimiento que asigne un color diferente a cada cuadrante del plano (los que se obtienen teniendo en cuenta las posibles combinaciones de los signos de las coordenadas de los patches).
-   2. Crea unas cuantas tortugas y haz que se muevan avanzando una cierta cantidad fija y orientándose al azar.  Hazlo de forma que el tiempo sea por pasos discretos.
-   3. Haz que las tortugas adquieran un color similar al color del cuadrante en el que están ^[Un poco más oscuro, para que se distingan sobre el fondo.].
-6. **Enumerando patches**:
+!!!ejercicio:#
+    Genera dos grupos de tortugas diferenciadas, por ejemplo, por
+    su color. Asigna a cada grupo una forma distinta y haz que cada
+    grupo se desplace con una regla de movimiento distinta por el mundo ^[Haz que la evolución del mundo sea en un tiempo por pasos, no continuo.].
 
-   ![](img/image05.png width=170px) ![](img/image08.png width=170px)
+!!!ejercicio:# Cambios de colores por regiones
+    1. Haz un procedimiento que asigne un color diferente a cada cuadrante del plano (los que se obtienen teniendo en cuenta las posibles combinaciones de los signos de las coordenadas de los patches).
+    2. Crea unas cuantas tortugas y haz que se muevan avanzando una cierta cantidad fija y orientándose al azar.  Hazlo de forma que el tiempo sea por pasos discretos.
+    3. Haz que las tortugas adquieran un color similar al color del cuadrante en el que están ^[Un poco más oscuro, para que se distingan sobre el fondo.].
 
-   1. A partir de las coordenadas de los patches genera un procedimiento que los etiquete de la forma que aparece en la figura de la izquierda.
-   2. Hazlo ahora de manera que el orden sea de arriba a abajo y de izquierda a derecha.
-   3. Haz un procedimiento que enumere los patches de forma aleatoria ^[Ayuda: Ten en cuenta que `ask patches` ordenará aleatoriamente el conjunto de patches para llevar a cabo la acción. Añade un contador que, partiendo de 0, se incremente cada vez que un patch sea etiquetado.].
-7. **Persecuciones**:
+!!!ejercicio:# Enumerando patches
+    ![](img/image05.png width=23%) ![](img/image08.png width=23%)
 
-   ![Figura [fig-pursuit]: Perseguidoras en acción.](img/image04.png width=151px)
+    1. A partir de las coordenadas de los patches genera un procedimiento que los etiquete de la forma que aparece en la figura de la izquierda.
+    2. Hazlo ahora de manera que el orden sea de arriba a abajo y de izquierda a derecha.
+    3. Haz un procedimiento que enumere los patches de forma aleatoria ^[Ayuda: Ten en cuenta que `ask patches` ordenará aleatoriamente el conjunto de patches para llevar a cabo la acción. Añade un contador que, partiendo de 0, se incremente cada vez que un patch sea etiquetado.].
 
-   1. Lanza una tortuga, la presa, cuyo movimiento, sin dejar rastro,
-      puede venir definido por una curva concreta (una recta, una
-      parábola, una circunferencia, etc.) o por un movimiento aleatorio; y
-      lanza también una o varias tortugas perseguidoras, situadas y
-      orientadas  inicialmente al azar, que tratan de seguir a la presa, y
-      de las que sí podemos ver el rastro ^[Utiliza para ello la instrucción **`face agente1`**, que ejecutada por una tortuga hace que se oriente hacia donde está el `agente1`.].
-   2. Cambia la velocidad  de las perseguidoras haciendo que dependa
-      de alguna forma de la distancia a la presa ^[Utiliza para ello el reporte **`distance agente1`**, que ejecutado por una tortuga obtiene la distancia que le separa del `agente1`.].
-   3. ¿Y si hay dos presas? Haz que cada perseguidora calcule cuál de las dos presas está más cerca en cada paso y la persiga a ella.
-   4. Tiempo de reacción: introduce un tiempo de respuesta en las perseguidoras ante los cambios de dirección de la presa.
-   5. Carga el modelo **Pursuit** de la Biblioteca de Modelos y  ejecuta experimentos con diferentes opciones (figura [[##fig-pursuit]]).
-   6. Visita la página `http://www.mi.sanu.ac.rs/vismath/liao/`, lee el texto *Geometric patterns design with recursive pursuit relative motion*, que puedes encontrar en esa dirección,  e intenta repetir algunos de los comportamientos que aparecen en él.
-8. **Representación decimal** ^[Este ejercicio es una modificación del modelo **Color Fractions** de la Biblioteca de Modelos. Echarle un vistazo te puede ayudar.]:
+!!!ejercicio:# Persecuciones
+    ![Figura [fig-pursuit]: Perseguidoras en acción.](img/image04.png)
 
-   1. Cambia la configuración inicial del mundo para que tenga dimensiones $10\times 10$.
-   2. Enumera los patches de arriba a abajo y de izquierda a derecha como hicimos en un ejercicio anterior.
-   3. Genera un procedimiento que reciba como dato de entrada dos números naturales, $m$ y $n$, y represente los decimales de la división $m/n$ por medio de los colores de los patches de forma ordenada (figura [[##fig-decimal]]).
-   4. Puedes mostrar también el decimal asociado por medio de la etiqueta del patch.
+    1. Lanza una tortuga, la presa, cuyo movimiento, sin dejar rastro,
+       puede venir definido por una curva concreta (una recta, una
+       parábola, una circunferencia, etc.) o por un movimiento aleatorio; y
+       lanza también una o varias tortugas perseguidoras, situadas y
+       orientadas  inicialmente al azar, que tratan de seguir a la presa, y
+       de las que sí podemos ver el rastro ^[Utiliza para ello la instrucción **`face agente1`**, que ejecutada por una tortuga hace que se oriente hacia donde está el `agente1`.].
+    2. Cambia la velocidad  de las perseguidoras haciendo que dependa
+       de alguna forma de la distancia a la presa ^[Utiliza para ello el reporte **`distance agente1`**, que ejecutado por una tortuga obtiene la distancia que le separa del `agente1`.].
+    3. ¿Y si hay dos presas? Haz que cada perseguidora calcule cuál de las dos presas está más cerca en cada paso y la persiga a ella.
+    4. Tiempo de reacción: introduce un tiempo de respuesta en las perseguidoras ante los cambios de dirección de la presa.
+    5. Carga el modelo **Pursuit** de la Biblioteca de Modelos y  ejecuta experimentos con diferentes opciones (figura [[##fig-pursuit]]).
+    6. Visita la página `http://www.mi.sanu.ac.rs/vismath/liao/`, lee el texto *Geometric patterns design with recursive pursuit relative motion*, que puedes encontrar en esa dirección,  e intenta repetir algunos de los comportamientos que aparecen en él.
 
-      ![Figura [fig-decimal]: Representación decimal.](img/image15.png width=151px)
-   5. Cambia las dimensiones del mundo para observar diferentes patrones.
-9. Genera un procedimiento que haga que una tortuga se mueva por todos los patches sin repetir y que vaya dejando el rastro para ver el recorrido que ha formado. Hazlo para diferentes tolopogías.
-10. Haz un procedimiento que trabaje con dos grupos de tortugas diferenciadas por su color de modo que hagan sus movimientos de forma simétrica: a) respecto del origen; b) respecto del eje $x$; c) respecto del eje $y$.
-11. **La hormiga de Langton** ^[La hormiga fue bautizada con el apellido de su primer descubridor, Chris Langton (uno de los padres del área de Vida Artificial), quien estaba buscando modelos simples con comportamientos complejos, y la presentó (junto a otros sistemas) en un artículo en 1986. Estaba interesado en las propiedades fundamentales de los sistemas biológicos. Posteriormente, procesos similares aparecerían también en campos como la computación o la dinámica de fluidos.]:
+!!!ejercicio:# Representación decimal ^[Este ejercicio es una modificación del modelo **Color Fractions** de la Biblioteca de Modelos. Echarle un vistazo te puede ayudar.]
+    1. Cambia la configuración inicial del mundo para que tenga dimensiones $10\times 10$. ![Figura [fig-decimal]: Representación decimal.](img/image15.png)
+    2. Enumera los patches de arriba a abajo y de izquierda a derecha como hicimos en un ejercicio anterior.
+    3. Genera un procedimiento que reciba como dato de entrada dos números naturales, $m$ y $n$, y represente los decimales de la división $m/n$ por medio de los colores de los patches de forma ordenada (figura [[##fig-decimal]]).
+    4. Puedes mostrar también el decimal asociado por medio de la etiqueta del patch.
+    5. Cambia las dimensiones del mundo para observar diferentes patrones.
 
-    1. Crea un procedimiento (`setup`) según los siguientes pasos: limpiar todo; pedirle a los patches que adquieran el color blanco;  crear una tortuga, orientarla aleatoriamente al norte, sur, este u oeste, establecer su color en rojo y su tamaño en 0.6.
+!!!ejercicio:#
+    Genera un procedimiento que haga que una tortuga se mueva por todos los patches sin repetir y que vaya dejando el rastro para ver el recorrido que ha formado. Hazlo para diferentes tolopogías.
+
+!!!ejercicio:#
+    Haz un procedimiento que trabaje con dos grupos de tortugas diferenciadas por su color de modo que hagan sus movimientos de forma simétrica: a) respecto del origen; b) respecto del eje $x$; c) respecto del eje $y$.
+
+!!!ejercicio:# La hormiga de Langton ^[La hormiga fue bautizada con el apellido de su primer descubridor, Chris Langton (uno de los padres del área de Vida Artificial), quien estaba buscando modelos simples con comportamientos complejos, y la presentó (junto a otros sistemas) en un artículo en 1986. Estaba interesado en las propiedades fundamentales de los sistemas biológicos. Posteriormente, procesos similares aparecerían también en campos como la computación o la dinámica de fluidos.]
+    1. Crea un procedimiento (`setup`) según los siguientes pasos: limpiar todo; pedirle a los patches que adquieran el color blanco;  crear una tortuga, orientarla aleatoriamente al norte, sur, este u oeste, establecer su color en rojo y su tamaño en 0.6.        ![Figura [fig-ant]: Hormiga de Langton.](img/image20.png)
     2. Crea un procedimiento (`go`) que repita un cierto número de veces (o sin fin) el siguiente proceso:  primero hace que la tortuga avance una unidad, luego  ejecuta el siguiente procedimiento llamado turn y por último  avanza el reloj una unidad.
 
        ~~~~ netlogo
@@ -527,6 +532,4 @@ la biblioteca de modelos del sistema.
        end
        ~~~~
     3. Ejecuta el modelo para un mundo de  tamaño $100\times 100$ y observa los patrones generados: son una especie de ciudades y carreteras por las que desplazarse con rapidez (figura [[##fig-ant]]).
-
-       ![Figura [fig-ant]: Hormiga de Langton.](img/image20.png width=151px)
     4. Observa cómo en el procedimiento `turn`  la tortuga  ejecuta una acción sobre el patch sobre el que está situada.

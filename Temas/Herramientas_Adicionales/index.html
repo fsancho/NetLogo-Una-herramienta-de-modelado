@@ -52,7 +52,7 @@ y como lo prepara NetLogo, podemos quedarnos con la información
 contenida en el applet e incluirla en nuestros propios ficheros
 HTML, como mostraba el cuadro anterior.
 
-![Figura [fig-applet]: Applet asociado a un modelo.](img/image03.jpg width=188px)
+![Figura [fig-applet]: Applet asociado a un modelo.](img/image03.jpg)
 
 Los applets pueden leer ficheros del servidor, siempre y cuando se
 encuentren también en el mismo directorio que el modelo. Recuerda
@@ -130,7 +130,7 @@ Para crear un nuevo experimento, abrimos la herramienta desde el
 menú Tools y seleccionamos **New** del diálogo emergente
 (figura [[##fig-BS1]]).
 
-![Figura [fig-BS1]: Ventana de Diálogo de BehaviorSpace.](img/image00.png width=188px)
+![Figura [fig-BS1]: Ventana de Diálogo de BehaviorSpace.](img/image00.png)
 
 Este mini gestor de experimentos nos mostrará los experimentos
 diseñados para el modelo actual ^[Los parámetros de los experimentos se almacenan en el mismo fichero del modelo.],
@@ -141,7 +141,7 @@ ejecutarlos.
 Los datos que podemos incluir en el experimento son los siguientes
 (figura [[##fig-BS2]]):
 
-![Figura [fig-BS2]: Ventana de definición de experimentos.](img/image02.png width=188px)
+![Figura [fig-BS2]: Ventana de definición de experimentos.](img/image02.png)
 
 - **Nombre del experimento**: que después servirá para reconocerlo
   entre la lista de experimentos, y también se incluirá en los
@@ -230,7 +230,7 @@ los comandos de setup, después se grabará en cada paso o al final de
 cada ejecución dependiendo de la opción **Measure runs at
 every step** seleccionada en el experimento.
 
-![Figura [fig-BS3]: Ventana de diálogo de ejecución de experimentos.](img/image01.png width=188px)
+![Figura [fig-BS3]: Ventana de diálogo de ejecución de experimentos.](img/image01.png)
 
 El formato *Tabla* genera una tabla en la que se
 escribe cada bloque en una fila y cada medida en una columna. Los
@@ -371,45 +371,44 @@ determinados casos:
 
 ## Ejercicios
 
-1. Análisis del **modelo de propagación del fuego**:
+!!!ejercicio:# Análisis del modelo de propagación del fuego
+    1. Abre el modelo **Fire** de la Biblioteca de modelos y genera un
+       experimento que modifique automáticamente los valores de densidad de
+       vegetación desde 1 hasta 100 con un incremento de 1, y con 5
+       repeticiones. Haz que los valores se vayan almacenando en un fichero
+       en formato de tabla.
+    2. Tras analizar los resultados del experimento anterior,
+       concéntrate en una ventana de menor amplitud localizada alrededor de
+       la zona en la que se produce la transición de fase y repite el
+       experimento para esa región con una resolución mayor, volviendo a
+       hacer el mismo número de experimentos.
+    3. ¿Cuál es el rango de valores en el que podrías fijar, tras los
+       experimentos anteriores, la zona de transición de fase?
 
-   1. Abre el modelo **Fire** de la Biblioteca de modelos y genera un
-      experimento que modifique automáticamente los valores de densidad de
-      vegetación desde 1 hasta 100 con un incremento de 1, y con 5
-      repeticiones. Haz que los valores se vayan almacenando en un fichero
-      en formato de tabla.
-   2. Tras analizar los resultados del experimento anterior,
-      concéntrate en una ventana de menor amplitud localizada alrededor de
-      la zona en la que se produce la transición de fase y repite el
-      experimento para esa región con una resolución mayor, volviendo a
-      hacer el mismo número de experimentos.
-   3. ¿Cuál es el rango de valores en el que podrías fijar, tras los
-      experimentos anteriores, la zona de transición de fase?
-2. Análisis del **modelo de supervivencia**:
+!!!ejercicio:# Análisis del modelo de supervivencia
+    1. Crea un experimento en **Behavior Space** llamado
+       `supervivencia` que te permita ejecutar el modelo para
+       diferentes valores de $p$ y $q$, empezando en $0$ hasta $1$, con
+       incrementos de $0.01$. Repite cada experimento diez veces.  El
+       tiempo límite serán 1000 pasos y la información relevante para
+       considerar  es la población existente en ese momento.
+    2. Utiliza algún programa de representación de datos para obtener
+       la gráfica de la población en función de los parámetros $p$ y
+       $q$ ^[También puedes usar el modelo que hicimos para representar gráficas de valores leídos de un fichero.].
 
-   1. Crea un experimento en **Behavior Space** llamado
-      `supervivencia` que te permita ejecutar el modelo para
-      diferentes valores de $p$ y $q$, empezando en $0$ hasta $1$, con
-      incrementos de $0.01$. Repite cada experimento diez veces.  El
-      tiempo límite serán 1000 pasos y la información relevante para
-      considerar  es la población existente en ese momento.
-   2. Utiliza algún programa de representación de datos para obtener
-      la gráfica de la población en función de los parámetros $p$ y
-      $q$ ^[También puedes usar el modelo que hicimos para representar gráficas de valores leídos de un fichero.].
-3. Análisis del **modelo de hormigas**:
+!!!ejercicio:# Análisis del modelo de hormigas
+    1. Abre el modelo **Ants** de la Biblioteca de modelos y genera un
+       experimento que modifique automáticamente los valores de los
+       parámetros `diffusion-rate` y `evaporation-rate` para
+       intentar establecer el rango de valores válidos para la
+       colonia ^[Es decir, aquellos para los que la colonia consigue alguna mejora respecto del caso en que las hormigas no usan feromona.].
+    2. Para alguno de los valores en los que sea eficiente, haz un
+       experimento modificando ahora el tamaño de la población de la
+       colonia e intenta establecer también un rango de tamaño válido.
 
-   1. Abre el modelo **Ants** de la Biblioteca de modelos y genera un
-      experimento que modifique automáticamente los valores de los
-      parámetros `diffusion-rate` y `evaporation-rate` para
-      intentar establecer el rango de valores válidos para la
-      colonia ^[Es decir, aquellos para los que la colonia consigue alguna mejora respecto del caso en que las hormigas no usan feromona.].
-   2. Para alguno de los valores en los que sea eficiente, haz un
-      experimento modificando ahora el tamaño de la población de la
-      colonia e intenta establecer también un rango de tamaño válido.
-4. Análisis del **modelo de Segregación**:
-
-   1. Abre el modelo **Segregation** de la Biblioteca de modelos y genera
-      algún experimento que te permita reconocer si hay una transición de
-      fase dependiente del parámetro `%-similar-wanted`.
-   2. ¿Cómo depende el comportamiento
-      de la densidad de población total?
+!!!ejercicio:# Análisis del modelo de Segregación
+    1. Abre el modelo **Segregation** de la Biblioteca de modelos y genera
+       algún experimento que te permita reconocer si hay una transición de
+       fase dependiente del parámetro `%-similar-wanted`.
+    2. ¿Cómo depende el comportamiento
+       de la densidad de población total?

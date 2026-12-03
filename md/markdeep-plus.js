@@ -30,6 +30,8 @@
        texto ^[contenido de la nota, con $fórmulas$ y [enlaces](url)] texto
    Se cambia por la llamada y la nota se escribe como bloque !!!side al acabar
    el párrafo (o el bloque !!! o la lista en la que está, que no se parten).
+   También en el título de un bloque (!!!ejercicio:# Logaritmos ^[nota]), igual
+   que $^#$ y $^{#etiqueta}$: la nota sale al acabar el bloque.
 
    Colocación: en pantallas anchas, cada nota sale del texto y se coloca en la
    columna de notas a la altura de su llamada, sin solaparse con la anterior
@@ -483,6 +485,15 @@ function procesar() {
     }
     var RE_LISTA = /^[ \t]*([*+-]|\d+[.)])[ \t]/;
 
+    // La llamada $^#$: a la última nota al margen (!!!side) que se ha escrito antes
+    function llamadaUltima() {
+        if (ultimaNota === null) {
+            console.warn('markdeep-plus: $^#$ sin ninguna nota al margen anterior');
+            return '$^{?}$';
+        }
+        return llamada(ultimaNotaId, ultimaNota);
+    }
+
     // Pasada 1
     recorrer(function (linea, alInicio) {
         // Las notas en línea pendientes se escriben como bloque al acabar su párrafo (línea vacía, o
@@ -538,6 +549,13 @@ function procesar() {
                     etiquetas[etiqueta] = { tipo: tipo, numero: numero, id: id };
                     ancla = '<a class="mdplus-ancla" id="mdp-' + escapar(etiqueta) + '"></a>';
                 }
+                // Las notas del TÍTULO de un bloque («!!!ejercicio:# Logaritmos ^[nota]», o la llamada $^#$ de un
+                // !!!side anterior), como las del texto: la llamada en el título y la nota en línea, al margen, al
+                // acabar el bloque (como las de su cuerpo sangrado). No en el título de una nota (!!!side).
+                if (resto && tipo !== 'side') {
+                    resto = fueraDeCodigo(resto, function (s) { return s.replace(RE_NOTA_ULT, llamadaUltima); });
+                    if (resto.indexOf('^[') >= 0) { resto = notasEnLinea(resto, 'sangria'); }
+                }
                 var titulo;
                 if (tipo === 'side') {
                     ultimaNota = numero;
@@ -570,14 +588,7 @@ function procesar() {
                 };
                 return todo;
             });
-            s = s.replace(RE_NOTA_ULT, function () {
-                if (ultimaNota === null) {
-                    console.warn('markdeep-plus: $^#$ sin ninguna nota al margen anterior');
-                    return '$^{?}$';
-                }
-                return llamada(ultimaNotaId, ultimaNota);
-            });
-            return s;
+            return s.replace(RE_NOTA_ULT, llamadaUltima);
         });
         // (las notas en línea, sobre la línea entera: su contenido puede llevar `código`)
         return antes + (hecha.indexOf('^[') < 0 ? hecha : notasEnLinea(hecha, enBloque));
