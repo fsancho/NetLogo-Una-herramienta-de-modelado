@@ -81137,9 +81137,9 @@ end]]></code>
     <button x="50" y="130" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="190">propaga</button>
     <monitor x="50" precision="2" y="175" height="60" fontSize="11" width="190" display="% madera seca quemada">(count patches with [pcolor = black]) / (count patches) * 100</monitor>
     <note x="20" y="362" backgroundDark="0" fontSize="9" width="400" markdown="false" height="40" textColorDark="-1" textColorLight="-8355712" backgroundLight="0">@interfaz
-{"v":1,"contenedores":[],"estilo":{"familia":"plano","fondo":"#ffffff","panel":"#ffffff","texto":"#222222","acento":"#1d3a5f","parado":"#c4d5f2","activo":"#23395d","letra":"codice","radio":3,"sombras":false,"paleta":"netlogo"},"controles":{},"cabecera":{"titulo":"Propagación de fuego","ticks":false},"publicar":{"incrustada":true,"alAbrir":"prepara-terreno"}}</note>
+{"v":1,"contenedores":[],"estilo":{"familia":"plano","fondo":"#ffffff","panel":"#ffffff","texto":"#222222","acento":"#1d3a5f","parado":"#c4d5f2","activo":"#23395d","letra":"codice","radio":3,"sombras":false,"versales":false,"paleta":"netlogo"},"controles":{},"cabecera":{"titulo":"Propagación de fuego","ticks":false},"publicar":{"incrustada":true,"alAbrir":"prepara-terreno"}}</note>
   </widgets>
-  <info>## Propagación de fuego por un terreno
+  <info>## Propagación de fuego
 
 Del libro *NetLogo. Una herramienta de modelado* (Juan Carlos García Vázquez y Fernando Sancho Caparrini), capítulo «Conjuntos de agentes».
 
@@ -82000,7 +82000,7 @@ Analiza cómo influye la densidad de madera seca del terreno en la propagación 
 //   borran al cargar; también el «trabajo en curso» de NetLogo Web de ese fichero (abrir.html usa el mismo nombre).
 // - Incrustada: sin fondo, con poco margen y la cabecera al ancho de la ventana (del iframe): sin barra horizontal
 //   (en una estrecha, la velocidad sin rótulo y más corta, y en una de móvil, ≤ 440 px, sin velocidad; si los controles y el mundo no caben, se reducen con
-//   zoom, como mucho a la mitad: ajustarAncho()). Dentro de un
+//   zoom, hasta 0,38: ajustarAncho()). Dentro de un
 //   <iframe>, avisa a la página que la contiene de su alto (con la barra horizontal, si la hay):
 //   parent.postMessage({nlw: 'alto', alto, fichero}, '*') (abrir.js da el código para recibirlo).
 // - alAbrir: las órdenes se ejecutan una vez, cuando el modelo está compilado (session.run('observer', …)). Así la
@@ -82092,7 +82092,7 @@ Analiza cómo influye la densidad de madera seca del terreno en la propagación 
     var ajustarAncho = function () {
       var wc = document.querySelector('.netlogo-widget-container');
       if (!wc || !wc.offsetWidth) { return; }
-      var z = Math.max(0.5, Math.min(1, (document.documentElement.clientWidth - 8) / wc.offsetWidth));
+      var z = Math.max(0.38, Math.min(1, (document.documentElement.clientWidth - 8) / wc.offsetWidth));
       z = Math.floor(z * 100) / 100;
       if (z !== zoomPuesto) { zoomPuesto = z; wc.style.zoom = z === 1 ? '' : String(z); }
     };
@@ -84595,6 +84595,7 @@ b.Chart,b.Legend,b.Series);a.compose(b.Axis,b.Chart,b.Legend,b.Series);f.compose
     if (o.agClave === clave && (o.agFn || o.agError || (o.agCols && !o.agBuenas.length))) { return; }
     if (o.agClave && o.agClave !== clave) { o.orden = null; if (foco && foco.o === o) { senalar(null); } }   // otras columnas: el orden de antes no vale
     o.agClave = clave; o.agFn = null; o.agError = null; o.agErrDe = null; o.agCols = cols; o.agBuenas = []; o.agUlt = null; o.agSortFn = null;
+    o.ordenPuesto = false;
     if (!de) { o.agError = o.agErrDe = 'Falta decir qué agentes (por ejemplo, turtles).'; return; }
     if (!cols.length) { o.agError = 'Falta al menos una columna (por ejemplo, who).'; return; }
     var C = session.compiler;
@@ -84689,6 +84690,15 @@ b.Chart,b.Legend,b.Series);a.compose(b.Axis,b.Chart,b.Legend,b.Series);f.compose
     o.bl = [{ texto: n === 1 ? '1 agente' : n + ' agentes' }, { cab: cols.map(function (c) { return c.t; }), filas: filas, color: color, agentes: true,
       fmt: cols.map(function (c) { return c.fmt; }) }];
     if (o.orden && o.orden.b !== 1) { o.orden = null; }
+    // el orden de partida (agentes.orden: el título de una columna; con «-» delante, de mayor a menor); un clic en un
+    // título lo cambia como siempre
+    var ordenIni = String((o.ag && o.ag.orden) || '').trim();
+    if (!o.ordenPuesto && ordenIni) {
+      o.ordenPuesto = true;
+      var desc = ordenIni.charAt(0) === '-', tit = desc ? ordenIni.slice(1).trim() : ordenIni;
+      var jo = cols.findIndex(function (c) { return c.t === tit; });
+      if (jo >= 0) { o.orden = { b: 1, col: jo, dir: desc ? -1 : 1 }; }
+    }
     var arriba = o.div.scrollTop;
     o.div.innerHTML = avisosHTML + '<div class="nlw-tx nlw-ag-n">' + esc(o.bl[0].texto) + '</div>' + tablaHTML(o, o.bl[1], 1);
     o.div.scrollTop = arriba;
@@ -85639,7 +85649,8 @@ b.Chart,b.Legend,b.Series);a.compose(b.Axis,b.Chart,b.Legend,b.Series);f.compose
     '.nlw-sin-bordes .netlogo-slider,.nlw-sin-bordes .netlogo-monitor,.nlw-sin-bordes .netlogo-plot,.nlw-sin-bordes .netlogo-switcher,',
     '.nlw-sin-bordes .netlogo-chooser,.nlw-sin-bordes .netlogo-input-box,.nlw-sin-bordes .nlw-cont,.nlw-sin-bordes .nlw-cabecera,',
     '.nlw-sin-bordes .netlogo-output-widget,.nlw-sin-bordes .nlw-aspecto{border-color:transparent !important}',
-    '.nlw-sin-versales .netlogo-label,.nlw-sin-versales .netlogo-speed-slider-layout > .netlogo-label{text-transform:none !important;letter-spacing:0 !important}',
+    '.nlw-sin-versales .netlogo-label,.nlw-sin-versales .netlogo-speed-slider-layout > .netlogo-label,',
+    '.nlw-sin-versales .nlw-aspecto .nlw-rot{text-transform:none !important;letter-spacing:0 !important}',
     // modo edición: rejilla de puntos, controles con contorno y una esquina para redimensionar
     '.nlw-editando .netlogo-widget-container{background-image:radial-gradient(var(--pro-borde-fuerte) 1px,transparent 1.2px);',
     ' background-size:10px 10px;outline:1px dashed var(--pro-borde-fuerte);outline-offset:4px;border-radius:4px}',
@@ -85916,7 +85927,7 @@ b.Chart,b.Legend,b.Series);a.compose(b.Axis,b.Chart,b.Legend,b.Series);f.compose
       estilo: { familia: 'tactil', modo: 'oscuro', fondo: '#1d302c', panel: '#26403a', texto: '#eef3ea', acento: '#f2c94c', radio: 12, sombras: false } },
     { nombre: 'Códice', ayuda: 'Como el libro: fondo blanco, Palatino, títulos en Playfair Display, su azul tinta y los colores de NetLogo en el mundo',
       estilo: { familia: 'plano', fondo: '#ffffff', panel: '#ffffff', texto: '#222222', acento: '#1d3a5f', parado: '#c4d5f2', activo: '#23395d', letra: 'codice', radio: 3,
-        sombras: false, paleta: 'netlogo', graficas: 'lineas' } },
+        sombras: false, versales: false, paleta: 'netlogo', graficas: 'lineas' } },
     { nombre: 'Papel', ayuda: 'Papel claro, letra con serifa y azul; mundo con una paleta suave',
       estilo: { familia: 'plano', fondo: '#f6f1e7', panel: '#fffdf8', texto: '#2e2a24', acento: '#1f4e8c', letra: 'serif', radio: 3,
         sombras: false, paleta: 'codice', graficas: 'lineas' } },
@@ -87159,11 +87170,36 @@ b.Chart,b.Legend,b.Series);a.compose(b.Axis,b.Chart,b.Legend,b.Series);f.compose
           repetir = setTimeout(function rep() { paso(d); repetir = setTimeout(rep, 70); }, 400);   // mantener pulsado
         });
         ['pointerup', 'pointerleave'].forEach(function (t) { c.el.addEventListener(t, function () { clearTimeout(repetir); }); });
+        // un clic en el número: escribirlo
+        var val = c.el.querySelector('.nlw-val');
+        val.title = 'Clic: escribir el valor';
+        val.addEventListener('click', function () {
+          if (editando() || val.querySelector('input')) { return; }
+          var w = c.w, ent = document.createElement('input');
+          ent.type = 'number'; ent.className = 'nlw-pasos-ent';
+          ent.min = w.minimum; ent.max = w.maximum; ent.step = w.stepValue || 1; ent.value = w.currentValue;
+          val.textContent = ''; val.appendChild(ent); ent.focus(); ent.select();
+          var hecho = false;
+          var fin = function (poner) {
+            if (hecho) { return; }
+            hecho = true;
+            var v = parseFloat(String(ent.value).replace(',', '.'));
+            ent.remove();
+            if (poner && isFinite(v)) { ponGlobal(w, ajusta(w, v)); }
+            ASPECTOS.pasos.actualizar(c);
+          };
+          ent.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') { ev.preventDefault(); fin(true); }
+            else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fin(false); }
+          });
+          ent.addEventListener('blur', function () { fin(true); });
+        });
       },
       actualizar: function (c) {
         var w = c.w;
         c.el.querySelector('.nlw-rot').textContent = rotulo(w);
-        c.el.querySelector('.nlw-val').textContent = formato(w.currentValue, decimales(w.stepValue)) + (w.units ? ' ' + w.units : '');
+        var val = c.el.querySelector('.nlw-val');
+        if (!val.querySelector('input')) { val.textContent = formato(w.currentValue, decimales(w.stepValue)) + (w.units ? ' ' + w.units : ''); }
       }
     },
     segmentado: {
@@ -87346,7 +87382,10 @@ b.Chart,b.Legend,b.Series);a.compose(b.Axis,b.Chart,b.Legend,b.Series);f.compose
     ' font:600 calc(16px * var(--pro-escala, 1))/1 var(--pro-letra);cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.12)}',
     '.nlw-pasos button:hover{color:var(--pro-acento)}',
     '.nlw-pasos button:active{background:var(--pro-acento-suave)}',
-    '.nlw-pasos .nlw-val{min-width:52px;text-align:center;font-size:calc(15px * var(--pro-escala, 1))}',
+    '.nlw-pasos .nlw-val{min-width:52px;text-align:center;font-size:calc(15px * var(--pro-escala, 1));cursor:text}',
+    '.nlw-pasos-ent{width:52px;box-sizing:border-box;border:1px solid var(--pro-acento);border-radius:4px;background:var(--pro-panel);',
+    ' color:var(--pro-texto);font:inherit;text-align:center;padding:1px 2px;-moz-appearance:textfield}',
+    '.nlw-pasos-ent::-webkit-inner-spin-button,.nlw-pasos-ent::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}',
     // segmentado
     '.nlw-a-segmentado{display:flex;flex-direction:column;justify-content:center;gap:calc(4px * var(--pro-densidad, 1));padding:calc(4px * var(--pro-densidad, 1)) calc(10px * var(--pro-densidad, 1))}',
     '.nlw-seg-ops{display:flex;background:var(--pro-campo-2);border-radius:8px;padding:2px;gap:2px}',

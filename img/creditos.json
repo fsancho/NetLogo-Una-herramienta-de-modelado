@@ -148,16 +148,16 @@
   "tipo": "figura_libro",
   "origen": "propia",
   "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
-  "fuente": "importada de LaTeX",
+  "fuente": "captura del modelo rumor en NetLogo Web (Temas/Conjuntos_de_Agentes/modelos/rumor.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
   "licencia": "CC BY-NC-SA 4.0",
   "accion": "mantener",
-  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el modelo recién preparado (la captura de NetLogo 5, en _antiguos/img/Conjuntos_de_Agentes/).",
   "revisado": true,
   "paginas": [
    "Temas/Conjuntos_de_Agentes/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"rumor\" data-sobre-imagen></div> ![](img/image00.png) En la figura siguiente se muestran los datos necesarios para el"
+   "<div class=\"incrustado\" data-src=\"modelos/rumor.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"Propagación de mensajes entre individuos en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![](img/image00.png) Su código, los procedimientos `prepara-mundo` y `propaga`, está en el icono **`<>`** del"
   ],
   "alt": "",
   "existe": true
@@ -238,7 +238,7 @@
   "tipo": "figura_libro",
   "origen": "propia",
   "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
-  "fuente": "captura del modelo del fuego en NetLogo Web (modelos/fuego.html), hecha con el proyecto NetLogoWeb-Estilos",
+  "fuente": "captura del modelo del fuego en NetLogo Web (modelos/fuego.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
   "licencia": "CC BY-NC-SA 4.0",
   "accion": "mantener",
   "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el terreno recién preparado (la de NetLogo 5, en _antiguos/img/Conjuntos_de_Agentes/).",
@@ -292,16 +292,16 @@
   "tipo": "figura_libro",
   "origen": "propia",
   "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
-  "fuente": "importada de LaTeX",
+  "fuente": "captura del modelo vida en NetLogo Web (Temas/Conjuntos_de_Agentes/modelos/vida.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
   "licencia": "CC BY-NC-SA 4.0",
   "accion": "mantener",
-  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el modelo recién preparado (la captura de NetLogo 5, en _antiguos/img/Conjuntos_de_Agentes/).",
   "revisado": true,
   "paginas": [
    "Temas/Conjuntos_de_Agentes/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"vida\" data-sobre-imagen></div> ![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png) Los procedimientos que tenemos son:"
+   "<div class=\"incrustado\" data-src=\"modelos/vida.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"El juego de la vida en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png) Sus dos procedimientos, `setup` y `go`, están en el icono **`<>`** del modelo, que"
   ],
   "alt": "Figura [fig-vida]: Interfaz del **Juego de la vida**.",
   "existe": true
@@ -355,7 +355,7 @@
    "Temas/Conjuntos_de_Agentes/index.html"
   ],
   "contexto": [
-   "control **plot**: ![](img/image11.png) Y el código responsable de que todo funcione es:"
+   "se muestran los datos necesarios para el control **plot**: ![](img/image11.png) !!!actividad:#"
   ],
   "alt": "",
   "existe": true
@@ -364,16 +364,16 @@
   "tipo": "figura_libro",
   "origen": "propia",
   "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
-  "fuente": "importada de LaTeX",
+  "fuente": "captura del modelo fuerte en NetLogo Web (Temas/Conjuntos_de_Agentes/modelos/fuerte.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
   "licencia": "CC BY-NC-SA 4.0",
   "accion": "mantener",
-  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el modelo recién preparado (la captura de NetLogo 5, en _antiguos/img/Conjuntos_de_Agentes/).",
   "revisado": true,
   "paginas": [
    "Temas/Conjuntos_de_Agentes/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"fuerte\" data-sobre-imagen></div> ![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png) El procedimiento `juego` es el que contiene toda la lógica"
+   "<div class=\"incrustado\" data-src=\"modelos/fuerte.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"Juego del más fuerte en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png) El procedimiento `juego` es el que contiene toda la lógica"
   ],
   "alt": "Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.",
   "existe": true
@@ -3357,6 +3357,63 @@
   "alt": "Figura [fig-gama]: Aplicación de gama-color.",
   "existe": true
  },
+ "Temas/Proyectos/img/automata_netlogoweb.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "captura del modelo automata en NetLogo Web (Temas/Proyectos/modelos/automata.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el modelo recién preparado.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "<div class=\"incrustado\" data-src=\"modelos/automata.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"Autómata celular elemental en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![](img/automata_netlogoweb.png) ![Figura [fig-CA1]: Evolución del autómata 150 partiendo de una configuración"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/axelrod_netlogoweb.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "captura del modelo axelrod en NetLogo Web (Temas/Proyectos/modelos/axelrod.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el modelo recién preparado.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "<div class=\"incrustado\" data-src=\"modelos/axelrod.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"Diseminación cultural de Axelrod en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![](img/axelrod_netlogoweb.png) ![Figura [fig-axel]: Diversidad de culturas tras algunas ejecuciones del"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Proyectos/img/bml_netlogoweb.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "captura del modelo bml en NetLogo Web (Temas/Proyectos/modelos/bml.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el modelo recién preparado.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "<div class=\"incrustado\" data-src=\"modelos/bml.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"Tráfico BML en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![](img/bml_netlogoweb.png) ![Figura [fig-BML]: Modelo BML.](img/image14.png)"
+  ],
+  "alt": "",
+  "existe": true
+ },
  "Temas/Proyectos/img/image05.png": {
   "tipo": "figura_libro",
   "origen": "propia",
@@ -3460,7 +3517,7 @@
    "Temas/Proyectos/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"bml\" data-sobre-imagen></div> ![Figura [fig-BML]: Modelo BML.](img/image14.png) En cada paso discreto de tiempo se realiza un proceso en dos pasos:"
+   "![](img/bml_netlogoweb.png) ![Figura [fig-BML]: Modelo BML.](img/image14.png) En cada paso discreto de tiempo se realiza un proceso en dos pasos:"
   ],
   "alt": "Figura [fig-BML]: Modelo BML.",
   "existe": true
@@ -3478,7 +3535,7 @@
    "Temas/Proyectos/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"axelrod\" data-sobre-imagen></div> ![Figura [fig-axel]: Diversidad de culturas tras algunas ejecuciones del modelo.](img/image15.png) - Analiza el comportamiento global en función del número de rasgos"
+   "![](img/axelrod_netlogoweb.png) ![Figura [fig-axel]: Diversidad de culturas tras algunas ejecuciones del modelo.](img/image15.png)"
   ],
   "alt": "Figura [fig-axel]: Diversidad de culturas tras algunas ejecuciones del\n  modelo.",
   "existe": true
@@ -3550,7 +3607,7 @@
    "Temas/Proyectos/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"mayoria\" data-sobre-imagen></div> ![Figura [fig-major]: Resultado de la regla de la mayoría sobre un espacio bidimensional.](img/image20.png)"
+   "![](img/mayoria_netlogoweb.png) ![Figura [fig-major]: Resultado de la regla de la mayoría sobre un espacio bidimensional.](img/image20.png)"
   ],
   "alt": "Figura [fig-major]: Resultado de la regla de la mayoría sobre un espacio\nbidimensional.",
   "existe": true
@@ -3568,9 +3625,28 @@
    "Temas/Proyectos/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"automata\" data-sobre-imagen></div> ![Figura [fig-CA1]: Evolución del autómata 150 partiendo de una configuración inicial simple.](img/image21.png) 2. Observa los patrones de evolución de las reglas 30, 90,"
+   "![](img/automata_netlogoweb.png) ![Figura [fig-CA1]: Evolución del autómata 150 partiendo de una configuración inicial simple.](img/image21.png)"
   ],
   "alt": "Figura [fig-CA1]: Evolución del autómata 150 partiendo de una configuración\n   inicial simple.",
+  "existe": true
+ },
+ "Temas/Proyectos/img/mayoria_netlogoweb.png": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
+  "fuente": "captura del modelo mayoria en NetLogo Web (Temas/Proyectos/modelos/mayoria.html), hecha con el proyecto NetLogoWeb-Estilos (https://github.com/fsancho/NetLogoWeb-Estilos)",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el modelo recién preparado.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Proyectos/index.html"
+  ],
+  "contexto": [
+   "<div class=\"incrustado\" data-src=\"modelos/mayoria.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"La regla de la mayoría en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![](img/mayoria_netlogoweb.png) ![Figura [fig-major]: Resultado de la regla de la mayoría sobre un espacio"
+  ],
+  "alt": "",
   "existe": true
  },
  "Temas/Proyectos/img/sistema_l_evolucion.svg": {

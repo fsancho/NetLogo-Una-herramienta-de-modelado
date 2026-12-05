@@ -3523,8 +3523,8 @@
    "aparece_en": [
     {
      "unidad": "herramientas_adicionales",
-     "seccion": "Applets",
-     "ancla": null,
+     "seccion": "NetLogo Web",
+     "ancla": "netlogo_web",
      "rol": "usa"
     }
    ],
@@ -6977,8 +6977,8 @@
     },
     {
      "unidad": "herramientas_adicionales",
-     "seccion": "Applets",
-     "ancla": null,
+     "seccion": "NetLogo Web",
+     "ancla": "netlogo_web",
      "rol": "usa"
     },
     {

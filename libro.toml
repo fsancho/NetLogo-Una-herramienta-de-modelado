@@ -35,7 +35,7 @@ publicar_en = "https://github.com/fsancho/NetLogo-Una-herramienta-de-modelado"
 origenes = ["https://fsancho.github.io"]
 # lo que NO se publica, además de lo que nunca se publica (herramientas, notas de trabajo, entorno…): comodines desde la raíz
 # (las fuentes originales en LaTeX son el origen del códice, no parte de la web)
-excluir = ["LaTeX/*", "img/portada_original.png", "_capturas/*"]
+excluir = ["LaTeX/*", "img/portada_original.png", "_capturas/*", "Temas/Proyectos/modelos/*.nlogox"]
 # scripts y hojas de estilo PROPIOS de este libro, que md/tema.js carga en todas las páginas tras los del sistema (rutas
 # desde la raíz; van en md/libro/, la carpeta del libro que el sistema no toca). Un estilo puede redefinir las variables
 # de md/newsmag2.css (:root: colores de los bloques, anchos…) o cualquier regla

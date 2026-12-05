@@ -634,27 +634,13 @@ manera similar a como se muestra en la siguiente figura.
 El modelo se puede ejecutar aquí mismo, con NetLogo Web (NetLogo en el navegador), o
 [descargar](modelos/fuego.nlogox) para abrirlo con NetLogo ^[La página incluye NetLogo Web (licencia GPL) y la librería de gráficas Highcharts, gratuita solo para uso no comercial. Hablaremos de NetLogo Web, y de los retoques de aspecto que lleva la versión de este libro, en el capítulo de [Herramientas adicionales](../Herramientas_Adicionales/index.html).].
 
-El código asociado es:  ^[Observa que `propaga` solo avanza el fuego un paso. El bucle lo pone su botón, de tipo **Forever**, que repite el procedimiento hasta que este se detiene con `stop` porque no queda ningún patch ardiendo. Así se puede ver en la vista cómo avanza el fuego.]
+Una vez abierto el modelo, su código se puede ver pulsando el icono **`<>`** de su cabecera:
+están los dos procedimientos, `prepara-terreno` y `propaga` ^[Observa que `propaga` solo avanza el fuego un paso. El bucle lo pone su botón, de tipo **Forever**, que repite el procedimiento hasta que este se detiene con `stop` porque no queda ningún patch ardiendo. Así se puede ver en la vista cómo avanza el fuego.].
+Lo mismo vale para los demás modelos que se pueden ejecutar en el libro, así que su
+código no se repite en el texto.
 
-~~~~ netlogo
-to prepara-terreno
-  ca
-  ask patches [
-    set pcolor ifelse-value (%-seco < random 100)
-                                  [green] [brown] ]
-  ask patch 0 0 [ set pcolor red ]
-end
-
-to propaga
-  if not any? patches with [pcolor = red] [ stop ]
-  ask patches with [pcolor = red] [
-    ask neighbors4 with [pcolor = brown] [
-      set pcolor red ]
-    set pcolor black ]
-end
-~~~~
-
-Y el código del monitor:
+El código del monitor no está entre los procedimientos, porque va dentro del propio
+control:
 
 ~~~~ netlogo
 (count patches with [pcolor = black]) / (count patches) * 100
@@ -694,37 +680,15 @@ evolución del proceso de propagación del mensaje ^[Como en el ejemplo anterior
 El interfaz presenta un aspecto como el que se muestra a
 continuación ^[Observa la forma que sale en la gráfica, porque es muy característica de este tipo de procesos.]:
 
-<div class="animacion" data-animacion="modelo" data-modelo="rumor" data-sobre-imagen></div>
+<div class="incrustado" data-src="modelos/rumor.html" data-boton="Ejecutar el modelo en NetLogo Web" data-titulo="Propagación de mensajes entre individuos en NetLogo Web" data-alto="470" data-sobre-imagen></div>
 
 ![](img/image00.png)
 
-En la figura siguiente se muestran los datos necesarios para el
-control **plot**:
+Su código, los procedimientos `prepara-mundo` y `propaga`, está en el icono **`<>`** del
+modelo, que también se puede [descargar](modelos/rumor.nlogox). En la figura siguiente
+se muestran los datos necesarios para el control **plot**:
 
 ![](img/image11.png)
-
-Y el código responsable de que todo funcione es:
-
-~~~~ netlogo
-to prepara-mundo
-  ca
-  crt Poblacion [
-    set shape "person"
-    set color blue
-    setxy random-pxcor random-pycor ]
-  ask one-of turtles [ set color red ]
-  reset-ticks
-end
-
-to propaga
-  if not any? turtles with [color = blue] [stop]
-  ask turtles [move-to one-of neighbors]
-  ask turtles with [color = red][
-    ask other turtles-here with [color = blue][
-      set color red]]
-  tick
-end
-~~~~
 
 !!!actividad:#
     Introduce modificaciones en el modelo anterior para cambiar el
@@ -793,33 +757,14 @@ al azar células vivas en el mundo, siguiendo una densidad inicial
 determinada por el usuario. El interfaz se muestra en la figura
 [[##fig-vida]].
 
-<div class="animacion" data-animacion="modelo" data-modelo="vida" data-sobre-imagen></div>
+<div class="incrustado" data-src="modelos/vida.html" data-boton="Ejecutar el modelo en NetLogo Web" data-titulo="El juego de la vida en NetLogo Web" data-alto="470" data-sobre-imagen></div>
 
 ![Figura [fig-vida]: Interfaz del **Juego de la vida**.](img/image08.png)
 
-Los procedimientos que tenemos son:
-
-~~~~ netlogo
-patches-own [ sc ]
-to setup
-  clear-all
-  ask patches [
-    if random 100 < densidad-inicial [ set pcolor white ]
-    set sc black ]
-  reset-ticks
-end
-to go
-  ask patches [
-    let vec-vivos count neighbors with [pcolor = white]
-    ifelse pcolor = black
-    [ if vec-vivos = 3 [set sc white]]
-    [ if vec-vivos = 2 or vec-vivos = 3 [set sc white]]]
-  ask patches [
-    set pcolor sc
-    set sc black ]
-  tick
-end
-~~~~
+Sus dos procedimientos, `setup` y `go`, están en el icono **`<>`** del modelo, que
+también se puede [descargar](modelos/vida.nlogox). En `go` se ven los dos pasos
+anteriores: primero todas las células calculan su estado futuro en `sc`, y después
+todas lo copian en su color.
 
 !!!actividad:#
     Intenta encontrar patrones que tengan comportamientos
@@ -843,44 +788,13 @@ el que obtenga el menor número muere. Gana el último que quede.
 !!!side:
     Vamos a hacer una serie de suposiciones que no afectan al juego, pero que ayudarán a definirlo: la fuerza de cada agente será un valor entero aleatorio entre 0 y 100; asignaremos a cada agente un tamaño proporcional a su fuerza; y en cada turno, un agente sólo podrá jugar una vez.
 
-Primero mostraremos la solución y después explicaremos las
-características principales que la hacen interesante:
-
-~~~~ netlogo
-turtles-own  [ fuerza ha-jugado? muerta? ]
-to setup
-  ca
-  crt num-jugadores [
-    setxy random-pxcor random-pycor
-    set fuerza random 100
-    set ha-jugado? false
-    set muerta? false
-    set label fuerza
-    set size 1 + 2 * fuerza / 100
-    set shape "person"  ]
-  reset-ticks
-end
-to juego
-  if (count turtles = 1) [stop]
-  ask turtles [
-    move-to one-of neighbors
-    set ha-jugado? false ]
-  ask turtles with [any? other turtles in-radius 1][
-    set ha-jugado? true
-    let en other turtles in-radius 1 with [not ha-jugado?]
-    if any? en [
-      ask one-of en [
-        set ha-jugado? true
-        ifelse (random fuerza < random [fuerza] of myself)
-        [ set muerta? true ]
-        [ ask myself [set muerta? true ]]]]]
-  ask turtles with [muerta?] [die]
-  tick
-end
-~~~~
+La solución completa es el modelo de la figura [[##fig-fuerte]]: su código, los
+procedimientos `setup` y `juego`, está en el icono **`<>`** del modelo, que también se
+puede [descargar](modelos/fuerte.nlogox). Aquí explicaremos las características
+principales que lo hacen interesante.
 
 Primero aclaremos el significado y utilidad de cada propiedad
-añadida a las tortugas:
+añadida a las tortugas (`turtles-own [ fuerza ha-jugado? muerta? ]`):
 
 - `fuerza`: almacena la fuerza que tiene cada tortuga;
   se asigna en el momento de nacer.
@@ -890,6 +804,9 @@ añadida a las tortugas:
 - `muerta?`: indica si tras un combate la tortuga ha
   muerto ^[Debido a que no podemos eliminar la tortuga directamente tras haber perdido un combate (porque está dentro de un bucle de ejecución que podría llamarla más adelante y entonces se provocaría un error), marcamos las que han ido muriendo en los enfrentamientos y, solo cuando todos los enfrentamientos han terminado, las eliminamos del mundo.].
 
+En el modelo de la figura [[##fig-fuerte]], la tabla que hay a la derecha del mundo muestra estas tres propiedades de cada jugador mientras
+se juega (pulsando en una fila se señala esa tortuga en el mundo).
+
 El procedimiento `setup` no presenta diferencias interesantes
 respecto a otros que hemos visto anteriormente, así que solo
 indicamos aquí la necesidad de iniciar los valores de las
@@ -898,7 +815,7 @@ correctamente. La variable `num-jugadores` es una variable
 global definida por un control **slider** en el interfaz
 (figura [[##fig-fuerte]]).
 
-<div class="animacion" data-animacion="modelo" data-modelo="fuerte" data-sobre-imagen></div>
+<div class="incrustado" data-src="modelos/fuerte.html" data-boton="Ejecutar el modelo en NetLogo Web" data-titulo="Juego del más fuerte en NetLogo Web" data-alto="470" data-sobre-imagen></div>
 
 ![Figura [fig-fuerte]: Interfaz del **Juego del más fuerte**.](img/image12.png)
 
