@@ -2888,14 +2888,7 @@
     "seccion": "Condicionales que devuelven valores",
     "ancla": "m%C3%A1s_sobre_procedimientos/condicionales_que_devuelven_valores"
    },
-   "aparece_en": [
-    {
-     "unidad": "conjuntos_de_agentes",
-     "seccion": "Propagación de fuego por un terreno",
-     "ancla": "ejemplos_completos/propagaci%C3%B3n_de_fuego_por_un_terreno",
-     "rol": "usa"
-    }
-   ],
+   "aparece_en": [],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -3919,6 +3912,12 @@
      "unidad": "conjuntos_de_agentes",
      "seccion": "Juego del más fuerte",
      "ancla": "ejemplos_completos/juego_del_m%C3%A1s_fuerte",
+     "rol": "usa"
+    },
+    {
+     "unidad": "conjuntos_de_agentes",
+     "seccion": "El juego de la vida",
+     "ancla": "ejemplos_completos/el_juego_de_la_vida",
      "rol": "usa"
     },
     {
