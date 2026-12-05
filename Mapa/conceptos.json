@@ -2102,6 +2102,12 @@
      "seccion": "Reconocimiento de grupos",
      "ancla": "ejemplos_completos/reconocimiento_de_grupos",
      "rol": "usa"
+    },
+    {
+     "unidad": "conjuntos_de_agentes",
+     "seccion": "Propagación de fuego por un terreno",
+     "ancla": "ejemplos_completos/propagaci%C3%B3n_de_fuego_por_un_terreno",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -2205,12 +2211,6 @@
      "unidad": "procedimientos_y_modelos",
      "seccion": "Añadiendo propiedades a los agentes",
      "ancla": "enriqueciendo_las_familias_de_agentes/a%C3%B1adiendo_propiedades_los_agentes",
-     "rol": "usa"
-    },
-    {
-     "unidad": "conjuntos_de_agentes",
-     "seccion": "Propagación de fuego por un terreno",
-     "ancla": "ejemplos_completos/propagaci%C3%B3n_de_fuego_por_un_terreno",
      "rol": "usa"
     }
    ],
@@ -3146,6 +3146,12 @@
      "unidad": "conjuntos_de_agentes",
      "seccion": "Propagación de mensajes entre individuos",
      "ancla": "ejemplos_completos/propagaci%C3%B3n_de_mensajes_entre_individuos",
+     "rol": "usa"
+    },
+    {
+     "unidad": "conjuntos_de_agentes",
+     "seccion": "Propagación de fuego por un terreno",
+     "ancla": "ejemplos_completos/propagaci%C3%B3n_de_fuego_por_un_terreno",
      "rol": "usa"
     },
     {

@@ -631,7 +631,10 @@ manera similar a como se muestra en la siguiente figura.
 
 ![](img/image05.png)
 
-El código asociado es:  ^[Observa que el código se ha preparado para que el bucle de la ejecución se realice en la propia función `propaga`.]
+[Abrir el modelo en NetLogo Web](modelos/fuego.html): el mismo modelo, ejecutado por NetLogo en el
+navegador, o [descargarlo](modelos/fuego.nlogox) para abrirlo con NetLogo ^[La página incluye NetLogo Web (licencia GPL) y la librería de gráficas Highcharts, gratuita solo para uso no comercial.].
+
+El código asociado es:  ^[Observa que `propaga` solo avanza el fuego un paso. El bucle lo pone su botón, de tipo **Forever**, que repite el procedimiento hasta que este se detiene con `stop` porque no queda ningún patch ardiendo. Así se puede ver en la vista cómo avanza el fuego.]
 
 ~~~~ netlogo
 to prepara-terreno
@@ -643,11 +646,11 @@ to prepara-terreno
 end
 
 to propaga
-  while [any? patches with [pcolor = red]] [
-      ask patches with [pcolor = red] [
-        ask neighbors4 with [pcolor = brown] [
-          set pcolor red ]
-        set pcolor black ] ]
+  if not any? patches with [pcolor = red] [ stop ]
+  ask patches with [pcolor = red] [
+    ask neighbors4 with [pcolor = brown] [
+      set pcolor red ]
+    set pcolor black ]
 end
 ~~~~
 
@@ -686,7 +689,7 @@ Siguiendo las indicaciones anteriores, vamos a crear un control de
 tipo **slider** (con valores entre 1 y 100) para introducir la
 población de individuos y dos **botones**, uno para cada uno de
 los procedimientos. Además, añadimos un **plot** que muestre la
-evolución del proceso de propagación del mensaje ^[En este caso, y de manera distinta al ejemplo anterior, el botón de propagación es de tipo **forever**, con lo que la función `propaga` solo se preocupa de dar las condiciones para detenerlo. Ten en cuenta también que hemos decidido en este caso hacer una simulación que evoluciona con pasos sincronizados, por lo que hay que cambiar el modo de ejecución en el interfaz.].
+evolución del proceso de propagación del mensaje ^[Como en el ejemplo anterior, el botón de propagación es de tipo **forever**, con lo que la función `propaga` solo se preocupa de dar las condiciones para detenerlo. Ten en cuenta también que hemos decidido en este caso hacer una simulación que evoluciona con pasos sincronizados, por lo que hay que cambiar el modo de ejecución en el interfaz.].
 
 El interfaz presenta un aspecto como el que se muestra a
 continuación ^[Observa la forma que sale en la gráfica, porque es muy característica de este tipo de procesos.]:
