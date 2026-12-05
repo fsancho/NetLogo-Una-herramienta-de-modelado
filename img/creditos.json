@@ -238,16 +238,16 @@
   "tipo": "figura_libro",
   "origen": "propia",
   "autor": "Juan Carlos García Vázquez y Fernando Sancho Caparrini",
-  "fuente": "importada de LaTeX",
+  "fuente": "captura del modelo del fuego en NetLogo Web (modelos/fuego.html), hecha con el proyecto NetLogoWeb-Estilos",
   "licencia": "CC BY-NC-SA 4.0",
   "accion": "mantener",
-  "nota": "Del libro original: captura de NetLogo o figura hecha con NetLogo por los autores.",
+  "nota": "Cartel del modelo incrustado: la página de NetLogo Web con el terreno recién preparado (la de NetLogo 5, en _antiguos/img/Conjuntos_de_Agentes/).",
   "revisado": true,
   "paginas": [
    "Temas/Conjuntos_de_Agentes/index.html"
   ],
   "contexto": [
-   "<div class=\"animacion\" data-animacion=\"modelo\" data-modelo=\"fuego\" data-sobre-imagen></div> ![](img/image05.png) El código asociado es: ^[Observa que el código se ha preparado para que el bucle de la ejecución se realice en la propia función `propaga`.]"
+   "<div class=\"incrustado\" data-src=\"modelos/fuego.html\" data-boton=\"Ejecutar el modelo en NetLogo Web\" data-titulo=\"Propagación de fuego en NetLogo Web\" data-alto=\"470\" data-sobre-imagen></div> ![](img/image05.png) El modelo se puede ejecutar aquí mismo, con NetLogo Web (NetLogo en el navegador), o"
   ],
   "alt": "",
   "existe": true
