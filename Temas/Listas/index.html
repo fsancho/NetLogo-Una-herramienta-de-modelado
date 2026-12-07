@@ -51,8 +51,9 @@ observer: 3
 
 El proceso recursivo que sigue para obtener el resultado es:
 
+|  |  |
+|:--|:--|
 | `long [1 2 3]` | `= 1 + long [2 3] = 1 + (1 + long [3]) =` |
-|—|—|
 |  | `= 1 + (1 + (1 + long []))` |
 |  | `= 1 + (1 + (1 + 0)) = 3` |
 
