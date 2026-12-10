@@ -1,0 +1,214 @@
+{
+ "en_portal": true,
+ "portal": "https://codicarium.eu/",
+ "nota": "",
+ "conceptos": {
+  "conjuntos_de_agentes.juego_de_la_vida": [
+   {
+    "tipo": "mismo",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Juego de la vida",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#el_juego_de_la_vida"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Autómata celular",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#aut%C3%B3matas_celulares_elementales"
+   }
+  ],
+  "extensiones.coeficiente_de_agrupamiento": [
+   {
+    "tipo": "mismo",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Coeficiente de agrupamiento",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas"
+   }
+  ],
+  "extensiones.red_libre_de_escala": [
+   {
+    "tipo": "mismo",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Crecimiento y apego preferente",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas/redes_libres_de_escala"
+   },
+   {
+    "tipo": "mismo",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Red libre de escala (Barabási-Albert)",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas/redes_libres_de_escala"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Ley de potencias",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#fen%C3%B3menos_cr%C3%ADticos/la_pila_de_arena_criticidad_autoorganizada"
+   }
+  ],
+  "grafos_y_redes.grado": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Grado, distribución de grados y distancia media",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas"
+   }
+  ],
+  "grafos_y_redes.grafo_aleatorio": [
+   {
+    "tipo": "mismo",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Red aleatoria (Erdős-Rényi)",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas"
+   }
+  ],
+  "grafos_y_redes.red_compleja": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Grado, distribución de grados y distancia media",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas"
+   }
+  ],
+  "listas.filter": [
+   {
+    "tipo": "relacionado",
+    "libro": "Lógica Informática",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "url": "https://fsancho.github.io/Logica-Informatica/Temas/Julia/index.html#funciones/orden_superior"
+   }
+  ],
+  "listas.map": [
+   {
+    "tipo": "relacionado",
+    "libro": "Lógica Informática",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "url": "https://fsancho.github.io/Logica-Informatica/Temas/Julia/index.html#funciones/orden_superior"
+   }
+  ],
+  "listas.procedimiento_anonimo": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Funciones anónimas y funciones como argumento",
+    "capitulo": "Programar en Julia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Programar_en_Julia/index.html#funciones/funciones_an%C3%B3nimas"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Lógica Informática",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "url": "https://fsancho.github.io/Logica-Informatica/Temas/Julia/index.html#funciones/orden_superior"
+   }
+  ],
+  "listas.reduce": [
+   {
+    "tipo": "relacionado",
+    "libro": "Lógica Informática",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "url": "https://fsancho.github.io/Logica-Informatica/Temas/Julia/index.html#funciones/orden_superior"
+   }
+  ],
+  "proyectos.automata_celular_elemental": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Clases de Wolfram",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#aut%C3%B3matas_celulares_elementales/las_cuatro_clases_de_wolfram"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Numeración de Wolfram",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#aut%C3%B3matas_celulares_elementales"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Regla 184 y atascos fantasma",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#aut%C3%B3matas_celulares_elementales/la_regla_184_atascos_fantasma"
+   }
+  ],
+  "proyectos.dilema_del_prisionero": [
+   {
+    "tipo": "mismo",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Dilema del prisionero",
+    "capitulo": "Sistemas Multiagente",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#juegos_en_forma_normal"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Juego en forma normal",
+    "capitulo": "Sistemas Multiagente",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#juegos_en_forma_normal"
+   }
+  ],
+  "proyectos.dilema_del_prisionero_iterado": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Estrategias del dilema iterado",
+    "capitulo": "Sistemas Multiagente",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#juegos_repetidos_la_evoluci%C3%B3n_de_la_cooperaci%C3%B3n"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Evolución de una población de estrategias",
+    "capitulo": "Sistemas Multiagente",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#juegos_repetidos_la_evoluci%C3%B3n_de_la_cooperaci%C3%B3n/la_evoluci%C3%B3n_de_las_estrategias"
+   }
+  ],
+  "proyectos.transicion_de_fase": [
+   {
+    "tipo": "mismo",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Transición de fase",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#bandadas/el_modelo_de_vicsek_una_transici%C3%B3n_de_fase"
+   }
+  ],
+  "un_paseo_por_netlogo.agente": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Agente",
+    "capitulo": "Presentación",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Presentacion/index.html#agentes_inteligentes"
+   }
+  ],
+  "un_paseo_por_netlogo.modelado_multiagente": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Emergencia",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#sistemas_complejos"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Sistema multiagente",
+    "capitulo": "Sistemas Multiagente",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#de_un_agente_muchos"
+   }
+  ]
+ }
+}
