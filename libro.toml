@@ -62,8 +62,8 @@ asistente = ""
 
 [asistente]
 # cómo se presenta el libro en las instrucciones del asistente: «Eres el asistente del libro «<título>», <esto>.»
-descripcion = "un libro con librerías propias en Julia"
-lectores = ""
+descripcion = "un manual de NetLogo 7, el lenguaje y entorno de modelado basado en agentes, desde los primeros pasos con una tortuga hasta redes, 3D, BehaviorSpace y extensiones; su código es NetLogo, no Julia"
+lectores = "Muchos de sus lectores no han programado antes y llegan desde otras disciplinas para construir sus propios modelos."
 
 [portal]
 # la ficha del libro en el portal de libros (libro.json): sus materias (el portal lo pone en el grupo de cada una; una o
