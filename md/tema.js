@@ -84,6 +84,9 @@ if (PRESENTACION) {
         document.currentScript.src.replace(/[^/]*$/, 'presentacion.js') + '"><\/script>');
 }
 if (!PAGINA_DEL_SISTEMA && !PRESENTACION) {
+    // citar.js: «❝ Cómo citar» en el pie (la cita del códice y la del capítulo, en texto y en BibTeX). PLAN.md §10.10
+    document.write('<script src="' +
+        document.currentScript.src.replace(/[^/]*$/, 'citar.js') + '"><\/script>');
     // asistente.js: «Pregunta al libro» (botón abajo a la derecha, o Ctrl+K): busca en el índice del libro
     // (md/asistente_indice.js, de herramientas/asistente/indice.jl; se descarga al abrirlo). PLAN_ASISTENTE.md, fase 1
     document.write('<script src="' +
@@ -120,7 +123,7 @@ if (!PAGINA_DEL_SISTEMA && !PRESENTACION) {
 
 // EL LIBRO: título, carpeta de las librerías, nombre del paquete, autor y licencias. NO se cambia aquí: lo escribe, desde libro.toml, la tarea
 // «Aplicar la configuración del libro» (herramientas/configuracion/aplicar.jl).
-var LIBRO = {titulo: 'NetLogo', librerias: 'Julia/Librerias', clave: 'NetLogo', idioma: 'es', autor: 'Juan Carlos García Vázquez y Fernando Sancho Caparrini', anio: '2026', licencia_textos: 'CC BY-NC-SA 4.0', licencia_textos_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es', licencia_codigo: 'MIT', web: 'https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/', asistente: 'un manual de NetLogo 7, el lenguaje y entorno de modelado basado en agentes, desde los primeros pasos con una tortuga hasta redes, 3D, BehaviorSpace y extensiones; su código es NetLogo, no Julia', lectores: 'Muchos de sus lectores no han programado antes y llegan desde otras disciplinas para construir sus propios modelos.', scripts: ['md/libro/netlogo.js', 'md/libro/animaciones.js'], estilos: ['md/libro/libro.css']};
+var LIBRO = {titulo: 'NetLogo', librerias: 'Julia/Librerias', clave: 'NetLogo', idioma: 'es', autor: 'Juan Carlos García Vázquez y Fernando Sancho Caparrini', anio: '2026', licencia_textos: 'CC BY-NC-SA 4.0', licencia_textos_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es', licencia_codigo: 'MIT', web: 'https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/', asistente: 'un manual de NetLogo 7, el lenguaje y entorno de modelado basado en agentes, desde los primeros pasos con una tortuga hasta redes, 3D, BehaviorSpace y extensiones; su código es NetLogo, no Julia', lectores: 'Muchos de sus lectores no han programado antes y llegan desde otras disciplinas para construir sus propios modelos.', cita_autor: 'Carlos García Vázquez y Fernando Sancho Caparrini, Juan', edicion: '2026', scripts: ['md/libro/netlogo.js', 'md/libro/animaciones.js'], estilos: ['md/libro/libro.css']};
 window.LIBRO = LIBRO;
 // LENGUAJES DE CÓDIGO propios de un libro (los bloques «~~~~ milenguaje» con color): un script propio (abajo) añade
 //     (window.lenguajesCodigo ||= []).push({nombre: 'milenguaje', definicion: function (hljs) { return {…}; }});
