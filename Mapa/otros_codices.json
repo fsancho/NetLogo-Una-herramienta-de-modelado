@@ -101,6 +101,13 @@
     "nombre": "Semilla del azar",
     "capitulo": "Simular en Julia",
     "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Simular_en_Julia/index.html#la_semilla"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "El redondeo, en un sistema caótico",
+    "capitulo": "Un decimal de menos",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Un_Decimal_de_Menos/index.html#verificar/romper_una_hip%C3%B3tesis_n%C3%BAmeros_con_infinitas_cifras"
    }
   ],
   "grafos_y_redes.calculo_de_distancias": [
@@ -153,6 +160,15 @@
     "nombre": "Grado, distribución de grados y distancia media",
     "capitulo": "Sistemas Complejos y Emergencia",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas"
+   }
+  ],
+  "herramientas_adicionales.dinamica_de_sistemas": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Ecuaciones de Lotka y Volterra",
+    "capitulo": "Zorros y conejos",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Zorros_y_Conejos/index.html#experimentar"
    }
   ],
   "listas.camino_aleatorio": [
@@ -344,6 +360,13 @@
     "nombre": "Dónde está lo difícil",
     "capitulo": "Buscar sin mirarlo todo",
     "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/Buscar_sin_Mirarlo_Todo/index.html#verificar/romper_otra_ni_pocas_ni_muchas_condiciones"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "El acuerdo empieza de repente",
+    "capitulo": "Relojes que se ponen de acuerdo",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Relojes_que_se_Ponen_de_Acuerdo/index.html#la_teor%C3%ADa/muchos_la_media_de_todos"
    }
   ],
   "un_paseo_por_netlogo.agente": [
