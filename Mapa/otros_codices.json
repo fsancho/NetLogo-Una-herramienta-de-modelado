@@ -19,6 +19,15 @@
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#aut%C3%B3matas_celulares_elementales"
    }
   ],
+  "extensiones.centralidad": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "PageRank",
+    "capitulo": "Olvidar el principio",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Olvidar_el_Principio/index.html#verificar/romper_una_hip%C3%B3tesis_trampas_y_relojes"
+   }
+  ],
   "extensiones.coeficiente_de_agrupamiento": [
    {
     "tipo": "mismo",
@@ -60,6 +69,22 @@
     "url": "https://fsancho.github.io/Teoria-de-la-Computabilidad/Temas/Listas/index.html#listas"
    }
   ],
+  "familiarizandonos.numeros_pseudoaleatorios": [
+   {
+    "tipo": "mismo",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Fabricar azar",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Fabricar_Azar/index.html#experimentar"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Semilla del azar",
+    "capitulo": "Simular en Julia",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Simular_en_Julia/index.html#la_semilla"
+   }
+  ],
   "grafos_y_redes.camino_y_distancia": [
    {
     "tipo": "relacionado",
@@ -94,6 +119,15 @@
     "nombre": "Grado, distribución de grados y distancia media",
     "capitulo": "Sistemas Complejos y Emergencia",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#redes_complejas"
+   }
+  ],
+  "listas.camino_aleatorio": [
+   {
+    "tipo": "mismo",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Paseo al azar",
+    "capitulo": "La ruina del jugador",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/La_Ruina_del_Jugador/index.html#m%C3%A1s_all%C3%A1_del_casino/se_vuelve_siempre_casa"
    }
   ],
   "listas.filter": [
@@ -217,6 +251,15 @@
     "nombre": "Evolución de una población de estrategias",
     "capitulo": "Sistemas Multiagente",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#juegos_repetidos_la_evoluci%C3%B3n_de_la_cooperaci%C3%B3n/la_evoluci%C3%B3n_de_las_estrategias"
+   }
+  ],
+  "proyectos.dinamica_evolutiva_en_grafos": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "La ruina del jugador",
+    "capitulo": "La ruina del jugador",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/La_Ruina_del_Jugador/index.html#la_teor%C3%ADa/el_m%C3%A9todo_del_primer_paso"
    }
   ],
   "proyectos.sistema_l": [
