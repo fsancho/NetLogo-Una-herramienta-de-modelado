@@ -51,6 +51,24 @@
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#fen%C3%B3menos_cr%C3%ADticos/la_pila_de_arena_criticidad_autoorganizada"
    }
   ],
+  "familiarizandonos.lista": [
+   {
+    "tipo": "relacionado",
+    "libro": "Teoría de la Computabilidad",
+    "nombre": "Lista",
+    "capitulo": "Programas sobre Listas",
+    "url": "https://fsancho.github.io/Teoria-de-la-Computabilidad/Temas/Listas/index.html#listas"
+   }
+  ],
+  "grafos_y_redes.camino_y_distancia": [
+   {
+    "tipo": "relacionado",
+    "libro": "Introducción a la Inferencia Causal",
+    "nombre": "Caminos, ancestros y descendientes",
+    "capitulo": "Modelos causales basados en grafos",
+    "url": "https://fsancho.github.io/Introduccion-a-la-Inferencia-Causal/Temas/Modelos_Causales_Basados_en_Grafos/index.html#modelos_basados_en_grafos"
+   }
+  ],
   "grafos_y_redes.grado": [
    {
     "tipo": "relacionado",
@@ -112,6 +130,15 @@
     "url": "https://fsancho.github.io/Logica-Informatica/Temas/Julia/index.html#funciones/orden_superior"
    }
   ],
+  "listas.recursion_sobre_listas": [
+   {
+    "tipo": "relacionado",
+    "libro": "Teoría de la Computabilidad",
+    "nombre": "Lista",
+    "capitulo": "Programas sobre Listas",
+    "url": "https://fsancho.github.io/Teoria-de-la-Computabilidad/Temas/Listas/index.html#listas"
+   }
+  ],
   "listas.reduce": [
    {
     "tipo": "relacionado",
@@ -121,7 +148,23 @@
     "url": "https://fsancho.github.io/Logica-Informatica/Temas/Julia/index.html#funciones/orden_superior"
    }
   ],
+  "netlogo_3d.fractales_3d": [
+   {
+    "tipo": "relacionado",
+    "libro": "Fractales y Procesos Iterados",
+    "nombre": "Fractal",
+    "capitulo": "Introducción",
+    "url": "https://fsancho.github.io/Fractales-y-Procesos-Iterados/Temas/Introduccion/index.html#un_poco_de_historia"
+   }
+  ],
   "proyectos.automata_celular_elemental": [
+   {
+    "tipo": "relacionado",
+    "libro": "Fractales y Procesos Iterados",
+    "nombre": "Triángulo de Sierpinski",
+    "capitulo": "Ejemplos de IFS. Conjuntos autosimilares y autoafines",
+    "url": "https://fsancho.github.io/Fractales-y-Procesos-Iterados/Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html#conjuntos_autosimilares"
+   },
    {
     "tipo": "relacionado",
     "libro": "Inteligencia Artificial en Julia",
@@ -176,6 +219,15 @@
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#juegos_repetidos_la_evoluci%C3%B3n_de_la_cooperaci%C3%B3n/la_evoluci%C3%B3n_de_las_estrategias"
    }
   ],
+  "proyectos.sistema_l": [
+   {
+    "tipo": "relacionado",
+    "libro": "Fractales y Procesos Iterados",
+    "nombre": "Curva de Koch",
+    "capitulo": "Ejemplos de IFS. Conjuntos autosimilares y autoafines",
+    "url": "https://fsancho.github.io/Fractales-y-Procesos-Iterados/Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html#conjuntos_autosimilares"
+   }
+  ],
   "proyectos.transicion_de_fase": [
    {
     "tipo": "mismo",
@@ -208,6 +260,15 @@
     "nombre": "Sistema multiagente",
     "capitulo": "Sistemas Multiagente",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Multiagente/index.html#de_un_agente_muchos"
+   }
+  ],
+  "una_sola_tortuga.recursion": [
+   {
+    "tipo": "relacionado",
+    "libro": "Teoría de la Computabilidad",
+    "nombre": "Recursión primitiva",
+    "capitulo": "Funciones Recursivas",
+    "url": "https://fsancho.github.io/Teoria-de-la-Computabilidad/Temas/Funciones_Recursivas/index.html#la_clase_de_las_funciones_recursivas"
    }
   ]
  }
