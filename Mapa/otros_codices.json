@@ -97,6 +97,13 @@
    },
    {
     "tipo": "relacionado",
+    "libro": "Información y criptografía",
+    "nombre": "Generador pseudoaleatorio",
+    "capitulo": "Una máquina de fabricar claves",
+    "url": "https://fsancho.github.io/Informacion-y-criptografia/Temas/Una_Maquina_de_Fabricar_Claves/index.html#la_teor%C3%ADa/qu%C3%A9_deber%C3%ADa_querer_decir_parecer_sorteado"
+   },
+   {
+    "tipo": "relacionado",
     "libro": "Probabilidad con simulación",
     "nombre": "Semilla del azar",
     "capitulo": "Simular en Julia",
